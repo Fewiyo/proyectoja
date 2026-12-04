@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identidad Proyecto Ja · creador y guía</title>
+<meta name="description" content="El sticker de Proyecto Ja con perillas: edítalo y descarga el SVG o PNG. Debajo, toda la identidad: logo, color, tipografía, forma, estados, iconos y reglas.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1E2A3A;--cre:#FFF4DD;--amb:#FFB627;--cor:#FF6B4A;--men:#7BD8B0;--lil:#B9A7F2;--azu:#8EC9F5;--ros:#F59CC8;--mut:#55627A}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cre);color:var(--ink);font:400 17px/1.55 "Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+p,h1,h2,h3,h4{margin:0}svg{display:block}a{color:inherit}
+:focus-visible{outline:3px solid var(--cor);outline-offset:3px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.top{position:sticky;top:0;z-index:20;background:var(--cre);border-bottom:3px solid var(--ink)}
+.top div{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.top a{font:700 14px/1 Figtree;text-decoration:none}
+.top nav{display:flex;gap:18px}
+.top .vol{display:inline-flex;gap:8px;align-items:center}
+.w{max-width:1120px;margin:0 auto;padding:clamp(28px,5vw,60px) 20px}
+.tg{display:inline-block;font:700 13px/1 "Figtree";background:var(--ink);color:var(--cre);padding:8px 14px;border-radius:999px;transform:rotate(-2deg)}
+h1{font:800 clamp(40px,7vw,88px)/.95 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em;margin:18px 0 12px;max-width:16ch}
+h1 mark{background:var(--amb);color:var(--ink);padding:0 .12em;border-radius:.22em;box-shadow:.06em .07em 0 var(--ink);display:inline-block;transform:rotate(-1.5deg)}
+.lead{font-size:19px;max-width:56ch;opacity:.85}
+.box{border:3px solid var(--ink);border-radius:26px;padding:22px;background:#fff;box-shadow:6px 7px 0 var(--ink)}
+.box h3{font:800 22px/1 "Bricolage Grotesque";letter-spacing:-.02em}
+.main{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,3vw,36px);margin-top:30px;align-items:start}
+.stage{border:3px solid var(--ink);border-radius:30px;background:#fff;box-shadow:6px 7px 0 var(--ink);padding:26px 20px 20px;display:grid;gap:18px;justify-items:center;background-image:radial-gradient(rgba(30,42,58,.13) 1.4px,transparent 1.5px);background-size:22px 22px;position:sticky;top:70px}
+#big{width:100%;max-width:400px;overflow:visible}
+.wm{font:800 clamp(34px,5vw,58px)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.035em;text-align:center}
+.lkw{display:grid;place-items:center;min-height:1em}.mk{display:inline-block;vertical-align:middle}.mk svg{width:100%;height:100%;overflow:visible}
+.lk1{display:inline-flex;align-items:center;gap:.28em}.lk1 .mk{width:1.5em;height:1.5em}
+.lk3 .mk{width:1.7em;height:1.7em;margin-left:.1em;vertical-align:-.45em;transform:rotate(4deg)}
+.lops{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;max-width:560px}
+.lops button{background:#fff;border:3px solid var(--ink);border-radius:24px;padding:18px 8px 14px;display:grid;gap:10px;justify-items:center;align-content:space-between;font:700 14px/1.2 Figtree,sans-serif;color:var(--ink);box-shadow:4px 5px 0 var(--ink);cursor:pointer;min-height:140px}
+.lops button[aria-pressed=true]{background:var(--amb)}.lops small{font:400 13px/1.3 Figtree,sans-serif;opacity:.75}
+.wm i{font-style:normal;color:#fff;padding:0 .14em;border-radius:.24em;box-shadow:.06em .07em 0 var(--ink);display:inline-block;transform:rotate(2deg);margin-left:.06em}
+.ctl{display:grid;gap:15px}
+.ctl label{display:grid;gap:6px;font:600 13px/1 "Figtree"}
+.ctl label span{display:flex;justify-content:space-between}
+.ctl output{font:500 12px/1 "JetBrains Mono",monospace;background:var(--cre);border:2px solid var(--ink);border-radius:999px;padding:3px 8px}
+input[type=range]{width:100%;accent-color:var(--ink)}
+.grp{font:500 11.5px/1 "JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin-top:4px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);cursor:pointer;padding:0;transition:transform .12s}
+.sw button[aria-pressed=true]{transform:scale(1.18);box-shadow:3px 3px 0 var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.b{font:700 14px/1 "Figtree";background:var(--amb);border:3px solid var(--ink);border-radius:999px;padding:11px 16px;box-shadow:3px 4px 0 var(--ink);cursor:pointer;color:var(--ink);text-decoration:none;display:inline-block;transition:transform .12s,box-shadow .12s}
+.b:hover{transform:translate(-2px,-2px);box-shadow:5px 6px 0 var(--ink)}.b.w2{background:#fff}.b.m{background:var(--men)}.b.s{padding:8px 12px;font-size:12.5px}
+.tl{transform-box:fill-box;transform-origin:center;animation:wig 2.6s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(calc(var(--amp,5)*-1deg)) translateY(0)}50%{transform:rotate(calc(var(--amp,5)*1deg)) translateY(calc(var(--amp,5)*-1px))}}
+.ring2{animation:dash 3.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-23}}
+.sec{margin-top:54px}.sec h2{font:800 clamp(28px,4vw,44px)/1 "Bricolage Grotesque";letter-spacing:-.03em;margin-bottom:8px}.sec>p{opacity:.8;max-width:60ch;margin-bottom:22px}
+.states{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.st{display:grid;gap:8px;justify-items:center;text-align:center;font:700 15px/1.2 "Figtree"}.st svg{width:100%;max-width:150px;overflow:visible}.st small{font:400 13px/1.3 "Figtree";opacity:.75}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.tile{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:12px 8px 10px;cursor:pointer;display:grid;gap:6px;justify-items:center;font:700 13px/1.2 "Figtree";color:var(--ink);box-shadow:3px 4px 0 var(--ink);transition:transform .12s}
+.tile:hover{transform:translate(-2px,-2px) rotate(-1deg)}.tile svg{width:100%;max-width:100px;overflow:visible}
+#out{width:100%;min-height:110px;font:400 11.5px/1.4 "JetBrains Mono",monospace;border:3px solid var(--ink);border-radius:16px;padding:10px;display:none;margin-top:12px}
+/* ---- guía ---- */
+.band{border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:var(--amb);margin-top:64px}
+.band .w{padding-top:36px;padding-bottom:36px}.band h2{font:800 clamp(34px,5vw,60px)/1 "Bricolage Grotesque";letter-spacing:-.03em;max-width:18ch}
+.band p{max-width:60ch;margin-top:10px;font-size:19px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cols{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.col{border:3px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:3px 4px 0 var(--ink);background:#fff;cursor:pointer;padding:0;text-align:left;font:inherit;color:var(--ink)}
+.col i{display:block;height:84px;border-bottom:3px solid var(--ink)}.col span{display:block;padding:10px 12px;font:500 12.5px/1.35 "JetBrains Mono",monospace}.col b{display:block;font:800 15px/1.2 "Figtree";margin-bottom:3px}
+.col small{display:block;font:400 12px/1.35 Figtree;opacity:.75;margin-top:4px}
+.sp{border:3px solid var(--ink);border-radius:22px;padding:18px 20px;background:#fff;box-shadow:4px 5px 0 var(--ink)}
+.sp .n{font:500 12px/1 "JetBrains Mono";text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin-bottom:8px}
+.dl{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.dli{border:3px solid var(--ink);border-radius:22px;background:#fff;box-shadow:4px 5px 0 var(--ink);padding:14px;display:grid;gap:10px;justify-items:center;text-align:center;font:700 13px/1.2 Figtree}
+.dli img{width:100%;max-width:130px;height:96px;object-fit:contain}.dli.d{background:var(--ink);color:var(--cre)}.dli.d .b{background:var(--amb)}
+.icons{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}.ic{display:grid;gap:6px;justify-items:center;font:500 12px/1.2 "JetBrains Mono",monospace;text-align:center}.ic img{width:100%;max-width:74px}
+.shape{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.shape div{border:3px solid var(--ink);padding:18px;background:#fff;font:600 14px/1.4 Figtree}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:16px}.yn ul{margin:10px 0 0;padding-left:20px}.yn li{margin:6px 0}
+.yes{border-color:var(--ink);background:#C3EDDB}.no{background:#FFD9CF}
+.pill{font:700 12.5px/1 "Figtree";padding:7px 12px;border-radius:999px;border:2.5px solid var(--ink);background:var(--lil);display:inline-block;box-shadow:2px 3px 0 var(--ink)}
+.chip{font:700 13px/1 Figtree;padding:9px 14px;border-radius:999px;border:2px solid var(--ink);background:#fff;box-shadow:2px 3px 0 var(--ink);display:inline-block}
+.chip.on{background:var(--amb);transform:rotate(-2deg)}
+.pc{display:grid;gap:10px}.pc .th{aspect-ratio:16/10;border-radius:16px;border:3px solid var(--ink);display:grid;place-items:center;background:var(--men)}.pc .th svg{width:30%}
+.pc h4{font:800 24px/1 "Bricolage Grotesque";letter-spacing:-.02em}.pc .t{font:500 12px/1 "JetBrains Mono";text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.foot{background:var(--ink);color:var(--cre);margin-top:70px}.foot .w{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.foot a{font:700 15px Figtree}
+@media (max-width:900px){.main,.g2,.yn{grid-template-columns:1fr}.stage{position:static}.states,.dl{grid-template-columns:repeat(2,1fr)}.tiles,.cols,.g3,.shape{grid-template-columns:repeat(2,1fr)}.icons{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="gJ" d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z"/><path id="gT" d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z"/></defs></svg>
+
+<header class="top"><div>
+  <a class="vol" href="../">&larr; Proyecto Ja</a>
+  <nav><a href="#creador">Creador</a><a href="#identidad">La identidad</a><a href="#descargas">Descargas</a></nav>
+</div></header>
+
+<main>
+<div class="w" id="creador">
+  <span class="tg">Proyecto · ¡Listo!</span>
+  <h1>El sticker, <mark>con perillas</mark></h1>
+  <p class="lead">Así se construyó la identidad de Proyecto Ja. Aquí puedes mover cada parámetro del logo, ver cómo se reparte el cambio en estados y proyectos, y descargar lo que armes en SVG o PNG. Nada se guarda en la página: es para jugar y llevarse lo que te guste.</p>
+
+  <div class="main">
+    <div class="stage"><svg id="big" viewBox="-12 -12 232 232" role="img" aria-label="Logo editable"></svg><div id="lock"></div></div>
+    <div class="box ctl">
+      <h3>Perillas</h3>
+      <p class="grp">Cuerpo</p>
+      <div class="sw" id="sw" role="group" aria-label="Color del sticker"></div>
+      <label><span>Lados <output id="o_n"></output></span><input id="n" type="range" min="4" max="8" step="1"></label>
+      <label><span>Redondeo <output id="o_rd"></output></span><input id="rd" type="range" min="0" max="42"></label>
+      <label><span>Borde <output id="o_bw"></output></span><input id="bw" type="range" min="3" max="14"></label>
+      <label><span>Sombra <output id="o_sh"></output></span><input id="sh" type="range" min="0" max="16"></label>
+      <label><span>Inclinación <output id="o_rot"></output></span><input id="rot" type="range" min="-16" max="16"></label>
+      <p class="grp">Glifo y tilde</p>
+      <label><span>Tamaño del Jã <output id="o_gs"></output></span><input id="gs" type="range" min="28" max="54"></label>
+      <label><span>Tilde: altura <output id="o_ty"></output></span><input id="ty" type="range" min="-30" max="40"></label>
+      <label><span>Tilde: ángulo <output id="o_ta"></output></span><input id="ta" type="range" min="-30" max="30"></label>
+      <label><span>Tilde: baile <output id="o_amp"></output></span><input id="amp" type="range" min="0" max="14"></label>
+      <div class="sw" id="tsw" role="group" aria-label="Color del tilde"></div>
+      <div class="row"><button class="b" type="button" id="rnd">Al azar</button><button class="b w2" type="button" id="rst">Volver al original</button></div>
+      <p class="grp">Descargar tu sticker</p>
+      <div class="row"><button class="b m" type="button" id="dsvg">Descargar SVG</button><button class="b m" type="button" id="dpng">Descargar PNG</button><button class="b w2" type="button" id="cp">Copiar SVG</button></div>
+      <textarea id="out" readonly aria-label="Código SVG"></textarea>
+      <p style="font-size:13.5px;opacity:.7">Truco: con Redondeo al máximo y 8 lados, el hexágono se vuelve círculo.</p>
+    </div>
+  </div>
+
+  <div class="sec"><h2>Los estados salen solos</h2><p>Cada estado hereda tu forma, borde, sombra y tilde. Solo cambia el relleno y el gesto. Descarga el que necesites.</p><div class="states" id="states"></div></div>
+  <div class="sec"><h2>Una variación por proyecto</h2><p>Cada proyecto tiene su propio sticker. Toca uno para cargarlo arriba y seguir editándolo, o descárgalo directo.</p><div class="tiles" id="tiles"></div></div>
+  <div class="sec"><h2>El nombre: ¿cómo va «Proyecto»?</h2><p>El logo dice «Proyecto» y el sticker Jã ocupa el lugar de «Ja». Estas son las dos versiones que se usan.</p><div class="lops" id="lops"></div></div>
+</div>
+
+<div class="band" id="identidad"><div class="w"><span class="tg" style="background:#fff;color:var(--ink)">La guía completa</span><h2 style="margin-top:16px">Toda la identidad, en un solo lugar</h2><p>Proyecto Ja es un sticker pegado en un cuaderno. Todo lo que publico se ve así, para que quien abra una cosa diga «esto es de Proyecto Ja».</p></div></div>
+
+<div class="w">
+  <div class="sec" style="margin-top:0"><h2>Voz</h2>
+  <div class="g3">
+    <div class="sp"><div class="n">Cómo hablo</div>Primera persona, relajado y concreto, como en un taller. «Subes tus piezas y se acomodan solas». Nada de tono corporativo.</div>
+    <div class="sp"><div class="n">Cómo escribo</div>Español de Chile, tuteo, frases cortas. Mayúscula solo al inicio de títulos y botones; mayúsculas completas solo en las etiquetas.</div>
+    <div class="sp"><div class="n">El nombre</div>Se escribe «Proyecto Ja». En el logo va «Proyecto» y el sticker Jã. Nunca «Proyecto Jã» en texto corrido. Sin emojis.</div>
+  </div></div>
+
+  <div class="sec"><h2>Logo</h2><p>El sticker Jã es un hexágono ámbar con borde y sombra duros en tinta, letras en tinta y tilde en coral. Descarga la versión que necesites.</p>
+  <div class="dl">
+    <div class="dli"><img src="logos/sticker-claro.svg" alt="Sticker sobre fondo claro">Sticker · fondo claro<a class="b s" href="logos/sticker-claro.svg" download>SVG</a></div>
+    <div class="dli d"><img src="logos/sticker-oscuro.svg" alt="Sticker sobre fondo oscuro">Sticker · fondo oscuro<a class="b s" href="logos/sticker-oscuro.svg" download>SVG</a></div>
+    <div class="dli"><img src="logos/sticker-chico-claro.svg" alt="Sticker chico">Chico · bajo 64 px<a class="b s" href="logos/sticker-chico-claro.svg" download>SVG</a></div>
+    <div class="dli"><img src="logos/jota-glifo.svg" alt="Glifo Jã">Solo el glifo Jã<a class="b s" href="logos/jota-glifo.svg" download>SVG</a></div>
+    <div class="dli"><img src="logos/proyecto-ja-horizontal-papel.svg" alt="Logo horizontal papel">Horizontal · papel<a class="b s" href="logos/proyecto-ja-horizontal-papel.svg" download>SVG</a></div>
+    <div class="dli d"><img src="logos/proyecto-ja-horizontal-cielo.svg" alt="Logo horizontal cielo">Horizontal · cielo<a class="b s" href="logos/proyecto-ja-horizontal-cielo.svg" download>SVG</a></div>
+    <div class="dli d"><img src="logos/sticker-chico-oscuro.svg" alt="Sticker chico oscuro">Chico · fondo oscuro<a class="b s" href="logos/sticker-chico-oscuro.svg" download>SVG</a></div>
+  </div></div>
+
+  <div class="sec"><h2>Color</h2><p>Toca un color para copiar su código. Ningún color de rama va como texto sobre papel: no alcanza el contraste.</p>
+  <div class="cols" id="cols"></div></div>
+
+  <div class="sec"><h2>Tipografía</h2><p>Tres familias, todas de Google Fonts.</p>
+  <div class="g3">
+    <div class="sp"><div class="n">Títulos · Bricolage Grotesque 800</div><div style="font:800 40px/1 'Bricolage Grotesque';letter-spacing:-.02em">Hago cosas</div><p style="margin-top:8px;font-size:14px">Frase de portada, títulos de sección, tarjetas, botones y navegación.</p></div>
+    <div class="sp"><div class="n">Texto · Figtree 400–600</div><div style="font:400 20px/1.4 Figtree">Algunas hasta funcionan, y esas las comparto.</div><p style="margin-top:8px;font-size:14px">Texto corrido, bajadas y descripciones.</p></div>
+    <div class="sp"><div class="n">Etiquetas · JetBrains Mono</div><div style="font:500 14px/1.4 'JetBrains Mono';text-transform:uppercase;letter-spacing:.06em">App · Datos · 2026</div><p style="margin-top:8px;font-size:14px">Categorías y datos técnicos, en mayúsculas.</p></div>
+  </div></div>
+
+  <div class="sec"><h2>Forma: lo que lo hace sticker</h2><p>Borde sólido, sombra dura abajo a la derecha, radios grandes y un poco de chueco. Nunca sombras suaves, degradados ni vidrio.</p>
+  <div class="shape">
+    <div style="border-radius:999px;box-shadow:2px 3px 0 var(--ink);border-width:2px">Botones, chips y estados<br>borde 2px · sombra chica · pastilla</div>
+    <div style="border-radius:26px;box-shadow:5px 6px 0 var(--ink)">Tarjetas<br>borde 3px · sombra media · radio 26</div>
+    <div style="border-radius:32px;box-shadow:8px 9px 0 var(--ink)">Cajas grandes<br>borde 3px · sombra grande · radio 32</div>
+  </div></div>
+
+  <div class="sec"><h2>Estados</h2><p>Siempre las mismas palabras y siempre con su icono; nunca solo el color.</p>
+  <div class="row" style="gap:14px"><span class="pill" style="background:var(--men)">¡Listo!</span><span class="pill" style="background:#FFF4DD">En el horno</span><span class="pill" style="background:#fff;border-style:dashed;box-shadow:none">Idea suelta</span><span class="pill" style="background:var(--lil)">En pausa</span></div></div>
+
+  <div class="sec"><h2>Iconos por proyecto</h2><p>Cada proyecto tiene su pictograma dentro de un hexágono del color de su rama. Seis ramas: paramétrico en lila, fabricación en coral, datos en azul, apps en menta, electrónica en ámbar, educación y juego en rosa.</p>
+  <div class="icons" id="icons"></div></div>
+
+  <div class="sec"><h2>Componentes</h2><p>Los mismos que usa proyectoja.cl.</p>
+  <div class="g2">
+    <div class="box"><h3 style="margin-bottom:14px">Botón y chips</h3><div class="row" style="align-items:center"><span class="b">Abrir →</span><span class="chip on">Todos</span><span class="chip">Datos</span><span class="chip">App</span></div></div>
+    <div class="box pc"><div class="th"><span id="pcico"></span></div><span class="t">App</span><h4>Carta Astral</h4><div><span class="pill" style="background:#FFF4DD">En el horno</span></div></div>
+  </div></div>
+
+  <div class="sec"><h2>Lo que sí y lo que no</h2>
+  <div class="yn">
+    <div class="box yes"><h3>Sí</h3><ul><li>Rota el sticker 4° solo en la cabecera.</li><li>Un solo botón principal por vista.</li><li>Alterna franjas de papel, ámbar, papel cálido y tinta, separadas por una línea gruesa.</li><li>Mueve solo lo vivo: la tilde, la llama, el anillo.</li></ul></div>
+    <div class="box no"><h3>No</h3><ul><li>Parches de color detrás de «Ja» ni cintas con «Proyecto».</li><li>Cambiar el ámbar del logo.</li><li>Sombras suaves, degradados o iconos de otras librerías.</li><li>Colores de rama como texto sobre papel.</li></ul></div>
+  </div></div>
+
+  <div class="sec" id="descargas"><h2>Descargas</h2><p>Todo lo de esta página, para llevártelo.</p>
+  <div class="row"><a class="b" href="proyecto-ja-identidad.zip" download>Paquete completo (.zip)</a><a class="b w2" href="tokens.json" download>tokens.json</a></div>
+  <p style="margin-top:14px;font-size:14px;opacity:.75">El paquete trae los logos, los iconos por proyecto y los tokens de color, tipografía, forma y espaciado.</p></div>
+</div>
+</main>
+<footer class="foot"><div class="w"><span>Proyecto Ja · hago cosas, algunas hasta funcionan.</span><a href="../">Volver a proyectoja.cl</a></div></footer>
+
+<script>
+(function(){
+  var JD=document.getElementById('gJ').getAttribute('d'),TD=document.getElementById('gT').getAttribute('d');
+  var INK='#1E2A3A',COLS=['#FFB627','#7BD8B0','#B9A7F2','#FF6B4A','#FFF4DD'],TCOLS=['#FF6B4A','#1E2A3A','#FFFFFF','#7BD8B0'];
+  var DEF={c:'#FFB627',tc:'#FF6B4A',n:6,rd:0,bw:8,sh:7,rot:0,gs:40,ty:0,ta:0,amp:5};
+  var p=Object.assign({},DEF);var LK=1;
+  var KEYS=['n','rd','bw','sh','rot','gs','ty','ta','amp'];
+  function path(n,R,d){
+    var v=[],i,st=(n%2===0&&n!==6)?-90+180/n:-90;
+    for(i=0;i<n;i++){var a=(st+360/n*i)*Math.PI/180;v.push([100+R*Math.cos(a),100+R*Math.sin(a)])}
+    if(d<=0)return 'M'+v.map(function(q){return q[0].toFixed(1)+' '+q[1].toFixed(1)}).join(' L')+'Z';
+    var s='',len=2*R*Math.sin(Math.PI/n),dd=Math.min(d*len/84,len/2);
+    for(i=0;i<n;i++){
+      var P=v[(i+n-1)%n],V=v[i],N=v[(i+1)%n];
+      var lp=Math.hypot(P[0]-V[0],P[1]-V[1]),ln=Math.hypot(N[0]-V[0],N[1]-V[1]);
+      var a=[V[0]+(P[0]-V[0])/lp*dd,V[1]+(P[1]-V[1])/lp*dd],b=[V[0]+(N[0]-V[0])/ln*dd,V[1]+(N[1]-V[1])/ln*dd];
+      s+=(i?'L':'M')+a[0].toFixed(1)+' '+a[1].toFixed(1)+'Q'+V[0].toFixed(1)+' '+V[1].toFixed(1)+' '+b[0].toFixed(1)+' '+b[1].toFixed(1);
+    }
+    return s+'Z';
+  }
+  function mk(q,o){
+    o=o||{};var d=path(q.n,84,q.rd),st=o.state,fill=q.c,glyphOp=1,extra='',tc=q.tc,sh=q.sh;
+    if(st==='listo')fill='#7BD8B0';
+    if(st==='horno'){fill='#FFF4DD';extra='<path class="ring2" d="'+d+'" transform="translate('+(q.sh*.45).toFixed(1)+' '+(q.sh*.6).toFixed(1)+') translate(100 100) scale(1.28) translate(-100 -100)" fill="none" stroke="#FF6B4A" stroke-width="4.7" stroke-dasharray="3 20" stroke-linecap="round"/>'}
+    if(st==='idea'){fill='none';glyphOp=.45;sh=0}
+    if(st==='pausa'){fill='#B9A7F2'}
+    var jx=o.inline?'<path d="'+JD+'" fill="'+INK+'" fill-rule="evenodd"/>':'<use href="#gJ" fill="'+INK+'" fill-rule="evenodd"/>';
+    var tx=(o.inline?'<path d="'+TD+'"':'<use href="#gT"')+' fill="'+((st==='idea'||st==='listo')?INK:tc)+'" fill-rule="evenodd"'+(tc===INK||st==='idea'||st==='listo'?'':' stroke="'+INK+'" stroke-width="10" stroke-linejoin="round" paint-order="stroke"')+'/>';
+    var ta=q.ta+(st==='pausa'?14:0);
+    var tilde='<g transform="translate(0 '+q.ty+') rotate('+ta+' 318 173)">'+(o.inline?tx:'<g class="tl">'+tx+'</g>')+'</g>';
+    var body='';
+    if(st==='idea'){body+='<path d="'+d+'" fill="none" stroke="'+INK+'" stroke-width="'+Math.max(5,q.bw*.85)+'" stroke-linejoin="round" stroke-dasharray="4 16" stroke-linecap="round"/>'}
+    else{
+      if(sh>0)body+='<path d="'+d+'" fill="'+INK+'" stroke="'+INK+'" stroke-width="'+(q.bw+2)+'" stroke-linejoin="round" transform="translate('+sh+' '+(sh*1.3).toFixed(1)+')"/>';
+      body+='<path d="'+d+'" fill="'+fill+'" stroke="'+INK+'" stroke-width="'+q.bw+'" stroke-linejoin="round"/>';
+    }
+    body+=extra;
+    body+='<g opacity="'+glyphOp+'" transform="translate(100 100) scale('+(q.gs/100)+') translate(-246.8 -255.6)">'+jx+tilde+'</g>';
+    if(st==='pausa')body+='<path d="M150 22h22l-22 20h22M170 6h14l-14 13h14" fill="none" stroke="'+INK+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+    return '<g transform="rotate('+q.rot+' 100 100)" style="--amp:'+q.amp+'">'+body+'</g>';
+  }
+  function fileSVG(q,st){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -12 232 232" width="464" height="464">'+mk(q,{inline:true,state:st})+'</svg>'}
+  function save(name,type,data){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href)},500)}
+  function savePNG(q,name,st){
+    var img=new Image(),u=URL.createObjectURL(new Blob([fileSVG(q,st).replace('width="464" height="464"','width="1024" height="1024"')],{type:'image/svg+xml'}));
+    img.onload=function(){var c=document.createElement('canvas');c.width=c.height=1024;c.getContext('2d').drawImage(img,0,0,1024,1024);c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)});URL.revokeObjectURL(u)};
+    img.src=u;
+  }
+  function lockup(i,q){
+    var st='<span class="mk">'+svg(mk(q))+'</span>';
+    if(i===0)return '<p class="wm"><span class="lk1">'+st+'<span>Proyecto Ja</span></span></p>';
+    return '<p class="wm lk3">Proyecto '+st+'</p>';
+  }
+  var svg=function(inner,vb){return '<svg viewBox="'+(vb||'-12 -12 232 232')+'" aria-hidden="true">'+inner+'</svg>'};
+  var $=function(i){return document.getElementById(i)};
+  var PR=[['Gasto público',{c:'#B9A7F2',tc:'#FF6B4A',n:6,rd:8,rot:-4,amp:3}],['Grasshopper',{c:'#7BD8B0',n:6,bw:6,ta:15,ty:-10,sh:5}],['Nesting láser',{c:'#FF6B4A',tc:'#FFFFFF',n:4,rot:8,rd:6}],['Carta astral',{c:'#B9A7F2',n:8,rd:20,tc:'#FFB627',amp:10}],['Maker Lab',{c:'#FFB627',n:6,rd:30,amp:12,rot:-8}],['Ticketera',{c:'#FFF4DD',n:5,rd:12,sh:10,rot:6,tc:'#FF6B4A'}]];
+  var S=[['listo','¡Listo!','ya anda y se puede usar'],['horno','En el horno','se está armando'],['idea','Idea suelta','todavía solo en mi cabeza'],['pausa','En pausa','durmiendo la siesta']];
+  function render(){
+    $('big').innerHTML=mk(p);
+    $('lock').innerHTML=lockup(LK,p);
+    var LN=[['Al lado','logo a la izquierda, nombre a la derecha'],['En línea','el sticker ocupa el lugar de «Ja»']];
+    $('lops').innerHTML=LN.map(function(l,i){return '<button type="button" data-i="'+i+'" aria-pressed="'+(i===LK)+'"><div class="lkw" style="font-size:26px">'+lockup(i,p).replace('<p class="wm','<p style="font-size:inherit;margin:0" class="wm')+'</div><span>'+l[0]+'<br><small>'+l[1]+'</small></span></button>'}).join('');
+    KEYS.forEach(function(k){$(k).value=p[k];$('o_'+k).textContent=p[k]+(k==='rot'||k==='ta'?'°':'')});
+    document.querySelectorAll('#sw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===p.c)});
+    document.querySelectorAll('#tsw button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.c===p.tc)});
+    $('states').innerHTML=S.map(function(s,i){return '<div class="st"'+(s[0]==='idea'?' style="transform:rotate(-6deg)"':'')+'>'+svg(mk(p,{state:s[0]}))+s[1]+'<small>'+s[2]+'</small><button class="b s w2" type="button" data-s="'+s[0]+'">SVG</button></div>'}).join('');
+    $('tiles').innerHTML=PR.map(function(t,i){return '<div style="display:grid;gap:8px;justify-items:center"><button class="tile" type="button" data-i="'+i+'">'+svg(mk(Object.assign({},DEF,t[1])))+t[0]+'</button><button class="b s w2" type="button" data-d="'+i+'">SVG</button></div>'}).join('');
+  }
+  $('sw').innerHTML=COLS.map(function(c){return '<button type="button" data-c="'+c+'" aria-label="Color '+c+'" style="background:'+c+'"></button>'}).join('');
+  $('tsw').innerHTML='<span style="font:600 13px/1 Figtree;align-self:center;margin-right:4px">Color del tilde</span>'+TCOLS.map(function(c){return '<button type="button" data-c="'+c+'" aria-label="Tilde '+c+'" style="background:'+c+'"></button>'}).join('');
+  $('sw').addEventListener('click',function(e){var b=e.target.closest('button');if(b){p.c=b.dataset.c;render()}});
+  $('tsw').addEventListener('click',function(e){var b=e.target.closest('button');if(b){p.tc=b.dataset.c;render()}});
+  KEYS.forEach(function(k){$(k).addEventListener('input',function(){p[k]=+$(k).value;render()})});
+  $('tiles').addEventListener('click',function(e){
+    var d=e.target.closest('[data-d]');if(d){var i=+d.dataset.d;save('sticker-'+PR[i][0].toLowerCase().replace(/[^a-z]+/g,'-')+'.svg','image/svg+xml',fileSVG(Object.assign({},DEF,PR[i][1])));return}
+    var b=e.target.closest('.tile');if(b){p=Object.assign({},DEF,PR[+b.dataset.i][1]);render();scrollTo({top:0,behavior:'smooth'})}});
+  $('states').addEventListener('click',function(e){var b=e.target.closest('[data-s]');if(b)save('sticker-'+b.dataset.s+'.svg','image/svg+xml',fileSVG(p,b.dataset.s))});
+  $('lops').addEventListener('click',function(e){var b=e.target.closest('button');if(b){LK=+b.dataset.i;render()}});
+  $('rst').addEventListener('click',function(){p=Object.assign({},DEF);render()});
+  var R=function(a,b){return a+Math.floor(Math.random()*(b-a+1))},P=function(a){return a[R(0,a.length-1)]};
+  $('rnd').addEventListener('click',function(){p={c:P(COLS),tc:P(TCOLS),n:R(4,8),rd:R(0,42),bw:R(4,12),sh:R(0,14),rot:R(-14,14),gs:R(34,48),ty:R(-20,30),ta:R(-25,25),amp:R(0,12)};if(p.tc===p.c)p.tc=INK;render()});
+  $('dsvg').addEventListener('click',function(){save('mi-sticker-proyecto-ja.svg','image/svg+xml',fileSVG(p))});
+  $('dpng').addEventListener('click',function(){savePNG(p,'mi-sticker-proyecto-ja.png')});
+  $('cp').addEventListener('click',function(){
+    var s=fileSVG(p),o=$('out');o.value=s;
+    try{navigator.clipboard.writeText(s).then(function(){$('cp').textContent='¡Copiado!';setTimeout(function(){$('cp').textContent='Copiar SVG'},1600)},function(){o.style.display='block';o.select()})}catch(e){o.style.display='block';o.select()}
+  });
+  render();
+  /* guía */
+  var CO=[['papel','#FFF4DD','Fondo de página'],['tinta','#1E2A3A','Texto, bordes y sombras'],['ámbar','#FFB627','Color de la casa, botón principal'],['coral','#FF6B4A','Tilde y gestos vivos'],['menta','#7BD8B0','¡Listo!, apps y web'],['lila','#B9A7F2','Idea suelta, paramétrico'],['azul','#8EC9F5','Datos'],['rosa','#F59CC8','Educación y juego'],['papel cálido','#FFE9B8','Franjas de sección'],['blanco','#FFFFFF','Tarjetas y paneles'],['tinta suave','#55627A','Texto secundario'],['cielo','#070B14','Mapa nocturno']];
+  $('cols').innerHTML=CO.map(function(c){return '<button class="col" type="button" data-h="'+c[1]+'"><i style="background:'+c[1]+'"></i><span><b>'+c[0]+'</b>'+c[1]+'<small>'+c[2]+'</small></span></button>'}).join('');
+  $('cols').addEventListener('click',function(e){var b=e.target.closest('.col');if(!b)return;var h=b.dataset.h,s=b.querySelector('span'),o=s.innerHTML;try{navigator.clipboard.writeText(h)}catch(x){}s.innerHTML='<b>¡Copiado!</b>'+h;setTimeout(function(){s.innerHTML=o},1200)});
+  var IC=[['gasto','Gasto'],['grasshopper','Grasshopper'],['nesting','Nesting'],['agarres','Agarres'],['escalada','Escalada'],['carta-astral','Carta astral'],['ansiosos','AnsioSOS'],['estudiar','Estudiar'],['granada','Granada'],['sku','SKU'],['mirada','Mirada'],['maker-lab','Maker Lab'],['mercado','Mercado'],['reporte','Reporte'],['iot','IoT'],['ticketera','Ticketera'],['cartas','Cartas'],['adivina','Adivina']];
+  $('icons').innerHTML=IC.map(function(i){return '<div class="ic"><img src="iconos/'+i[0]+'.svg" alt="'+i[1]+'" loading="lazy">'+i[1]+'</div>'}).join('');
+  $('pcico').innerHTML='<img src="iconos/carta-astral.svg" alt="" width="90" height="90">';
+})();
+</script></body></html>
