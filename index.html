@@ -283,7 +283,8 @@ const BG=Array.from({length:160},()=>({x:rnd(),y:rnd(),s:rnd()*1.3+.3,p:rnd()*6.
 const gauss=(a,b)=>Math.sqrt(-2*Math.log(a+1e-6))*Math.cos(6.2832*b);
 function setM(e){const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top}
 const rot={y:0,p:0},rotT={y:0,p:0},sway={y:0,p:0},RC={cy:1,sy:0,cp:1,sp:0};let drag=false,moved=0;
-function updRot(){const a=rot.y+sway.y,b=rot.p+sway.p;RC.cy=Math.cos(a);RC.sy=Math.sin(a);RC.cp=Math.cos(b);RC.sp=Math.sin(b)}
+let auto=0,autoV=0;
+function updRot(){const a=rot.y+sway.y+auto,b=rot.p+sway.p;RC.cy=Math.cos(a);RC.sy=Math.sin(a);RC.cp=Math.cos(b);RC.sp=Math.sin(b)}
 const PR={x:0,y:0,f:1,d:0};
 function pr(x,y,z){
   const xr=x-cam.x,yr=y-cam.y,x1=xr*RC.cy+z*RC.sy,z1=-xr*RC.sy+z*RC.cy,y2=yr*RC.cp-z1*RC.sp,z2=yr*RC.sp+z1*RC.cp;
@@ -293,11 +294,12 @@ function pr(x,y,z){
 function size(){DPR=Math.min(devicePixelRatio||1,2);const box=cv.parentElement;W=box.clientWidth;H=box.clientHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);setScene(scene,true)}
 function treeCam(){
   if(W<700){ // teléfono: el árbol se ajusta al ancho y se estira a lo alto para aprovechar la pantalla
-    const top=98,bot=92,aH=Math.max(200,H-top-bot),k=Math.max(W/880,.3),y=Math.min(1.6,Math.max(1,aH/(880*k)));
+    const top=112,bot=92,aH=Math.max(200,H-top-bot),k=Math.max(W/880,.3),y=Math.min(1.6,Math.max(1,aH/(880*k)));
     ysT=y;return {x:0,y:(H/2-(top+aH/2))/(k*y),k};
   }
   ysT=1;
-  const k=Math.min(W/900,(H-255)/880),yc=(H-205)/2+38;
+  // más abajo y con holgura arriba: al girar, los nodos de arriba no se meten bajo la barra
+  const top=120,bot=84,aH=Math.max(300,H-top-bot),k=Math.min(W/900,aH/960),yc=top+aH/2;
   return {x:0,y:(H/2-yc)/k,k:Math.max(k,.3)};
 }
 function focusCam(id){
@@ -427,7 +429,7 @@ const mixc=(c,t)=>'rgb('+Math.round(c[0]+(255-c[0])*t)+','+Math.round(c[1]+(244-
 
 /* En pantallas chicas solo se escriben las etiquetas que caben sin pisar otra etiqueta ni otro hexágono (la tocada siempre se escribe) */
 function planLabels(){
-  LB.clear();if(W>=900||scene.k==='yo')return;
+  LB.clear();if(scene.k==='yo')return;
   const obs=[],used=[],sz=cam.k>.9?14:12;
   for(const n of nodes){if(activeSet&&!activeSet.has(n.id))continue;const r=n.r*cam.k*n.f;obs.push({n,x0:n.sx-r,x1:n.sx+r,y0:n.sy-r,y1:n.sy+r})}
   const apps=nodes.filter(n=>n.kind==='app'&&(!activeSet||activeSet.has(n.id))).sort((a,b)=>a.d-b.d);
@@ -445,6 +447,14 @@ function frame(ts){
   T=ts/1000;ctx.clearRect(0,0,W,H);
   const e=RM?1:.075;cam.x+=(camT.x-cam.x)*e;cam.y+=(camT.y-cam.y)*e;cam.k+=(camT.k-cam.k)*e;ys+=(ysT-ys)*e;
   if(!RM){rot.y+=(rotT.y-rot.y)*.12;rot.p+=(rotT.p-rot.p)*.12;if(!drag){sway.y=Math.sin(T*.25)*.17;sway.p=Math.sin(T*.19)*.07}}
+  { // giro lento y continuo hacia la derecha; se frena al arrastrar, al apuntar un nodo o con una tarjeta abierta; en "yo" vuelve al frente
+    const dt=Math.min(.05,T-(frame.t||T));frame.t=T;
+    if(!RM){
+      const yo=scene.k==='yo',tgt=(yo||drag||hover||card.classList.contains('on'))?0:-.14;
+      autoV+=(tgt-autoV)*.05;auto+=autoV*dt;
+      if(yo)auto+=(Math.round(auto/6.2832)*6.2832-auto)*.05;
+    }
+  }
   updRot();
   ctx.lineCap='round';ctx.lineJoin='round';
   for(let i=0;i<56;i++){const s=BG[i],bx=s.x*W+Math.sin(T*.3+s.p)*8,by=s.y*H+Math.cos(T*.25+s.p)*8,m=i%4;
@@ -514,7 +524,7 @@ function frame(ts){
          ctx.beginPath();ctx.arc(bx+1.6,by+2.2,br,0,6.283);ctx.fillStyle=INK;ctx.fill();
          ctx.beginPath();ctx.arc(bx,by,br,0,6.283);ctx.fillStyle=st==='ok'?'#7BD8B0':st==='dev'?AMB:'#B9A7F2';ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=Math.max(1.8,bw*.7);ctx.stroke();
          JAI.drawSt(ctx,st,bx,by,br*1.3)}
-        if(W>=900||LB.has(n.id))label(wrap(n.a.t),cam.k>.9?14:12,hv?800:700);
+        if(LB.has(n.id))label(wrap(n.a.t),cam.k>.9?14:12,hv?800:700);
       }
       ctx.globalAlpha=1;
     }
