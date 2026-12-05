@@ -385,7 +385,7 @@ document.getElementById('hdock').addEventListener('click',e=>{
 const card=document.getElementById('hcard');
 function openCard(a){
   const sk=skOf(a.k);
-  card.innerHTML=(a.img?'<img src="img/'+a.img+'.webp" alt="" onerror="this.remove()">':'')+'<div class="hb"><div class="htags"><span class="htg" style="--c:rgb('+rgb(sk.c)+')">'+sk.n+'</span>'+a.k2.map(k=>'<span class="htg" style="--c:rgb('+rgb(skOf(k).c)+')">'+skOf(k).n+'</span>').join('')+'<span class="htg">'+JAI.st(a.s,12)+' '+ESTADO[a.s]+'</span></div><div class="hth">'+JAI.badge(a.id,'rgb('+rgb(sk.c)+')')+'<h2>'+a.t+'</h2></div><p>'+a.d+'</p><div class="hacts">'+(a.l?'<a class="hgo" href="'+a.l+'">Abrir</a>':'')+'<button class="hx" type="button" id="hcx">Cerrar</button></div></div>';
+  card.innerHTML=(a.img?'<img src="img/'+a.img+'.webp?v=20261205" alt="" onerror="this.remove()">':'')+'<div class="hb"><div class="htags"><span class="htg" style="--c:rgb('+rgb(sk.c)+')">'+sk.n+'</span>'+a.k2.map(k=>'<span class="htg" style="--c:rgb('+rgb(skOf(k).c)+')">'+skOf(k).n+'</span>').join('')+'<span class="htg">'+JAI.st(a.s,12)+' '+ESTADO[a.s]+'</span></div><div class="hth">'+JAI.badge(a.id,'rgb('+rgb(sk.c)+')')+'<h2>'+a.t+'</h2></div><p>'+a.d+'</p><div class="hacts">'+(a.l?'<a class="hgo" href="'+a.l+'">Abrir</a>':'')+'<button class="hx" type="button" id="hcx">Cerrar</button></div></div>';
   card.classList.add('on');document.getElementById('hcx').onclick=closeCard;
 }
 function closeCard(){card.classList.remove('on');card.innerHTML='';document.getElementById('hchips').classList.remove('open')}
@@ -737,7 +737,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     chips.innerHTML=cats.map(function(c){return '<button type="button" class="chip" aria-pressed="'+(c===sel)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
     repo.innerHTML=PROYECTOS.map(function(x,i){return {x:x,i:i}}).filter(function(o){return sel==='Todos'||o.x.c===sel}).map(function(o){
       var x=o.x,i=o.i,tag=x.l?'a':'article',href=x.l?' href="'+x.l+'"':'';
-      return '<'+tag+' class="card"'+href+'><div class="thumb"><div class="ph c'+(i%4)+'">'+JAI.badge(ICOS[x.s],CATC[x.c])+'<small>imagen pendiente</small></div><img src="img/'+x.s+'.webp" alt="'+esc(x.t)+'" loading="lazy" onerror="this.remove()" onload="this.previousSibling.remove();this.nextSibling.hidden=false"><span class="ico" hidden>'+JAI.badge(ICOS[x.s],CATC[x.c])+'</span></div><div class="body"><span class="tag">'+esc(x.c)+'</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.d)+'</p><div class="foot"><span class="pill '+x.e+'">'+JAI.st(x.e,14)+ESTADO[x.e]+'</span></div></div></'+tag+'>';
+      return '<'+tag+' class="card"'+href+'><div class="thumb"><div class="ph c'+(i%4)+'">'+JAI.badge(ICOS[x.s],CATC[x.c])+'<small>imagen pendiente</small></div><img src="img/'+x.s+'.webp?v=20261205" alt="'+esc(x.t)+'" loading="lazy" onerror="this.remove()" onload="this.previousSibling.remove();this.nextSibling.hidden=false"><span class="ico" hidden>'+JAI.badge(ICOS[x.s],CATC[x.c])+'</span></div><div class="body"><span class="tag">'+esc(x.c)+'</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.d)+'</p><div class="foot"><span class="pill '+x.e+'">'+JAI.st(x.e,14)+ESTADO[x.e]+'</span></div></div></'+tag+'>';
     }).join('');
   }
   chips.addEventListener('click',function(e){var b=e.target.closest('.chip');if(b){sel=b.getAttribute('data-c');render()}});
