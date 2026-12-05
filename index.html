@@ -19,7 +19,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 section{scroll-margin-top:56px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--display);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.02em}
@@ -49,10 +49,21 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1
 nav{display:flex;gap:6px;flex-wrap:wrap}
 nav a{text-decoration:none;font:700 15px/1 var(--display);padding:9px 15px 8px;border-radius:999px;border:2px solid transparent}
 nav a:hover{background:var(--ambar);border-color:var(--ink);box-shadow:2px 3px 0 var(--ink);transform:rotate(-1.5deg)}
+.mbtn{display:none;align-items:center;gap:8px;font:800 15px/1 var(--display);padding:12px 16px 11px;border-radius:999px;border:2px solid var(--ink);background:var(--ambar);color:var(--ink);box-shadow:2px 3px 0 var(--ink);cursor:pointer}
+@media (max-width:700px){
+  header{padding:8px 0}
+  header .wrap{flex-wrap:nowrap}
+  .logo{font-size:21px}.logo img{width:38px;height:38px}
+  .mbtn{display:inline-flex}
+  nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg);border-bottom:3px solid var(--ink);padding:10px 16px 16px;flex-direction:column;gap:8px}
+  nav.open{display:flex}
+  nav a{font-size:18px;padding:14px 16px 13px;border:2px solid var(--ink);background:#fff;box-shadow:2px 3px 0 var(--ink)}
+}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#inicio" aria-label="Proyecto Ja, inicio">Proyecto <img class="l1" src="marca/sticker-chico-oscuro.svg" alt="Ja"><img class="l2" src="marca/sticker-chico-claro.svg" alt="Ja"></a>
-  <nav aria-label="Secciones">
+  <button class="mbtn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+  <nav id="nav" aria-label="Secciones">
     <a href="#proyectos">Proyectos</a><a href="#portafolio">Portafolio</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a>
   </nav>
 </div></header>
@@ -62,6 +73,17 @@ nav a:hover{background:var(--ambar);border-color:var(--ink);box-shadow:2px 3px 0
 .hub canvas:active{cursor:grabbing}
 #htop{position:absolute;left:0;right:0;max-width:1120px;margin:0 auto;top:84px;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 20px;pointer-events:none}
 #htop b{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--h-muted)}
+.hm{display:none}
+.hdock .hmenu{display:none}
+#hchips{position:absolute;z-index:4}
+@media (min-width:1000px){
+#hchips{left:24px;top:50%;transform:translateY(-50%);flex-direction:column;flex-wrap:nowrap;align-items:flex-start;justify-content:center;max-width:none;gap:10px}
+}
+@media (max-width:999px){
+.hdock .hmenu{display:inline-flex}
+#hchips{display:none;left:12px;right:12px;bottom:84px;justify-content:flex-start;background:#FFF4DD;border:3px solid #1E2A3A;border-radius:22px;box-shadow:5px 6px 0 #1E2A3A;padding:14px}
+#hchips.open{display:flex}
+}
 .hlegend{display:flex;gap:14px;flex-wrap:wrap;justify-content:flex-end;font:800 12px/1 var(--display);color:var(--h-ink)}
 .hlegend span{display:inline-flex;align-items:center;gap:6px}
 .hlegend svg{width:18px;height:18px}
@@ -95,16 +117,31 @@ nav a:hover{background:var(--ambar);border-color:var(--ink);box-shadow:2px 3px 0
 #hcard .hgo{background:#FFB627;color:#1E2A3A;font:800 15px var(--display);padding:11px 18px 10px;border-radius:999px;text-decoration:none;border:2px solid #1E2A3A;box-shadow:2px 3px 0 #1E2A3A}
 #hcard .hx{background:#fff;color:#1E2A3A;border:2px solid #1E2A3A;padding:9px 16px;border-radius:999px;cursor:pointer;font:800 15px var(--display)}
 .hub :focus-visible{outline:3px solid #FF6B4A}
-@media (max-width:700px){#hcard{right:12px;left:12px;width:auto;top:100px}#hcard img{aspect-ratio:21/9}.hlegend{display:none}}
+@media (max-width:700px){
+.hub{min-height:560px}
+#htop{top:74px;padding:0 16px}
+#htop b{font-size:10.5px;letter-spacing:.08em}
+.hd{display:none}.hm{display:inline}
+.hlegend{display:none}
+#hbottom{padding:0 0 12px;justify-items:stretch;gap:6px}
+#hhero{justify-self:center;padding:34px 20px 0}
+.hdock{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:none;padding:2px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+.hdock::-webkit-scrollbar{display:none}
+.hchip,.hdock .hchip{flex:none;white-space:nowrap;min-height:42px;padding:11px 16px 10px;font-size:14px}
+#hcard{left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:calc(100% - 96px);overflow-y:auto;transform:none;border-radius:22px;box-shadow:5px 6px 0 #1E2A3A}
+#hcard img{aspect-ratio:21/9}
+#hcard .hgo,#hcard .hx{min-height:44px}
+}
 </style>
 <section id="inicio" class="hub" aria-label="Proyecto Hub: árbol de habilidades y proyectos">
 <canvas id="hc" role="img" aria-label="Árbol de habilidades de Ja: hexágonos de proyectos alrededor del logo Jã. Arrastra para girarlo."></canvas>
-<div id="htop"><b>Bienvenido al Proyecto Hub · arrastra para girar ↻</b>
+<div id="htop"><b><span class="hd">Bienvenido al Proyecto Hub · arrastra para girar ↻</span><span class="hm">Toca un hexágono · arrastra para girar ↻</span></b>
   <div class="hlegend" aria-label="Leyenda de estados">
     <span data-st="ok" data-l="¡Listo!"></span><span data-st="dev" data-l="En el horno"></span><span data-st="idea" data-l="Idea suelta"></span>
   </div>
 </div>
-<div id="hbottom"><div id="hhero"></div><div class="hrow hdock" id="hdock"></div><div class="hrow" id="hchips" role="group" aria-label="Elegir una rama del árbol"></div></div>
+<div id="hbottom"><div id="hhero"></div><div class="hrow hdock" id="hdock"></div></div>
+<div class="hrow" id="hchips" role="group" aria-label="Elegir una rama del árbol"></div>
 <aside id="hcard" aria-live="polite"></aside>
 </section>
 <script>
@@ -237,7 +274,8 @@ const pathOf=n=>{
 
 /* ---------- Estado, cámara, partículas ---------- */
 const cv=document.getElementById('hc'),ctx=cv.getContext('2d');
-let vis=true,W=0,H=0,DPR=1,scene={k:'tree'},T=0,mx=-999,my=-999,hover=null,activeSet=null;
+let vis=true,W=0,H=0,DPR=1,scene={k:'tree'},T=0,mx=-999,my=-999,hover=null,activeSet=null,ys=1,ysT=1;
+const PAD=matchMedia('(pointer:coarse)').matches?16:8,LB=new Set();
 const cam={x:0,y:0,k:1},camT={x:0,y:0,k:1};
 const rnd=()=>Math.random();
 const P=PTS.map(p=>({hx:p[0],hy:p[1],b:p[2],x:0,y:0,z:0,vx:0,vy:0,tx:0,ty:0,tz:0,r:[rnd(),rnd(),rnd(),rnd(),rnd(),rnd()],cr:150,cg:200,cb:255,tr:150,tg:200,tb:255}));
@@ -249,32 +287,38 @@ function updRot(){const a=rot.y+sway.y,b=rot.p+sway.p;RC.cy=Math.cos(a);RC.sy=Ma
 const PR={x:0,y:0,f:1,d:0};
 function pr(x,y,z){
   const xr=x-cam.x,yr=y-cam.y,x1=xr*RC.cy+z*RC.sy,z1=-xr*RC.sy+z*RC.cy,y2=yr*RC.cp-z1*RC.sp,z2=yr*RC.sp+z1*RC.cp;
-  const f=1000/Math.max(300,1000+z2);PR.x=W/2+x1*cam.k*f;PR.y=H/2+y2*cam.k*f;PR.f=f;PR.d=z2;return PR;
+  const f=1000/Math.max(300,1000+z2);PR.x=W/2+x1*cam.k*f;PR.y=H/2+y2*cam.k*f*ys;PR.f=f;PR.d=z2;return PR;
 }
 
 function size(){DPR=Math.min(devicePixelRatio||1,2);const box=cv.parentElement;W=box.clientWidth;H=box.clientHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);setScene(scene,true)}
 function treeCam(){
+  if(W<700){ // teléfono: el árbol se ajusta al ancho y se estira a lo alto para aprovechar la pantalla
+    const top=98,bot=92,aH=Math.max(200,H-top-bot),k=Math.max(W/880,.3),y=Math.min(1.6,Math.max(1,aH/(880*k)));
+    ysT=y;return {x:0,y:(H/2-(top+aH/2))/(k*y),k};
+  }
+  ysT=1;
   const k=Math.min(W/900,(H-255)/880),yc=(H-205)/2+38;
   return {x:0,y:(H/2-yc)/k,k:Math.max(k,.3)};
 }
 function focusCam(id){
   const set=members(id);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
   set.forEach(i=>{const n=byId[i];x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y0=Math.min(y0,n.y);y1=Math.max(y1,n.y)});
-  const bw=x1-x0+190,bh=y1-y0+190,availH=H-(W<700?320:260);
-  const k=Math.min(1.5,(W-40)/bw,availH/bh),yc=availH/2+80;
+  const bw=x1-x0+190,bh=y1-y0+190,availH=H-(W<700?256:260);
+  const kw=Math.min(1.5,(W-40)/bw),kh=availH/bh,k=Math.min(kw,kh),yc=availH/2+(W<700?96:80);
+  ysT=(W<700&&kh>kw)?Math.min(1.6,kh/kw):1; // teléfono: si sobra alto, se estira en vertical
   const cx=(x0+x1)/2,cy=(y0+y1)/2;
-  return {x:cx,y:cy+(H/2-yc)/k,k};
+  return {x:cx,y:cy+(H/2-yc)/(k*ysT),k};
 }
 let portrait={cx:0,cy:0,ppu:1};
 function setScene(s,keep){
   scene=s;
   if(s.k==='yo'){
-    Object.assign(camT,{x:0,y:0,k:1});
+    Object.assign(camT,{x:0,y:0,k:1});ysT=1;
     portrait={cx:0,cy:H*0.29-H/2,ppu:Math.min(H*0.215,W*0.5)};
     activeSet=null;
   } else if(s.k==='tree'){Object.assign(camT,treeCam());activeSet=null}
   else {Object.assign(camT,focusCam(s.id));activeSet=members(s.id)}
-  if(RM||(keep&&cam.k===1&&cam.x===0&&cam.y===0&&!P[0].x&&0))Object.assign(cam,camT);
+  if(RM||(keep&&cam.k===1&&cam.x===0&&cam.y===0&&!P[0].x&&0)){Object.assign(cam,camT);ys=ysT}
   retarget();
 }
 function retarget(){
@@ -319,8 +363,11 @@ function ui(){
     hero.innerHTML='<span class="hkick" style="--c:rgb('+rgb(sk.c)+')">Nivel '+n+'</span><h2>'+sk.n+'</h2>';
     dock.innerHTML=APPS.filter(a=>a.k===sk.id).map(a=>'<button class="hchip" style="--c:rgb('+rgb(sk.c)+')" data-app="'+a.id+'"><i></i>'+a.t+'</button>').join('');
   }
+  dock.insertAdjacentHTML('afterbegin','<button class="hchip hmenu" type="button" aria-expanded="false" aria-controls="hchips">Ramas ▾</button>');
   const mk=(id,label,c,pr)=>'<button class="hchip" data-go="'+id+'" aria-pressed="'+pr+'"'+(c?' style="--c:rgb('+rgb(c)+')"':'')+'>'+(c?'<i></i>':'')+label+'</button>';
-  chips.innerHTML=mk('yo','Verme a mí',null,scene.k==='yo')+mk('tree','Todo el árbol',null,scene.k==='tree')+SK.map(s=>mk(s.id,s.n,s.c,scene.k==='focus'&&scene.id===s.id)).join('');
+  chips.innerHTML=mk('tree','Todo el árbol',null,scene.k==='tree')+SK.map(s=>mk(s.id,s.n,s.c,scene.k==='focus'&&scene.id===s.id)).join('');
+  const act=chips.querySelector('[aria-pressed="true"]');
+  if(act&&chips.scrollWidth>chips.clientWidth)chips.scrollLeft+=act.getBoundingClientRect().left-chips.getBoundingClientRect().left-(chips.clientWidth-act.offsetWidth)/2;
 }
 function go(id){
   closeCard();rotT.y=0;rotT.p=0;
@@ -329,6 +376,7 @@ function go(id){
 }
 document.getElementById('hchips').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 document.getElementById('hdock').addEventListener('click',e=>{
+  const m=e.target.closest('.hmenu');if(m){m.setAttribute('aria-expanded',document.getElementById('hchips').classList.toggle('open'));return}
   const g=e.target.closest('[data-go]');if(g)return go(g.dataset.go);
   const b=e.target.closest('[data-app]');if(b)openCard(APPS.find(a=>a.id===b.dataset.app));
 });
@@ -338,7 +386,7 @@ function openCard(a){
   card.innerHTML=(a.img?'<img src="img/'+a.img+'.webp" alt="" onerror="this.remove()">':'')+'<div class="hb"><div class="htags"><span class="htg" style="--c:rgb('+rgb(sk.c)+')">'+sk.n+'</span>'+a.k2.map(k=>'<span class="htg" style="--c:rgb('+rgb(skOf(k).c)+')">'+skOf(k).n+'</span>').join('')+'<span class="htg">'+JAI.st(a.s,12)+' '+ESTADO[a.s]+'</span></div><div class="hth">'+JAI.badge(a.id,'rgb('+rgb(sk.c)+')')+'<h2>'+a.t+'</h2></div><p>'+a.d+'</p><div class="hacts">'+(a.l?'<a class="hgo" href="'+a.l+'">Abrir</a>':'')+'<button class="hx" type="button" id="hcx">Cerrar</button></div></div>';
   card.classList.add('on');document.getElementById('hcx').onclick=closeCard;
 }
-function closeCard(){card.classList.remove('on');card.innerHTML=''}
+function closeCard(){card.classList.remove('on');card.innerHTML='';document.getElementById('hchips').classList.remove('open')}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeCard()});
 
 cv.addEventListener('pointerdown',e=>{drag=true;moved=0;cv._x=e.clientX;cv._y=e.clientY;cv._ry=rotT.y;cv._rp=rotT.p;try{cv.setPointerCapture(e.pointerId)}catch(_){}});
@@ -348,7 +396,7 @@ cv.addEventListener('pointermove',e=>{
   hit();
 });
 const endDrag=()=>{drag=false};
-cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+cv.addEventListener('pointerup',e=>{endDrag();if(e.pointerType==='touch')setTimeout(()=>{if(!drag){mx=my=-999;hover=null}},900)});cv.addEventListener('pointercancel',endDrag);
 cv.addEventListener('pointerleave',()=>{if(!drag){mx=my=-999;hover=null}});
 cv.addEventListener('dblclick',()=>{rotT.y=0;rotT.p=0});
 cv.addEventListener('click',e=>{
@@ -361,7 +409,7 @@ cv.addEventListener('click',e=>{
 function hit(){
   hover=null;if(scene.k==='yo'){cv.style.cursor='default';return}
   let best=1e9;
-  for(const n of nodes){if(activeSet&&!activeSet.has(n.id))continue;const d=Math.hypot(mx-n.sx,my-n.sy),R=n.r*cam.k*n.f+8;if(d<R&&d-n.f*4<best){best=d-n.f*4;hover=n}}
+  for(const n of nodes){if(activeSet&&!activeSet.has(n.id))continue;const d=Math.hypot(mx-n.sx,my-n.sy),R=n.r*cam.k*n.f+PAD;if(d<R&&d-n.f*4<best){best=d-n.f*4;hover=n}}
   cv.style.cursor=hover?'pointer':'default';
 }
 
@@ -377,10 +425,25 @@ function wrap(t){if(t.length<=13)return[t];const w=t.split(' ');if(w.length<2)re
 const FF='Figtree,system-ui,sans-serif',FD='"Bricolage Grotesque",system-ui,sans-serif',INK='#1E2A3A',AMB='#FFB627',CRE='#FFF4DD',COR='#FF6B4A',CF=['#FFB627','#FF6B4A','#7BD8B0','#B9A7F2','#8EC9F5','#F59CC8'];
 const mixc=(c,t)=>'rgb('+Math.round(c[0]+(255-c[0])*t)+','+Math.round(c[1]+(244-c[1])*t)+','+Math.round(c[2]+(221-c[2])*t)+')';
 
+/* En pantallas chicas solo se escriben las etiquetas que caben sin pisar otra etiqueta ni otro hexágono (la tocada siempre se escribe) */
+function planLabels(){
+  LB.clear();if(W>=900||scene.k==='yo')return;
+  const obs=[],used=[],sz=cam.k>.9?14:12;
+  for(const n of nodes){if(activeSet&&!activeSet.has(n.id))continue;const r=n.r*cam.k*n.f;obs.push({n,x0:n.sx-r,x1:n.sx+r,y0:n.sy-r,y1:n.sy+r})}
+  const apps=nodes.filter(n=>n.kind==='app'&&(!activeSet||activeSet.has(n.id))).sort((a,b)=>a.d-b.d);
+  for(const n of apps){
+    const lines=wrap(n.a.t),r=n.r*cam.k*n.f;ctx.font=(hover===n?800:700)+' '+sz+'px '+FD;
+    const w=Math.max(...lines.map(l=>ctx.measureText(l).width))+12,cx=Math.min(W-w/2,Math.max(w/2,n.sx)),x0=cx-w/2,x1=cx+w/2,y0=n.sy+r*1.3,y1=y0+lines.length*(sz+2)+4;
+    const hit=b=>x0<b.x1&&x1>b.x0&&y0<b.y1&&y1>b.y0;
+    let ok=true;for(const o of obs){if(o.n!==n&&hit(o)){ok=false;break}}
+    if(ok)for(const u of used){if(hit(u)){ok=false;break}}
+    if(ok||hover===n){used.push({x0,x1,y0,y1});LB.add(n.id)}
+  }
+}
 function frame(ts){
   if(!vis){requestAnimationFrame(frame);return}
   T=ts/1000;ctx.clearRect(0,0,W,H);
-  const e=RM?1:.075;cam.x+=(camT.x-cam.x)*e;cam.y+=(camT.y-cam.y)*e;cam.k+=(camT.k-cam.k)*e;
+  const e=RM?1:.075;cam.x+=(camT.x-cam.x)*e;cam.y+=(camT.y-cam.y)*e;cam.k+=(camT.k-cam.k)*e;ys+=(ysT-ys)*e;
   if(!RM){rot.y+=(rotT.y-rot.y)*.12;rot.p+=(rotT.p-rot.p)*.12;if(!drag){sway.y=Math.sin(T*.25)*.17;sway.p=Math.sin(T*.19)*.07}}
   updRot();
   ctx.lineCap='round';ctx.lineJoin='round';
@@ -390,6 +453,7 @@ function frame(ts){
   ctx.globalAlpha=1;
   for(const n of nodes){const q=pr(n.x,n.y,n.z);n.sx=q.x;n.sy=q.y;n.f=q.f;n.d=q.d}
   const ORD=nodes.slice().sort((a,b)=>b.d-a.d);
+  planLabels();
   const hl=hover?pathOf(hover):activeSet,showTree=scene.k!=='yo';
   const dimA=id=>!hl||hl.has(id)?1:.18;
   if(showTree){
@@ -426,7 +490,7 @@ function frame(ts){
       const da=Math.max(.62,Math.min(1,(n.f-.8)*2.2+.6)),a=dimA(n.id)*da,k=cam.k*n.f,x=n.sx,y=n.sy,hv=hover===n,r=n.r*k*(hv?1.1:1),c=n.col,col='rgb('+rgb(c)+')',so=Math.max(2,r*.13),bw=Math.max(2.4,r*.1);
       ctx.globalAlpha=a;
       const sticker=(fill,dash)=>{if(!dash){hexPath(x+so,y+so*1.25,r);ctx.fillStyle=INK;ctx.fill()}hexPath(x,y,r);ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=bw;ctx.setLineDash(dash?[bw*2,bw*1.6]:[]);ctx.stroke();ctx.setLineDash([])};
-      const label=(lines,sz,wt)=>{ctx.font=wt+' '+sz+'px '+FD;ctx.lineWidth=5;ctx.strokeStyle=CRE;ctx.fillStyle=INK;lines.forEach((ln,i)=>{const yy=y+r*1.3+sz+i*(sz+2);ctx.strokeText(ln,x,yy);ctx.fillText(ln,x,yy)})};
+      const label=(lines,sz,wt)=>{ctx.font=wt+' '+sz+'px '+FD;ctx.lineWidth=5;ctx.strokeStyle=CRE;ctx.fillStyle=INK;const lw=Math.max(...lines.map(l=>ctx.measureText(l).width))/2+6,lx=Math.min(W-lw,Math.max(lw,x));lines.forEach((ln,i)=>{const yy=y+r*1.3+sz+i*(sz+2);ctx.strokeText(ln,lx,yy);ctx.fillText(ln,lx,yy)})};
       if(n.kind==='root'){
         sticker(AMB);
         ctx.save();ctx.translate(x,y+r*.05);const s=r*.92/245;ctx.scale(s,s);ctx.translate(-246.8,-255.6);
@@ -436,7 +500,7 @@ function frame(ts){
       } else if(n.kind==='sk'){
         sticker(col);
         ctx.fillStyle=INK;ctx.font='800 '+Math.max(15,22*k)+'px '+FD;ctx.fillText(n.n,x,y+7*Math.max(.8,k));
-        if(scene.k==='tree'&&!hv){ctx.globalAlpha=1;continue}
+        if((scene.k==='tree'||W<700)&&!hv){ctx.globalAlpha=1;continue}
         const ux=Math.cos(n.mid),uy=Math.sin(n.mid);ctx.textAlign=ux>.35?'left':ux<-.35?'right':'center';
         const lx=x+ux*(r+12),ly=y+uy*(r+12)+(uy>.3?14:uy<-.3?-4:5);
         ctx.font='800 '+(hv?15:14)+'px '+FD;ctx.lineWidth=5;ctx.strokeStyle=CRE;ctx.strokeText(n.sk.n,lx,ly);ctx.fillStyle=INK;ctx.fillText(n.sk.n,lx,ly);ctx.textAlign='center';
@@ -450,7 +514,7 @@ function frame(ts){
          ctx.beginPath();ctx.arc(bx+1.6,by+2.2,br,0,6.283);ctx.fillStyle=INK;ctx.fill();
          ctx.beginPath();ctx.arc(bx,by,br,0,6.283);ctx.fillStyle=st==='ok'?'#7BD8B0':st==='dev'?AMB:'#B9A7F2';ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=Math.max(1.8,bw*.7);ctx.stroke();
          JAI.drawSt(ctx,st,bx,by,br*1.3)}
-        label(wrap(n.a.t),cam.k>.9?14:12,hv?800:700);
+        if(W>=900||LB.has(n.id))label(wrap(n.a.t),cam.k>.9?14:12,hv?800:700);
       }
       ctx.globalAlpha=1;
     }
@@ -459,7 +523,7 @@ function frame(ts){
 }
 /* Arranque: la nube parte dispersa y se junta en tu retrato */
 size();
-Object.assign(cam,camT);
+Object.assign(cam,camT);ys=ysT;
 P.forEach(p=>{p.x=(rnd()-.5)*W;p.y=(rnd()-.5)*H});
 new ResizeObserver(()=>size()).observe(cv.parentElement);new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv.parentElement);
 window.__hubGo=go;
@@ -569,6 +633,38 @@ a.card:hover{transform:translate(-2px,-4px) rotate(-.6deg);box-shadow:8px 10px 0
 </div></div></section>
 
 <style>
+@media (max-width:700px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  section{scroll-margin-top:62px}
+  #proyectos{padding:48px 0 56px}#portafolio{padding:52px 0}#servicios{padding:52px 0}#contacto{padding:56px 0 48px}
+  .head{margin-bottom:24px;gap:12px}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px 20px;padding:2px 16px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;white-space:nowrap;padding:13px 16px 12px}
+  .repo{gap:18px}
+  .thumb{aspect-ratio:16/10}
+  .ico{width:44px;left:10px;top:10px}
+  .body{padding:16px 16px 18px}
+  .card h3{font-size:20px}
+  .pf{gap:20px}.pf .main,.pf .side{border-radius:26px}.pf .side{padding:22px}
+  .svc{padding:22px}.svc h3{font-size:23px}
+  .box{border-radius:26px;box-shadow:5px 6px 0 var(--ambar);gap:18px}
+  .box::after{width:64px;height:64px;right:14px;top:14px}
+  .box h2{max-width:calc(100% - 24px)}
+  .mail{display:grid;width:100%;gap:10px}
+  .mail code{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+  .wa,.mail button{width:100%;justify-content:center}
+  #colabs{padding:40px 0 52px}
+  .logo-tile{min-width:0;flex:1 1 140px;min-height:72px;padding:12px 16px;font-size:17px}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (hover:none){
+  a.card:hover,.repo .card:nth-child(3n+2):hover{transform:none;box-shadow:5px 6px 0 var(--ink)}
+  .btn:hover,.chip:hover,.hchip:hover,.wa:hover{transform:none}
+}
+</style>
+<style>
 #colabs{padding:56px 0 72px;border-top:3px solid var(--ink)}
 #colabs .tag{display:block;text-align:center;margin-bottom:20px}
 .logos{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
@@ -640,6 +736,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     return '<div class="logo-tile">'+(x.img?'<img src="'+x.img+'" alt="'+esc(x.n)+'">':esc(x.n))+'</div>';
   }).join('');
 
+  var mb=document.querySelector('.mbtn'),nv=document.getElementById('nav');
+  function closeNav(){nv.classList.remove('open');mb.setAttribute('aria-expanded','false')}
+  mb.addEventListener('click',function(){mb.setAttribute('aria-expanded',nv.classList.toggle('open'))});
+  nv.addEventListener('click',function(e){if(e.target.closest('a'))closeNav()});
+  addEventListener('keydown',function(e){if(e.key==='Escape')closeNav()});
   var hd=document.querySelector('header'),hb=document.getElementById('inicio');
   function onS(){hd.classList.toggle('light',scrollY>hb.offsetHeight-90)}
   addEventListener('scroll',onS,{passive:true});onS();
