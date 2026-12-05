@@ -506,6 +506,7 @@ function frame(ts){
         ctx.save();ctx.translate(x,y+r*.05);const s=r*.92/245;ctx.scale(s,s);ctx.translate(-246.8,-255.6);
         ctx.fillStyle=INK;ctx.fill(LOGO_JA,'evenodd');
         if(!RM){ctx.translate(318,173);ctx.rotate(Math.sin(T*2.2)*.1);ctx.translate(-318,-173)}
+        ctx.lineJoin='round';ctx.lineWidth=10;ctx.strokeStyle=INK;ctx.stroke(LOGO_TL); /* borde de tinta del tilde, como en la identidad */
         ctx.fillStyle=COR;ctx.fill(LOGO_TL,'evenodd');ctx.restore();
       } else if(n.kind==='sk'){
         sticker(col);
