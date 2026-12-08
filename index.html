@@ -164,6 +164,7 @@ var I={
  mirada:[['M2 12s3.800-7 10-7 10 7 10 7-3.800 7-10 7S2 12 2 12z','w'],[C(12,12,3.500),'f'],[C(12,12,1.100),'k']],
  'maker-lab':[['M9 3h6v6l5 9.500a2 2 0 0 1-1.800 3H5.800A2 2 0 0 1 4 18.500L9 9z','w'],['M7.500 15h9','s'],['M8.500 3h7','s'],[C(10,18,1),'c'],[C(14.500,17,.8),'c']],
  cartas:[['M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z','w'],['M12 7.500l1.400 3 3.200.4-2.400 2.200.7 3.200L12 14.700 9.100 16.300l.7-3.200-2.400-2.200 3.200-.4z','c']],
+ laboratorio:[[C(12,12,8.5),'f'],[C(12,12,3.2),'c'],[C(12,12,.9),'k'],['M19.5 4.5l-3 3','s']],
  trazando:[['M4 21C6 13 6 8 5 3','s'],['M10 21C12 13 12 9 11 5','s'],['M16 21C18 14 18 11 17 7','s'],[C(5,3,1.600),'f'],[C(11,5,1.600),'c'],[C(17,7,1.600),'f']],
  adivina:[['M9 18V5l11-2v13','s'],[C(6,18,3),'f'],[C(17.500,16,3),'c']],
  identidad:[['M4 4h16v11l-6 6H4z','f'],['M14 21v-6h6','s'],['M8 9h8M8 12.500h4','s']],
@@ -231,6 +232,7 @@ const APPS=[
  {id:'mirada',t:'Mirada Activa',k:'edu',k2:['web'],s:'dev',d:'Juego de causa y efecto para niños con altas necesidades de apoyo: una luz sigue el movimiento de su cabeza.',img:'mirada-activa',l:J+'demos/mirada-activa/'},
  {id:'maker-lab',t:'Maker Lab',k:'edu',k2:['elec'],s:'dev',d:'Juego de laboratorio maker donde programar con bloques exporta código Arduino real.',img:'maker-lab',l:'https://maker-lab-ja18.vercel.app'},
  {id:'cartas',t:'Diseñador de cartas',k:'edu',k2:['web'],s:'idea',d:'Plataforma para diseñar cartas de Mitos y Leyendas.'},
+ {id:'laboratorio',t:'Laboratorio de sonidos',k:'edu',k2:['web'],s:'ok',d:'Grabas con el micrófono capas que se repiten en bucle al tempo para armar beats, les pones poderes (reverb, eco, distorsión) y arreglas la canción en una pista maestra. Exporta en WAV.',img:'laboratorio-de-sonidos',l:'/laboratorio-de-sonidos/'},
  {id:'trazando',t:'Trazando sonidos',k:'edu',k2:['web'],s:'ok',d:'Dibujas cuerdas en el aire con la mano frente a la cámara (o con el dedo) y las rasgas: cada una suena con su nota e instrumento, con bucles, ritmo y efectos.',img:'trazando-sonidos',l:'/trazando-sonidos/'},
  {id:'adivina',t:'Adivina la canción',k:'edu',k2:['web'],s:'idea',d:'Adivinar canciones por niveles, primero digital y después en cartas.'},
  {id:'iot',t:'Proyecto IOT 01',k:'elec',k2:[],s:'dev',d:'Diez microcontroladores distintos hablando un mismo idioma, para que sumar uno nuevo no rompa nada.',l:J+'apps/proyecto-iot-01/'}
@@ -698,6 +700,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   /* Para sumar un proyecto: agrega un objeto aquí. estado: dev | demo | idea */
   var PROYECTOS=[
     {t:'Identidad Proyecto Ja',c:'Identidad',e:'ok',d:'El sticker con perillas: edítalo y descarga el SVG o PNG. Debajo, toda la identidad: logo, color, tipografía, forma, estados e iconos.',s:'identidad',l:'identidad/'},
+    {t:'Laboratorio de sonidos',c:'Juego',e:'ok',d:'Grabas con el micrófono capas que se repiten en bucle al tempo para armar beats, les pones poderes (reverb, eco, distorsión) y arreglas la canción en una pista maestra. Exporta en WAV.',s:'laboratorio-de-sonidos',l:'laboratorio-de-sonidos/'},
     {t:'Trazando sonidos',c:'Juego',e:'ok',d:'Dibujas cuerdas en el aire con la mano frente a la cámara (o con el dedo) y las rasgas: cada una suena con su nota e instrumento, con bucles, ritmo y efectos.',s:'trazando-sonidos',l:'trazando-sonidos/'},
     {t:'Gasto público en Chile',c:'Datos',e:'dev',d:'Dos miradas al gasto del Estado con datos abiertos: hacia dónde va el presupuesto y qué compras se salen de lo normal.',s:'gasto-publico',l:'https://gasto.proyectoja.cl/'},
     {t:'Plataforma desde Grasshopper',c:'Diseño paramétrico',e:'dev',d:'Subes una definición de Grasshopper y sus parámetros se vuelven una plataforma web donde la pieza se redibuja en 3D.',s:'plataforma-grasshopper',l:'https://japortafolio.com/demos/plataforma-grasshopper/'},
@@ -733,7 +736,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   var COLABS=[{n:'Ideo Maker'},{n:'Universidad de O’Higgins'},{n:'Universidad de Talca'}];
 
   var repo=document.getElementById('repo'),chips=document.getElementById('chips'),sel='Todos';
-  var ICOS={'identidad':'identidad','gasto-publico':'gasto','plataforma-grasshopper':'grasshopper','nesting-laser':'nesting','agarres-escalada':'agarres','app-escalada':'escalada','carta-astral':'carta-astral','ansiosos':'ansiosos','estudiar-futuro':'estudiar','granada':'granada','sku':'sku','mirada-activa':'mirada','maker-lab':'maker-lab','mercado-publico':'mercado','reporte-diseno':'reporte','proyecto-iot-01':'iot','ticketera':'ticketera','cartas':'cartas','adivina-cancion':'adivina','trazando-sonidos':'trazando'},CATC={'Identidad':'#FFE08A','Datos':'#8EC9F5','Diseño paramétrico':'#B9A7F2','Fabricación digital':'#FF6B4A','App':'#7BD8B0','Juego':'#F59CC8','Robótica y electrónica':'#FFB627'};
+  var ICOS={'identidad':'identidad','gasto-publico':'gasto','plataforma-grasshopper':'grasshopper','nesting-laser':'nesting','agarres-escalada':'agarres','app-escalada':'escalada','carta-astral':'carta-astral','ansiosos':'ansiosos','estudiar-futuro':'estudiar','granada':'granada','sku':'sku','mirada-activa':'mirada','maker-lab':'maker-lab','mercado-publico':'mercado','reporte-diseno':'reporte','proyecto-iot-01':'iot','ticketera':'ticketera','cartas':'cartas','adivina-cancion':'adivina','trazando-sonidos':'trazando','laboratorio-de-sonidos':'laboratorio'},CATC={'Identidad':'#FFE08A','Datos':'#8EC9F5','Diseño paramétrico':'#B9A7F2','Fabricación digital':'#FF6B4A','App':'#7BD8B0','Juego':'#F59CC8','Robótica y electrónica':'#FFB627'};
   var cats=['Todos'];PROYECTOS.forEach(function(x){if(cats.indexOf(x.c)<0)cats.push(x.c)});
   function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function render(){
