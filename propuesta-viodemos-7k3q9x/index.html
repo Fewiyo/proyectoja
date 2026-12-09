@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buscador VioDemos · Propuesta</title>
+<meta name="claude:search" content="Propuesta técnica y económica en formato de documento para un buscador que reúne y verifica la producción científica de un centro de investigación. Tiene portada, resumen ejecutivo, secciones numeradas con índice lateral, una prueba real con un investigador, tabla de fuentes y costos, dos caminos con precio y una cotización por actividad editable que se descarga en PDF. Estilo sobrio de informe: blanco, títulos con serifa y un acento azul petróleo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE  informe de consultoría académica: sobrio, claro, sin tecnicismos
+   IDEA   un documento carta que se lee como el PDF que esperan, con recuadros que se pueden tocar
+   PICTURE la portada y, dentro del texto, los dos caminos y el antes y después con colores de verificación
+   COLOUR blanco sobre gris muy claro, tinta casi negra, un acento azul petróleo; verde, ámbar y rojo apagados solo para el estado de cada dato
+   TYPE   Source Serif 4 para títulos, Inter para el texto
+   LAYOUT una hoja de ~820px centrada; índice fijo a la izquierda en pantallas anchas; en teléfono, una columna */
+:root{--bg:#EEF0F2;--paper:#fff;--ink:#1B1F24;--mut:#5B6470;--line:#D9DDE2;--acc:#0F4C5C;--acc2:#E6EFF1;--ok:#2E7D5B;--okb:#E3F2EA;--mid:#A66A00;--midb:#FBF0DA;--no:#B3402E;--nob:#F8E4E0;--new:#4B5BA8;--newb:#E7E9F6;
+ --s:"Source Serif 4",Georgia,serif;--f:"Inter",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.62 var(--f);overflow-x:clip}
+.lay{display:grid;grid-template-columns:240px minmax(0,820px);gap:40px;justify-content:center;padding:32px 20px 80px}
+.toc{position:sticky;top:24px;align-self:start;font-size:14px}
+.toc b{display:block;font:600 13px/1.3 var(--f);color:var(--mut);margin-bottom:10px}
+.toc a{display:block;color:var(--ink);text-decoration:none;padding:6px 0 6px 12px;border-left:2px solid var(--line)}
+.toc a:hover,.toc a.on{border-left-color:var(--acc);color:var(--acc)}
+.toc .dl{margin-top:18px}
+.doc{background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.08);padding:64px 72px}
+.cover{min-height:620px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:40px;margin-bottom:48px}
+.cover .org{font:600 14px/1.3 var(--f);color:var(--acc)}
+.cover h1{font:600 clamp(34px,5vw,48px)/1.08 var(--s);margin:18px 0 14px;letter-spacing:-.01em;text-wrap:balance}
+.cover .sub{font-size:19px;color:var(--mut);max-width:30em}
+.cover .rule{height:4px;width:72px;background:var(--acc);margin:28px 0}
+.cover dl{display:grid;grid-template-columns:auto 1fr;gap:6px 20px;font-size:15px;margin:0}
+.cover dt{color:var(--mut)}.cover dd{margin:0}
+h2{font:600 30px/1.2 var(--s);margin:56px 0 14px;padding-top:20px;border-top:1px solid var(--line);text-wrap:balance}
+h2 .n{color:var(--acc);margin-right:10px}
+h3{font:600 20px/1.3 var(--s);margin:28px 0 8px}
+p{margin:0 0 14px}
+.lead{font-size:18px}
+.mut{color:var(--mut)}.sm{font-size:14.5px}
+ul,ol{padding-left:20px;margin:0 0 14px}li{margin-bottom:4px}
+.call{background:var(--acc2);border-left:3px solid var(--acc);padding:16px 20px;margin:18px 0}
+.q{border:1px solid var(--acc);border-radius:6px;padding:14px 18px;margin:18px 0}
+.q b{color:var(--acc)}
+.box{border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:18px 0}
+.hint{font-size:13.5px;color:var(--acc);margin:-4px 0 10px}
+.hint::before{content:"↳ "}
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{font-weight:600;text-align:left;color:var(--mut);border-bottom:1.5px solid var(--ink);padding:8px 10px}
+td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;font:600 12px/1 var(--f);padding:5px 8px;border-radius:4px;white-space:nowrap}
+.t-ok{background:var(--okb);color:var(--ok)}.t-mid{background:var(--midb);color:var(--mid)}.t-no{background:var(--nob);color:var(--no)}.t-new{background:var(--newb);color:var(--new)}.t-acc{background:var(--acc2);color:var(--acc)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:16px 0}
+.kpi div{background:#fff;padding:12px 14px}
+.kpi strong{display:block;font:600 26px/1.1 var(--s)}
+.kpi span{font-size:13.5px;color:var(--mut)}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.path{text-align:left;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.path:hover{border-color:var(--acc)}
+.path[aria-pressed=true]{border:2px solid var(--acc);background:var(--acc2);padding:15px}
+.path .nm{font:600 18px/1.25 var(--s)}
+.path .pr{font:600 22px/1.1 var(--s);color:var(--acc);font-variant-numeric:tabular-nums}
+.path .rec{align-self:flex-start}
+.path ul{font-size:14px;margin:4px 0 0;padding-left:16px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--acc2);color:var(--acc);font:600 13px/26px var(--f);text-align:center}
+.steps li.p::before{background:var(--acc);color:#fff}
+.vtabs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.vtabs button{font:500 14px/1 var(--f);padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);cursor:pointer;min-height:40px}
+.vtabs button[aria-pressed=true]{border-color:var(--acc);background:var(--acc2);color:var(--acc)}
+.pane{display:none}.pane.on{display:block}
+.homs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.homs div{border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px}
+.homs b{display:block;font:600 16px/1.3 var(--s)}
+.ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:12px 0}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--mut)}
+input[type=number]{font:400 16px var(--f);padding:8px 10px;min-height:42px;border:1px solid #B9C0C8;border-radius:6px;color:var(--ink);background:#fff;width:100%}
+.grp td{background:#F6F7F8;font-weight:600;padding-top:12px}
+.grp td span{font-weight:400;color:var(--mut);font-size:13.5px}
+tr.off td{color:#9AA2AB}
+td.ck{width:34px}td.ck input{width:18px;height:18px;accent-color:var(--acc)}
+td.hh{width:86px}td.hh input{min-height:36px;padding:5px 8px;text-align:right}
+.tot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;border-top:1.5px solid var(--ink);padding-top:12px;margin-top:6px;font-size:15px}
+.tot b{font-variant-numeric:tabular-nums;text-align:right}
+.path .bl{font:500 13px/1 var(--f);color:var(--mut)}.path .liq{display:block;font:600 15px/1.3 var(--f);color:var(--ink);margin:2px 0 6px}
+.ent{font:400 13.5px/1.45 var(--f);color:var(--ink);margin-top:4px}.ent b{font-weight:600;color:var(--acc)}
+.tot .big{font:600 28px/1.1 var(--s);color:var(--acc)}
+.btn{font:600 15px/1 var(--f);background:var(--acc);color:#fff;border:0;border-radius:6px;padding:12px 16px;cursor:pointer;min-height:44px}
+.btn.alt{background:#fff;color:var(--acc);border:1px solid var(--acc)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.src{font-size:13px;color:var(--mut)}
+a{color:var(--acc)}
+.foot{margin-top:48px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--mut);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.only-pdf{display:none}
+.pdf .no-pdf{display:none!important}.pdf .only-pdf{display:block}
+.pdf .doc{box-shadow:none;padding:40px 48px}
+.pdf tr.off{display:none}.pdf td.ck{display:none}.pdf td.hh input{border:0;padding:0;background:none}
+.pdf .pane{display:block}.pdf .pane+.pane{margin-top:12px}
+.avoid{break-inside:avoid}
+@media (max-width:1100px){.lay{grid-template-columns:minmax(0,820px)}.toc{display:none}}
+@media (max-width:700px){.doc{padding:32px 20px}.cover{min-height:0}.paths,.homs,.ctl{grid-template-columns:1fr}h2{font-size:25px}}
+@media (max-width:600px){table{font-size:13.5px}th,td{padding:7px 6px}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 6px 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.4em;margin-left:-7.8em;color:var(--mut);font-size:12.5px}}
+@media print{body{background:#fff}.toc,.no-pdf{display:none!important}.lay{display:block;padding:0}.doc{box-shadow:none;padding:0}}
+.demo{display:flex;gap:8px;margin:10px 0 14px}.demo input{flex:1;font:inherit;color:#1B1F24;-webkit-text-fill-color:#1B1F24;caret-color:#1B1F24;color-scheme:light;padding:10px 12px;border:1px solid #C9CFD6;border-radius:6px;background:#fff}.demo input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.dstep{font-size:.82rem;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.04em;margin:18px 0 6px}
+.dsum{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+#qb input[type=checkbox]{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;background:#fff;border:1.5px solid #000;border-radius:3px;display:inline-grid;place-content:center;cursor:pointer;vertical-align:middle}
+#qb input[type=checkbox]::before{content:"";width:10px;height:6px;border-left:2px solid #000;border-bottom:2px solid #000;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+#qb input[type=checkbox]:checked::before{opacity:1}
+#qb input[type=checkbox]:disabled{cursor:default;opacity:1}
+#qb input[type=checkbox]:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+:root{color-scheme:light}
+.demo input::placeholder{color:#8A929C;-webkit-text-fill-color:#8A929C}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="lay">
+<nav class="toc" aria-label="Índice">
+ <b>Índice</b>
+ <a href="#s1">1. La propuesta</a><a href="#s2">2. Prueba real</a><a href="#s3">3. Cómo se asegura la confianza</a><a href="#s4">4. Dos caminos</a><a href="#s5">5. Cotización</a><a href="#s6">6. Plan y condiciones</a>
+</nav>
+<article class="doc" id="doc">
+
+<header class="cover">
+ <div><div class="org">VioDemos · Instituto Milenio para la Investigación en Violencia y Democracia</div>
+ <h1>Buscador y verificación de la producción científica</h1>
+ <p class="sub">Propuesta técnica y económica para reemplazar el formulario de recopilación anual por un buscador automatizado dentro de Airtable, apoyado por inteligencia artificial.</p></div>
+ <div><div class="rule"></div><dl><dt>Preparado para</dt><dd>Dirección ejecutiva y equipo de VioDemos</dd><dt>Preparado por</dt><dd>Vicente Cáceres Farías</dd><dt>Fecha</dt><dd>9 de diciembre de 2026</dd><dt>Validez</dt><dd>30 días</dd></dl>
+ <p class="sm mut no-pdf" style="margin-top:18px">Documento interactivo: en la cotización, las casillas se pueden marcar o desmarcar y el monto total cambia. Cuando esté lista, se descarga la cotización elegida en PDF y se envía a <a href="mailto:vicentecfarias@gmail.com">vicentecfarias@gmail.com</a>.</p></div>
+</header>
+
+<section id="s1">
+ <h2 style="border-top:0;margin-top:0;padding-top:0"><span class="n">1</span>La propuesta: un buscador que reemplaza el formulario</h2>
+ <p class="lead">Lo que se propone es dar vuelta la recopilación anual. Hoy cada investigador registra su producción en un formulario y luego el equipo la verifica una por una. La herramienta le ahorra ese tiempo. Con el buscador, primero se reúne lo que los catálogos científicos registran sobre cada persona, se le entrega una ficha prellenada y la persona solo confirma y completa lo que ninguna fuente tiene. Lo confirmado queda en el Airtable de VioDemos, con la fuente de cada dato.</p>
+ <div class="paths" style="margin-top:6px">
+  <div class="path" style="cursor:default"><span class="nm">A · Solo buscador</span><span class="sm mut">Reúne y verifica automáticamente la producción publicada de cada investigador, le entrega una ficha prellenada y lleva lo confirmado a Airtable. Reemplaza el formulario actual.</span></div>
+  <div class="path" style="cursor:default"><span class="tag t-acc rec">Recomendado</span><span class="nm">B · Buscador con inteligencia artificial</span><span class="sm mut">Todo lo anterior, más Claude con instrucciones a medida y una capacitación del equipo para completar rápido lo que ningún catálogo registra: congresos, comités, redes y premios.</span></div>
+ </div>
+ <div class="call"><b>Dónde se usa:</b> dentro del Airtable de VioDemos, como un panel con un botón en la misma base, más una tabla "Por revisar" donde llegan los resultados para aprobarlos. No se instala nada en los computadores ni hay que contratar otro servicio: funciona con el plan Business que ya tienen.</div>
+ <ol class="steps"><li><span><b>Se ingresa a la persona.</b> Nombre e institución, y su ORCID si lo tiene. Sirve para cualquier investigador, no solo para la lista actual.</span></li>
+ <li><span><b>Revisa las fuentes públicas a la vez:</b> ORCID (la lista que declara cada investigador), OpenAlex (catálogo mundial con más de 270 millones de trabajos), Crossref (registro de enlaces DOI), SciELO, Redalyc y Latindex (revistas chilenas y latinoamericanas), Semantic Scholar (segunda fuente para cruzar) y SCImago (cuartil de cada revista).</span></li>
+ <li><span><b>Separa a las personas con el mismo nombre</b> y marca las dudas.</span></li>
+ <li><span><b>Arma una ficha prellenada</b> con cada publicación, su revista, año, enlace y fuente, en la tabla "Por revisar" de Airtable. También se puede descargar.</span></li>
+ <li class="p"><span><b>El investigador confirma y completa</b> lo que ningún catálogo tiene: congresos, redes, comités, libros locales, prensa.</span></li>
+ <li class="p"><span><b>El equipo da el visto bueno</b> y lo confirmado entra a Airtable, sin duplicados.</span></li></ol>
+ <p class="sm mut">Los pasos en azul oscuro los hace una persona. Nada entra a la base sin confirmación.</p>
+ <h3>Dos etapas que se distinguen</h3>
+ <div class="tw"><table class="stack"><thead><tr><th></th><th>Etapa 1 · Buscador acotado</th><th>Etapa 2 · Buscador completo</th></tr></thead><tbody>
+  <tr><td><b>Para quién</b></td><td>Solo los investigadores de VioDemos</td><td>Cualquier investigador</td></tr>
+  <tr><td><b>Fuentes</b></td><td>Principales: catálogo mundial, ORCID y DOI</td><td>Todas, incluidas SciELO, Redalyc y Latindex</td></tr>
+  <tr><td><b>Cobertura estimada</b></td><td>60 %</td><td>85 a 90 %</td></tr>
+  <tr><td><b>Qué hace</b></td><td>Consulta: nombre, publicaciones y descarga a planilla. No escribe en Airtable.</td><td>Ficha prellenada, formulario corto, tabla “Por revisar” y conexión con Airtable</td></tr>
+ </tbody></table></div>
+ <p>La etapa 1 también sirve como prueba hacia atrás: el buscador se corre con los 36 investigadores que ya llenaron el formulario, sin tocar el Airtable, y se entrega un informe de acierto que muestra cuánto encontró, cuánto faltaba y cuánto de lo cargado no confirma ninguna fuente. Con ese resultado, VioDemos decide si seguir.</p>
+</section>
+
+<section id="s2">
+ <h2><span class="n">2</span>Prueba real: Juan Pablo Luna</h2>
+ <p>El 8 de diciembre se buscó la producción de Juan Pablo Luna de tres maneras y se comparó con lo que hoy aparece de él en la base del formulario.</p>
+ <h3>Tres maneras de buscar, mismo investigador</h3>
+ <div class="tw"><table class="stack"><thead><tr><th>Método</th><th>Qué devolvió</th><th>Resultado</th></tr></thead><tbody>
+  <tr><td>Claude con búsqueda web normal</td><td>Perfiles y entrevistas; 1 artículo, sin enlace DOI ni cuartil. No encontró su libro de 2025.</td><td><span class="tag t-no">Insuficiente</span></td></tr>
+  <tr><td>Claude con instrucciones para ir a un catálogo</td><td>Datos con DOI, pero el catálogo principal quedó bloqueado desde su entorno; por un sitio alternativo vio solo 20 de unos 60 trabajos y no distinguió a las personas con el mismo nombre.</td><td><span class="tag t-mid">Mejor, pero disparejo</span></td></tr>
+  <tr><td>El buscador propuesto</td><td>7 trabajos de 2023 a 2026 que no estaban cargados, con revista, año y DOI; separó a los homónimos usando su ORCID.</td><td><span class="tag t-ok">Completo y repetible</span></td></tr>
+ </tbody></table></div>
+ <p>Claude mejora mucho con buenas instrucciones, pero no da lo mismo cada vez. Por eso se propone como ayudante y no como buscador principal.</p>
+ <h3>Así lo devolvería el buscador</h3>
+ <p class="hint no-pdf">Escribe un nombre y presiona Buscar</p>
+ <form class="demo no-pdf" id="dform" role="search"><input id="dq" type="text" value="Juan Pablo Luna" placeholder="Juan Pablo Luna" aria-label="Nombre del investigador" autocomplete="off"><button type="submit" class="btn">Buscar</button></form>
+ <div id="dres" class="avoid"></div>
+ <p class="src">Fuente: <a href="https://openalex.org/A5023567856" target="_blank" rel="noopener">perfil de Juan Pablo Luna en OpenAlex</a>, consultado el 8 de diciembre de 2026.</p>
+</section>
+
+<section id="s3">
+ <h2><span class="n">3</span>Cómo se asegura la confianza: método y fuentes</h2>
+ <p>Nada de esto es magia: son reglas que se aplican siempre igual, y cada dato muestra de dónde salió.</p>
+ <h3>Método</h3>
+ <div class="tw"><table class="stack"><thead><tr><th>Técnica</th><th>Qué resuelve</th></tr></thead><tbody>
+  <tr><td><b>ORCID primero</b></td><td>Si la persona tiene ORCID, se parte de su propia lista declarada: es la forma más segura de saber que un trabajo es suyo.</td></tr>
+  <tr><td><b>Huella del investigador</b></td><td>Institución, coautores habituales y temas. Con eso se separa a los homónimos, como los dos Juan Pablo Luna de la UC.</td></tr>
+  <tr><td><b>Cruce de fuentes</b></td><td>Cada publicación se busca en varias fuentes: confirmada en tres o más, <span class="tag t-ok">verde</span>; en una sola, <span class="tag t-mid">amarillo</span> para revisar.</td></tr>
+  <tr><td><b>Del texto libre a datos</b></td><td>Claude lee lo que hoy está registrado como texto en Airtable, lo separa en título, revista y año, y lo busca en las fuentes.</td></tr>
+  <tr><td><b>Lo que no está catalogado</b></td><td>Claude lee el CV o la página institucional y propone congresos, libros y redes, siempre en <span class="tag t-mid">amarillo</span> "por confirmar".</td></tr>
+  <tr><td><b>Aprende de las correcciones</b></td><td>Cada vez que el equipo confirma o descarta algo, la siguiente búsqueda de esa persona sale mejor.</td></tr>
+ </tbody></table></div>
+ <h3>Fuentes integradas</h3>
+ <p>Todas entran en la misma búsqueda, incluidas las revistas latinoamericanas, que no van como un paso aparte.</p>
+ <div class="tw"><table class="stack"><thead><tr><th>Fuente</th><th>Qué aporta</th><th>Confianza</th></tr></thead><tbody>
+  <tr><td><b>ORCID</b></td><td>La lista que declara cada investigador</td><td><span class="tag t-ok">La más alta</span></td></tr>
+  <tr><td><b>OpenAlex</b> (catálogo mundial)</td><td>Más de 270 millones de trabajos: revista, año, autores y enlace</td><td><span class="tag t-ok">Alta</span></td></tr>
+  <tr><td><b>Crossref</b> (registro de enlaces DOI)</td><td>Confirma que la publicación existe</td><td><span class="tag t-ok">Alta</span></td></tr>
+  <tr><td><b>SciELO, Redalyc y Latindex</b></td><td>Revistas chilenas y latinoamericanas</td><td><span class="tag t-mid">Media a alta</span></td></tr>
+  <tr><td><b>Semantic Scholar</b></td><td>Segunda fuente para cruzar, y resúmenes</td><td><span class="tag t-mid">Media a alta</span></td></tr>
+  <tr><td><b>SCImago</b></td><td>Cuartil Q1 a Q4 de cada revista</td><td><span class="tag t-ok">Alta</span></td></tr>
+  <tr><td><b>Scopus, Web of Science y JCR</b></td><td>Cuartiles oficiales y citas, si la universidad ya tiene acceso</td><td><span class="tag t-ok">Alta</span></td></tr>
+  <tr><td><b>Google Scholar</b></td><td>Muy amplio, pero no permite consultas automáticas</td><td><span class="tag t-no">No se usa</span></td></tr>
+  <tr><td><b>Claude</b> (inteligencia artificial)</td><td>Texto libre a datos, lectura de CV y resúmenes</td><td><span class="tag t-mid">Siempre por confirmar</span></td></tr>
+ </tbody></table></div>
+ <p>Con estas fuentes se estima cubrir entre un 85 y un 90 % de la producción publicada en revistas. Lo que falta suele ser libros, capítulos chilenos y actividades, que se completan en la ficha.</p>
+ <div class="q"><b>Pregunta para Dani:</b> ¿VioDemos o la universidad tienen acceso a Scopus o Web of Science? Con ese acceso se suman los cuartiles oficiales (JCR) y las citas que ANID suele pedir.</div>
+ <p class="src">Referencias: <a href="https://arxiv.org/pdf/2512.16434" target="_blank" rel="noopener">estudio sobre la cobertura de OpenAlex (2025)</a>, <a href="https://www.upv.es/entidades/abdc/en/2026/06/26/publication-of-the-2025-scimago-journal-rank/" target="_blank" rel="noopener">SCImago 2025</a>.</p>
+</section>
+
+<section id="s4">
+ <h2><span class="n">4</span>Dos caminos</h2>
+ <p>La cotización se puede tomar completa o por partes. Estos son los dos caminos posibles; al elegir uno, la cotización de la sección siguiente cambia.</p>
+ <p class="hint no-pdf">Toca un camino para ver cómo cambia la cotización</p>
+ <div class="paths" id="paths"></div>
+ <div class="tw"><table class="stack"><thead><tr><th>Camino</th><th>Cómo funciona</th><th>Conviene si…</th><th>Límite</th></tr></thead><tbody>
+  <tr><td><b>A · Solo buscador</b></td><td>El buscador reemplaza el formulario y alimenta Airtable</td><td>Se busca un proceso parejo que cualquiera del equipo pueda correr</td><td>Lo no catalogado se completa a mano</td></tr>
+  <tr><td><b>B · Buscador con inteligencia artificial</b> <span class="tag t-acc">Recomendado</span></td><td>El buscador para lo masivo; Claude con instrucciones a medida para casos difíciles y otros usos del centro</td><td>Se quieren datos confiables y además aprovechar Claude</td><td>Requiere ambas partes</td></tr>
+ </tbody></table></div>
+ <div class="call"><b>Recomendación:</b> el camino B. El buscador hace el trabajo masivo de forma pareja y repetible; la capacitación en Claude resuelve los casos difíciles y sirve para otras tareas del centro.</div>
+</section>
+
+<section id="s5">
+ <h2><span class="n">5</span>Cotización por actividad</h2>
+ <p>Cada actividad tiene sus horas estimadas y su valor. Las etapas se contratan y pagan por separado.</p>
+ <p class="hint no-pdf">Todas las actividades vienen incluidas. Si alguna no se necesita, se puede desmarcar y el total se recalcula. Las marcadas como "Base" son el núcleo del proyecto y no se pueden quitar; al desmarcar una actividad se quitan también las que dependen de ella.</p>
+ <p class="sm no-pdf" id="depMsg" aria-live="polite" style="min-height:1.2em;color:var(--acc)"></p>
+ <div class="tw"><table id="qt"><thead><tr><th class="ck no-pdf"></th><th>Actividad</th><th class="n">Horas</th><th class="n">Valor</th></tr></thead><tbody id="qb"></tbody></table></div>
+ <div class="tot" id="tot"></div>
+ <p class="sm mut" id="qnote" style="margin-top:12px"></p>
+ <div class="no-pdf" style="margin-top:20px"><button type="button" class="btn" id="pdfBtn">Descargar PDF de esta cotización</button><p class="sm" style="margin:8px 0 0">Una vez descargada, se envía a <a href="mailto:vicentecfarias@gmail.com">vicentecfarias@gmail.com</a>.</p><p class="sm mut" id="pdfMsg" style="margin:8px 0 0"></p></div>
+</section>
+
+<section id="s6">
+ <h2><span class="n">6</span>Plan y condiciones</h2>
+ <div class="tw"><table class="stack"><thead><tr><th>Etapa</th><th>Cuándo</th><th>Entregable</th></tr></thead><tbody>
+  <tr><td>1 · Buscador acotado y prueba hacia atrás</td><td>Enero</td><td>Buscador de consulta acotado, solo de lectura y solo para los investigadores de VioDemos, con una cobertura estimada de 60 % (fuentes principales). Además, informe de acierto con los 36 investigadores y planilla de correcciones lista para aplicar. No escribe en Airtable.</td></tr>
+  <tr><td>Afinamientos de precisión</td><td>Junto con la etapa 1</td><td>Cada publicación con su fuente y un semáforo de confianza: verde si la confirman varias fuentes, amarillo si hay que revisarla.</td></tr>
+  <tr><td>2 · Nueva forma de recopilar</td><td>Febrero y marzo</td><td>El buscador completo dentro del Airtable de VioDemos, para cualquier investigador y con todas las fuentes, incluidas las latinoamericanas: cobertura estimada de 85 a 90 %. Incluye panel, tabla “Por revisar”, fichas prellenadas, formulario corto y guía de uso.</td></tr>
+  <tr><td>Capacitación en Claude</td><td>En paralelo</td><td>Taller de dos sesiones, instrucciones de Claude a medida instaladas en las cuentas del equipo y guías paso a paso.</td></tr>
+  <tr><td>3 · Clasificar y reportar</td><td>Cuando lo decidan</td><td>Cuartil de cada revista y, según lo que se elija, sección ANID por producto, planilla anual y aviso mensual de lo nuevo.</td></tr>
+ </tbody></table></div>
+ <h3>Qué se necesita de VioDemos</h3>
+ <ul><li>Acceso de solo lectura a las bases de Airtable para la etapa 1; de edición en las tablas que se corrijan en la etapa 2.</li><li>Una persona de contacto y dos a tres horas semanales del equipo para confirmar resultados.</li><li>Respuesta a la pregunta sobre Scopus o Web of Science.</li></ul>
+ <h3>Condiciones</h3>
+ <ul><li>Montos brutos en pesos chilenos, con boleta de honorarios. El buscador no tiene costo de uso: consulta fuentes gratuitas con reglas fijas. En el camino B, la inteligencia artificial se usa con suscripciones de Claude del equipo, que se pagan aparte.</li><li>Los datos y resultados son siempre de VioDemos. La herramienta base es de quien la desarrolla, y VioDemos recibe una licencia de uso indefinida.</li><li>Se trabaja solo con los datos necesarios (nombres y publicaciones) y bajo confidencialidad.</li><li>Cambios fuera de las actividades cotizadas se cotizan aparte. Validez: 30 días.</li></ul>
+</section>
+<div class="foot"><span>VioDemos · Buscador y verificación de la producción científica</span><span>Preparado por Vicente Cáceres Farías · 9 de diciembre de 2026</span></div>
+</article>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const clp=n=>"$"+Math.round(n).toLocaleString("es-CL");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* [id, grupo, nombre, detalle, horas, caminos] */
+const A=[
+ ["a1",0,"Reunión de arranque y acceso de lectura","Se define en conjunto qué cuenta como acierto.",4,"AB"],
+ ["a2",0,"Buscador de consulta acotado","Se escribe un nombre y aparecen sus publicaciones con revista, año y DOI, descargables a planilla. Fuentes principales (catálogo mundial, ORCID y DOI), solo para los investigadores de VioDemos.",28,"AB"],
+ ["a3",0,"Separar personas con el mismo nombre","Une perfiles partidos, revisa coautores e institución y marca las dudas.",13,"AB"],
+ ["a4",0,"Prueba con los 36 investigadores del formulario","Comparación con lo cargado, con estado por publicación.",20,"AB"],
+ ["a5",0,"Informe de acierto y lista de correcciones","Cuánto encontró, cuánto faltaba, qué corregir y recomendaciones.",8,"AB"],
+ ["a6",0,"Seguimiento y reuniones de avance","Reunión quincenal con el equipo y reporte breve de avance.",12,"AB"],
+ ["f1",1,"ORCID primero","Parte de la lista declarada por cada investigador.",4,"AB"],
+ ["f2",1,"Huella del investigador","Institución, coautores y temas para elegir a la persona correcta.",8,"AB"],
+ ["f3",1,"Cruce de fuentes con semáforo","Verde si lo confirman tres fuentes, amarillo si solo una.",6,"AB"],
+ ["f4",1,"Del texto libre de Airtable a datos","Claude separa título, revista y año y los busca.",6,"B"],
+ ["f5",1,"Aprende de las correcciones","Cada confirmación mejora la siguiente búsqueda.",6,"B"],
+ ["b1",2,"Ficha prellenada por investigador","En Airtable o descargable, con la fuente de cada dato y su estado.",16,"AB"],
+ ["b2",2,"Formulario corto para lo que falta","Congresos, redes, comités, libros y prensa, con validación de cada dato.",18,"AB"],
+ ["b3",2,"Conexión con Airtable","Lo confirmado entra solo, sin duplicados.",14,"AB"],
+ ["b4",2,"Pantalla de revisión del equipo","Aprobar lo nuevo antes de que quede en la base, con historial de cambios.",14,"AB"],
+ ["b5",2,"Buscar a cualquier investigador","No solo la lista actual.",4,"AB"],
+ ["b7",2,"Todas las fuentes, incluidas las latinoamericanas","Suma SciELO, Redalyc, Latindex y Semantic Scholar a la búsqueda.",8,"AB"],
+ ["b6",2,"Guía de uso del buscador","Guía corta y dos sesiones con el equipo.",6,"AB"],
+ ["k1",3,"Taller de Claude para el equipo","Dos sesiones prácticas con sus propios casos.",6,"B"],
+ ["k2",3,"Skill de búsqueda y verificación a medida","Instrucciones listas para que Claude busque y verifique como el buscador.",12,"B"],
+ ["k3",3,"Material y guías","Paso a paso para buscar, leer un CV y preparar el reporte.",4,"B"],
+ ["k4",3,"Lectura de CV y páginas institucionales","Claude propone lo no catalogado, marcado por confirmar.",10,"B"],
+ ["c1",4,"Cuartil de la revista (SCImago)","Q1 a Q4 y área de cada revista.",8,"AB"],
+ ["c2",4,"Sección del reporte ANID","En qué sección va cada producto.",8,""],
+ ["c3",4,"Planilla del reporte ANID","La planilla anual en el formato que pide el centro.",10,""],
+ ["c4",4,"Tema y línea VioDemos","A qué línea corresponde cada trabajo.",6,""],
+ ["c5",4,"Actualización mensual","Revisa a todos una vez al mes y avisa lo nuevo.",6,""]];
+const G=[["Etapa 1 · Buscador acotado y prueba hacia atrás","solo lectura","Buscador de consulta acotado, solo de lectura y solo para los investigadores de VioDemos, con una cobertura estimada de 60 % (fuentes principales). Además, informe de acierto con los 36 investigadores y planilla de correcciones lista para aplicar. No escribe en Airtable."],["Afinamientos de precisión","hacen el resultado más confiable","Cada publicación con su fuente y un semáforo de confianza: verde si la confirman varias fuentes, amarillo si hay que revisarla."],["Etapa 2 · Nueva forma de recopilar","reemplaza el formulario","El buscador completo dentro del Airtable de VioDemos, para cualquier investigador y con todas las fuentes, incluidas las latinoamericanas: cobertura estimada de 85 a 90 %. Incluye panel, tabla “Por revisar”, fichas prellenadas, formulario corto y guía de uso."],["Capacitación en Claude","para casos difíciles y otros usos","Taller de dos sesiones, instrucciones de Claude a medida instaladas en las cuentas del equipo y guías paso a paso."],["Etapa 3 · Clasificar y reportar","opcional","Cuartil de cada revista y, según lo que se elija, sección ANID por producto, planilla anual y aviso mensual de lo nuevo."]];
+const PATHS=[["A","Solo buscador","Proceso parejo y repetible, directo a Airtable."],["B","Buscador con inteligencia artificial","El buscador para lo masivo y Claude para lo que no encuentra. Más Claude Pro, unos US$ 20 al mes por persona."]];
+let S={rate:10000,imp:20,hmen:4,path:"",on:A.map(a=>a[0]),h:{}};
+const CORE=["a1","a2","a3","a4","a5","a6","f1","f2"];
+const DEP={b2:["b1"],b5:["b1"],b6:["b1"],b3:["b4"],f5:["b4"],k1:["k2"],k3:["k2"],k4:["k2"],c3:["c2"],c5:["b3"]};
+const NM=Object.fromEntries(A.map(a=>[a[0],a[2]]));
+function close(L){const o=new Set([...CORE,...L]);let ch=true;while(ch){ch=false;for(const x of [...o])for(const d of DEP[x]||[])if(!o.has(d)){o.add(d);ch=true;}}return A.map(a=>a[0]).filter(x=>o.has(x));}
+function dependents(id){const out=new Set();let ch=true;while(ch){ch=false;for(const k in DEP)if(!out.has(k)&&DEP[k].some(d=>d===id||out.has(d))){out.add(k);ch=true;}}return [...out];}
+try{const s=JSON.parse(localStorage.getItem("vd-prop11")||"null");if(s){S.path=s.path??S.path;S.on=s.on||S.on;}}catch(e){}
+S.on=close(S.on);
+const H=a=>a[4];
+const hc=a=>Math.ceil(H(a)*(1+S.imp/100));
+const pr=a=>Math.round(hc(a)*S.rate/1000)*1000;
+const ret=x=>Math.round(x*0.1525);
+const sum=L=>L.reduce((x,a)=>x+pr(a),0);
+function draw(){
+ const on=a=>S.on.includes(a[0]);
+ $("paths").innerHTML=PATHS.map(p=>{const t=sum(A.filter(a=>a[5].includes(p[0])));return `<button type="button" class="path" data-k="${p[0]}" aria-pressed="${S.path===p[0]}">${p[0]==="B"?'<span class="tag t-acc rec">Recomendado</span>':""}<span class="nm">${p[0]} · ${p[1]}</span><span class="pr">${clp(t)} <small class="bl">bruto</small></span><span class="liq">Líquido ${clp(t-ret(t))}</span><span class="sm mut">${p[2]}</span></button>`}).join("");
+ $("qb").innerHTML=G.map((g,i)=>{const L=A.filter(a=>a[1]===i),t=sum(L.filter(on));return `<tr class="grp${t?"":" off"}"><td class="ck no-pdf"></td><td>${g[0]} <span>· ${g[1]}</span><div class="ent"><b>Entregable:</b> ${esc(g[2])}</div></td><td></td><td class="n">${t?clp(t):"—"}</td></tr>`+L.map(a=>`<tr class="${on(a)?"":"off"}"><td class="ck no-pdf"><input type="checkbox" data-id="${a[0]}" aria-label="Incluir ${esc(a[2])}"${on(a)?" checked":""}${CORE.includes(a[0])?" disabled":""}></td><td><b style="font-weight:600">${esc(a[2])}</b>${CORE.includes(a[0])?' <span class="tag t-acc">Base</span>':""}${DEP[a[0]]?`<span class="sm mut no-pdf"> · requiere ${DEP[a[0]].map(d=>esc(NM[d])).join(", ")}</span>`:""}<br><span class="sm mut">${esc(a[3])}</span></td><td class="n">${H(a)}</td><td class="n">${on(a)?clp(pr(a)):"—"}</td></tr>`).join("")}).join("");
+ const L=A.filter(on),T=sum(L),hb=L.reduce((x,a)=>x+H(a),0),hh=L.reduce((x,a)=>x+hc(a),0);
+ const b3=A.find(a=>a[0]==="b3"),pc=T&&on(b3)?Math.round(pr(b3)/T*100):0;
+ $("tot").innerHTML=`<span>Horas estimadas</span><b>${hb} h</b><span>Con ${S.imp} % de imprevistos, a ${clp(S.rate)} la hora</span><b>${hh} h</b><span style="font-weight:600">Total bruto</span><b class="big">${clp(T)}</b><span>Retención de la boleta de honorarios (15,25 %)</span><b>−${clp(ret(T))}</b><span style="font-weight:600">Total líquido</span><b class="big">${clp(T-ret(T))}</b><span class="sm mut" style="grid-column:1/-1">La retención la declara y paga VioDemos al SII; el líquido es lo que se transfiere.</span><span>Acompañamiento mensual opcional (${S.hmen} h)</span><b>${clp(S.hmen*S.rate)}</b>`;
+ $("qnote").textContent=on(b3)?`Llevar lo confirmado a Airtable cuesta ${clp(pr(b3))}, un ${pc} % del total: lo costoso es buscar y verificar, no subirlo.`:`La conexión con Airtable no está incluida; agregarla cuesta ${clp(pr(b3))}.`;
+ try{localStorage.setItem("vd-prop11",JSON.stringify(S))}catch(e){}
+}
+$("paths").addEventListener("click",e=>{const b=e.target.closest(".path");if(!b)return;S.path=b.dataset.k;S.on=close(A.filter(a=>a[5].includes(S.path)).map(a=>a[0]));$("depMsg").textContent="";draw();location.hash="s5";});
+$("qb").addEventListener("change",e=>{const id=e.target.dataset.id,h=e.target.dataset.h;
+ if(!id||CORE.includes(id))return;let msg="";
+ if(e.target.checked){const before=new Set(S.on);S.on=close([...S.on,id]);const added=S.on.filter(x=>!before.has(x)&&x!==id);if(added.length)msg="Se sumó también: "+added.map(x=>NM[x]).join(", ")+", porque se necesita antes.";}
+ else{const rm=dependents(id).filter(x=>S.on.includes(x));S.on=S.on.filter(x=>x!==id&&!rm.includes(x));if(rm.length)msg="Se quitó también: "+rm.map(x=>NM[x]).join(", ")+", porque depende de esta actividad.";}
+ $("depMsg").textContent=msg;S.path="";draw();});
+/* índice activo */
+const secs=[...document.querySelectorAll("article section")];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)document.querySelectorAll(".toc a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id));});},{rootMargin:"-30% 0px -60% 0px"});
+secs.forEach(s=>io.observe(s));
+/* PDF */
+let dl=null;try{window.claude?.use?.("downloads").then(d=>{dl=d}).catch(()=>{});}catch(e){}
+/* PDF fijo, sin depender de la pantalla */
+const HW=[278,278,355,556,556,889,667,191,333,333,389,584,278,333,278,278,556,556,556,556,556,556,556,556,556,556,278,278,584,584,584,556,1015,667,667,722,722,667,611,778,722,278,500,667,556,833,722,778,667,778,722,667,611,722,667,944,667,667,611,278,278,278,469,556,333,556,556,500,556,556,278,556,556,222,222,500,222,833,556,556,556,556,333,500,278,556,500,722,500,500,500,334,260,334,584];
+const WA={"–":150,"—":151,"“":147,"”":148,"‘":145,"’":146,"•":149,"…":133,"€":128};
+function cw(c){const b=c.normalize("NFD")[0];const k=b.charCodeAt(0);return k>=32&&k<=126?HW[k-32]:556;}
+function tw(t,sz,bold){let w=0;for(const c of t)w+=cw(c);return w*sz/1000*(bold?1.06:1);}
+function enc(t){t=t.replace(/−/g,"-").replace(/≈/g,"~");let o="";for(const c of t){let k=c.charCodeAt(0);if(WA[c])k=WA[c];else if(k>255)k=63;const ch=String.fromCharCode(k);o+=(ch==="("||ch===")"||ch==="\\")?"\\"+ch:ch;}return o;}
+function wrap(t,sz,max,bold){const out=[];let line="";for(const w of t.split(/\s+/)){const tryl=line?line+" "+w:w;if(tw(tryl,sz,bold)>max&&line){out.push(line);line=w;}else line=tryl;}if(line)out.push(line);return out;}
+function buildPdf(){
+ const L=56,R=556,TOP=740,BOT=60;const pages=[];let ops=[],y=TOP;
+ const np=()=>{pages.push(ops);ops=[];y=TOP;};
+ const need=h=>{if(y-h<BOT)np();};
+ const txt=(t,x,sz,{bold=false,color="0.11 0.12 0.14",right=false}={})=>{const xx=right?x-tw(t,sz,bold):x;ops.push(`BT /${bold?"F2":"F1"} ${sz} Tf ${color} rg ${xx.toFixed(1)} ${y.toFixed(1)} Td (${enc(t)}) Tj ET`);};
+ const rule=(w=0.5,c="0.75 0.78 0.81")=>ops.push(`${c} RG ${w} w ${L} ${(y).toFixed(1)} m ${R} ${(y).toFixed(1)} l S`);
+ const acc="0.06 0.30 0.36",mut="0.36 0.39 0.44";
+ const on=a=>S.on.includes(a[0]);
+ const p=PATHS.find(x=>x[0]===S.path);
+ const fecha=[...document.querySelectorAll(".cover dt")].find(d=>d.textContent==="Fecha")?.nextElementSibling?.textContent||"";
+ txt("VioDemos · Instituto Milenio para la Investigación en Violencia y Democracia",L,9,{color:acc,bold:true});y-=26;
+ for(const l of wrap("Cotización · Buscador y verificación de la producción científica",18,R-L,true)){txt(l,L,18,{bold:true});y-=22;}
+ y-=6;
+ for(const [k,v] of [["Preparado para","Dirección ejecutiva y equipo de VioDemos"],["Preparado por","Vicente Cáceres Farías"],["Fecha",fecha],["Validez","30 días"],["Opción elegida",p?p[0]+" · "+p[1]:(S.on.length===A.length?"Propuesta completa, con todas las actividades":"Selección de actividades a medida")]]){txt(k,L,10,{color:mut});txt(v,L+110,10,{bold:k==="Opción elegida"});y-=15;}
+ y-=6;for(const l of wrap("Las etapas se contratan y pagan por separado. Montos brutos en pesos chilenos, con boleta de honorarios.",9.5,R-L)){txt(l,L,9.5,{color:mut});y-=13;}
+ y-=10;txt("Actividad",L,9,{color:mut,bold:true});txt("Horas",470,9,{color:mut,bold:true,right:true});txt("Valor",R,9,{color:mut,bold:true,right:true});y-=6;rule(1,"0.11 0.12 0.14");y-=16;
+ G.forEach((g,i)=>{const Lg=A.filter(a=>a[1]===i&&on(a));if(!Lg.length)return;
+  const ent=wrap("Entregable: "+g[2],8.5,R-L-90);need(24+ent.length*11+30);
+  txt(g[0],L,10.5,{bold:true,color:acc});txt(clp(sum(Lg)),R,10.5,{bold:true,right:true,color:acc});y-=13;
+  for(const l of ent){txt(l,L,8.5,{color:mut});y-=11;}y-=4;
+  for(const a of Lg){const det=wrap(a[3],8.5,380);need(14+det.length*11+8);
+   const nm=wrap(a[2],9.5,380,true);nm.forEach((l,j)=>{txt(l,L+10,9.5,{bold:true});if(!j){txt(String(H(a)),470,9.5,{right:true});txt(clp(pr(a)),R,9.5,{right:true});}y-=12;});
+   for(const l of det){txt(l,L+10,8.5,{color:mut});y-=11;}y-=4;}
+  rule();y-=14;});
+ const Ls=A.filter(on),T=sum(Ls),hb=Ls.reduce((x,a)=>x+H(a),0),hh=Ls.reduce((x,a)=>x+hc(a),0);
+ need(150);y-=4;rule(1,"0.11 0.12 0.14");y-=16;
+ const row=(k,v,o={})=>{txt(k,L,o.sz||10,{bold:o.b,color:o.c});txt(v,R,o.sz||10,{bold:true,right:true,color:o.c});y-=(o.sz||10)+6;};
+ row("Horas estimadas",hb+" h");row(`Con ${S.imp} % de imprevistos, a ${clp(S.rate)} la hora`,hh+" h");
+ row("Total bruto",clp(T),{b:true,sz:13,c:acc});row("Retención de la boleta de honorarios (15,25 %)","-"+clp(ret(T)));
+ row("Total líquido",clp(T-ret(T)),{b:true,sz:13,c:acc});
+ row(`Acompañamiento mensual opcional (${S.hmen} h)`,clp(S.hmen*S.rate));
+ y-=4;for(const l of wrap("La retención la declara y paga VioDemos al SII; el líquido es lo que se transfiere.",8.5,R-L)){txt(l,L,8.5,{color:mut});y-=11;}
+ np();
+ /* ensamblar */
+ const objs=[];const add=s=>{objs.push(s);return objs.length;};
+ const f1=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>");
+ const f2=add("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>");
+ const pagesId=objs.length+1;objs.push(null);const kids=[];
+ pages.forEach((o,i)=>{const foot=`BT /F1 8 Tf 0.36 0.39 0.44 rg ${L} 34 Td (${enc("VioDemos · Cotización · Vicente Cáceres Farías")}) Tj ET BT /F1 8 Tf 0.36 0.39 0.44 rg ${R-30} 34 Td (${enc((i+1)+" / "+pages.length)}) Tj ET`;
+  const st=o.join("\n")+"\n"+foot;const c=add(`<< /Length ${st.length} >>\nstream\n${st}\nendstream`);
+  kids.push(add(`<< /Type /Page /Parent ${pagesId} 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 ${f1} 0 R /F2 ${f2} 0 R >> >> /Contents ${c} 0 R >>`));});
+ objs[pagesId-1]=`<< /Type /Pages /Kids [${kids.map(k=>k+" 0 R").join(" ")}] /Count ${kids.length} >>`;
+ const cat=add(`<< /Type /Catalog /Pages ${pagesId} 0 R >>`);
+ let out="%PDF-1.4\n";const off=[];objs.forEach((s,i)=>{off.push(out.length);out+=`${i+1} 0 obj\n${s}\nendobj\n`;});
+ const xref=out.length;out+=`xref\n0 ${objs.length+1}\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<< /Size ${objs.length+1} /Root ${cat} 0 R >>\nstartxref\n${xref}\n%%EOF`;
+ const bytes=new Uint8Array(out.length);for(let i=0;i<out.length;i++)bytes[i]=out.charCodeAt(i)&255;
+ return new Blob([bytes],{type:"application/pdf"});}
+function saveLocal(blob){const u=URL.createObjectURL(blob);const a=document.createElement("a");a.href=u;a.download="Cotizacion-VioDemos.pdf";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);}
+async function pdf(){const msg=$("pdfMsg");msg.textContent="Generando PDF…";
+ let blob;try{blob=buildPdf();}catch(e){msg.textContent="No se pudo generar el PDF.";return;}
+ if(dl){try{await dl.save({filename:"Cotizacion-VioDemos.pdf",data:blob});msg.textContent="PDF listo.";return;}catch(e){if(e&&e.code==="declined"){msg.textContent="Descarga cancelada.";return;}}}
+ try{saveLocal(blob);msg.textContent="PDF listo. Si no se descargó, abre el archivo de la propuesta en tu navegador.";}catch(e){msg.textContent="Este visor no permite descargar. Abre el archivo de la propuesta en tu navegador.";}}
+$("pdfBtn").addEventListener("click",pdf);
+
+/* demo del buscador */
+const W=[["Criminalidad y Democracia en América Latina","Libro · IDEA Internacional",2025,"new"],
+["Beyond Populism and Polarization: The Permanent Crisis of the Supply Side of Politics","Capítulo · Springer",2025,"ok"],
+["Elitism in the Aisle: A Long-Run Surname Measure of Legislative Elite Composition in Chile","Artículo · Research & Politics",2026,"fix"],
+["Disjointed Polarization in Chile's Enduring Crisis of Representation","Artículo · Latin American Politics and Society",2024,"new"],
+["Telar and TelarKG: Data-Driven Insights into Chile's Constitutional Process","Artículo · Communications of the ACM",2024,"new"],
+["Criminal Politics and Botched Development in Contemporary Latin America","Libro · Cambridge University Press",2023,"new"],
+["The long memory of the land: Pre-colonial origins of Mapuche mobilization in Chile","Artículo · Political Geography",2023,"new"],
+["Local Government, Social Media and Management of COVID-19","Artículo · Political Communication",2023,"new"],
+["Uneven States, Unequal Societies, and Democracy's Unfulfilled Promises","Artículo · Latin American Politics and Society",2023,"new"],
+["¿Un interregno permanente? Sobre la imposibilidad de la representación…","Cargado en el formulario",null,"conf"],
+["Better Polarized than Unstructured? The Underpinnings of Political…","Cargado en el formulario",null,"conf"]];
+const ST={new:["t-new","Nuevo: no estaba cargado"],ok:["t-ok","Ya cargado, coincide"],fix:["t-mid","Ya cargado, se completa"],conf:["t-no","Ninguna fuente lo confirma"]};
+function demo(q){const r=$("dres");const n=q.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+ if(!n){r.innerHTML="";return;}
+ if(!n.includes("luna")){r.innerHTML=`<div class="call">Esta demostración muestra el caso real de Juan Pablo Luna. El buscador final acepta el nombre de cualquier investigador.</div>`;return;}
+ const c=k=>W.filter(w=>w[3]===k).length;
+ r.innerHTML=`<div class="dstep">Paso 1 · Elegir a la persona correcta</div><p>Hay 27 perfiles con este nombre. Con su ORCID, su institución y sus coautores se elige el correcto:</p>
+ <div class="homs"><div><b>Juan Pablo Luna</b>UC y McGill · con ORCID · 101 trabajos<br><span class="tag t-ok">Es él</span></div><div><b>Juan Pablo Luna</b>UC · ecología aplicada · 52 trabajos<br><span class="tag t-no">Otra persona</span></div><div><b>Juan Pablo Luna Fariña</b>Univ. de Carolina del Norte · 5 trabajos<br><span class="tag t-mid">Probablemente él</span></div></div>
+ <div class="dstep">Paso 2 · Ficha prellenada, 2023 a 2026</div>
+ <div class="dsum"><span class="tag t-new">${c("new")} nuevos</span><span class="tag t-ok">${c("ok")} coincide</span><span class="tag t-mid">${c("fix")} se completa</span><span class="tag t-no">${c("conf")} por confirmar</span></div>
+ <div class="tw"><table class="stack"><thead><tr><th>Trabajo</th><th>Tipo y dónde</th><th class="n">Año</th><th>Estado</th></tr></thead><tbody>${W.map(w=>`<tr><td>${esc(w[0])}</td><td>${esc(w[1])}</td><td class="n">${w[2]||"—"}</td><td><span class="tag ${ST[w[3]][0]}">${ST[w[3]][1]}</span></td></tr>`).join("")}</tbody></table></div>
+ <div class="dstep">Paso 3 · Lo que completa el investigador</div>
+ <p>Cerca de 12 congresos y talleres, comités editoriales, redes y premios: ningún catálogo los registra, así que la ficha los deja listos para completar en un formulario corto. Se descartaron solos 3 conjuntos de datos y 1 fe de erratas, y 2 trabajos de dudosa autoría quedan marcados para confirmar.</p>
+ <div class="dstep">Cómo se completa: con inteligencia artificial</div>
+ <p>Lo que el buscador no encuentra lo completa la inteligencia artificial. Claude, con instrucciones hechas a medida para VioDemos, revisa estas fuentes, de la más a la menos confiable, y propone los datos que faltan:</p>
+ <ol class="steps"><li><span><b>El CV o la página institucional</b> del investigador: congresos, comités y premios.</span></li>
+ <li><span><b>Programas de congresos publicados en línea,</b> como LASA o ALACIP.</span></li>
+ <li><span><b>ORCID,</b> donde algunas personas registran charlas, membresías y premios.</span></li>
+ <li><span><b>La página de cada revista,</b> que muestra su comité editorial.</span></li>
+ <li><span><b>Noticias de la universidad, LinkedIn y Google Scholar,</b> para premios y charlas.</span></li></ol>
+ <p>Para eso se incluye una capacitación en inteligencia artificial, para que el equipo encuentre estos datos de forma rápida y sencilla, con sus propios casos. Es la parte de Claude del camino B.</p>
+ <p class="sm mut">El resultado es disparejo: depende de cuánto publique cada persona sobre su trabajo. Todo lo que sale de aquí llega marcado <span class="tag t-mid">por confirmar</span> y solo entra a la base cuando el investigador lo aprueba.</p>`;}
+$("dform").addEventListener("submit",e=>{e.preventDefault();demo($("dq").value);});
+$("dq").value="Juan Pablo Luna";demo("Juan Pablo Luna");
+draw();
+}
+</script>
+</body>
+</html>
