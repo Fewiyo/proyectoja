@@ -643,7 +643,14 @@ function dxfOf(list){const o=[];const w=(...a)=>{for(let i=0;i<a.length;i+=2)o.p
   w(0,'ENDSEC',0,'EOF');return o.join('\n')}
 let DL=null;(async()=>{try{DL=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){DL=null}})();
 const base=()=>(S.name||'modelo').replace(/[^\wáéíóúñÁÉÍÓÚÑ-]+/g,'-').slice(0,40)+'-'+({stack:'capas',waffle:'entramado',unfold:'papel',popup:'popup'}[S.mode])+'-'+String(S.p.t).replace('.',',')+'mm';
-async function save(fn,data,mime){try{if(DL){await DL.save({filename:fn,data});toast('Listo: '+fn);return}}catch(e){toast('No se guardó '+fn+(e&&e.message?': '+e.message:''));return}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function zip(name,data){let crc=0xFFFFFFFF;for(let i=0;i<data.length;i++)crc=CRC[(crc^data[i])&255]^(crc>>>8);crc=(crc^0xFFFFFFFF)>>>0;
+  const nm=new TextEncoder().encode(name),L=30+nm.length,C=46+nm.length,out=new Uint8Array(L+data.length+C+22),dv=new DataView(out.buffer);
+  const hdr=(o,sig,central)=>{dv.setUint32(o,sig,true);let p=o+4;if(central){dv.setUint16(p,20,true);p+=2}dv.setUint16(p,20,true);dv.setUint16(p+2,0,true);dv.setUint16(p+4,0,true);dv.setUint16(p+6,0,true);dv.setUint16(p+8,0x21,true);
+    dv.setUint32(p+10,crc,true);dv.setUint32(p+14,data.length,true);dv.setUint32(p+18,data.length,true);dv.setUint16(p+22,nm.length,true);dv.setUint16(p+24,0,true);return p+26};
+  let p=hdr(0,0x04034b50,false);out.set(nm,p);out.set(data,L);p=hdr(L+data.length,0x02014b50,true);dv.setUint16(p,0,true);dv.setUint16(p+2,0,true);dv.setUint16(p+4,0,true);dv.setUint32(p+6,0,true);dv.setUint32(p+10,0,true);out.set(nm,p+14);
+  const e=L+data.length+C;dv.setUint32(e,0x06054b50,true);dv.setUint16(e+8,1,true);dv.setUint16(e+10,1,true);dv.setUint32(e+12,C,true);dv.setUint32(e+16,L+data.length,true);return out}
+async function save(fn,data,mime){if(DL){const ok=/\.svg$/.test(fn);try{await DL.save(ok?{filename:fn,data}:{filename:fn.replace(/\.[^.]+$/,'.zip'),data:zip(fn,new TextEncoder().encode(data))});toast('Listo: '+fn+(ok?'':' (dentro de un ZIP)'))}catch(e){toast(e&&e.code==='declined'?'Descarga cancelada.':'No se guardó '+fn+(e&&e.message?': '+e.message:''))}return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=fn;document.body.append(a);a.click();a.remove();toast('Descargando '+fn)}
 $('dxfAll').addEventListener('click',()=>save(base()+'.dxf',dxfOf(S.sheets),'application/dxf'));
 $('dxfOne').addEventListener('click',()=>save(base()+`-lamina${S.si+1}.dxf`,dxfOf([S.sheets[S.si]]),'application/dxf'));
