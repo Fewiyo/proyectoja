@@ -150,6 +150,7 @@ var C=function(cx,cy,r){return 'M'+(cx-r)+' '+cy+'a'+r+' '+r+' 0 1 0 '+2*r+' 0 '
 var I={
  grasshopper:[['M4 7h16M4 12h16M4 17h16','s'],[C(9,7,2.5),'f'],[C(15.5,12,2.5),'f'],[C(8,17,2.5),'f']],
  agarres:[['M6 15C3.5 10 7 4.5 12.5 5S20 9 19 14s-5 6-9 5-3-2-4-4z','f'],[C(12,12,1.8),'k']],
+ construye:[['M4 16.5h16v3.5H4z','f'],['M6.5 11.5h11v3.5h-11z','c'],['M9 6.5h6V10H9z','f']],
  nesting:[['M3 4h18v16H3z','s'],[C(8,9,2.6),'f'],['M12.5 12.5l3.5-5.5 3.5 5.5z','f'],['M5.5 14.5h6v3.5h-6z','f'],['M14 15h5v3h-5z','c']],
  gasto:[['M4 20v-7h4v7z','f'],['M10 20V8h4v12z','c'],['M16 20V4h4v16z','f'],['M2.5 20.5h19','s']],
  mercado:[[C(10,10,6.5),'w'],['M15 15l6 6','s'],['M7.5 10a2.6 2.6 0 0 1 2.6-2.6','s']],
@@ -218,6 +219,7 @@ const J='https://japortafolio.com/';
 const APPS=[
  {id:'grasshopper',t:'Plataforma Grasshopper',k:'param',k2:['web'],s:'dev',d:'Subes una definición de Grasshopper y sus parámetros se vuelven una plataforma web donde la pieza se redibuja en 3D.',img:'plataforma-grasshopper',l:J+'demos/plataforma-grasshopper/'},
  {id:'agarres',t:'Agarres paramétricos',k:'param',k2:['fab'],s:'dev',d:'Agarres y colgantes diseñados con parámetros, para imprimir en 3D y luego cortar en CNC.'},
+ {id:'construye',t:'Construye tu idea',k:'fab',k2:['param'],s:'ok',d:'Subes tu modelo 3D y lo convierte en piezas para cortar con láser: capas, entramado, radial, papel desplegado con pestañas o pop-up. Eliges material y espesor, lo ves armado en 3D y descargas el DXF.',img:'construye-tu-idea',l:'/construye-tu-idea/'},
  {id:'nesting',t:'Nesting láser',k:'fab',k2:['web'],s:'dev',d:'Subes piezas en SVG o DXF y se acomodan en la plancha para gastar el menor material posible.',img:'nesting-laser',l:J+'demos/nesting-laser/'},
  {id:'gasto',t:'Gasto público',k:'datos',k2:['web'],s:'dev',d:'Dos miradas al gasto del Estado con datos abiertos: hacia dónde va el presupuesto y qué compras se salen de lo normal.',l:'https://gasto.proyectoja.cl/'},
  {id:'mercado',t:'Buscador Mercado Público',k:'datos',k2:['web'],s:'dev',d:'Encuentra en las licitaciones del Estado las que tienen que ver con salas maker y fabricación digital.',img:'mercado-publico',l:J+'apps/mercado-publico/'},
@@ -700,6 +702,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   /* Para sumar un proyecto: agrega un objeto aquí. estado: dev | demo | idea */
   var PROYECTOS=[
     {t:'Identidad Proyecto Ja',c:'Identidad',e:'ok',d:'El sticker con perillas: edítalo y descarga el SVG o PNG. Debajo, toda la identidad: logo, color, tipografía, forma, estados e iconos.',s:'identidad',l:'identidad/'},
+    {t:'Construye tu idea',c:'Fabricación digital',e:'ok',d:'Subes tu modelo 3D y lo convierte en piezas para cortar con láser: capas, entramado, radial, papel desplegado con pestañas o pop-up. Eliges material y espesor, lo ves armado en 3D y descargas el DXF.',s:'construye-tu-idea',l:'construye-tu-idea/'},
     {t:'Laboratorio de sonidos',c:'Juego',e:'ok',d:'Grabas con el micrófono capas en bucle y sonidos en 16 pads para armar beats, les pones poderes (reverb, eco, distorsión) y arreglas la canción en una pista maestra. Exporta en WAV.',s:'laboratorio-de-sonidos',l:'laboratorio-de-sonidos/'},
     {t:'Trazando sonidos',c:'Juego',e:'ok',d:'Dibujas cuerdas en el aire con la mano frente a la cámara (o con el dedo) y las rasgas: cada una suena con su nota e instrumento, con bucles, ritmo y efectos.',s:'trazando-sonidos',l:'trazando-sonidos/'},
     {t:'Gasto público en Chile',c:'Datos',e:'dev',d:'Dos miradas al gasto del Estado con datos abiertos: hacia dónde va el presupuesto y qué compras se salen de lo normal.',s:'gasto-publico',l:'https://gasto.proyectoja.cl/'},
@@ -736,7 +739,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   var COLABS=[{n:'Ideo Maker'},{n:'Universidad de O’Higgins'},{n:'Universidad de Talca'}];
 
   var repo=document.getElementById('repo'),chips=document.getElementById('chips'),sel='Todos';
-  var ICOS={'identidad':'identidad','gasto-publico':'gasto','plataforma-grasshopper':'grasshopper','nesting-laser':'nesting','agarres-escalada':'agarres','app-escalada':'escalada','carta-astral':'carta-astral','ansiosos':'ansiosos','estudiar-futuro':'estudiar','granada':'granada','sku':'sku','mirada-activa':'mirada','maker-lab':'maker-lab','mercado-publico':'mercado','reporte-diseno':'reporte','proyecto-iot-01':'iot','ticketera':'ticketera','cartas':'cartas','adivina-cancion':'adivina','trazando-sonidos':'trazando','laboratorio-de-sonidos':'laboratorio'},CATC={'Identidad':'#FFE08A','Datos':'#8EC9F5','Diseño paramétrico':'#B9A7F2','Fabricación digital':'#FF6B4A','App':'#7BD8B0','Juego':'#F59CC8','Robótica y electrónica':'#FFB627'};
+  var ICOS={'identidad':'identidad','gasto-publico':'gasto','plataforma-grasshopper':'grasshopper','nesting-laser':'nesting','construye-tu-idea':'construye','agarres-escalada':'agarres','app-escalada':'escalada','carta-astral':'carta-astral','ansiosos':'ansiosos','estudiar-futuro':'estudiar','granada':'granada','sku':'sku','mirada-activa':'mirada','maker-lab':'maker-lab','mercado-publico':'mercado','reporte-diseno':'reporte','proyecto-iot-01':'iot','ticketera':'ticketera','cartas':'cartas','adivina-cancion':'adivina','trazando-sonidos':'trazando','laboratorio-de-sonidos':'laboratorio'},CATC={'Identidad':'#FFE08A','Datos':'#8EC9F5','Diseño paramétrico':'#B9A7F2','Fabricación digital':'#FF6B4A','App':'#7BD8B0','Juego':'#F59CC8','Robótica y electrónica':'#FFB627'};
   var cats=['Todos'];PROYECTOS.forEach(function(x){if(cats.indexOf(x.c)<0)cats.push(x.c)});
   function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function render(){
