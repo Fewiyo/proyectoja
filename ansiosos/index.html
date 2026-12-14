@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AnsioSOS · Proyecto Ja</title>
+<meta name="description" content="La memoria de título de 2021 convertida en una plataforma real para manejar la ansiedad universitaria.">
+<meta property="og:title" content="AnsioSOS · Proyecto Ja"><meta property="og:description" content="La memoria de título de 2021 convertida en una plataforma real para manejar la ansiedad universitaria."><meta property="og:type" content="article">
+<meta property="og:image" content="https://proyectoja.cl/ansiosos/portada.webp">
+<link rel="canonical" href="https://proyectoja.cl/ansiosos/">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#FFF4DD;--blanco:#FFFFFF;--tinta:#1E2A3A;--tinta-suave:#55627A;--ambar:#FFB627;--coral:#FF6B4A;--menta:#7BD8B0;--lila:#B9A7F2;--azul:#8EC9F5;--rosa:#F59CC8;
+--fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:Figtree,system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;--sh-sm:2px 3px 0 var(--tinta);--sh:5px 6px 0 var(--tinta);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--papel);background-image:radial-gradient(rgba(30,42,58,.16) 1.3px,transparent 1.6px);background-size:22px 22px;color:var(--tinta);font:17px/1.6 var(--fb);min-height:100dvh}
+a{color:var(--tinta)}
+header{display:flex;align-items:center;gap:12px;padding:8px max(2vw,14px);background:var(--papel);border-bottom:3px solid var(--tinta);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:8px;font:800 20px/1 var(--fd);letter-spacing:-.01em;color:var(--tinta);text-decoration:none}
+.brand svg{width:40px;height:40px;transform:rotate(4deg);flex:none}
+.app{display:flex;align-items:center;gap:10px;margin-right:auto;padding-left:14px;border-left:2px solid var(--tinta)}
+.app svg{width:56px;height:56px;flex:none}
+.app b{font:800 18px/1.05 var(--fd);letter-spacing:-.01em;display:block}
+.tag{font:500 12px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave)}
+main{max-width:880px;margin:0 auto;padding:26px max(3vw,16px) 56px}
+.back{display:inline-block;font:800 14px/1 var(--fd);text-decoration:none;border:2px solid var(--tinta);border-radius:999px;padding:10px 16px;background:var(--blanco);box-shadow:var(--sh-sm)}
+.back:hover{transform:translate(-1px,-2px);box-shadow:3px 5px 0 var(--tinta)}
+h1{font:800 clamp(32px,6vw,54px)/1.02 var(--fd);letter-spacing:-.02em;margin:22px 0 12px}
+h2{font:500 13px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave);margin:38px 0 14px}
+.lead{font-size:20px;line-height:1.5;margin:0 0 20px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 22px}
+.btn{font:800 15px/1 var(--fd);text-decoration:none;color:var(--tinta);background:var(--ambar);border:3px solid var(--tinta);border-radius:999px;padding:13px 20px;box-shadow:var(--sh-sm);transition:transform .15s,box-shadow .15s}
+.btn--linea{background:var(--blanco)}
+.btn:hover{transform:translate(-1px,-2px);box-shadow:3px 5px 0 var(--tinta)}
+.btn:focus-visible,.back:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:0 0 26px}
+.facts div{background:var(--blanco);border:2px solid var(--tinta);border-radius:16px;padding:10px 14px;font-weight:600}
+.facts span{display:block;font:500 11px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave);margin-bottom:6px}
+figure{margin:0 0 24px}
+figure img{display:block;width:100%;height:auto;border:3px solid var(--tinta);border-radius:22px;box-shadow:var(--sh);background:var(--blanco)}
+figcaption{font-size:14px;color:var(--tinta-suave);margin-top:10px}
+.prose p{margin:0 0 16px}
+.temario{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.temario li{background:var(--blanco);border:2px solid var(--tinta);border-radius:16px;padding:12px 16px}
+.temario .f{font:500 12px/1 var(--fm);letter-spacing:.06em;color:var(--tinta-suave);display:block;margin-bottom:6px}
+.temario .t{font-weight:700}
+.temario .d{display:block;font-weight:400;font-size:15px;color:var(--tinta-suave);margin-top:4px}
+.fotos{display:grid;gap:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 12px/1 var(--fm);letter-spacing:.04em;background:var(--blanco);border:2px solid var(--tinta);border-radius:999px;padding:7px 12px}
+footer{max-width:880px;margin:0 auto;padding:0 max(3vw,16px) 40px;font-size:14px;color:var(--tinta-suave)}
+@media (max-width:520px){.brand span{display:none}.app svg{width:48px;height:48px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div class="app"><svg viewBox="2 2 56 56" aria-hidden="true"><polygon points="28.0,6.0 47.1,17.0 47.1,39.0 28.0,50.0 8.9,39.0 8.9,17.0" transform="translate(3 3.5)" fill="#1E2A3A"/><polygon points="28.0,6.0 47.1,17.0 47.1,39.0 28.0,50.0 8.9,39.0 8.9,17.0" fill="#7BD8B0" stroke="#1E2A3A" stroke-width="3.2" stroke-linejoin="round"/><g transform="translate(15 15.5) scale(.92)"><path d="M12 20.500S3.500 15.500 3.500 9.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 8.500 2.500c0 6-8.500 11-8.500 11z" fill="#FFF4DD" stroke="#1E2A3A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.500 11.500h3l1.500-3 2.500 6 1.500-3h2.500" fill="none" stroke="#1E2A3A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></g></svg><div><span class="tag">App</span><b>AnsioSOS</b></div></div>
+</header>
+<main>
+  <a class="back" href="https://proyectoja.cl/#proyectos">&larr; Todos los proyectos</a>
+  <h1>AnsioSOS</h1>
+  <p class="lead">La memoria de título de 2021 convertida en una plataforma real para manejar la ansiedad universitaria.</p>
+  <p class="acciones"><a class="btn" href="https://ansiosos.vercel.app" target="_blank" rel="noopener">Abrir la app</a></p>
+  <div class="facts"><div><span>Tipo</span>Aplicación</div><div><span>Fecha</span>2026-07</div><div><span>Estado</span>En desarrollo</div><div><span>Dominio</span>Salud, Educación</div><div><span>Construido con</span>Codex y Claude Code</div></div>
+  <figure><img src="portada.webp" alt="AnsioSOS"></figure>
+  <div class="prose"><p>AnsioSOS es una plataforma psicoeducativa para que estudiantes universitarios manejen la ansiedad: contenido, ejercicios y un plan de seguridad personal. Es la reformulación funcional de mi memoria de título de Diseño Industrial (UDP, 2021, aprobada con distinción), que hasta ahora solo existía como prototipo navegable en Adobe XD. Pasó de ser una maqueta a diecisiete componentes y catorce pantallas que de verdad funcionan.</p><p>La parte más seria del proyecto no es el código, es el modelo de privacidad. Los datos están clasificados en tres niveles según qué tan sensibles son, con una línea que no se cruza: los pensamientos, el chat y la ideación nunca salen del dispositivo. El principio para el panel institucional es que la institución ve el bosque y nunca los árboles: solo agregados, y solo por sobre un umbral de diez personas. Durante el desarrollo se detectó y corrigió un error ético de diseño: una versión del panel dejaba leer datos individuales.</p><p>La decisión de no poner un modelo de lenguaje en el chat también está fundamentada, no es pereza: para este caso de uso la evidencia disponible no muestra diferencia práctica frente a un sistema de reglas, y un modelo agrega riesgo clínico y de privacidad que no compensa. El contenido clínico se filtró con el mismo criterio: respiración diafragmática sí, algunas técnicas populares no, y un suplemento descartado por hepatotóxico.</p></div>
+  <h2>Bitácora</h2><ol class="temario"><li><span class="f">2026-07-29</span><span class="t">Deja de estar escondida<span class="d">Se desactiva la protección de despliegue del hosting, que tenía la dirección buena detrás de un login y dejaba como única URL funcional un nombre autogenerado, impresentable para enlazar una memoria de título. Un interruptor tuvo escondido dos meses el proyecto con mejor historia del conjunto.</span></span></li><li><span class="f">2026-07-20</span><span class="t">Protección de claves antes de necesitarlas<span class="d">Se cierra el .gitignore para archivos de entorno. Hoy el proyecto no tiene secretos, pero la fase con backend va a necesitarlos y el primero se habría commiteado en silencio.</span></span></li><li><span class="f">2026-07-02</span><span class="t">El bug ético<span class="d">Se detecta que el panel institucional permitía leer datos individuales. Se corrige y se fija el umbral de diez personas para cualquier dato agregado.</span></span></li><li><span class="f">2026-07-02</span><span class="t">La taxonomía de datos<span class="d">Se clasifica todo el contenido en tres niveles de sensibilidad y se fija la regla innegociable: pensamientos, chat e ideación no salen del dispositivo.</span></span></li><li><span class="f">2026-07-02</span><span class="t">De prototipo a plataforma<span class="d">La memoria de título de 2021 deja de ser una maqueta: 70 archivos, 17 componentes, 14 pantallas funcionando.</span></span></li></ol>
+  <h2>Pantallas</h2><div class="fotos"><figure><img src="pantalla-01.webp" alt="AnsioSOS" loading="lazy"><figcaption>Así se ve AnsioSOS en el navegador.</figcaption></figure><figure><img src="pantalla-02.webp" alt="AnsioSOS" loading="lazy"><figcaption>El inicio con los ejercicios para disminuir la ansiedad.</figcaption></figure><figure><img src="pantalla-03.webp" alt="AnsioSOS" loading="lazy"><figcaption>El catálogo de ejercicios.</figcaption></figure><figure><img src="pantalla-04.webp" alt="AnsioSOS" loading="lazy"><figcaption>El plan de seguridad personal (sin datos, recién inicializado).</figcaption></figure><figure><img src="pantalla-05.webp" alt="AnsioSOS" loading="lazy"><figcaption>El panel institucional: &quot;solo conteo, nunca quién&quot;.</figcaption></figure></div>
+  <h2>Etiquetas</h2><div class="chips"><span class="chip">Aplicación</span><span class="chip">Salud</span><span class="chip">Educación</span><span class="chip">React</span><span class="chip">PWA</span><span class="chip">Vercel</span><span class="chip">Programado con IA</span><span class="chip">Investigación con IA</span><span class="chip">Codex</span><span class="chip">Claude Code</span></div>
+</main>
+<footer>Proyecto Ja &middot; proyectoja.cl</footer>
+</body>
+</html>
