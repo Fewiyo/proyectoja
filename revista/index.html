@@ -58,7 +58,7 @@ h1,h2,h3{text-wrap:balance}
 .hero .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .stage{scroll-margin-top:84px}
 .book{position:relative}
-.pages{position:relative;width:100%;min-height:320px}
+.pages{position:relative;width:100%;min-height:320px;transition:transform .7s cubic-bezier(.3,.7,.2,1)}
 .pages .bk{margin:0 auto}
 .pgw{background:transparent;overflow:hidden}
 .pgw::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.5;border-radius:var(--radius-xl);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .25 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
@@ -434,6 +434,11 @@ function sfx(){
   src.connect(f);f.connect(g);g.connect(actx.destination);src.start();
  }catch(e){}
 }
+function shift(open){
+ if(!pf)return;var idx=pf.getCurrentPageIndex(),land=pf.getOrientation()==="landscape",x=0;
+ if(land&&!open){if(idx===0)x=-25;else if(idx>=LAST)x=25}
+ pages.style.transform=x?"translateX("+x+"%)":"";
+}
 function decor(){
  var blk=pages.querySelector(".stf__block");if(!blk||!pf)return;
  var pr=pages.getBoundingClientRect(),r=blk.getBoundingClientRect(),idx=pf.getCurrentPageIndex(),p=idx/LAST,MX=r.width>600?13:7;
@@ -450,7 +455,7 @@ sndB.textContent="Sonido: "+(sndOn?"sí":"no");sndB.setAttribute("aria-pressed",
 function chapOf(n){var c=-1;BR.forEach(function(b,k){if(n>=b.open)c=k});if(n>=TIN)c=-1;return c}
 function paint(){
  if(!pf)return;
- var idx=pf.getCurrentPageIndex();fillAround(idx);requestAnimationFrame(decor);
+ var idx=pf.getCurrentPageIndex();fillAround(idx);shift();requestAnimationFrame(decor);
  var idx0=idx,land=pf.getOrientation()==="landscape",txt,folio;
  pages.classList.toggle("single",!land);
  if(land){if(idx===0){txt="Portada";folio=1}else if(idx>=LAST){txt="Contraportada";folio=BAK}else{txt="Páginas "+(idx+1)+"–"+(idx+2)+" de "+BAK;folio=idx+2}}
@@ -469,7 +474,7 @@ function init(startIdx){
  var bk=pages.firstChild;
  pf=new St.PageFlip(bk,{width:Math.round(q.pw),height:Math.round(q.pw*q.r),size:"stretch",minWidth:340,maxWidth:640,minHeight:400,maxHeight:1400,showCover:true,usePortrait:true,startPage:Math.max(0,Math.min(LAST,startIdx||0)),flippingTime:reduce?80:1000,maxShadowOpacity:.5,drawShadow:true,useMouseEvents:true,mobileScrollSupport:true,swipeDistance:30,clickEventForward:true,showPageCorners:true,autoSize:true});
  pgs=[].slice.call(bk.querySelectorAll(".pgw"));fillAround(Math.max(0,Math.min(LAST,startIdx||0)));pf.loadFromHTML(pgs);
- pf.on("changeState",function(e){if(e.data==="flipping")sfx()});
+ pf.on("changeState",function(e){if(e.data==="flipping")sfx();if(e.data==="user_fold"||e.data==="flipping")shift(true);else if(e.data==="read")shift()});
  pf.on("flip",paint);pf.on("init",paint);pf.on("changeOrientation",paint);
  paint();
 }
