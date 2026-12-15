@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Revista Proyecto Ja</title>
+<meta name="claude:search" content="Revista digital navegable de Proyecto Ja, un magazine de diseño chileno. Se hojea por páginas dobles con flechas, teclado o deslizando, e incluye una presentación de Ja, un índice por ramas y un artículo por cada proyecto (datos, diseño paramétrico, fabricación digital, apps, electrónica y juego). Estilo sticker de papel, tinta y colores de rama.">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Plan: página de proyecto Proyecto Ja (papel, tinta, sticker). Libro de páginas dobles en scroller horizontal con snap; cada página escala con container queries. */
+:root{--papel:#FFF4DD;--papel-calido:#FFE9B8;--blanco:#FFFFFF;--tinta:#1E2A3A;--tinta-suave:#55627A;--ambar:#FFB627;--coral:#FF6B4A;--menta:#7BD8B0;--lila:#B9A7F2;--azul:#8EC9F5;--rosa:#F59CC8;--lila-suave:#DCD2FA;--azul-suave:#C4E3F8;--menta-suave:#C3EDDB;--mantequilla:#FFE08A;
+--bg:var(--papel);--surface:var(--blanco);--text:var(--tinta);--text-muted:var(--tinta-suave);--line:var(--tinta);--accent:var(--ambar);--on-accent:var(--tinta);
+--font-display:"Bricolage Grotesque",system-ui,sans-serif;--font-body:"Figtree",system-ui,sans-serif;--font-mono:"JetBrains Mono",ui-monospace,monospace;
+--radius-md:22px;--radius-lg:26px;--radius-xl:32px;--radius-pill:999px;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/27px var(--font-body)}
+a{color:inherit}
+h1,h2,h3,p,ul,dl,dd{margin:0}
+h1,h2,h3{text-wrap:balance}
+.dots{background-image:radial-gradient(circle,rgba(30,42,58,.15) 1.6px,transparent 1.8px);background-size:28px 28px}
+.pj-lockup{display:inline-flex;align-items:center;gap:.1em;font-family:var(--font-display);font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;color:inherit;text-decoration:none}
+.pj-lockup .pj-sticker{width:1.55em;height:1.55em;margin-left:-.05em;transform:rotate(4deg)}
+.pj-lockup-dark{color:var(--papel)}
+.pj-btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px 12px;border-radius:var(--radius-pill);border:2px solid var(--line);font:800 16px/1 var(--font-display);text-decoration:none;cursor:pointer;color:var(--text);background:var(--surface);box-shadow:3px 4px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.pj-btn:hover{transform:translate(-1px,-2px);box-shadow:4px 6px 0 var(--line)}
+.pj-btn-main{background:var(--accent);color:var(--on-accent)}
+.pj-btn:focus-visible,.pj-chip:focus-visible,a:focus-visible,.pages:focus-visible,[data-go]:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.pj-btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:3px 4px 0 var(--line)}
+.pj-chip{padding:10px 16px 9px;border-radius:var(--radius-pill);border:2px solid var(--line);background:var(--surface);color:var(--text);font:800 14px/1 var(--font-display);cursor:pointer;box-shadow:2px 3px 0 var(--line);transition:transform .15s}
+.pj-chip:hover{transform:translate(-1px,-2px) rotate(-1deg)}
+.pj-chip[aria-pressed="true"]{background:var(--c,var(--accent));color:var(--tinta);transform:rotate(-1deg)}
+.pj-pill{display:inline-flex;align-items:center;gap:5px;padding:7px 12px 6px;border-radius:var(--radius-pill);border:2px solid var(--line);font:800 12px/1 var(--font-display);color:var(--tinta);background:var(--papel);box-shadow:2px 3px 0 var(--line);white-space:nowrap}
+.pj-pill svg{flex:none}
+.pj-pill-ok{background:var(--menta);transform:rotate(-2deg)}
+.pj-pill-dev{background:var(--ambar);transform:rotate(1.5deg)}
+.pj-pill-dev svg{animation:pj-lat 1.6s ease-in-out infinite;transform-origin:50% 90%}
+.pj-pill-idea{background:var(--lila);transform:rotate(-1deg)}
+@keyframes pj-lat{50%{transform:scale(1.12) rotate(-6deg)}}
+.tag{font:500 12px/12px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.pj-header{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:var(--bg);border-bottom:3px solid var(--line)}
+.pj-header .app{display:flex;align-items:center;gap:10px;margin-right:auto;padding-left:14px;border-left:2px solid var(--line)}
+.pj-header .app svg{width:56px;height:56px;flex:none;margin:-8px 0}
+.pj-header .app b{font:800 18px/1.05 var(--font-display);letter-spacing:-.01em;display:block}
+.pj-header .app .tag{display:block;margin-bottom:3px}
+@media (max-width:640px){.pj-header .app b,.pj-header .app .tag{display:none}.pj-header .app{padding-left:8px}.pj-header .app svg{width:44px;height:44px}.pj-lockup>span:first-child{display:none}}
+.pj-header nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.pj-header nav a{font:800 14px/16px var(--font-display);text-decoration:none;padding:8px 12px 7px;border-radius:var(--radius-pill);border:2px solid transparent}
+.pj-header nav a:hover{border-color:var(--line);background:var(--surface)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.hero{padding:104px 0 28px;display:grid;gap:14px;justify-items:start}
+.hero h1{font:800 clamp(38px,7vw,72px)/.98 var(--font-display);letter-spacing:-.02em}
+.hero p{font-size:19px;line-height:29px;max-width:62ch}
+.hero .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.stage{scroll-margin-top:84px}
+.book{position:relative}
+.pages{position:relative;width:100%;min-height:320px}
+.pages .bk{margin:0 auto}
+.pgw{background:transparent;overflow:hidden}
+.pgw::before{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.5;border-radius:var(--radius-xl);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .25 0 0 0 .9 -.25'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.pg{position:absolute;inset:0;overflow:hidden;container-type:inline-size;background:var(--bg);color:var(--text);border:3px solid var(--line)}
+.pg.l{border-right-width:0;border-radius:var(--radius-xl) 0 0 var(--radius-xl)}
+.pg:not(.l){border-left-width:0;border-radius:0 var(--radius-xl) var(--radius-xl) 0}
+.pages.single .pg{border-width:3px;border-radius:var(--radius-xl)}
+
+.pg::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;border-radius:inherit}
+.pg.l::after{background:linear-gradient(to left,rgba(70,45,10,.30),rgba(70,45,10,.10) 6%,rgba(70,45,10,0) 17%),linear-gradient(to right,rgba(255,255,255,.22),rgba(255,255,255,0) 4%)}
+.pg:not(.l)::after{background:linear-gradient(to right,rgba(70,45,10,.30),rgba(70,45,10,.10) 6%,rgba(70,45,10,0) 17%),linear-gradient(to left,rgba(255,255,255,.22),rgba(255,255,255,0) 4%)}
+.pages.single .pg::after{background:linear-gradient(to right,rgba(70,45,10,.2),rgba(70,45,10,0) 9%)}
+.pg.ink::after,.pg.back::after{mix-blend-mode:normal}
+.pstk,.gsh{position:absolute;pointer-events:none;z-index:0;transition:width .5s cubic-bezier(.3,.7,.2,1),opacity .3s;opacity:0}
+.pstk{border:2px solid var(--line);background:repeating-linear-gradient(to right,#f6ead0 0 1.5px,#cdb98f 1.5px 2.5px);box-shadow:inset 0 0 6px rgba(70,45,10,.35)}
+.pstk.r{border-left:0;border-radius:0 10px 10px 0}
+.pstk.lf{border-right:0;border-radius:10px 0 0 10px;background:repeating-linear-gradient(to left,#f6ead0 0 1.5px,#cdb98f 1.5px 2.5px)}
+.gsh{background:radial-gradient(ellipse at 50% 40%,rgba(30,42,58,.42),rgba(30,42,58,.16) 45%,rgba(30,42,58,0) 72%);filter:blur(6px)}
+.pages .stf__block{z-index:1}
+.snd{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--text);background:none;border:0;border-bottom:2px solid var(--line);padding:0;cursor:pointer;margin-left:8px}
+.stage{overflow-x:clip}
+.pg .in{position:absolute;inset:0;display:flex;flex-direction:column;gap:3.2cqw;padding:6cqw 6.5cqw 4.5cqw;overflow:hidden}
+.pg h2,.pg h3{font-family:var(--font-display);font-weight:800;letter-spacing:-.02em}
+.pg .tag{font-size:max(11px,2.1cqw);line-height:1.2}
+.pg p{font:400 max(14px,3.05cqw)/1.5 var(--font-body)}
+.pg .big{font:500 max(16px,3.6cqw)/1.42 var(--font-body)}
+.pg .muted{color:var(--text-muted)}
+.run{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 max(10.5px,2cqw)/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;padding-top:2cqw}
+.pg.l .run{flex-direction:row-reverse}
+.run b{font:800 max(15px,3.6cqw)/1 var(--font-display);letter-spacing:0}
+.pg .btn{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;padding:.9em 1.5em .8em;border-radius:var(--radius-pill);border:2px solid var(--line);font:800 max(14px,3cqw)/1 var(--font-display);text-decoration:none;background:var(--accent);color:var(--on-accent);box-shadow:3px 4px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.pg .btn:hover{transform:translate(-1px,-2px);box-shadow:4px 6px 0 var(--line)}
+.pg.ink{background:var(--tinta);color:var(--papel);--line:var(--papel);--text-muted:#C5CCDA}
+.pg.ink .in{background-color:var(--tinta)}
+.dots .in{background-image:radial-gradient(circle,rgba(30,42,58,.15) 1.6px,transparent 1.8px);background-size:28px 28px}
+/* portada */
+.cover .top{display:flex;justify-content:space-between;gap:8px}
+.cover .mast{font-size:max(34px,13.5cqw);line-height:1;margin-top:1cqw}
+.cover .mast .pj-lockup{font-size:inherit}
+.cover .art{flex:1;min-height:0;display:grid;place-items:center}
+.cover .art svg{width:100%;height:100%;max-height:100%}
+.lines{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:2cqw}
+.lines li{font:800 max(12px,2.6cqw)/1.1 var(--font-display);padding:.7em 1em .6em;border:2px solid var(--line);border-radius:var(--radius-pill);box-shadow:2px 3px 0 var(--line);background:var(--surface)}
+.lines li:nth-child(1){background:var(--ambar);transform:rotate(-1.5deg)}
+.lines li:nth-child(2){background:var(--menta);transform:rotate(1deg)}
+.lines li:nth-child(3){background:var(--lila);transform:rotate(-.8deg)}
+/* presentación */
+.who{display:grid;grid-template-columns:34cqw 1fr;gap:4cqw;align-items:center}
+.who svg{width:100%;height:auto}
+.who h2{font-size:max(26px,8cqw);line-height:.98}
+.rows{display:grid;gap:1.6cqw;border:3px solid var(--line);border-radius:var(--radius-md);background:var(--surface);padding:3cqw 3.6cqw;box-shadow:5px 6px 0 var(--line)}
+.rows div{display:grid;grid-template-columns:20cqw 1fr;gap:2cqw;align-items:baseline}
+.rows dt{font:500 max(10.5px,2cqw)/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.rows dd{font:600 max(13.5px,2.9cqw)/1.35 var(--font-body)}
+.stats{display:flex;gap:2.4cqw;flex-wrap:wrap}
+.stat{flex:1 1 0;min-width:22cqw;border:3px solid var(--line);border-radius:var(--radius-md);padding:2.2cqw 2.6cqw;box-shadow:3px 4px 0 var(--line)}
+.stat b{display:block;font:800 max(28px,9cqw)/1 var(--font-display);letter-spacing:-.02em}
+.stat span{font:500 max(11px,2.2cqw)/1.2 var(--font-mono);text-transform:uppercase;letter-spacing:.06em}
+.stat:nth-child(1){background:var(--ambar);transform:rotate(-1deg)}
+.stat:nth-child(2){background:var(--menta);transform:rotate(.8deg)}
+.stat:nth-child(3){background:var(--lila);transform:rotate(-.6deg)}
+/* índice */
+.pg h2.sec{font-size:max(30px,10cqw);line-height:.95}
+.toc{list-style:none;padding:0;display:grid;gap:2.6cqw}
+.toc li{display:grid;gap:.6cqw}
+.toc .head{display:flex;align-items:center;gap:2cqw;font:800 max(15px,3.7cqw)/1.1 var(--font-display);border-bottom:2px solid var(--line);padding-bottom:1cqw}
+.toc .head i{flex:none;width:3.6cqw;height:3.6cqw;background:var(--c);border:2px solid var(--line);clip-path:none;border-radius:1cqw;transform:rotate(45deg) scale(.78)}
+.toc .head span{margin-left:auto;font:500 max(11px,2.3cqw)/1 var(--font-mono)}
+.toc .names{font:400 max(12.5px,2.7cqw)/1.5 var(--font-body);color:var(--text-muted)}
+.toc .names a{color:var(--text);text-decoration:none;border-bottom:2px solid transparent;cursor:pointer}
+.toc .names a:hover{border-color:var(--coral)}
+.toc a.chap{text-decoration:none;cursor:pointer}
+/* editorial + mapa */
+.edit .drop{font:800 max(24px,7.4cqw)/1 var(--font-display);letter-spacing:-.02em}
+.edit .quote{border-left:4px solid var(--coral);padding-left:3cqw;font:600 max(16px,3.8cqw)/1.35 var(--font-display)}
+.tabs{display:flex;gap:2cqw;flex-wrap:wrap}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw}
+.mcard{display:grid;grid-template-columns:auto 1fr;gap:2cqw;align-items:center;text-align:left;font:inherit;color:var(--tinta);background:var(--c);border:3px solid var(--line);border-radius:var(--radius-md);padding:2cqw 2.4cqw;box-shadow:4px 5px 0 var(--line);cursor:pointer;transition:transform .15s,box-shadow .15s}
+.mcard:hover{transform:translate(-2px,-3px);box-shadow:6px 8px 0 var(--line)}
+.mcard svg{width:11cqw;height:11cqw}
+.mcard b{display:block;font:800 max(14px,3.3cqw)/1.05 var(--font-display)}
+.mcard .n{display:block;font:500 max(10.5px,2cqw)/1.2 var(--font-mono);font-style:normal;text-transform:uppercase;letter-spacing:.06em;margin-top:.8cqw}
+.legend{display:grid;gap:2cqw;border:3px dashed var(--line);border-radius:var(--radius-md);padding:3cqw}
+.legend div{display:flex;align-items:center;gap:2cqw}
+.legend .pj-pill{font-size:max(12px,2.5cqw)}
+.legend span{font:400 max(12.5px,2.7cqw)/1.35 var(--font-body)}
+/* capítulo */
+.opener{background:var(--c)}
+.opener .in{background-color:var(--c)}
+.opener .chap-n{font:500 max(11px,2.2cqw)/1 var(--font-mono);letter-spacing:.08em;text-transform:uppercase}
+.opener h2{font-size:max(40px,15cqw);line-height:.9}
+.opener .art{flex:1;min-height:0;display:grid;place-items:center}
+.opener .art svg{width:70%;height:auto}
+.list{display:grid;gap:2.2cqw;list-style:none;padding:0}
+.list a{display:grid;grid-template-columns:11cqw 1fr auto;gap:2.4cqw;align-items:center;text-decoration:none;cursor:pointer;background:var(--surface);border:3px solid var(--line);border-radius:var(--radius-md);padding:1.6cqw 2.4cqw;box-shadow:3px 4px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.list a:hover{transform:translate(-1px,-2px);box-shadow:4px 6px 0 var(--line)}
+.list svg{width:11cqw;height:11cqw}
+.list b{display:block;font:800 max(14px,3.3cqw)/1.1 var(--font-display)}
+.list small{display:block;font:400 max(11.5px,2.35cqw)/1.3 var(--font-body);color:var(--text-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.list em{font:500 max(11px,2.3cqw)/1 var(--font-mono);font-style:normal}
+/* proyecto */
+.art-pg{background:var(--c)}
+.art-pg .in{background-color:var(--c)}
+.art-pg .art{flex:1;min-height:0;display:grid;place-items:center}
+.art-pg .art svg{width:88%;height:auto;max-height:100%}
+.art-pg h2{font-size:max(32px,10.5cqw);line-height:.92}
+.art-pg .meta{display:flex;justify-content:space-between;align-items:center;gap:2cqw}
+.art-pg .meta .tag{color:var(--tinta)}
+.art-pg .pj-pill{font-size:max(12px,2.5cqw)}
+.art-pg .pj-pill-dev,.art-pg .pj-pill-ok,.art-pg .pj-pill-idea{background:var(--papel)}
+.art-pg .pj-pill svg{stroke:var(--tinta)}
+.article .deck{font:700 max(19px,5cqw)/1.2 var(--font-display);letter-spacing:-.01em;text-wrap:balance}
+.article hr{border:0;border-top:3px solid var(--line);width:100%;margin:0}
+.ficha{display:grid;gap:0;border:3px solid var(--line);border-radius:var(--radius-md);background:var(--surface);box-shadow:5px 6px 0 var(--line);overflow:hidden}
+.ficha div{display:grid;grid-template-columns:19cqw 1fr;gap:2cqw;padding:1.9cqw 3cqw;align-items:baseline}
+.ficha div+div{border-top:2px solid var(--line)}
+.ficha dt{font:500 max(10.5px,2cqw)/1.3 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted)}
+.ficha dd{font:600 max(13.5px,2.9cqw)/1.3 var(--font-body)}
+.dropcap::first-letter{font:800 max(40px,11cqw)/.8 var(--font-display);float:left;padding:.5cqw 1.6cqw 0 0;color:var(--tinta)}
+/* tintero */
+.idea{display:grid;gap:1.2cqw;border:3px dashed var(--line);border-radius:var(--radius-md);background:var(--papel);padding:2.6cqw 3cqw}
+.idea .r{display:flex;align-items:center;gap:2cqw;justify-content:space-between}
+.idea b{font:800 max(15px,3.7cqw)/1.1 var(--font-display)}
+.idea svg{width:9cqw;height:9cqw;flex:none}
+.ideas{display:grid;gap:2.4cqw}
+.idea .pj-pill{justify-self:start}
+.deco{flex:1;min-height:0;display:grid;place-items:center}
+.deco svg{width:100%;height:100%;max-height:100%}
+/* contacto */
+.contact h2{font-size:max(30px,9.6cqw);line-height:.95}
+.mail{font:500 max(13px,3cqw)/1.2 var(--font-mono);background:rgba(255,244,221,.12);padding:2cqw 2.6cqw;border-radius:14px;word-break:break-all}
+.contact .btns{display:flex;flex-wrap:wrap;gap:2cqw}
+.contact .btn.alt{background:var(--papel);color:var(--tinta);box-shadow:3px 4px 0 var(--ambar);border-color:var(--papel)}
+.contact .btn{border-color:var(--papel);box-shadow:3px 4px 0 var(--papel)}
+.contact .btn.alt{box-shadow:3px 4px 0 var(--ambar)}
+.back .in{align-items:center;justify-content:center;text-align:center}
+.back .pj-lockup{font-size:max(34px,11cqw)}
+/* controles */
+.ctrl{display:flex;align-items:center;gap:14px;margin:26px 0 14px}
+.ctrl .mid{flex:1;display:grid;gap:8px;justify-items:center;min-width:0}
+.ctrl .stat-t{font:500 13px/1.2 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.track{width:100%;height:12px;border:2px solid var(--line);border-radius:var(--radius-pill);background:var(--surface);overflow:hidden}
+.fill{height:100%;width:0;background:var(--c,var(--ambar));border-right:2px solid var(--line);transition:width .25s,background .25s}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hint{font:500 12px/1.4 var(--font-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted);text-align:center;margin-top:16px}
+/* página del proyecto */
+.sec-b{padding:72px 0 8px}
+.sec-b h2{font:800 clamp(30px,5vw,52px)/1 var(--font-display);letter-spacing:-.02em;margin-bottom:10px}
+.sec-b .lead{font-size:19px;line-height:29px;color:var(--text-muted);max-width:60ch;margin-bottom:28px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.fact{border:3px solid var(--line);border-radius:var(--radius-lg);padding:22px;box-shadow:5px 6px 0 var(--line);display:grid;gap:8px;align-content:start}
+.fact h3{font:800 24px/27px var(--font-display);letter-spacing:-.01em}
+.fact p{font-size:16px;line-height:24px}
+.fact:nth-child(1){background:var(--lila-suave);transform:rotate(-.6deg)}
+.fact:nth-child(2){background:var(--azul-suave);transform:rotate(.5deg)}
+.fact:nth-child(3){background:var(--menta-suave);transform:rotate(.4deg)}
+.fact:nth-child(4){background:var(--mantequilla);transform:rotate(-.5deg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{display:grid;grid-template-rows:auto 1fr;border-radius:var(--radius-lg);background:var(--surface);border:3px solid var(--line);box-shadow:5px 6px 0 var(--line);overflow:hidden;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:0;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translate(-2px,-4px) rotate(-.6deg);box-shadow:8px 10px 0 var(--line)}
+.card .th{background:var(--c);border-bottom:3px solid var(--line);aspect-ratio:16/9;display:grid;place-items:center;position:relative}
+.card .th svg{width:34%;height:auto;max-height:84%}
+.card .th .pj-pill{position:absolute;left:12px;top:12px;transform:rotate(-5deg)}
+.card .bd{display:grid;gap:6px;padding:16px 18px 18px;align-content:start}
+.card .bd b{font:800 20px/23px var(--font-display);letter-spacing:-.01em}
+.card .bd span:last-child{font-size:14px;line-height:21px;color:var(--text-muted)}
+.pj-footer{margin-top:80px;padding:26px 20px;background:var(--tinta);color:var(--papel);font:500 14px/21px var(--font-mono)}
+.pj-footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:0}
+.pj-footer a{color:var(--papel)}
+@media (max-width:759px){
+ .pg .in{padding:8cqw 7cqw 6cqw;gap:4cqw}
+ .pj-header nav a:nth-child(2){display:none}
+ .pj-header nav{flex-wrap:nowrap}
+ .ctrl .pj-btn span{display:none}
+ .ctrl .pj-btn{padding:13px 16px 12px}
+ .hero{padding-top:92px}
+ .rows div,.ficha div{grid-template-columns:30cqw 1fr}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="pj-header">
+ <a class="pj-lockup" href="https://proyectoja.cl" style="font-size:22px" aria-label="Proyecto Ja"><span>Proyecto</span><span id="hd-stk"></span></a>
+ <div class="app"><svg viewBox="2 2 56 56" aria-hidden="true"><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" transform="translate(3 3.5)" fill="#1E2A3A"/><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" fill="#7BD8B0" stroke="#1E2A3A" stroke-width="3.2" stroke-linejoin="round"/><g fill="#FFF4DD" stroke="#1E2A3A" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path d="M16 21c4-1.4 8-1.2 12 1.2 4-2.4 8-2.6 12-1.2v16c-4-1.4-8-1.2-12 1.2-4-2.4-8-2.6-12-1.2z"/><path d="M28 22.2v16" fill="none"/></g></svg><div><span class="tag">Identidad</span><b>Revista Proyecto Ja</b></div></div>
+ <nav aria-label="Principal"><a href="#revista">Revista</a><a href="https://proyectoja.cl">proyectoja.cl</a></nav>
+</header>
+
+<main>
+<div class="wrap">
+ <section class="hero" aria-labelledby="h1">
+  <span class="tag">Proyecto · Edición Nº 01 · Diciembre 2026</span>
+  <h1 id="h1">Revista Proyecto Ja</h1>
+  <p>Un magazine de diseño chileno hecho con mis propios proyectos: datos abiertos, piezas paramétricas, corte láser, apps y robots. Se hojea como una revista y cada proyecto tiene su página doble.</p>
+  <div class="row"><span id="hero-pill"></span><a class="pj-btn pj-btn-main" href="#revista">Abrir la revista ↓</a></div>
+ </section>
+
+ <section class="stage" id="revista" aria-label="Revista">
+  <div class="book">
+   <div class="pages" id="pages" tabindex="0" role="region" aria-label="Páginas de la revista. Arrastra una esquina, o usa las flechas del teclado, para pasar de página."></div>
+  </div>
+  <div class="ctrl">
+   <button class="pj-btn" id="prev" type="button" aria-label="Página anterior">← <span>Anterior</span></button>
+   <div class="mid"><div class="stat-t" id="stat" aria-live="polite">Portada</div><div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div></div>
+   <button class="pj-btn pj-btn-main" id="next" type="button" aria-label="Página siguiente"><span>Siguiente</span> →</button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Ir a un capítulo"></div>
+  <p class="hint">Agarra una esquina de la página y arrástrala, o usa ← → del teclado · <button class="snd" id="snd" type="button" aria-pressed="true">Sonido: sí</button></p>
+ </section>
+</div>
+
+<div class="wrap">
+</div>
+</main>
+
+<footer class="pj-footer"><div class="wrap"><span class="pj-lockup pj-lockup-dark" style="font-size:20px"><span>Proyecto</span><span id="ft-stk"></span></span><span>© 2026 Proyecto Ja · Chile · <a href="https://proyectoja.cl">proyectoja.cl</a></span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+(function(){
+"use strict";
+var A="#FFB627",C="#FF6B4A",K="#FFF4DD",T="#1E2A3A";
+var ES={ok:"¡Listo!",dev:"En el horno",idea:"Idea suelta"};
+var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+
+/* ---------- datos ---------- */
+var BR=[
+ {k:"param",h:"#B9A7F2",n:"Diseño paramétrico",c:"var(--lila)",cs:"var(--lila-suave)",ic:"param",intro:"Piezas que se redibujan cuando mueves un parámetro."},
+ {k:"fab",h:"#FF6B4A",n:"Fabricación digital",c:"var(--coral)",cs:"var(--coral)",ic:"nesting",intro:"Del archivo a la plancha: cortar, imprimir y armar."},
+ {k:"datos",h:"#8EC9F5",n:"Datos",c:"var(--azul)",cs:"var(--azul-suave)",ic:"gasto",intro:"Números abiertos del Estado y del diseño, para mirarlos de cerca."},
+ {k:"apps",h:"#7BD8B0",n:"Apps y web",c:"var(--menta)",cs:"var(--menta-suave)",ic:"app",intro:"Herramientas chicas para problemas concretos."},
+ {k:"elec",h:"#FFB627",n:"Electrónica",c:"var(--ambar)",cs:"var(--mantequilla)",ic:"iot",intro:"Microcontroladores que se entienden entre sí."},
+ {k:"edu",h:"#F59CC8",n:"Educación y juego",c:"var(--rosa)",cs:"var(--rosa)",ic:"mirada",intro:"Jugar para aprender y para llegar a más gente."}
+];
+var PR=[
+ {r:"param",e:"dev",ic:"param",t:"Plataforma desde Grasshopper",d:"Subes una definición de Grasshopper y sus parámetros se vuelven una plataforma web donde la pieza se redibuja en 3D.",x:"Funciona como un ShapeDiver propio: el archivo .gh se convierte en controles interactivos y la pieza aparece en un visor 3D.",l:"https://japortafolio.com/demos/plataforma-grasshopper/"},
+ {r:"param",e:"dev",ic:"agarre",t:"Agarres de escalada paramétricos",d:"Agarres y colgantes diseñados con parámetros, para imprimir en 3D y luego cortar en CNC.",x:"Hay agarres de muro y colgantes con soga. Primero se imprimen en 3D para probar la forma; después pasan a CNC en madera.",l:"https://proyectoja.cl"},
+ {r:"fab",e:"dev",ic:"nesting",t:"Nesting para corte láser",d:"Subes piezas en SVG o DXF y se acomodan en la plancha para gastar el menor material posible.",x:"Exporta SVG y DXF con el logo de Ja en una capa aparte (MARCA), fuera de la plancha, para que no se corte.",l:"https://japortafolio.com/demos/nesting-laser/"},
+ {r:"fab",e:"dev",ic:"construye",t:"Construye tu idea",d:"Subes un STL, eliges material y espesor, lo miras en 3D y exportas el despiece para cortar en láser y armar.",x:"Pensada para cartón forrado, cartón piedra y MDF, con modos de papel en camino: despiece con aletas de pegado y pop-up.",l:"https://proyectoja.cl"},
+ {r:"fab",e:"dev",ic:"uniones",t:"Uniones para impresión 3D",d:"Tipos de uniones (joints) para armar piezas impresas en 3D.",l:"https://proyectoja.cl"},
+ {r:"datos",e:"dev",ic:"gasto",t:"Gasto público en Chile",d:"Dos miradas al gasto del Estado con datos abiertos: hacia dónde va el presupuesto y qué compras se salen de lo normal.",x:"Junta datos de Dipres, datos.gob.cl y Mercado Público, y se publica sin nombres de proveedores.",l:"https://gasto.proyectoja.cl"},
+ {r:"datos",e:"dev",ic:"mercado",t:"Buscador Mercado Público",d:"Encuentra en las licitaciones del Estado las que tienen que ver con salas maker y fabricación digital.",l:"https://japortafolio.com/apps/mercado-publico/"},
+ {r:"datos",e:"ok",ic:"reporte",t:"Diseño industrial en Chile",d:"Nueve pilares de datos sobre el estado real del diseño industrial en Chile, en un solo tablero.",l:"https://japortafolio.com/apps/reporte-web-diseno/"},
+ {r:"apps",e:"dev",ic:"app",t:"App Escalada",d:"App para registrar boulder y roca, con sitio para gimnasios, fundaciones y marcas.",l:"https://escalada-xi.vercel.app"},
+ {r:"apps",e:"dev",ic:"astral",t:"Carta Astral Interactiva",d:"Una carta astral que se mira en vez de leerse, con los planetas en su lugar exacto.",l:"https://fewiyo.github.io/carta-astral/"},
+ {r:"apps",e:"dev",ic:"ansio",t:"AnsioSOS",d:"La memoria de título de 2021 convertida en una plataforma para manejar la ansiedad universitaria.",l:"https://ansiosos.vercel.app"},
+ {r:"apps",e:"dev",ic:"estudiar",t:"Estudiar Futuro",d:"Compara becas y magísters de Chile y el extranjero según lo que quieres estudiar.",l:"https://japortafolio.com/apps/estudiar-futuro/"},
+ {r:"apps",e:"dev",ic:"granada",t:"Granada",d:"Repartir las tareas de una casa entre tres personas sin llevar la cuenta.",l:"https://japortafolio.com/apps/granada-tareas-del-hogar/"},
+ {r:"apps",e:"dev",ic:"sku",t:"SKU",d:"De una planilla de Excel a un inventario con etiquetas QR y una página por producto.",l:"https://japortafolio.com/apps/sku/"},
+ {r:"apps",e:"ok",ic:"identidad",t:"Identidad Proyecto Ja",d:"El sticker de la marca como creador editable: descargas arriba y la guía completa abajo.",l:"https://proyectoja.cl/identidad/"},
+ {r:"elec",e:"dev",ic:"iot",t:"Proyecto IOT 01",d:"Diez microcontroladores distintos hablando un mismo idioma, para que sumar uno nuevo no rompa nada.",l:"https://japortafolio.com/apps/proyecto-iot-01/"},
+ {r:"edu",e:"dev",ic:"mirada",t:"Mirada Activa",d:"Juego de causa y efecto para niños con altas necesidades de apoyo: una luz sigue el movimiento de su cabeza.",l:"https://japortafolio.com/demos/mirada-activa/"},
+ {r:"edu",e:"dev",ic:"maker",t:"Maker Lab",d:"Juego de laboratorio maker donde programar con bloques exporta código Arduino real.",l:"https://maker-lab-ja18.vercel.app"}
+];
+var IDEAS=[
+ {ic:"ticket",t:"Ticketera para bandas emergentes",d:"Boletería online para bandas chilenas que recién parten."},
+ {ic:"cartas",t:"Diseñador de cartas",d:"Plataforma para diseñar cartas de Mitos y Leyendas."},
+ {ic:"cancion",t:"Adivina la canción",d:"Adivinar canciones por niveles, primero digital y después en cartas."}
+];
+
+/* ---------- gráficos ---------- */
+var IC={
+ gasto:'<rect x="4" y="12" width="4" height="8" fill="'+A+'"/><rect x="10" y="6" width="4" height="14" fill="'+C+'"/><rect x="16" y="9" width="4" height="11" fill="'+K+'"/>',
+ param:'<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="'+A+'"/><circle cx="16" cy="12" r="2.2" fill="'+C+'"/><circle cx="7" cy="17" r="2.2" fill="'+K+'"/>',
+ nesting:'<rect x="3" y="3" width="18" height="18" rx="2" fill="'+K+'"/><rect x="6" y="6" width="6" height="7" fill="'+A+'"/><rect x="14" y="6" width="4" height="4" fill="'+C+'"/><rect x="6" y="15" width="12" height="3" fill="'+A+'"/>',
+ agarre:'<path d="M5 15c-1-5 3-9 8-8 4 1 7 4 6 8-1 4-5 5-9 5s-4-1-5-5z" fill="'+A+'"/><circle cx="12" cy="13" r="1.8" fill="'+K+'"/>',
+ app:'<rect x="6" y="3" width="12" height="18" rx="3" fill="'+K+'"/><path d="M10 17h4"/><circle cx="12" cy="9" r="2.5" fill="'+A+'"/>',
+ astral:'<circle cx="12" cy="12" r="8.5" fill="'+K+'"/><circle cx="12" cy="12" r="3" fill="'+A+'"/><circle cx="18" cy="7" r="1.6" fill="'+C+'"/>',
+ ansio:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.500-7 10-7 10z" fill="'+C+'"/>',
+ estudiar:'<path d="M2 9l10-5 10 5-10 5z" fill="'+A+'"/><path d="M6 11.500V16c3 2.500 9 2.500 12 0v-4.500"/>',
+ granada:'<path d="M4 11l8-7 8 7v9H4z" fill="'+K+'"/><path d="M10 20v-6h4v6" fill="'+A+'"/>',
+ sku:'<rect x="4" y="4" width="6" height="6" fill="'+A+'"/><rect x="14" y="4" width="6" height="6" fill="'+K+'"/><rect x="4" y="14" width="6" height="6" fill="'+K+'"/><path d="M14 14h2v2h-2zM18 18h2v2h-2z" fill="'+C+'"/>',
+ identidad:'<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z" fill="'+A+'"/><path d="M8.500 11q1.750-2.500 3.500 0t3.500 0" stroke="'+C+'"/>',
+ mirada:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" fill="'+K+'"/><circle cx="12" cy="12" r="3.200" fill="'+A+'"/>',
+ maker:'<rect x="3" y="13" width="8" height="8" fill="'+K+'"/><rect x="13" y="13" width="8" height="8" fill="'+A+'"/><rect x="8" y="4" width="8" height="8" fill="'+C+'"/>',
+ mercado:'<circle cx="10.500" cy="10.500" r="6.500" fill="'+K+'"/><path d="M15.500 15.500L21 21"/>',
+ reporte:'<rect x="5" y="3" width="14" height="18" rx="2" fill="'+K+'"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+ iot:'<rect x="6" y="6" width="12" height="12" rx="2" fill="'+A+'"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
+ construye:'<path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z" fill="'+K+'"/><path d="M12 12l8-4.500M12 12v9M12 12L4 7.500"/>',
+ uniones:'<path d="M3 8h8v3a2 2 0 0 0 4 0V8h6v8h-6v-3a2 2 0 0 0-4 0v3H3z" fill="'+A+'"/>',
+ ticket:'<path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z" fill="'+A+'"/><path d="M14 7v10" stroke-dasharray="2 2"/>',
+ cartas:'<rect x="4" y="4" width="11" height="15" rx="2" fill="'+K+'" transform="rotate(-8 10 11)"/><rect x="9" y="6" width="11" height="15" rx="2" fill="'+A+'"/>',
+ cancion:'<path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.500" fill="'+A+'"/><circle cx="17" cy="16" r="2.500" fill="'+C+'"/>'
+};
+function icon(k,px){return '<svg viewBox="0 0 24 24" width="'+(px||24)+'" height="'+(px||24)+'" fill="none" stroke="'+T+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>'}
+function hp(cx,cy,r){var h=r*.866;return [[cx,cy-r],[cx+h,cy-r/2],[cx+h,cy+r/2],[cx,cy+r],[cx-h,cy+r/2],[cx-h,cy-r/2]].map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")}
+function hex(cx,cy,r,fill,ik,rot,sw){
+ var s=r/21,pts=hp(cx,cy,r),o=Math.max(4,r*.09);
+ return '<g transform="rotate('+(rot||0)+' '+cx+' '+cy+')"><polygon points="'+pts+'" fill="'+T+'" transform="translate('+o+' '+(o*1.15)+')" stroke="'+T+'" stroke-width="'+(sw||3)+'" stroke-linejoin="round"/><polygon points="'+pts+'" fill="'+fill+'" stroke="'+T+'" stroke-width="'+(sw||3)+'" stroke-linejoin="round"/>'+(ik?'<g transform="translate('+(cx-12*s).toFixed(1)+' '+(cy-12*s).toFixed(1)+') scale('+s.toFixed(3)+')" fill="none" stroke="'+T+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[ik]+'</g>':'')+'</g>';
+}
+function stk(dark){
+ var base=dark?'<polygon points="30,4 52.5,17 52.5,43 30,56 7.5,43 7.5,17" fill="'+A+'" stroke="'+K+'" stroke-width="3" stroke-linejoin="round"/>'
+ :'<polygon points="30,4 52.5,17 52.5,43 30,56 7.5,43 7.5,17" fill="'+T+'" transform="translate(4 4)"/><polygon points="30,4 52.5,17 52.5,43 30,56 7.5,43 7.5,17" fill="'+A+'" stroke="'+T+'" stroke-width="3" stroke-linejoin="round"/>';
+ return '<svg class="pj-sticker" viewBox="0 0 64 64" aria-hidden="true">'+base+'<text x="30" y="40.500" text-anchor="middle" font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="800" font-size="23" fill="'+T+'">Ja</text><path d="M33 22.500q2-3.500 4.500-1t4.500-1" fill="none" stroke="'+(dark?T:C)+'" stroke-width="2.600" stroke-linecap="round"/></svg>';
+}
+var PILL_I={ok:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="'+T+'" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7"/></svg>',
+ dev:'<svg width="12" height="12" viewBox="0 0 24 24" fill="'+C+'" stroke="'+T+'" stroke-width="2.500" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 4-5z"/></svg>',
+ idea:'<svg width="12" height="12" viewBox="0 0 24 24" fill="'+K+'" stroke="'+T+'" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.7.600 1 1.300 1 2.100h5c0-.8.300-1.500 1-2.100A6 6 0 0 0 12 3z"/></svg>'};
+function pill(e){return '<span class="pj-pill pj-pill-'+e+'">'+PILL_I[e]+ES[e]+'</span>'}
+function lockup(sz,dark){return '<span class="pj-lockup'+(dark?' pj-lockup-dark':'')+'" style="font-size:'+sz+'"><span>Proyecto</span>'+stk(dark)+'</span>'}
+function deco(a){return '<div class="deco" aria-hidden="true"><svg viewBox="0 0 300 170">'+a.map(function(h){return hex(h[0],h[1],h[2],h[3],h[4],h[5],3)}).join("")+'</svg></div>'}
+function host(u){try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}}
+
+/* ---------- maqueta de páginas ---------- */
+var pn=6,BRI={},i;
+BR.forEach(function(b){BRI[b.k]=b;b.open=pn;pn+=2;b.items=[]});
+PR.forEach(function(p,n){var b=BRI[p.r];p.n=n+1;p.art=pn;pn+=2;b.items.push(p)});
+var TIN=pn,CON=pn+1,COL=pn+2,NXT=pn+3,BAK=pn+4,TOTAL=pn+5;
+var stats={ok:0,dev:0,idea:IDEAS.length};PR.forEach(function(p){stats[p.e]++});
+
+var out=[];
+function pg(idx,cls,body,style,dark){
+ var run='<footer class="run"><span>Proyecto Ja · Nº 01</span><b>'+idx+'</b></footer>';
+ out[idx]='<section class="pg '+cls+(idx%2?'':' l')+'" data-i="'+idx+'" style="'+(style||'')+'" aria-label="Página '+idx+'"><div class="in">'+body+run+'</div></section>';
+}
+/* 0 guarda */
+out[0]='<section class="pg ink dots" data-i="0" aria-hidden="true"><div class="in" style="align-items:center;justify-content:center;text-align:center;gap:4cqw"><span style="font-size:max(26px,8cqw)">'+lockup("1em",true)+'</span><p style="max-width:20ch;color:#C5CCDA;font-size:max(14px,3.4cqw)">Hecho a mano, en Chile.</p><span class="tag" style="color:#C5CCDA">Magazine de diseño · Nº 01</span></div></section>';
+/* 1 portada */
+var cov='<svg viewBox="0 0 400 340" role="img" aria-label="Hexágonos de colores alrededor del logo de Ja, como el mapa de ramas">'
+ +'<g fill="none" stroke="'+T+'" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 9"><path d="M200 165L82 82M200 165L322 70M200 165L335 245M200 165L72 258M200 165L205 300"/></g>'
+ +hex(82,82,40,"#B9A7F2","param",-4)+hex(322,70,34,"#FF6B4A","nesting",5)+hex(335,245,44,"#7BD8B0","app",-3)+hex(72,258,36,"#8EC9F5","gasto",4)+hex(205,300,28,"#F59CC8","mirada",-5)+hex(372,150,20,"#FFB627","iot",0,2.5)
+ +'<g transform="translate(110 75) rotate(4 90 90)"><svg width="180" height="180" viewBox="0 0 64 64">'+stk(false).replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"")+'</svg></g></svg>';
+pg(1,"cover dots",'<div class="top"><span class="tag">Magazine de diseño chileno</span><span class="tag">Nº 01 · Dic 2026</span></div><h2 class="mast">'+lockup("1em")+'</h2><div class="art">'+cov+'</div><ul class="lines"><li>'+PR.length+' proyectos hechos a mano</li><li>De láser a datos abiertos</li><li>Conoce a Ja</li></ul>');
+/* 2 presentación */
+pg(2,"",'<span class="tag">Presentación</span><div class="who"><svg viewBox="0 0 200 200" role="img" aria-label="Retrato en hexágono de Ja">'+hex(95,95,82,"#FFB627",null,4,4)+'<text x="95" y="118" text-anchor="middle" font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="800" font-size="74" fill="'+T+'" transform="rotate(4 95 95)">Ja</text><path d="M104 56q8-10 18-2t18-4" fill="none" stroke="'+C+'" stroke-width="7" stroke-linecap="round" transform="rotate(4 95 95)"/></svg><div><h2>Hola, soy Ja</h2><p class="muted" style="margin-top:1.2cqw">Vicente Cáceres F.</p></div></div>'
+ +'<p class="big">Armo cosas con robótica, impresión 3D e IA y te muestro cómo, paso a paso.</p>'
+ +'<dl class="rows"><div><dt>Oficio</dt><dd>Diseñador industrial, Universidad Diego Portales</dd></div><div><dt>Especialidad</dt><dd>Ciencia de datos y programación</dd></div><div><dt>Estudio</dt><dd>Magíster en Ciencias del Diseño, UAI</dd></div><div><dt>Base</dt><dd>Santiago y Valparaíso, Chile</dd></div><div><dt>Hago</dt><dd>Identidad de marca, plataformas web, ciencia de datos y marketing de contenido</dd></div></dl>'
+ +'<div class="stats"><div class="stat"><b>'+PR.length+'</b><span>proyectos</span></div><div class="stat"><b>'+BR.length+'</b><span>ramas</span></div><div class="stat"><b>'+IDEAS.length+'</b><span>ideas sueltas</span></div></div>');
+/* 3 índice */
+var toc='<ul class="toc">'+BR.map(function(b,n){return '<li style="--c:'+b.c+'"><a class="chap" role="link" tabindex="0" data-go="'+b.open+'"><div class="head"><i></i>'+esc(b.n)+'<span>p. '+b.open+'</span></div></a><div class="names">'+b.items.map(function(p){return '<a data-go="'+p.art+'" tabindex="0" role="link">'+esc(p.t)+'</a>'}).join(" · ")+'</div></li>'}).join("")+'<li style="--c:var(--lila-suave)"><a class="chap" role="link" tabindex="0" data-go="'+TIN+'"><div class="head"><i></i>En el tintero y contacto<span>p. '+TIN+'</span></div></a></li></ul>';
+pg(3,"",'<span class="tag">Contenidos</span><h2 class="sec">Índice</h2>'+toc);
+/* 4 editorial */
+pg(4,"edit",'<span class="tag">Editorial</span><h2 class="drop">Todo lo mío, a la vista.</h2><p class="dropcap">Esta revista junta lo que fui armando: apps, datos, piezas paramétricas y robots. Algunos proyectos ya andan, otros son ideas que sigo trabajando. Cada uno tiene su página doble, con una ficha y el enlace para abrirlo.</p><p class="quote" style="margin:0">Un proyecto nace aquí. Si se concreta con un cliente o una institución, pasa al portafolio y acá queda el enlace.</p><p class="muted">Para leer: pasa de página con los botones, el teclado o deslizando, o salta desde el índice. Los colores marcan la rama de cada proyecto.</p><div class="tabs"><a class="btn" data-go="'+BR[0].open+'" role="link" tabindex="0">Empezar por el primer capítulo →</a></div>'+deco([[90,92,60,"#B9A7F2","param",-4],[190,68,44,"#FF6B4A","nesting",5],[246,126,34,"#7BD8B0","app",-3]]));
+/* 5 mapa */
+pg(5,"",'<span class="tag">El mapa</span><h2 class="sec" style="font-size:max(28px,8.6cqw)">Seis ramas, un solo estilo</h2><div class="map">'+BR.map(function(b){return '<button class="mcard" type="button" data-go="'+b.open+'" style="--c:'+b.c+'"><svg viewBox="0 0 60 60" aria-hidden="true">'+hex(30,30,25,"#FFF4DD",b.ic,0,2.5)+'</svg><span><b>'+esc(b.n)+'</b><i class="n">'+b.items.length+(b.items.length>1?' proyectos':' proyecto')+'</i></span></button>'}).join("")+'</div><div class="legend"><div>'+pill("ok")+'<span>Ya está terminado: '+stats.ok+'</span></div><div>'+pill("ok")+'<span>Sigo trabajándolo: '+stats.dev+'</span></div><div>'+pill("idea")+'<span>Todavía en el tintero: '+stats.idea+'</span></div></div>');
+/* capítulos y proyectos */
+BR.forEach(function(b,bi){
+ pg(b.open,"opener",'<span class="chap-n">Capítulo '+("0"+(bi+1)).slice(-2)+'</span><h2>'+esc(b.n)+'</h2><p class="big">'+esc(b.intro)+'</p><div class="art"><svg viewBox="0 0 200 200" role="img" aria-label="'+esc(b.n)+'">'+hex(96,96,80,"#FFF4DD",b.ic,4,4)+'</svg></div>','--c:'+b.c);
+ pg(b.open+1,"",'<span class="tag">En este capítulo</span><h2 class="sec" style="font-size:max(26px,7.4cqw)">'+esc(b.n)+'</h2><ul class="list">'+b.items.map(function(p){return '<li><a data-go="'+p.art+'" role="link" tabindex="0"><svg viewBox="0 0 60 60" aria-hidden="true">'+hex(30,30,25,b.h,p.ic,0,2.5)+'</svg><span><b>'+esc(p.t)+'</b><small>'+esc(p.d)+'</small></span><em>p. '+p.art+'</em></a></li>'}).join("")+'</ul>');
+ b.items.forEach(function(p){
+  var dc1=hex(36,38,22,"#FFF4DD",null,-8,3)+hex(168,150,26,"#FFB627",null,6,3);
+  var dec2=b.k==="elec"?hex(36,38,22,"#FFF4DD",null,-8,3)+hex(168,150,26,"#FF6B4A",null,6,3):dc1;
+  pg(p.art,"art-pg dots",'<div class="meta"><span class="tag">Proyecto '+("0"+p.n).slice(-2)+' de '+PR.length+'</span>'+pill(p.e)+'</div><div class="art"><svg viewBox="0 0 200 200" role="img" aria-label="'+esc(p.t)+'">'+dec2+hex(100,100,72,"#FFF4DD",p.ic,3,4)+'</svg></div><h2>'+esc(p.t)+'</h2>','--c:'+b.c);
+  pg(p.art+1,"article",'<span class="tag">'+esc(b.n)+'</span><p class="deck">'+esc(p.d)+'</p><hr>'+(p.x?'<p>'+esc(p.x)+'</p>':'')+'<dl class="ficha"><div><dt>Rama</dt><dd>'+esc(b.n)+'</dd></div><div><dt>Estado</dt><dd>'+ES[p.e]+'</dd></div><div><dt>Dónde</dt><dd>'+esc(host(p.l))+'</dd></div></dl><a class="btn" href="'+esc(p.l)+'" target="_blank" rel="noopener">Abrir proyecto →</a>'+deco([[96,90,66,b.h,p.ic,-4],[206,62,38,"#FFB627",null,6],[240,128,28,"#FFF4DD",null,-6]]));
+ });
+});
+/* tintero + contacto */
+pg(TIN,"",'<span class="tag">Lo que viene</span><h2 class="sec" style="font-size:max(30px,9.4cqw)">En el tintero</h2><p>Ideas que todavía no son proyecto, pero que ya tienen nombre.</p><div class="ideas">'+IDEAS.map(function(d){return '<div class="idea"><div class="r"><b>'+esc(d.t)+'</b>'+icon(d.ic,36)+'</div><p class="muted" style="font-size:max(13px,2.8cqw)">'+esc(d.d)+'</p>'+pill("idea")+'</div>'}).join("")+'</div>');
+pg(CON,"ink contact",'<span class="tag">Contacto</span><h2>Cuéntame qué quieres construir</h2><p>Escríbeme con una frase sobre tu proyecto y para quién es. Te respondo con ideas de cómo partir.</p><div class="mail">vicentecfarias@gmail.com</div><div class="btns"><a class="btn" href="https://wa.me/56988291250" target="_blank" rel="noopener">WhatsApp →</a><a class="btn alt" href="https://proyectoja.cl" target="_blank" rel="noopener">proyectoja.cl →</a></div><p class="muted" style="font-size:max(13px,2.8cqw)">Instagram: @proyectoja.cl</p>'+deco([[90,92,60,"#FFB627","iot",-4],[190,68,44,"#F59CC8","mirada",5],[246,126,34,"#8EC9F5","gasto",-3]]));
+pg(COL,"",'<span class="tag">Colofón</span><h2 class="sec" style="font-size:max(30px,9.4cqw)">Cómo se hizo</h2><dl class="rows"><div><dt>Edición</dt><dd>Nº 01, diciembre 2026</dd></div><div><dt>Diseño</dt><dd>Sistema de diseño Proyecto Ja: papel, tinta, bordes gruesos y sombra dura</dd></div><div><dt>Letras</dt><dd>Bricolage Grotesque, Figtree y JetBrains Mono</dd></div><div><dt>Textos</dt><dd>Español de Chile</dd></div><div><dt>Contenido</dt><dd>'+PR.length+' proyectos de proyectoja.cl</dd></div></dl>');
+pg(NXT,"",'<span class="tag">Próxima edición</span><h2 class="sec" style="font-size:max(34px,12cqw)">Nº 02</h2><p class="big">Lo que hoy está en el horno entra a la siguiente edición. Cada proyecto nuevo de Proyecto Ja suma su página doble.</p><p class="muted">Mientras tanto, todo se actualiza en proyectoja.cl.</p>'+deco([[96,90,64,"#7BD8B0","app",-4],[206,62,38,"#B9A7F2",null,6],[240,128,28,"#FFB627",null,-6]]));
+out[BAK]='<section class="pg ink back" data-i="'+BAK+'" aria-label="Contraportada"><div class="in"><span>'+lockup("1em",true)+'</span><p class="muted" style="color:#C5CCDA;margin-top:2cqw">proyectoja.cl</p></div></section>';
+
+var pages=document.getElementById("pages");
+var mq=window.matchMedia("(max-width:759px)");
+var reduce=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+var statEl=document.getElementById("stat"),fill=document.getElementById("fill"),btnP=document.getElementById("prev"),btnN=document.getElementById("next"),chips=document.getElementById("chips"),book=document.getElementById("revista");
+var wrap="",pf=null,curLand=true,curR=1.39,LAST=BAK-1;
+for(var wi=1;wi<=BAK;wi++)wrap+='<div class="pgw" data-density="'+(wi===1||wi===BAK?"hard":"soft")+'"></div>';
+var pgs=[];
+function fillAround(i){for(var k=Math.max(0,i-5);k<=Math.min(LAST,i+6);k++){var e=pgs[k];if(e&&!e.firstChild)e.innerHTML=out[k+1]}}
+var gsh,sl,sr,actx,sndOn=!reduce;
+function sfx(){
+ if(!sndOn)return;
+ try{
+  actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+  if(actx.state==="suspended")actx.resume();
+  var d=.42,n=Math.floor(actx.sampleRate*d),buf=actx.createBuffer(1,n,actx.sampleRate),a=buf.getChannelData(0);
+  for(var i=0;i<n;i++){var t=i/n;a[i]=(Math.random()*2-1)*Math.pow(Math.sin(Math.PI*Math.pow(t,.6)),2)*(1-t*.5)}
+  var src=actx.createBufferSource();src.buffer=buf;
+  var f=actx.createBiquadFilter();f.type="bandpass";f.Q.value=.7;f.frequency.setValueAtTime(900,actx.currentTime);f.frequency.exponentialRampToValueAtTime(3800,actx.currentTime+d*.8);
+  var g=actx.createGain();g.gain.value=.16;
+  src.connect(f);f.connect(g);g.connect(actx.destination);src.start();
+ }catch(e){}
+}
+function decor(){
+ var blk=pages.querySelector(".stf__block");if(!blk||!pf)return;
+ var pr=pages.getBoundingClientRect(),r=blk.getBoundingClientRect(),idx=pf.getCurrentPageIndex(),p=idx/LAST,MX=r.width>600?13:7;
+ if(!gsh){gsh=document.createElement("div");gsh.className="gsh";sl=document.createElement("div");sl.className="pstk lf";sr=document.createElement("div");sr.className="pstk r";pages.appendChild(gsh);pages.appendChild(sl);pages.appendChild(sr)}
+ var x=r.left-pr.left,y=r.top-pr.top;
+ gsh.style.cssText="left:"+(x+r.width*.04)+"px;top:"+(y+r.height-14)+"px;width:"+(r.width*.92)+"px;height:34px;opacity:1";
+ var lw=Math.round(MX*p),rw=Math.round(MX*(1-p));
+ sl.style.cssText="left:"+(x-lw)+"px;top:"+(y+12)+"px;height:"+(r.height-24)+"px;width:"+lw+"px;opacity:"+(lw>0?1:0);
+ sr.style.cssText="left:"+(x+r.width)+"px;top:"+(y+12)+"px;height:"+(r.height-24)+"px;width:"+rw+"px;opacity:"+(rw>0?1:0);
+}
+var sndB=document.getElementById("snd");
+sndB.addEventListener("click",function(){sndOn=!sndOn;sndB.setAttribute("aria-pressed",String(sndOn));sndB.textContent="Sonido: "+(sndOn?"sí":"no");if(sndOn)sfx()});
+sndB.textContent="Sonido: "+(sndOn?"sí":"no");sndB.setAttribute("aria-pressed",String(sndOn));
+function chapOf(n){var c=-1;BR.forEach(function(b,k){if(n>=b.open)c=k});if(n>=TIN)c=-1;return c}
+function paint(){
+ if(!pf)return;
+ var idx=pf.getCurrentPageIndex();fillAround(idx);requestAnimationFrame(decor);
+ var idx0=idx,land=pf.getOrientation()==="landscape",txt,folio;
+ pages.classList.toggle("single",!land);
+ if(land){if(idx===0){txt="Portada";folio=1}else if(idx>=LAST){txt="Contraportada";folio=BAK}else{txt="Páginas "+(idx+1)+"–"+(idx+2)+" de "+BAK;folio=idx+2}}
+ else{txt=idx===0?"Portada":idx>=LAST?"Contraportada":"Página "+(idx+1)+" de "+BAK;folio=idx+1}
+ statEl.textContent=txt;fill.style.width=(Math.max(.04,idx/LAST)*100)+"%";
+ var c=chapOf(folio);fill.style.setProperty("--c",c>=0?BR[c].c:"var(--ambar)");
+ var bs=chips.children;for(var k=0;k<bs.length;k++)bs[k].setAttribute("aria-pressed",String(k===c));
+ btnP.disabled=idx<=0;btnN.disabled=idx>=LAST;
+ try{var h="#pag-"+folio;if(location.hash!==h&&history.replaceState)history.replaceState(null,"",h)}catch(e){}
+}
+function sizeFor(cw){var land=cw>=680,pw=Math.min(land?cw/2:cw,640),r=pw>=520?1.39:Math.min(2,1.39+(520-pw)/170*.6);return{land:land,pw:pw,r:r}}
+function init(startIdx){
+ var q=sizeFor(pages.clientWidth||360);curLand=q.land;curR=q.r;
+ if(pf){try{pf.destroy()}catch(e){}pf=null}
+ pages.innerHTML='<div class="bk">'+wrap+'</div>';gsh=sl=sr=null;
+ var bk=pages.firstChild;
+ pf=new St.PageFlip(bk,{width:Math.round(q.pw),height:Math.round(q.pw*q.r),size:"stretch",minWidth:340,maxWidth:640,minHeight:400,maxHeight:1400,showCover:true,usePortrait:true,startPage:Math.max(0,Math.min(LAST,startIdx||0)),flippingTime:reduce?80:1000,maxShadowOpacity:.5,drawShadow:true,useMouseEvents:true,mobileScrollSupport:true,swipeDistance:30,clickEventForward:true,showPageCorners:true,autoSize:true});
+ pgs=[].slice.call(bk.querySelectorAll(".pgw"));fillAround(Math.max(0,Math.min(LAST,startIdx||0)));pf.loadFromHTML(pgs);
+ pf.on("changeState",function(e){if(e.data==="flipping")sfx()});
+ pf.on("flip",paint);pf.on("init",paint);pf.on("changeOrientation",paint);
+ paint();
+}
+function goTo(n){if(!pf)return;var i=Math.max(0,Math.min(LAST,n-1));fillAround(i);try{pf.flip(i)}catch(e){pf.turnToPage(i)}}
+btnP.addEventListener("click",function(){if(pf)pf.flipPrev()});
+btnN.addEventListener("click",function(){if(pf)pf.flipNext()});
+document.addEventListener("keydown",function(e){var t=e.target;if(t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable))return;if(t===document.body||t===pages){if(e.key==="ArrowRight"&&pf){e.preventDefault();pf.flipNext()}else if(e.key==="ArrowLeft"&&pf){e.preventDefault();pf.flipPrev()}}});
+document.addEventListener("click",function(e){
+ var g=e.target.closest&&e.target.closest("[data-go]");if(!g)return;
+ var n=parseInt(g.getAttribute("data-go"),10);if(isNaN(n))return;
+ e.preventDefault();
+ if(g.hasAttribute("data-out")){book.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
+ goTo(n);
+});
+BR.forEach(function(b,k){var c=document.createElement("button");c.type="button";c.className="pj-chip";c.style.setProperty("--c",b.c);c.textContent=b.n;c.setAttribute("aria-pressed","false");c.addEventListener("click",function(){goTo(b.open)});chips.appendChild(c)});
+/* tarjetas bajo la revista */
+document.getElementById("hero-pill").innerHTML=pill("ok");
+document.getElementById("hd-stk").innerHTML=stk(false);
+document.getElementById("ft-stk").innerHTML=stk(true);
+
+(function(){var m=/^#pag-(\d+)$/.exec(location.hash),n=m?parseInt(m[1],10):1;init(Math.max(0,n-1))})();
+var rz;window.addEventListener("resize",function(){clearTimeout(rz);rz=setTimeout(function(){var q=sizeFor(pages.clientWidth);if(q.land!==curLand||Math.abs(q.r-curR)>.12)init(pf?pf.getCurrentPageIndex():0)},250)});
+window.addEventListener("hashchange",function(){var m=/^#pag-(\d+)$/.exec(location.hash);if(m&&pf)goTo(parseInt(m[1],10))});
+})();
+</script>
+</body>
+</html>
