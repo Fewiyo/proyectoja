@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Medir con una foto</title>
+<meta name="claude:search" content="Herramienta web para medir objetos a partir de una foto. Tomas o subes una imagen con un objeto de referencia de tamaño conocido, como una tarjeta bancaria o una hoja A4, marcas sus esquinas y luego tocas dos puntos para obtener la distancia en centímetros, milímetros o pulgadas. Tiene lupa para afinar, corrección de perspectiva y margen de error estimado, con estética de stickers de colores. Es como una huincha o regla virtual sobre una fotografía.">
+<link rel="icon" href="../favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: Proyecto Ja, taller relajado; tuteo, frases cortas, sin emojis
+   IDEA: una huincha de stickers sobre tu foto: esquinas ámbar para la referencia, líneas coral para medir
+   PICTURE: la foto con sus medidas es el dibujo
+   COLOUR and TYPE: tokens Proyecto Ja; Bricolage Grotesque 800 + Figtree + JetBrains Mono
+   LAYOUT: cabecera, instrucción, visor; columna lateral con medidas y referencia. En celular todo en una columna con la foto arriba */
+:root{
+  --papel:#FFF4DD;--papel-calido:#FFE9B8;--blanco:#FFFFFF;--tinta:#1E2A3A;--tinta-suave:#55627A;
+  --ambar:#FFB627;--coral:#FF6B4A;--menta:#7BD8B0;--lila:#B9A7F2;--azul:#8EC9F5;--rosa:#F59CC8;
+  --fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:Figtree,system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;
+  --sh-sm:2px 3px 0 var(--tinta);--sh:5px 6px 0 var(--tinta);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);background-image:radial-gradient(rgba(30,42,58,.16) 1.3px,transparent 1.6px);background-size:22px 22px;color:var(--tinta);font:16px/1.5 var(--fb);min-height:100dvh;overflow-x:clip}
+button,select,.btn{font:800 15px/1 var(--fd);color:var(--tinta);background:var(--blanco);border:2px solid var(--tinta);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;white-space:nowrap;box-shadow:var(--sh-sm);transition:transform .15s,box-shadow .15s;display:inline-flex;align-items:center;justify-content:center;gap:8px;position:relative;-webkit-tap-highlight-color:transparent}
+button:hover:not(:disabled),.btn:hover{transform:translate(-1px,-2px);box-shadow:3px 5px 0 var(--tinta)}
+button:active:not(:disabled),.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--tinta)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,select:focus-visible,input:focus-visible,.btn:focus-within{outline:3px solid var(--coral);outline-offset:3px}
+.btn.amb{background:var(--ambar)}
+.btn svg,button svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--tinta);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.btn input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer;font-size:16px}
+header{display:flex;align-items:center;gap:12px;padding:8px max(2vw,14px);padding-left:max(2vw,14px,env(safe-area-inset-left));padding-right:max(2vw,14px,env(safe-area-inset-right));background:var(--papel);border-bottom:3px solid var(--tinta);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:8px;font:800 20px/1 var(--fd);letter-spacing:-.01em;color:var(--tinta);text-decoration:none}
+.brand svg{width:40px;height:40px;transform:rotate(4deg);flex:none}
+.app{display:flex;align-items:center;gap:10px;margin-right:auto;padding-left:14px;border-left:2px solid var(--tinta)}
+.app svg{width:56px;height:56px;flex:none;margin:-6px 0}
+.app b{font:800 18px/1.05 var(--fd);letter-spacing:-.01em;display:block}
+.tag{font:500 12px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave)}
+main{max-width:1240px;margin:0 auto;padding:20px max(2vw,14px) 32px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+.card{background:var(--blanco);border:3px solid var(--tinta);border-radius:26px;box-shadow:var(--sh);padding:16px 18px}
+.card h2{margin:0 0 12px;font:500 12px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--tinta-suave)}
+#viewer{padding:0;overflow:hidden}
+#how{display:flex;gap:10px;align-items:center;background:var(--ambar);border-bottom:3px solid var(--tinta);padding:10px 16px;font:700 16px/1.3 var(--fb);min-height:56px}
+#how i{font:800 15px/1 var(--fd);font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--tinta);background:var(--blanco);display:grid;place-items:center}
+#stage{position:relative;background:var(--tinta);display:grid;place-items:center;min-height:300px;padding:10px}
+#cv{display:block;touch-action:none;cursor:crosshair;border-radius:10px;max-width:100%;-webkit-user-select:none;user-select:none}
+#empty{display:grid;gap:14px;justify-items:center;text-align:center;color:var(--papel);padding:36px 16px;font:700 17px/1.3 var(--fb)}
+#loupe{position:absolute;top:12px;width:132px;height:132px;border-radius:50%;border:3px solid var(--tinta);box-shadow:0 0 0 3px var(--ambar),5px 6px 0 3px var(--tinta);display:none;pointer-events:none;background:#000}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;border-top:3px solid var(--tinta);background:var(--papel)}
+.bar .sp{margin-left:auto}
+#samp{font-size:14px;color:var(--tinta-suave);margin:0;padding:0 16px 12px;background:var(--papel)}
+aside{display:grid;gap:22px}
+.seg{display:flex;gap:6px;margin-bottom:14px}
+.seg button{flex:1;padding:0 8px;box-shadow:none}
+.seg button[aria-pressed=true]{background:var(--ambar);box-shadow:var(--sh-sm);transform:rotate(-1.5deg)}
+ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+li{display:grid;grid-template-columns:30px minmax(0,1fr) auto 36px;gap:8px;align-items:center;background:var(--papel);border:2px solid var(--tinta);border-radius:16px;padding:6px 6px 6px 8px}
+li.none{display:block;padding:12px 14px;color:var(--tinta-suave);border-style:dashed}
+li .n{background:var(--coral);border:2px solid var(--tinta);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;font:800 13px/1 var(--fd)}
+li input{border:0;min-height:36px;padding:4px 6px;background:transparent;font:600 16px var(--fb);color:var(--tinta);width:100%;border-radius:8px}
+li .v{font:800 22px/1 var(--fd);white-space:nowrap;text-align:end}
+li .v small{display:block;font:500 11px/1.4 var(--fm);color:var(--tinta-suave);margin-top:2px}
+li button{min-height:36px;width:36px;padding:0;box-shadow:none;border-color:transparent;background:transparent;font-size:20px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.row button{min-height:40px;font-size:14px}
+label.f{display:grid;gap:6px;font:600 14px var(--fb)}
+select,input[type=number]{width:100%;font:600 16px var(--fb);min-height:46px;border:2px solid var(--tinta);border-radius:14px;background:var(--papel);color:var(--tinta);padding:6px 12px;box-shadow:none}
+select{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2;appearance:auto;display:block}
+#lenwrap{margin-top:12px}
+.hint{font-size:14px;color:var(--tinta-suave);margin:10px 0 0}
+#ok{min-height:0}#ok:empty{display:none}
+.note{background:var(--papel-calido)}
+.note p{margin:0;font-size:15px}
+.note p+p{margin-top:8px}
+.tips{max-width:1240px;margin:0 auto;padding:0 max(2vw,14px) 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:22px}
+.tips .card{padding:16px 18px}
+.tips h3{margin:0 0 6px;font:800 19px/1.1 var(--fd)}
+.tips p{margin:0;color:var(--tinta-suave);font-size:15px}
+.tips .card:nth-child(1){background:var(--menta)}.tips .card:nth-child(2){background:var(--azul)}.tips .card:nth-child(3){background:var(--lila)}
+.tips .card p{color:var(--tinta)}
+[hidden]{display:none!important}
+@media (max-width:960px){main{grid-template-columns:minmax(0,1fr)}aside{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}}
+@media (max-width:620px){
+ header{gap:8px}.brand span{display:none}.app{padding-left:10px}.app b{font-size:16px}.app svg{width:46px;height:46px}
+ main{padding:12px 10px 24px;gap:16px}
+ .card{border-radius:20px;box-shadow:3px 4px 0 var(--tinta)}
+ #viewer{margin:0 -4px}
+ #how{font-size:15px;padding:8px 12px;min-height:52px}
+ #stage{padding:6px;min-height:260px}
+ .bar{padding:10px 12px;gap:8px}.bar .btn,.bar button{flex:1 1 auto;padding:0 12px}
+ .bar .sp{margin-left:0}
+ aside{gap:16px}
+ .tips{padding:0 10px 32px;gap:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div class="app"><svg viewBox="2 2 56 56" aria-hidden="true"><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" transform="translate(3 3.5)" fill="#1E2A3A"/><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" fill="#7BD8B0" stroke="#1E2A3A" stroke-width="3.2" stroke-linejoin="round"/><g transform="translate(15 15.5) scale(.92)" stroke="#1E2A3A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h4l1.5-2.5h7L17 7h4v10H3z" fill="none"/><path d="M9 12a3 3 0 1 0 6 0 3 3 0 1 0 -6 0z" fill="#FFF4DD"/><path d="M17.1 9.5a0.9 0.9 0 1 0 1.8 0 0.9 0.9 0 1 0 -1.8 0z" fill="#1E2A3A" stroke="none"/><path d="M3 20.5h18M3 19v3M21 19v3M9 20v1.5M15 20v1.5" fill="none"/></g></svg><div><span class="tag">Apps y web</span><b>Medir con una foto</b></div></div>
+</header>
+
+<main>
+<div>
+ <section class="card" id="viewer">
+  <div id="how"><i id="stepn">1</i><span id="stept">Toma o sube una foto para empezar.</span></div>
+  <div id="stage">
+   <canvas id="cv" aria-label="Foto para medir"></canvas>
+   <div id="empty">Toma una foto con una tarjeta o una hoja al lado de lo que quieres medir.</div>
+   <canvas id="loupe" width="132" height="132"></canvas>
+  </div>
+  <div class="bar">
+   <label class="btn amb"><svg viewBox="0 0 24 24"><path d="M3 8h4l1.5-2.5h7L17 8h4v11H3z"/><circle cx="12" cy="13" r="3.5"/></svg>Tomar foto<input id="cam" type="file" accept="image/*" capture="environment" aria-label="Tomar foto"></label>
+   <label class="btn"><svg viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Subir imagen<input id="file" type="file" accept="image/*" aria-label="Subir imagen"></label>
+   <button id="demo" class="sp" type="button">Ver ejemplo</button>
+  </div>
+  <p id="samp">Foto de ejemplo dibujada: cuaderno A5 (14,8 × 21 cm) y lápiz, con una tarjeta como referencia.</p>
+ </section>
+</div>
+
+<aside>
+ <section class="card">
+  <h2>Medidas</h2>
+  <div class="seg" role="group" aria-label="Unidad">
+   <button type="button" data-u="cm" aria-pressed="true">cm</button>
+   <button type="button" data-u="mm" aria-pressed="false">mm</button>
+   <button type="button" data-u="in" aria-pressed="false">pulgadas</button>
+  </div>
+  <ol id="list"></ol>
+  <div class="row">
+   <button id="undo" type="button">Deshacer</button>
+   <button id="clear" type="button">Borrar medidas</button>
+   <button id="copy" type="button">Copiar</button>
+  </div>
+  <p class="hint" id="ok" aria-live="polite"></p>
+ </section>
+
+ <section class="card">
+  <h2>Referencia</h2>
+  <label class="f" for="ref">Objeto de tamaño conocido en la foto
+   <select id="ref">
+    <option value="card">Tarjeta o carnet (8,56 × 5,4 cm)</option>
+    <option value="a4">Hoja A4 (29,7 × 21 cm)</option>
+    <option value="carta">Hoja carta (27,9 × 21,6 cm)</option>
+    <option value="len">Otro largo que yo conozco</option>
+   </select>
+  </label>
+  <label class="f" for="len" id="lenwrap" hidden>Largo real en mm
+   <input id="len" type="number" inputmode="decimal" min="1" step="0.1" value="100">
+  </label>
+  <p class="hint" id="refst"></p>
+  <div class="row"><button id="remark" type="button">Volver a marcar</button></div>
+ </section>
+
+ <section class="card note">
+  <p><b>Es una estimación.</b> Mide bien solo lo que está en el mismo plano que la referencia: la misma mesa, la misma pared.</p>
+  <p>El "±" considera tu precisión al tocar, no la distorsión del lente ni la altura de los objetos. Cuenta con un error típico de 2 a 5 %.</p>
+ </section>
+</aside>
+</main>
+
+<div class="tips">
+ <div class="card"><h3>Referencia al lado</h3><p>Pon la tarjeta u hoja tocando el objeto, sobre la misma superficie. Si el objeto tiene altura, apoya la referencia en la cara que vas a medir.</p></div>
+ <div class="card"><h3>Foto de frente</h3><p>Mientras más perpendicular la foto, mejor. Con las 4 esquinas se corrige la perspectiva, pero un ángulo muy inclinado aumenta el error.</p></div>
+ <div class="card"><h3>Afina con la lupa</h3><p>Deja el dedo apretado y arrastra: la lupa muestra el punto exacto. Cualquier punto ya marcado se puede mover.</p></div>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const INK='#1E2A3A',AMB='#FFB627',COR='#FF6B4A',PAP='#FFF4DD';
+const cv=$('cv'),ctx=cv.getContext('2d'),lp=$('loupe'),lx=lp.getContext('2d');
+const REFS={card:{n:'tarjeta',L:85.6,S:54,k:4},a4:{n:'hoja A4',L:297,S:210,k:4},carta:{n:'hoja carta',L:279.4,S:215.9,k:4},len:{n:'largo conocido',k:2}};
+let img=null,s=1,cw=0,ch=0,drag=null,lastW=0;
+let st={ref:'card',refPts:[],meas:[],cur:null,lenMM:100};
+let unit='cm',hist=[];
+try{unit=localStorage.getItem('medir-unit')||'cm'}catch(e){}
+
+const d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+function solve(A,b){const n=b.length;for(let i=0;i<n;i++){let m=i;for(let r=i+1;r<n;r++)if(Math.abs(A[r][i])>Math.abs(A[m][i]))m=r;[A[i],A[m]]=[A[m],A[i]];[b[i],b[m]]=[b[m],b[i]];for(let r=i+1;r<n;r++){const f=A[r][i]/A[i][i];for(let c=i;c<n;c++)A[r][c]-=f*A[i][c];b[r]-=f*b[i]}}const x=new Array(n);for(let i=n-1;i>=0;i--){let t=b[i];for(let c=i+1;c<n;c++)t-=A[i][c]*x[c];x[i]=t/A[i][i]}return x}
+function homog(src,dst){const A=[],b=[];for(let i=0;i<4;i++){const[x,y]=src[i],[u,v]=dst[i];A.push([x,y,1,0,0,0,-u*x,-u*y]);b.push(u);A.push([0,0,0,x,y,1,-v*x,-v*y]);b.push(v)}return[...solve(A,b),1]}
+function ap(H,p){const w=H[6]*p[0]+H[7]*p[1]+H[8];return[(H[0]*p[0]+H[1]*p[1]+H[2])/w,(H[3]*p[0]+H[4]*p[1]+H[5])/w]}
+
+function cal(){
+ const R=REFS[st.ref],p=st.refPts;
+ if(p.length<R.k)return null;
+ if(R.k===2){const px=d(p[0],p[1]);if(px<4||!(st.lenMM>0))return null;const m=st.lenMM/px;return{f:(a,b)=>d(a,b)*m,ppm:1/m,refPx:px}}
+ const A=(d(p[0],p[1])+d(p[2],p[3]))/2,B=(d(p[1],p[2])+d(p[3],p[0]))/2;
+ const[W,H]=A>=B?[R.L,R.S]:[R.S,R.L];
+ const M=homog(p,[[0,0],[W,0],[W,H],[0,H]]);
+ if(M.some(v=>!isFinite(v)))return null;
+ return{f:(a,b)=>d(ap(M,a),ap(M,b)),ppm:Math.max(A,B)/R.L,refPx:Math.max(A,B)};
+}
+const nf=(v,k)=>v.toLocaleString('es-CL',{minimumFractionDigits:k,maximumFractionDigits:k});
+function fmt(mm){
+ if(unit==='mm')return nf(mm,mm<100?1:0)+' mm';
+ if(unit==='in')return nf(mm/25.4,2)+' in';
+ return nf(mm/10,mm<100?2:1)+' cm';
+}
+function err(c,mm){const t=Math.max(1.5,2/s)*1.41;return mm*t/c.refPx+t/c.ppm}
+
+/* Dibujo */
+function layout(){
+ if(!img)return;
+ const W=$('stage').clientWidth-(innerWidth<=620?12:20);lastW=$('stage').clientWidth;
+ const maxH=Math.max(260,innerHeight*(innerWidth<=620?.66:.72));
+ s=Math.min(W/img.width,maxH/img.height);
+ cw=Math.round(img.width*s);ch=Math.round(img.height*s);
+ const r=Math.min(devicePixelRatio||1,3);
+ cv.style.width=cw+'px';cv.style.height=ch+'px';cv.width=Math.round(cw*r);cv.height=Math.round(ch*r);
+ ctx.setTransform(r,0,0,r,0,0);draw();
+}
+const ro=new ResizeObserver(()=>{if($('stage').clientWidth!==lastW)layout()});ro.observe($('stage'));
+
+function dot(p,fill,label){
+ ctx.beginPath();ctx.arc(p[0],p[1],label?11:7,0,7);ctx.fillStyle=fill;ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=INK;ctx.stroke();
+ if(label){ctx.fillStyle=INK;ctx.font='800 12px "Bricolage Grotesque",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,p[0],p[1]+.5)}
+}
+function pill(x,y,txt,n){
+ ctx.font='800 16px "Bricolage Grotesque",sans-serif';
+ const w=ctx.measureText(txt).width+38,h=30;
+ x=Math.min(Math.max(x,w/2+6),cw-w/2-8);y=Math.min(Math.max(y,h/2+6),ch-h/2-8);
+ ctx.fillStyle=INK;ctx.beginPath();ctx.roundRect(x-w/2+2,y-h/2+3,w,h,15);ctx.fill();
+ ctx.fillStyle='#fff';ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(x-w/2,y-h/2,w,h,15);ctx.fill();ctx.stroke();
+ ctx.fillStyle=COR;ctx.beginPath();ctx.arc(x-w/2+15,y,9.5,0,7);ctx.fill();ctx.lineWidth=1.5;ctx.stroke();
+ ctx.fillStyle=INK;ctx.font='800 12px "Bricolage Grotesque",sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n,x-w/2+15,y+.5);
+ ctx.font='800 16px "Bricolage Grotesque",sans-serif';ctx.textAlign='left';ctx.fillText(txt,x-w/2+30,y+1);
+}
+function line(a,b,col,w){ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineCap='round';ctx.strokeStyle=INK;ctx.lineWidth=w+4;ctx.stroke();ctx.strokeStyle=col;ctx.lineWidth=w;ctx.stroke()}
+function draw(){
+ if(!img)return;
+ ctx.clearRect(0,0,cw,ch);ctx.drawImage(img,0,0,cw,ch);
+ const P=p=>[p[0]*s,p[1]*s];
+ const rp=st.refPts.map(P);
+ if(rp.length>1){
+  ctx.beginPath();rp.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));
+  if(rp.length===4){ctx.closePath();ctx.fillStyle='rgba(255,182,39,.28)';ctx.fill()}
+  ctx.lineJoin='round';ctx.strokeStyle=INK;ctx.lineWidth=6;ctx.stroke();ctx.strokeStyle=AMB;ctx.lineWidth=3;ctx.stroke();
+ }
+ rp.forEach((p,i)=>dot(p,AMB,String(i+1)));
+ const c=cal();
+ st.meas.forEach((m,i)=>{
+  const a=P(m.a),b=P(m.b);line(a,b,COR,3.5);dot(a,'#fff');dot(b,'#fff');
+  pill((a[0]+b[0])/2,(a[1]+b[1])/2-20,c?fmt(c.f(m.a,m.b)):'falta referencia',i+1);
+ });
+ if(st.cur)dot(P(st.cur),'#fff');
+}
+
+/* Lupa */
+function loupe(e,p){
+ const r=Math.min(devicePixelRatio||1,3),S=132;
+ if(lp.width!==Math.round(S*r)){lp.width=Math.round(S*r);lp.height=Math.round(S*r)}
+ const left=(e.clientX-cv.getBoundingClientRect().left)<cw/2;
+ lp.style.left=left?'':'12px';lp.style.right=left?'12px':'';lp.style.display='block';
+ const z=3.2,sz=S/(s*z);
+ lx.setTransform(r,0,0,r,0,0);lx.fillStyle='#000';lx.fillRect(0,0,S,S);
+ lx.drawImage(img,p[0]-sz/2,p[1]-sz/2,sz,sz,0,0,S,S);
+ lx.strokeStyle=COR;lx.lineWidth=2;lx.beginPath();
+ [[0,-1],[0,1],[-1,0],[1,0]].forEach(([u,v])=>{lx.moveTo(S/2+u*5,S/2+v*5);lx.lineTo(S/2+u*24,S/2+v*24)});lx.stroke();
+}
+
+/* Interacción */
+const snap=()=>{hist.push(JSON.stringify({refPts:st.refPts,meas:st.meas,cur:st.cur,ref:st.ref}));if(hist.length>60)hist.shift()};
+function toImg(e){const r=cv.getBoundingClientRect();return[Math.min(Math.max((e.clientX-r.left)/s,0),img.width),Math.min(Math.max((e.clientY-r.top)/s,0),img.height)]}
+function nearest(p,touch){
+ let best=null,bd=(touch?30:22)/s;
+ const t=(q,set)=>{const k=d(p,q);if(k<bd){bd=k;best={set}}};
+ st.refPts.forEach((q,i)=>t(q,v=>st.refPts[i]=v));
+ st.meas.forEach(m=>{t(m.a,v=>m.a=v);t(m.b,v=>m.b=v)});
+ if(st.cur)t(st.cur,v=>st.cur=v);
+ return best;
+}
+function add(p){
+ const R=REFS[st.ref];
+ if(st.refPts.length<R.k){st.refPts.push(p);const i=st.refPts.length-1;return{set:v=>st.refPts[i]=v}}
+ if(!st.cur){st.cur=p;return{set:v=>st.cur=v}}
+ const m={a:st.cur,b:p,name:'Medida '+(st.meas.length+1)};st.meas.push(m);st.cur=null;return{set:v=>m.b=v};
+}
+cv.addEventListener('pointerdown',e=>{
+ if(!img||drag)return;e.preventDefault();cv.setPointerCapture(e.pointerId);
+ const p=toImg(e);snap();
+ drag=nearest(p,e.pointerType==='touch')||add(p);drag.set(p);
+ loupe(e,p);draw();ui();
+});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const p=toImg(e);drag.set(p);draw();loupe(e,p);vals()});
+const end=()=>{if(!drag)return;drag=null;lp.style.display='none';draw();ui()};
+cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+
+/* Panel */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function vals(){
+ const c=cal();
+ st.meas.forEach((m,i)=>{const el=$('v'+i);if(!el)return;
+  if(!c){el.textContent='—';return}
+  const mm=c.f(m.a,m.b);el.innerHTML=esc(fmt(mm))+'<small>± '+esc(fmt(err(c,mm)))+'</small>'});
+}
+function ui(){
+ const R=REFS[st.ref],k=st.refPts.length,c=cal();
+ let n,t;
+ if(!img){n=1;t='Toma o sube una foto para empezar.'}
+ else if(k<R.k){n=2;t=R.k===4?`Toca las 4 esquinas de la ${R.n}, en orden alrededor (${k}/4).`:`Toca los dos extremos del largo conocido (${k}/2).`}
+ else if(st.cur){n=3;t='Ahora toca el otro extremo.'}
+ else{n=3;t=st.meas.length?'Toca dos puntos para otra medida, o arrastra un punto para ajustarlo.':'Toca dos puntos para medir.'}
+ $('stepn').textContent=n;$('stept').textContent=t;
+ $('empty').hidden=!!img;cv.hidden=!img;
+ $('lenwrap').hidden=st.ref!=='len';
+ $('refst').textContent=!img?'':c?`Calibrada: ${nf(c.ppm,1)} píxeles por mm en la referencia.`:R.k===4?'Marca las 4 esquinas en la foto para calibrar.':'Marca los dos extremos en la foto y escribe su largo.';
+ $('list').innerHTML=st.meas.length?st.meas.map((m,i)=>`<li><span class="n">${i+1}</span><input type="text" id="n${i}" data-i="${i}" value="${esc(m.name)}" aria-label="Nombre de la medida ${i+1}"><span class="v" id="v${i}"></span><button type="button" data-del="${i}" aria-label="Borrar medida ${i+1}">×</button></li>`).join(''):'<li class="none">Todavía no hay medidas.</li>';
+ vals();
+ $('undo').disabled=!hist.length;$('clear').disabled=!st.meas.length&&!st.cur;$('copy').disabled=!st.meas.length||!c;$('remark').disabled=!k;
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.u===unit));
+}
+$('list').addEventListener('input',e=>{const i=e.target.dataset.i;if(i!=null)st.meas[i].name=e.target.value});
+$('list').addEventListener('click',e=>{const i=e.target.dataset.del;if(i==null)return;snap();st.meas.splice(+i,1);draw();ui()});
+$('ref').addEventListener('change',e=>{snap();st.ref=e.target.value;st.refPts=[];draw();ui()});
+$('len').addEventListener('input',e=>{st.lenMM=parseFloat(e.target.value);draw();ui()});
+$('remark').addEventListener('click',()=>{snap();st.refPts=[];draw();ui()});
+$('clear').addEventListener('click',()=>{snap();st.meas=[];st.cur=null;draw();ui()});
+$('undo').addEventListener('click',()=>{const h=hist.pop();if(!h)return;Object.assign(st,JSON.parse(h));$('ref').value=st.ref;draw();ui()});
+document.querySelector('.seg').addEventListener('click',e=>{const u=e.target.dataset.u;if(!u)return;unit=u;try{localStorage.setItem('medir-unit',u)}catch(x){}draw();ui()});
+$('copy').addEventListener('click',async()=>{
+ const c=cal();if(!c)return;
+ const txt=st.meas.map(m=>{const mm=c.f(m.a,m.b);return`${m.name}: ${fmt(mm)} (± ${fmt(err(c,mm))})`}).join('\n');
+ try{await navigator.clipboard.writeText(txt);$('ok').textContent='Medidas copiadas.'}catch(x){$('ok').textContent='No se pudo copiar. Mantén apretada la lista para copiarla a mano.'}
+});
+
+function setImg(c,sample){img=c;st.refPts=[];st.meas=[];st.cur=null;hist=[];$('samp').hidden=!sample;lastW=0;layout();ui()}
+function loadFile(f){
+ if(!f)return;const url=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{const k=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);setImg(c,false);$('ok').textContent='';$('viewer').scrollIntoView({block:'start'})};
+ im.onerror=()=>{$('ok').textContent='No pude abrir esa imagen. Prueba con una foto JPG o PNG.'};
+ im.src=url;
+}
+$('cam').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
+$('file').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
+const stage=$('stage');
+stage.addEventListener('dragover',e=>e.preventDefault());
+stage.addEventListener('drop',e=>{e.preventDefault();loadFile(e.dataTransfer.files[0])});
+
+/* Foto de ejemplo dibujada: escena en perspectiva sobre una mesa */
+function sample(){
+ const c=document.createElement('canvas');c.width=1600;c.height=1200;const g=c.getContext('2d');
+ const H=homog([[0,0],[400,0],[400,300],[0,300]],[[380,290],[1250,290],[1510,1110],[100,1110]]);
+ const P=p=>ap(H,p);
+ const poly=(pts,fill,stroke)=>{g.beginPath();pts.map(P).forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}};
+ const rect=(x0,y0,x1,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+ const off=(pts,dx,dy)=>pts.map(p=>[p[0]+dx,p[1]+dy]);
+ let gr=g.createLinearGradient(0,0,0,1200);gr.addColorStop(0,'#5a3a22');gr.addColorStop(1,'#b07a4a');g.fillStyle=gr;g.fillRect(0,0,1600,1200);
+ g.globalAlpha=.18;for(let y=-200;y<560;y+=22){g.beginPath();for(let x=-400;x<=800;x+=40){const q=P([x,y+Math.sin(x/60+y)*3]);x===-400?g.moveTo(q[0],q[1]):g.lineTo(q[0],q[1])}g.strokeStyle=y%44?'#3a2414':'#e0b07a';g.lineWidth=2;g.stroke()}g.globalAlpha=1;
+ gr=g.createLinearGradient(0,0,0,260);gr.addColorStop(0,'rgba(0,0,0,.55)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,1600,260);
+ const sh='rgba(30,15,5,.38)';
+ const nb=rect(175,50,323,260);
+ poly(off(nb,5,7),sh);poly(nb,'#1f6f78');poly(rect(175,50,181,260),'#17545b');
+ poly(rect(205,95,293,130),'#f3efe4');poly(rect(212,104,270,108),'#9aa');poly(rect(212,115,255,119),'#9aa');
+ poly(rect(305,50,309,260),'#122f33');
+ const card=rect(40,180,125.6,234);
+ poly(off(card,2,3),sh);poly(card,'#2747d8');poly(rect(40,222,125.6,234),'#1d36a8');
+ poly(rect(49,193,60,201),'#e0b84a','#a8842a');poly(rect(49,209,100,212),'#c8d1ff');
+ const a=[30,40],b=[140,150],L=d(a,b),u=[(b[0]-a[0])/L,(b[1]-a[1])/L],n=[-u[1]*3.6,u[0]*3.6];
+ const at=k=>[a[0]+u[0]*k,a[1]+u[1]*k];
+ const band=(k0,k1)=>[[at(k0)[0]+n[0],at(k0)[1]+n[1]],[at(k1)[0]+n[0],at(k1)[1]+n[1]],[at(k1)[0]-n[0],at(k1)[1]-n[1]],[at(k0)[0]-n[0],at(k0)[1]-n[1]]];
+ poly(off(band(0,L),3,5),sh);
+ poly(band(0,10),'#e98aa0');poly(band(10,16),'#b9b9b9');poly(band(16,L-20),'#f2b705');
+ poly([band(L-20,L-20)[0],at(L),band(L-20,L-20)[3]],'#e9c99a');poly([[at(L-5)[0]+n[0]*.3,at(L-5)[1]+n[1]*.3],at(L),[at(L-5)[0]-n[0]*.3,at(L-5)[1]-n[1]*.3]],'#333');
+ setImg(c,true);
+ st.refPts=card.map(P);
+ st.meas=[{a:P([323,50]),b:P([323,260]),name:'Cuaderno, largo'},{a:P([175,260]),b:P([323,260]),name:'Cuaderno, ancho'},{a:P(a),b:P(b),name:'Lápiz'}];
+ draw();ui();
+}
+$('demo').addEventListener('click',sample);
+sample();
+if(document.fonts)document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
