@@ -1,5 +1,19 @@
 // Proyección hasta el 15 de enero, riesgo por día, acciones, compuertas y grupos de cultivos. Depende de datos.js.
 Object.assign(F,{
+// cuidado de la salud
+gor:['Meganoticias, 19 dic: recomendaciones del Gobierno de Santiago','https://www.meganoticias.cl/nacional/539047-contaminacion-rio-mapocho-recomendaciones-19-12-2026.html'],
+msa:['La Tercera, 22 dic: la ministra de Salud y las 110 muestras','https://www.latercera.com/nacional/noticia/ministra-chomali-remarca-que-la-situacion-todavia-no-esta-controlada-en-los-bronces-hasta-anoche-tarde-todavia-seguia-un-pequeno-flujo/'],
+mia:['24 Horas, 21 dic: el Ministerio de Salud y los alimentos','https://www.24horas.cl/actualidad/nacional/rio-mapocho-minsal-aclara-que-alimentos-pueden-consumir'],
+smr:['La Tercera, 22 dic: los metales, según la SMA','https://www.latercera.com/nacional/noticia/sma-realiza-tercera-denuncia-contra-anglo-american-por-presunta-informacion-falsa-derrame-del-sabado-continuo-hasta-el-lunes/'],
+citu:['CITUC, Universidad Católica','https://www.uc.cl/unidades-academicas/centro-de-informacion-toxicologica-y-medicamentos/'],
+omn:['OMS: manganeso en el agua (2022, en inglés)','https://cdn.who.int/media/docs/default-source/wash-documents/water-safety-and-quality/chemical-fact-sheets-2022/manganese-fact-sheet-2022.pdf'],
+oas:['OMS: arsénico (en inglés)','https://www.who.int/news-room/fact-sheets/detail/arsenic'],
+atc:['ATSDR, Estados Unidos: cobre (en inglés)','https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsDetails.aspx?faqid=205&toxid=37'],
+cdc:['CDC, Estados Unidos: químicos en el agua (en inglés)','https://cdc.gov/drinking-water/causes/chemicals-that-can-contaminate-tap-water.html'],
+may:['Mayo Clinic: primeros auxilios por intoxicación','https://www.mayoclinic.org/es/first-aid/first-aid-poisoning/basics/art-20056657'],
+hue:['Estudio de un huerto urbano: metales en verduras (2020, en inglés)','https://pmc.ncbi.nlm.nih.gov/articles/PMC6957986/'],
+moa:['El Mostrador, 22 dic: frutas y verduras','https://www.elmostrador.cl/agenda-pais/vida-en-linea/2026/12/22/contaminacion-del-mapocho-es-seguro-consumir-frutas-y-verduras-en-santiago'],
+sam:['Chilevisión: cuándo llamar al SAMU y a Salud Responde','https://www.chilevision.cl/noticias/te-ayuda/gobierno-llamo-al-buen-uso-de-la-red-asistencial-en-fiestas-patrias-que-hacer-en-caso-de-urgencia/'],
 sen:['Está Pasando, 21 dic: sesión especial del Senado','https://estapasando.cl/politica/senado-pone-bajo-la-lupa-los-derrames-de-los-bronces/'],
 mma:['Meganoticias, 21 dic: tres medidas de Medio Ambiente','https://www.meganoticias.cl/nacional/539193-ministerio-medio-ambiente-anuncia-tres-medidas-impacto-descargas-los-bronces-rio-mapocho-21-12-2026.html'],
 ser:['Sernageomin: exigencias del 18 de diciembre','https://www.sernageomin.cl/con-equipos-permanentes-en-los-bronces-ministerio-de-mineria-y-sernageomin-dan-plazo-hasta-el-22-de-diciembre-para-cumplir-medidas/'],
