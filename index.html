@@ -137,12 +137,6 @@ nav a:hover{background:var(--ambar);border-color:var(--ink);box-shadow:2px 3px 0
 <style>
 .hubpin{position:relative}
 .hubpin>.hub{position:sticky;top:0}
-#hrail{position:absolute;right:4px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:11px;z-index:4;padding:8px 6px}
-#hrail:empty{display:none}
-#hrail button{position:relative;width:16px;height:16px;padding:0;border-radius:50%;border:2.5px solid #1E2A3A;background:#fff;cursor:pointer;box-shadow:1px 2px 0 #1E2A3A;transition:transform .2s,background .2s}
-#hrail button::after{content:"";position:absolute;inset:-8px}
-#hrail button:hover{transform:scale(1.2)}
-#hrail button[aria-current="true"]{transform:scale(1.5);background:var(--c,#FFB627)}
 </style>
 <div class="hubpin" id="hubpin">
 <section id="inicio" class="hub" aria-label="Proyecto Hub: árbol de habilidades y proyectos">
@@ -155,7 +149,6 @@ nav a:hover{background:var(--ambar);border-color:var(--ink);box-shadow:2px 3px 0
 <div id="hbottom"><div id="hhero"></div><div class="hrow hdock" id="hdock"></div></div>
 <div class="hrow" id="hchips" role="group" aria-label="Elegir una rama del árbol"></div>
 <aside id="hcard" aria-live="polite"></aside>
-<div id="hrail" role="group" aria-label="Recorrido del árbol"></div>
 </section>
 </div>
 <script>
@@ -431,9 +424,9 @@ cv.addEventListener('pointerleave',()=>{if(!drag){mx=my=-999;hover=null}});
 cv.addEventListener('dblclick',()=>{rotT.y=0;rotT.p=0});
 cv.addEventListener('click',e=>{
   if(moved>4)return;
-  setM(e);hit();
+  setM(e);hit();if(hover)clicked=true;
   if(scene.k==='yo')return;
-  if(!hover){if(scene.k==='focus'&&!PIN)go('tree');closeCard();return}
+  if(!hover){if(scene.k==='focus')go('tree');closeCard();return}
   if(hover.kind==='app')openCard(hover.a);else if(hover.kind==='sk')go(hover.id);else go('tree');
 });
 function hit(){
@@ -470,37 +463,40 @@ function planLabels(){
     if(ok||hover===n){used.push({x0,x1,y0,y1});LB.add(n.id)}
   }
 }
-/* ---------- Recorrido con scroll: bajar = mover el mapa ---------- */
-const pinEl=document.getElementById('hubpin'),hubEl=document.getElementById('inicio'),rail=document.getElementById('hrail');
-const PIN=!RM;
-const STEPS=[{k:'tree',intro:1}].concat(SK.map(s=>({k:'focus',id:s.id})),[{k:'tree',outro:1}]);
-let stepI=-1,stepP=0,runway=0;
+/* ---------- Bienvenida en 2 pasos: "Esto es Ja" y "Muévete haciendo clic" (con un cursor de muestra) ---------- */
+const pinEl=document.getElementById('hubpin'),hubEl=document.getElementById('inicio');
+const PIN=!RM,TOUCH=matchMedia('(pointer:coarse)').matches;
+let stepI=0,runway=0,clicked=false; // clicked: ya hizo clic en el árbol, la muestra sobra
 const gd={key:'',x:0,y:0,a:0,g:null,fresh:false};
-function layoutPin(){runway=Math.round(innerHeight*.8*STEPS.length);pinEl.style.height=(hubEl.offsetHeight+runway)+'px'}
+function layoutPin(){runway=Math.round(innerHeight*.5);pinEl.style.height=(hubEl.offsetHeight+runway)+'px'} // media pantalla de bajada en total
 function onPinScroll(){
-  const p=Math.max(0,Math.min(1,-pinEl.getBoundingClientRect().top/runway)),f=p*STEPS.length,i=Math.min(STEPS.length-1,Math.floor(f));
-  stepP=f-i;
-  if(i!==stepI){stepI=i;const s=STEPS[i];goRaw(s.id||'tree');updRail()}
-  rotT.y=Math.sin(f*.9)*.55;rotT.p=Math.sin(f*1.3)*.1; // el mapa se mueve con el scroll
+  const p=Math.max(0,Math.min(1,-pinEl.getBoundingClientRect().top/runway));
+  stepI=p<.35?0:1;
+  if(scene.k==='tree'&&!drag){rotT.y=Math.sin(p*2.4)*.35;rotT.p=0} // el mapa se mueve con el scroll
 }
-function buildRail(){rail.innerHTML=STEPS.map((s,i)=>{const sk=s.id?skOf(s.id):null;return '<button type="button" data-i="'+i+'" aria-label="'+(s.intro?'Inicio':s.outro?'Todo junto':sk.n)+'"'+(sk?' style="--c:rgb('+rgb(sk.c)+')"':'')+'></button>'}).join('')}
-function updRail(){rail.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',i===stepI?'true':'false'))}
-function toStep(i){scrollTo({top:pinEl.getBoundingClientRect().top+scrollY+(i+.04)/STEPS.length*runway,behavior:'smooth'})}
-function go(id){
-  if(!PIN)return goRaw(id);
-  const i=STEPS.findIndex(s=>id==='tree'?s.outro:s.id===id);
-  if(i>=0)toStep(i);
-}
-rail.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)toStep(+b.dataset.i)});
+function go(id){if(id!=='tree')clicked=true;goRaw(id)}
 function guideInfo(){
-  if(!PIN||stepI<0||drag||card.classList.contains('on'))return null;
-  const s=STEPS[stepI];
-  if(s.intro)return{key:'intro',n:byId.root,c:[255,182,39],t:'Esto es Ja',d:'El centro del árbol. De acá salen las ramas de lo que aprendí.'};
-  if(s.outro)return{key:'outro',n:byId.root,c:[255,182,39],t:'Todo junto',d:'Seis ramas y sus proyectos. Sigue bajando para verlos en detalle.'};
-  const sk=skOf(s.id),apps=APPS.filter(a=>a.k===s.id),m=apps.length;
-  if(stepP<.26||!m)return{key:'sk'+s.id,n:byId[s.id],c:sk.c,t:sk.n,d:'Una rama del árbol. Cada hexágono que sale de acá es algo que construí con esto.',tag:m+(m===1?' proyecto':' proyectos')};
-  const a=apps[Math.min(m-1,Math.floor((stepP-.26)/.74*m))];
-  return{key:a.id,n:byId[a.id],c:sk.c,t:a.t,d:a.d||'',tag:ESTADO[a.s]};
+  if(!PIN||drag||scene.k!=='tree'||card.classList.contains('on'))return null;
+  if(stepI===0)return{key:'intro',n:byId.root,c:[255,182,39],t:'Esto es Ja',d:'El centro del árbol. De acá salen las ramas de lo que aprendí.'};
+  if(clicked)return null;
+  return{key:'clic',n:byId.root,c:[255,182,39],t:TOUCH?'Muévete tocando':'Muévete haciendo clic',d:'Los números son ramas: entra en una. Los demás hexágonos son proyectos: ábrelos.',demo:1};
+}
+/* Cursor de muestra: va de rama en rama y a uno de sus proyectos, y hace clic en cada uno */
+const DEMO=SK.flatMap(s=>{const a=APPS.find(a=>a.k===s.id&&a.s==='ok')||APPS.find(a=>a.k===s.id);return a?[byId[s.id],byId[a.id]]:[byId[s.id]]});
+const dm={i:0,t0:0,x:0,y:0,on:false};
+function drawDemo(A){
+  if(!dm.on){dm.on=true;dm.i=0;dm.t0=T;dm.x=W/2;dm.y=H*.8}
+  const DUR=1.25;let u=(T-dm.t0)/DUR;
+  if(u>=1){const o=DEMO[dm.i];dm.x=o.sx;dm.y=o.sy;dm.i=(dm.i+1)%DEMO.length;dm.t0=T;u=0}
+  const n=DEMO[dm.i],m=Math.min(1,u/.55),e=m*m*(3-2*m),x=dm.x+(n.sx-dm.x)*e,y=dm.y+(n.sy-dm.y)*e,c=(u-.58)/.42,r=n.r*cam.k*n.f;
+  ctx.save();ctx.lineJoin='round';
+  if(c>0){ctx.strokeStyle=COR;ctx.lineWidth=Math.max(3,r*.14);for(let k=0;k<2;k++){const q=c-k*.22;if(q>0){ctx.globalAlpha=A*(1-q);hexPath(n.sx,n.sy,r*(1.1+q*.8));ctx.stroke()}}}
+  const z=(c>0&&c<.35?.82:1)*1.5;
+  ctx.globalAlpha=A;ctx.translate(x,y);ctx.scale(z,z);
+  const arrow=()=>{ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,20);ctx.lineTo(5,15.500);ctx.lineTo(8.500,23);ctx.lineTo(12.500,21.200);ctx.lineTo(9,14);ctx.lineTo(15.500,13.500);ctx.closePath()};
+  ctx.translate(2,2.500);arrow();ctx.fillStyle=INK;ctx.fill();ctx.translate(-2,-2.500);
+  arrow();ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.stroke();
+  ctx.restore();
 }
 function wrapText(t,maxW,max){
   const w=t.split(' '),out=[];let cur='';
@@ -513,12 +509,14 @@ function drawGuide(){
   const g=guideInfo();let G=g;
   if(g){if(g.key!==gd.key){gd.key=g.key;gd.a=0;gd.fresh=true}gd.g=g;gd.a+=(1-gd.a)*.14}
   else{gd.a+=(0-gd.a)*.2;G=gd.g}
-  if(!G||gd.a<.02)return;
+  if(!G||gd.a<.02){dm.on=false;return}
   const n=G.n,r=n.r*cam.k*n.f,x=n.sx,y=n.sy,A=gd.a,col='rgb('+rgb(G.c)+')';
   ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  if(!G.demo){dm.on=false;
   // brillo: dos anillos que se expanden desde el hexágono señalado
   ctx.strokeStyle=COR;ctx.lineWidth=Math.max(3,r*.12);
   for(let k=0;k<2;k++){const ph=(T*.9+k*.5)%1;ctx.globalAlpha=A*(1-ph)*.85;hexPath(x,y,r*(1.2+ph*.8));ctx.stroke()}
+  }
   ctx.globalAlpha=A;
   // etiqueta tipo sticker
   const PX=15,maxW=Math.min(290,W-70);
@@ -529,11 +527,12 @@ function drawGuide(){
   w+=PX*2;const h=14+(G.tag?17:0)+24+lines.length*19+10;
   const gap=r*1.35+58;let bx=Math.max(w/2+12,Math.min(W-w/2-30,x)),by=y>H*.52?y-gap-h/2:y+gap+h/2;
   by=Math.max(96+h/2,Math.min(H-176-h/2,by));
+  const side=G.demo&&W>=1000;if(side){bx=Math.min(W-w/2-40,W/2+330+w/2);by=H*.5} // en computador va al costado, sin tapar el árbol
   if(gd.fresh){gd.x=bx;gd.y=by;gd.fresh=false}else{gd.x+=(bx-gd.x)*.12;gd.y+=(by-gd.y)*.12}
   const L=gd.x-w/2,Tp=gd.y-h/2;
   // flecha: del borde de la caja hasta el hexágono
   const px=Math.max(L,Math.min(L+w,x)),py=Math.max(Tp,Math.min(Tp+h,y)),dx=x-px,dy=y-py,dist=Math.hypot(dx,dy);
-  if(dist>r*1.3+18){
+  if(!G.demo&&dist>r*1.3+18){
     const ux=dx/dist,uy=dy/dist,ex=x-ux*(r*1.32+6),ey=y-uy*(r*1.32+6),cx=(px+ex)/2-uy*26,cy=(py+ey)/2+ux*26;
     const ang=Math.atan2(ey-cy,ex-cx),ah=13;
     const stroke=(c,lw)=>{ctx.strokeStyle=c;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(px,py);ctx.quadraticCurveTo(cx,cy,ex,ey);ctx.stroke()};
@@ -550,12 +549,13 @@ function drawGuide(){
   ctx.font='800 18px '+FD;ctx.fillStyle=INK;ctx.fillText(G.t,L+PX,ty+17);ty+=24;
   ctx.font='500 14px '+FF;ctx.fillStyle='#55627A';lines.forEach((l,i)=>ctx.fillText(l,L+PX,ty+14+i*19));
   ctx.restore();
+  if(G.demo)drawDemo(A);
 }
 if(PIN){
-  buildRail();layoutPin();
+  layoutPin();
   const hd=document.querySelector('#htop .hd'),hm=document.querySelector('#htop .hm');
-  if(hd)hd.textContent='Bienvenido al Proyecto Hub · baja para recorrerlo ↓';
-  if(hm)hm.textContent='Baja para recorrerlo ↓';
+  if(hd)hd.textContent='Bienvenido al Proyecto Hub · haz clic para recorrerlo';
+  if(hm)hm.textContent='Toca para recorrerlo';
   addEventListener('scroll',onPinScroll,{passive:true});
   addEventListener('resize',()=>{layoutPin();onPinScroll()});
 }
