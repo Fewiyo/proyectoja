@@ -19,12 +19,23 @@ aa:['El Mostrador, 1 dic: comunicado de Aguas Andinas','https://www.elmostrador.
 amo:['AmoSantiago, cronología','https://amosantiago.cl/cronologia-de-un-desastre-ambiental-el-derrame-de-material-contaminante-de-anglo-american-en-el-rio-mapocho/'],
 bbc:['BioBío, 21 dic: cronología','https://www.biobiochile.cl/noticias/nacional/chile/2026/12/21/la-cronologia-del-desastre-ambiental-de-anglo-american-en-el-mapocho-y-que-kast-abordo-26-dias-despues.shtml'],
 em19:['El Mostrador, 19 dic: orden de la SMA','https://www.elmostrador.cl/noticias/pais/2026/12/19/anglo-american-no-logra-frenar-derrames-al-mapocho-sma-ordena-paralizar-los-bronces-por-10-dias/'],
+t13b:['T13, 19 dic: los mensajes entre la empresa y la SMA','https://www.t13.cl/noticia/reportajes-teletrece/exclusivo-rebaso-al-rio-whatsapp-cronologia-del-desastre-ambiental-termino-para-19-12-2026'],
+t13c:['T13, 21 dic: las 47 horas del derrame','https://www.t13.cl/noticia/reportajes-teletrece/bomba-averiada-filtraciones-muro-superado-relaves-obstruidos-asi-fue-emergencia'],
+emc:['Emol, 19 dic, 13:16: orden de cerrar las bocatomas','https://www.emol.com/noticias/Nacional/2026/12/19/1220459/los-bronces-paralizacion-anglo-american.html'],
 agro:['Portal Agro Chile, 20 dic','https://www.portalagrochile.cl/2026/12/20/emergencia-agricola-region-metropolitana-los-bronces/'],
 col:['BioBío, 21 dic: agricultores (Colliers, SNA y Gobierno)','https://www.biobiochile.cl/noticias/economia/actualidad-economica/2026/12/21/contaminacion-del-rio-mapocho-golpea-a-agricultores-podrian-perder-hasta-us350-millones.shtml'],
 t13a:['T13, 21 dic: agricultores','https://www.t13.cl/noticia/nacional/ya-estamos-asumiendo-perdidas-dramatico-relato-agricultores-tras-contaminacion-21-12-2026'],
 t13f:['T13, 21 dic: fauna','https://www.t13.cl/noticia/nacional/no-necesario-beba-del-rio-para-exista-riesgo-peligros-enfrenta-fauna-mapocho-21-12-2026'],
 dup:['Duplos, 19 dic: fauna y llegada al mar','https://duplos.cl/actualidad/derrame-mapocho-fauna-contaminacion-rio-maipo-desembocadura-mar/295930/2026/12/19/'],
 df:['Diario Financiero, 21 dic: litoral','https://www.df.cl/regiones/valparaiso/aguas-de-color-verde-llegan-al-litora-y-encienden-preocupacion-por-los'],
+sma3:['El Mostrador, 22 dic: la SMA desmiente a la empresa','https://www.elmostrador.cl/noticias/pais/2026/12/22/sma-desmiente-a-anglo-american-por-derrames-en-los-bronces-y-presenta-tercera-denuncia-a-fiscalia'],
+min22:['La Tercera, 22 dic: ministro Mas y los once proyectos','https://www.latercera.com/pulso/noticia/ministro-mas-tras-llegada-de-maximo-ejecutivo-de-anglo-american-hemos-pedido-soluciones-no-explicaciones/'],
+cdm:['Meganoticias, 22 dic: demanda del Consejo de Defensa del Estado','https://www.meganoticias.cl/nacional/539219-los-bronces-cde-anglo-american-demanda-rio-mapocho-contaminacion-mega-investiga-22-12-2026.html'],
+aar:['T13, 22 dic: Aguas Andinas y un posible racionamiento','https://www.t13.cl/noticia/nacional/aguas-andinas-por-contaminacion-del-rio-mapocho-nadie-puede-asegurar-no-vamos-22-12-2026'],
+cho:['T13, 22 dic: la ministra de Salud y el contacto con el río','https://t13.cl/noticia/nacional/ministra-chomali-dice-no-seguro-acercarse-al-rio-mapocho-tras-denuncias-por-rea-22-12-2026'],
+chc:['The Clinic, 22 dic: la ministra de Salud en el Senado','https://www.theclinic.cl/2026/12/22/no-sabemos-cuales-son-los-efectos-en-el-largo-plazo-que-esto-puede-producir-ministra-de-salud-advierte-por-la-consecuencias-sanitarias-de-crisis-del-mapocho'],
+are:['T13, 22 dic: el vocero y el estado de catástrofe','https://www.t13.cl/noticia/politica/ministro-arenas-no-descarta-declarar-estado-catastrofe-mapocho-10-22-12-2026'],
+agu:['Portal Agro Chile, 22 dic: análisis pendientes','https://www.portalagrochile.cl/2026/12/22/agricultores-analisis-del-mapocho-canal-por-canal/'],
 inf:['Infobae, 21 dic: declaración de la empresa','https://www.infobae.com/america/agencias/2026/12/21/minera-britanica-asegura-que-detuvo-por-completo-los-vertidos-contaminantes-a-rio-mapocho/']
 };
 // Hitos: hora, título, texto, fuente, tipo de respaldo, vista de cámara
@@ -35,17 +46,19 @@ const HITOS=[
 [h('12-2',12),'La SMA ordena medidas urgentes','La empresa debe reducir las descargas y medir el agua todos los días.','bbc','Publicado en prensa','mina'],
 [h('12-3',11,22),'Piscinas al 97% y río fuera de rango','La mina guarda 83.183 m³ de solución; lo normal son 17.310. En Los Almendros hay 15,13 mg/L de manganeso.','bbi','Muestreo publicado','plantas','mina:3'],
 [h('12-4',12),'94 veces el límite de riego','El estudio del Gobierno de Santiago mide 18,77 mg/L en El Arrayán y 14,45 en el Parque de la Familia.','em15','Medido por el Gobierno de Santiago','ciudad'],
-[h('12-5',12),'La cifra más alta en el Mapocho','Los Almendros marca 36,35 mg/L de manganeso y 28,37 de cobre, con pH 4,6.','aus','Tabla de laboratorio citada en prensa','plantas'],
+[h('12-5',12),'El manganeso se dispara','Los Almendros marca 36,35 mg/L de manganeso y 28,37 de cobre, con pH 4,6.','aus','Tabla de laboratorio citada en prensa','plantas'],
 [h('12-8',12),'El río se vuelve menos ácido','El pH vuelve a neutro y la conductividad baja a su nivel normal.','mt','Datos preliminares de la DGA','plantas'],
 [h('12-11',21),'Otra caída brusca del pH','La estación baja hasta 4,67 y se recupera en la madrugada del 12. Austerra informa que la SMA detectó ese día una tercera descarga.','dga','Datos preliminares de la DGA','plantas'],
 [h('12-14',10),'El manganeso vuelve a subir','Hay 16,93 mg/L en el San Francisco y 8,28 en la captación de Aguas Andinas. Se detectan nuevas descargas entre el 13 y el 14.','int','Publicado en prensa','plantas'],
 [h('12-16',18),'El río casi vuelve a servir','El manganeso en la bocatoma de San Enrique lleva un día y medio cerca de 1 mg/L. Para volver a captar debe bajar a entre 0,6 y 0,8.','siss','Dicho por la Superintendencia de Servicios Sanitarios','plantas','agua:6'],
 [h('12-17',12),'La SMA formula tres cargos','Uno es gravísimo. También pide paralizar la faena.','amo','Publicado en prensa','mina'],
-[h('12-19',4),'El vertido verde','Falla el suministro de cal y salen hasta 340 litros por segundo sin neutralizar, con pH 3,6: 215 veces más hierro, 32 veces más cobre y 16 veces más arsénico que la solución tratada.','em19','Informado por la SMA','mina','mina:4'],
+[h('12-19',0,15),'El vertido verde','Falla la bomba que lleva la cal y empieza a salir líquido sin neutralizar. Los diques lo contienen unas dos horas. Tiene pH 3,6: 215 veces más hierro, 32 veces más cobre y 16 veces más arsénico que la solución tratada.','t13c','Hora informada por la empresa; composición, por la SMA','mina','mina:4'],
 [h('12-19',7,44),'El verde llega a Los Almendros','En media hora la conductividad sube de 368 a 1.271 µS/cm y el pH cae de 7,26 a 4,58. Luego el río se ve verde en El Arrayán y Providencia.','mt','Datos preliminares de la DGA','plantas'],
-[h('12-19',21),'Emergencia agrícola y alerta sanitaria','Se cierran 19 bocatomas de riego y Los Bronces queda paralizada por 10 días. El Gobierno estima unas 12 mil hectáreas; la SNA, 35 mil.','agro','Informado por el Gobierno','riego','riego'],
-[h('12-20',23,51),'La empresa dice que detuvo las descargas','Anglo American fija el término a las 23:51. La nota no recoge una confirmación de la autoridad.','inf','Informado por la empresa','mina','mina:5'],
+[h('12-19',12),'Orden de cerrar el riego','El Gobierno anuncia el cierre de 19 bocatomas. A las 13:16 ya estaba publicado. No encontré la hora exacta en que se cerraron.','emc','Informado por el Gobierno','riego','riego'],
+[h('12-19',21),'Emergencia agrícola y alerta sanitaria','Se anuncian durante la noche. Los Bronces queda paralizada por 10 días. El Gobierno estima unas 12 mil hectáreas; la SNA, 35 mil.','agro','Informado por el Gobierno','riego','riego'],
+[h('12-20',23,51),'La empresa dice que detuvo las descargas','Anglo American fija el término a las 23:51. Al día siguiente, la Superintendencia del Medio Ambiente encontró que seguía saliendo líquido.','inf','Informado por la empresa','mina','mina:5'],
 [h('12-21',7),'Agua verde en la desembocadura','El Maipo amanece verde al llegar al mar. La Armada tomó muestras el 20, y los resultados estaban pendientes.','df','Color observado, sin análisis','mar'],
+[h('12-21',9),'La descarga seguía','La Superintendencia del Medio Ambiente fiscaliza en la mañana y encuentra 10 litros por segundo de solución ácida. Dice que la empresa entregó información incorrecta y presenta una tercera denuncia. La hora exacta no está publicada.','sma3','Constatado por la SMA','mina','mina:5'],
 [h('12-21',13),'El Gobierno dice que no está contenida','El ministro Mas advierte que puede haber otro derrame si el deshielo supera los 4.500 m³ por hora que la mina puede tratar. Espera el máximo entre el 10 y el 15 de enero.','ter','Informado por el Gobierno','mina','fut'],
 [h('12-21',16),'El Gobierno anuncia una fuerza de tarea','El Presidente Kast convoca a mineras, académicos y expertos, y pide al Consejo de Defensa del Estado evaluar acciones judiciales.','bbc','Publicado en prensa','todo'],
 [h('12-21',21,44),'Los Almendros vuelve a pH neutro','El pH pasa de 4,34 a medianoche a 7,07, y la conductividad baja de 1.298 a 317 µS/cm. Es una señal de que la descarga se cortó, pero estos sensores no miden metales.','dga','Datos preliminares de la DGA','plantas']
@@ -61,7 +74,9 @@ const MED=[
 ['Captación Aguas Andinas',[-70.495,-33.361],h('12-14',10),8.28,'Aguas Andinas','mt','Para volver a captar, el río debe bajar de 0,6 mg/L. Ubicación aproximada.'],
 ['El Arrayán',[-70.475,-33.3615],h('12-4',12),18.772,'Estudio del Gobierno de Santiago','em15','94 veces el límite de riego. Hora exacta no publicada.'],
 ['Puente Ñilhue',[-70.432,-33.371],h('12-16',18),0.8,'Anglo American','emol','La empresa informó un promedio de 1,9 entre el 8 y el 16 de diciembre, con un máximo de 2,8. Ubicación aproximada.'],
-['Parque de la Familia',[-70.684,-33.4255],h('12-4',12),14.446,'Estudio del Gobierno de Santiago','em15','72 veces el límite de riego. Hora exacta no publicada.']
+['Parque de la Familia',[-70.684,-33.4255],h('12-4',12),14.446,'Estudio del Gobierno de Santiago','em15','72 veces el límite de riego. Hora exacta no publicada.'],
+['San Enrique',[-70.495,-33.361],h('12-19',13),47.7,'Consejo de Defensa del Estado, en su demanda','cdm','Manganeso disuelto, 238 veces el límite de riego. Es la cifra más alta que encontré en el Mapocho. Hora exacta no publicada. Ubicación aproximada.'],
+['Los Almendros',[-70.4553,-33.3693],h('12-20',10,6),32.85,'Centro de Ecología Aplicada, citado por T13','t13c','Manganeso disuelto, 164 veces el límite de riego. La descarga seguía en curso.']
 ];
 // Señal estimada para la primera semana, cuando la DGA aún no publicaba pH ni conductividad: hora, intensidad 0-1, verde 0-1.
 const SENAL=[[0,0,0],[h('11-25',3,40),0,0],[h('11-25',4),.9,0],[h('11-25',6,50),.9,0],[h('11-25',12),.2,0],[h('11-27',21),.12,0],[h('11-27',23),.55,0],[h('12-1'),.6,0],[h('12-3'),.7,0]];
@@ -83,7 +98,8 @@ const DICE=[['sma',h('12-1',12),7.012,'captación'],['pre',h('12-3',11,22),15.13
 const COMPARA=[
 ['Manganeso a mediados de diciembre',['Anglo American','Máximo de 2,8 mg/L','En Puente Ñilhue, entre el 8 y el 16.','emol'],['Aguas Andinas','8,28 mg/L','En su captación, el día 14.','mt'],'El sensor de la DGA marcó ese día un salto de conductividad, hasta 847 µS/cm a las 8:44, con pH normal.'],
 ['Cuánto salió el 25 de noviembre',['Anglo American, primero','5.600 m³','Estimación citada en prensa.','bbi'],['Anglo American, ante la SMA','6.500 a 8.500 m³','Dos métodos de cálculo.','sma'],'No hay una medición directa: el rebalse no tenía medidor, según Interferencia.'],
-['Si la descarga terminó',['Anglo American','Sí, el 20 a las 23:51','Declaración del 21 de diciembre.','inf'],['Sensor de la DGA','pH 7,07 el 21 a las 21:44','Venía de 4,34 a medianoche.','dga'],'El sensor calza con un corte de la descarga, pero no lo prueba. El 21, el ministro Mas dijo que la emergencia no estaba contenida.'],
+['Cuánto salía el 19 de diciembre',['Anglo American, por mensaje','340 litros por segundo','Lo dijo a las 6:31 del día 19.','t13b'],['Anglo American, en su informe','608 litros por segundo','Promedio estimado.','t13c'],'No hay un medidor en ese punto. T13 cruzó los balances de la empresa y calcula 71,6 millones de litros en 38 horas, 93% sin neutralizar.'],
+['Si la descarga terminó',['Anglo American','Sí, el 20 a las 23:51','Declaración del 21 de diciembre.','inf'],['Superintendencia del Medio Ambiente','No, el lunes 21 seguía','Midió 10 litros por segundo en la mañana.','sma3'],'El sensor de la DGA marcó pH 7,07 esa noche. El 22, el ministro Mas dijo que la gran filtración se detuvo y que sale agua neutralizada en mucha menor cantidad.'],
 ['Cuánto riego está expuesto',['Gobierno','12 mil hectáreas','Las que cubren los 19 canales cerrados.','col'],['SNA','35 mil hectáreas','Proyección del gremio agrícola.','col'],'T13 publicó una tercera cifra: 30.600 hectáreas de regantes del Mapocho.']
 ];
 

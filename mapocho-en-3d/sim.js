@@ -52,13 +52,15 @@ const RS=T.rios,sf=rio(RS.sf),ma=rio(RS.mapocho),mb=rio(RS.maipoBajo),mt=rio(RS.
 for(const r of[sf,ma,mb]){r.g2=r.g.clone();r.m2=new THREE.Mesh(r.g2,mat);r.m2.frustumCulled=false;r.m2.renderOrder=2;r.m2.visible=false;S.add(r.m2)}
 const pinta=(r,f,k='g')=>{const c=r[k].attributes.col;for(let i=0;i<r.n;i++){const k=f(i);c.setXYZ(i*2,k.r,k.g,k.b);c.setXYZ(i*2+1,k.r,k.g,k.b)}c.needsUpdate=true};
 pinta(mt,()=>AFL);pinta(mo,()=>AFL);for(const r of[mt,mo])r.g.attributes.q.array.fill(1);
-// tiempo de viaje en horas, calibrado con dos observaciones del 19 al 21 de diciembre
+// tiempo de viaje en horas: la descarga parte a las 0:15 y los diques la contienen unas dos horas, así que al río entra cerca de las 2:15.
+// Se notó en Los Almendros a las 7:44 y la desembocadura amaneció verde el 21
+const INI=h('12-19',2,15);
 const cerca=(r,ll)=>{const [x,z]=xz(...ll);let b=0,m=1e9;r.P.forEach((p,i)=>{const e=Math.hypot(p[0]-x,p[1]-z);if(e<m){m=e;b=i}});return b};
-const kA=sf.L+ma.D[cerca(ma,[-70.4553,-33.3693])],kT=sf.L+ma.L+mb.L,HA=3.73,HM=51;
+const kA=sf.L+ma.D[cerca(ma,[-70.4553,-33.3693])],kT=sf.L+ma.L+mb.L,HA=5.48,HM=52.75;
 const viaje=k=>k<kA?k/kA*HA:HA+(k-kA)/(kT-kA)*(HM-HA);
 const DT=DGA.filter(r=>r[1]!=null),T0=DT[0][0],lim=x=>Math.min(1,Math.max(0,x));
 const fila=(L,x)=>{let a=0,b=L.length-1;if(x<L[0][0])return null;while(a<b){const m=(a+b+1)>>1;L[m][0]<=x?a=m:b=m-1}return L[a]};
-let otra=0;const senal=t0=>{const t=t0>HOY?(otra&&t0>=otra?Math.min(HOY,t0-otra+h('12-19',4)):HOY):t0,r=fila(DT,t+HA);if(r)return[Math.max(lim((r[2]-330)/1000),lim((6.9-r[1])/2.3)),t>=h('12-19',3.5)?1:0];if(t<=0)return[0,0];let i=1;while(i<SENAL.length-1&&SENAL[i][0]<t)i++;const a=SENAL[i-1],b=SENAL[i],f=Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0]||1)));return[a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]};
+let otra=0;const senal=t0=>{const t=t0>HOY?(otra&&t0>=otra?Math.min(HOY,t0-otra+INI):HOY):t0,r=fila(DT,t+HA);if(r)return[Math.max(lim((r[2]-330)/1000),lim((6.9-r[1])/2.3)),t>=INI-.5?1:0];if(t<=0)return[0,0];let i=1;while(i<SENAL.length-1&&SENAL[i][0]<t)i++;const a=SENAL[i-1],b=SENAL[i],f=Math.min(1,Math.max(0,(t-a[0])/(b[0]-a[0]||1)));return[a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f]};
 const tono=(t,k)=>{const [s,g]=senal(t-viaje(k)),e=Math.min(1,s*1.15)*(k>sf.L+ma.L?.62:1-.12*k/kT),c=MNC.clone().lerp(VER,g);return LIM.clone().lerp(c,Math.min(1,e))};
 // continuo solo donde hay una medición cerca
 const LA=xz(-70.4553,-33.3693),PM=MED.map(m=>[m[2],...xz(...m[1])]);
@@ -117,7 +119,7 @@ const secos=x=>cuR.forEach(o=>{const m=margen(o.k,x);if(m!==o.m){o.m=m;o.e.lastE
 // compuertas: marco con una hoja que baja cuando se cierra
 const comp=COMP.map(([n,ll,c,uso,tt,fs])=>{const g=new THREE.Group(),T_=new THREE.MeshBasicMaterial({color:'#1E2A3A'}),b=(w,hh,d,m,x,y)=>{const e=new THREE.Mesh(new THREE.BoxGeometry(w,hh,d),m);e.position.set(x,y,0);g.add(e);return e};
  b(.2,2,.3,T_,-.75,1);b(.2,2,.3,T_,.75,1);b(1.9,.22,.36,T_,0,2);const mh=new THREE.MeshBasicMaterial({color:'#7BD8B0'}),hoja=b(1.3,.95,.14,mh,0,1.35);g.position.copy(pos(ll));S.add(g);
- const o={g,hoja,mh,c,n,y:1.35,cer:null};o.r=rotulo('',pos(ll),uso==='Riego'?6.9:7.3,'com','com',()=>{const z=t>=c;detalle((uso==='Riego'?'Compuerta: ':'Compuerta de ')+n,`<p><span class="et ${z?'e0':'c2'}">${z?'Cerrada':'Abierta'}</span> <span class="et">${uso}</span></p><p>${tt}</p>${uso==='Riego'?'<p>El Gobierno informó que las 19 bocatomas de riego del Mapocho están cerradas, pero no publicó la lista. Por eso muestro esta como cerrada desde el 19 de diciembre a las 21 h, sin una confirmación con su nombre.</p>':''}${z?'<p>No hay fecha para reabrirla.</p>':''}<p><button data-ex="${uso==='Riego'?'riego':'agua:5'}">${uso==='Riego'?'Ver los cultivos':'Ver la animación'}</button></p>`,null,fs||['lt21','agro'])});o.r.lej=75;return o});
+ const o={g,hoja,mh,c,n,y:1.35,cer:null};o.r=rotulo('',pos(ll),uso==='Riego'?6.9:7.3,'com','com',()=>{const z=t>=c;detalle((uso==='Riego'?'Compuerta: ':'Compuerta de ')+n,`<p><span class="et ${z?'e0':'c2'}">${z?'Cerrada':'Abierta'}</span> <span class="et">${uso}</span></p><p>${tt}</p>${uso==='Riego'?'<p>El Gobierno informó que las 19 bocatomas de riego del Mapocho están cerradas, pero no publicó la lista. Por eso muestro esta como cerrada desde el 19 de diciembre, sin una confirmación con su nombre. No encontré la hora exacta: el anuncio ya estaba publicado a las 13:16.</p>':''}${z?'<p>No hay fecha para reabrirla.</p>':''}<p><button data-ex="${uso==='Riego'?'riego':'agua:5'}">${uso==='Riego'?'Ver los cultivos':'Ver la animación'}</button></p>`,null,fs||['lt21','agro'])});o.r.lej=75;return o});
 // napas: superficie esquemática bajo el valle
 const nap=new THREE.Group();nap.visible=false;S.add(nap);const gotas=[],flu=[];
 {const P=2,nx=Math.floor((W-1)/P)+1,nz=Math.floor((H-1)/P)+1,ok=new Uint8Array(nx*nz),ay=new Float32Array(nx*nz),X=i=>(i*P/(W-1)-.5)*AN,Z=j=>(j*P/(H-1)-.5)*AL,a=(i,j)=>A[Math.min(H-1,j*P)*W+Math.min(W-1,i*P)]*EX;
@@ -185,12 +187,12 @@ function poner(n){t=Math.max(0,Math.min(FIN,n));if(Math.abs(t-ult)<.02)return;ul
  UI.tiempo(t);
  cols.forEach(s=>{const a=s.l.filter(m=>m[2]<=t+.02).pop();if(a!==s.act){s.act=a;if(a){s.r.e.innerHTML=`${esc(a[0])} <b>${num(a[3])}</b>`;s.r.mide=true}}s.r.on=!!a;if(a){const re=t-a[2]<72;s.r.pr=re?9.5:6.5;s.m.material.opacity=re?1:.45;s.r.e.style.opacity=re?1:.75}});
  grafico();
- const off=t>=h('12-1',12),ce=t>=h('12-19',21);
+ const off=t>=h('12-1',12),ce=t>=CIE;
  plantas.forEach(o=>{const x=o.det&&off;o.c.color.set(x?'#b3261e':'#2f9bd6');const s=x?`${o.n}: detenidas`:o.n;if(o.r.txt!==s){o.r.txt=s;o.r.e.textContent=s;o.r.mide=true}});
  cm.color.copy(suelo(t));secos(t);canales.forEach(r=>pinta(r,()=>ce?OCR:VCA));tinta(ce,t>=h('11-27',22));
  comp.forEach(o=>{const z=t>=o.c;if(z!==o.cer){o.cer=z;o.mh.color.set(z?'#FF6B4A':'#7BD8B0');o.r.e.innerHTML=`${esc(o.n)}: <b>${z?'cerrada':'abierta'}</b>`;o.r.e.classList.toggle('ce',z);o.r.mide=true}});
  if(cp)lados();
- const e=otra&&t>=otra?otra:t>=h('12-19',4)?h('12-19',4):t<h('11-27',22)&&t>=h('11-25',3,40)?h('11-25',3,40):-1,v=t-e;fr.visible=e>=0&&v<=HM;rf.on=fr.visible;if(cp)fr.visible=rf.on=false;if(fr.visible){fr.position.copy(punto(kDe(v)));rf.p.copy(fr.position)}
+ const e=otra&&t>=otra?otra:t>=INI?INI:t<h('11-27',22)&&t>=h('11-25',3,40)?h('11-25',3,40):-1,v=t-e;fr.visible=e>=0&&v<=HM;rf.on=fr.visible;if(cp)fr.visible=rf.on=false;if(fr.visible){fr.position.copy(punto(kDe(v)));rf.p.copy(fr.position)}
 }
 // ---------- cámara ----------
 const VISTAS={todo:['Mapa completo',[-70.93,-33.49],[-8,101,122]],mina:['La mina',[-70.325,-33.205],[-15,20,25]],chicos:['Ríos chicos',[-70.40,-33.30],[-20,31,38]],plantas:['Agua potable',[-70.45,-33.365],[-7,10,15]],ciudad:['Santiago',[-70.62,-33.425],[-9,17,25]],riego:['Riego',[-70.93,-33.612],[-6,28,24]],comp:['Compuertas',[-70.845,-33.545],[-4,16,17]],napas:['Napas',[-70.79,-33.52],[-10,34,44]],mar:['El mar',[-71.54,-33.67],[17,20,26]]};
@@ -201,7 +203,7 @@ function ir(k,seg=1.6,otra){const v=otra||(k==='todo'&&cam.aspect<.9?DEPIE:VISTA
  if(quieto||!seg){vuelo=null;ctl.target.copy(a);cam.position.copy(b);ctl.update();sucio=true;return}
  vuelo={a0:ctl.target.clone(),b0:cam.position.clone(),a,b,s:performance.now(),d:seg*1000}}
 for(const i of['rot','cmp','mt','lg','m2'])$(i).addEventListener('pointerdown',e=>e.stopPropagation());
-function seguir(){poner(h('12-19',4));const p=fr.position;ir('mina',0);ctl.target.copy(p);cam.position.set(p.x+9,p.y+15,p.z+19);sigue=true;if(!anda)tocar()}
+function seguir(){poner(INI);const p=fr.position;ir('mina',0);ctl.target.copy(p);cam.position.set(p.x+9,p.y+15,p.z+19);sigue=true;if(!anda)tocar()}
 ctl.addEventListener('start',()=>{vuelo=null;UI.suelta()});ctl.addEventListener('change',()=>{sucio=true});
 let filtro=null;
 function muestra(o,f){Object.assign(capas,{com:0,med:0,agua:0,riego:0,vida:0,ciu:1,chi:0,nap:0},o);filtro=f||null;plantas.forEach(o=>o.g.visible=!!capas.agua);canales.forEach(r=>r.m.visible=!!(capas.riego||capas.com||capas.chi));bio.forEach(g=>g.visible=!!capas.agua);vida.forEach(o=>o.visible=!!capas.vida);comp.forEach(o=>o.g.visible=!!capas.com);if(!capas.chi)resalta();verN(capas.nap);sucio=true}
@@ -233,7 +235,7 @@ function llega(c){const p=c.mapo>=1?[ma,sf.L]:c.maipo>0?[mb,sf.L+ma.L]:null;if(!
  const den=(x,z)=>{let o=false;for(let i=0,j=B.length-1;i<B.length;j=i++){const [a,d]=B[i],[e,f]=B[j];if((d>z)!==(f>z)&&x<(e-a)*(z-d)/(f-d)+a)o=!o}return o};
  for(let i=0;i<r.n;i++){const [x,z]=r.P[i];if(den(x,z)){i0=i;m=0;break}}
  if(m)for(let i=0;i<r.n;i++){const [x,z]=r.P[i];for(const q of B){const e=Math.hypot(q[0]-x,q[1]-z);if(e<m){m=e;i0=i}}}
- return h('12-19',4)+viaje(b+r.D[i0])}
+ return INI+viaje(b+r.D[i0])}
 function ficha(n){const c=COMUNAS.find(x=>x.n===n);if(borde){S.remove(borde);borde.geometry.dispose();borde=null}if(!c){$('fic').hidden=true;sucio=true;return}
  cerrarC();if(anda)tocar();
  const B=c.b[0],P=[];for(let i=1;i<B.length;i++){const a=B[i-1],b=B[i],k=Math.max(1,Math.ceil(Math.hypot((b[0]-a[0])*92.8,(b[1]-a[1])*110.9)/.35));for(let j=0;j<k;j++)P.push([a[0]+(b[0]-a[0])*j/k,a[1]+(b[1]-a[1])*j/k])}P.push(B[0]);
@@ -289,7 +291,7 @@ function medir(){const w=box.clientWidth,g=box.clientHeight;if(!w||!g)return;R.s
 const ro=new ResizeObserver(medir);ro.observe(box);medir();
 document.fonts?.ready.then(()=>{rot.forEach(o=>o.mide=true);sucio=true});
 function cuadro(dt,ahora){
- if(anda){if(espera>0)espera-=dt;else{const pr=HITOS.find(x=>x[0]>t+.02),n=t+dt*(sigue?3.2:t>=h('12-19',3)?5:22);if(pr&&n>=pr[0]&&!sigue){poner(pr[0]);espera=quieto?4:1.6}else poner(n);if(t>=HOY){poner(HOY);tocar();sigue=false}}}
+ if(anda){if(espera>0)espera-=dt;else{const pr=HITOS.find(x=>x[0]>t+.02),n=t+dt*(sigue?3.2:t>=h('12-19')?5:22);if(pr&&n>=pr[0]&&!sigue){poner(pr[0]);espera=quieto?4:1.6}else poner(n);if(t>=HOY){poner(HOY);tocar();sigue=false}}}
  if(sigue&&fr.visible){const d=fr.position.clone().sub(ctl.target).multiplyScalar(Math.min(1,dt*4));ctl.target.add(d);cam.position.add(d)}
  if(vuelo){let f=Math.min(1,(ahora-vuelo.s)/vuelo.d);f=f*f*(3-2*f);ctl.target.lerpVectors(vuelo.a0,vuelo.a,f);cam.position.lerpVectors(vuelo.b0,vuelo.b,f);if(f>=1)vuelo=null;sucio=true}
  if(Math.abs(tap-tapM)>.5){tap+=(tapM-tap)*(quieto?1:Math.min(1,dt*9));vista();sucio=true}
@@ -299,7 +301,7 @@ function cuadro(dt,ahora){
  const ec=Math.min(1.5,Math.max(.12,dist/78));comp.forEach(o=>{o.g.scale.setScalar(ec);o.r.p.y=o.g.position.y+2.15*ec;const y=o.cer?.5:1.4;if(Math.abs(y-o.y)>.01){o.y+=(y-o.y)*(quieto?1:Math.min(1,dt*2.5));o.hoja.position.y=o.y;sucio=true}});
  if(capas.nap&&!quieto){gotas.forEach(q=>{q[5]=(q[5]+dt*.35)%1;q[0].position.set(q[1],q[3]+(q[4]-q[3])*q[5],q[2])})}
  if(!quieto){uni.tm.value+=dt*.5;sucio=true}
- if(sucio||crece){if(cp){const w=box.clientWidth,g=box.clientHeight,k=Math.round(w*cx);R.setScissorTest(true);for(const izq of[true,false]){for(const r of[sf,ma,mb]){r.m.visible=!izq;r.m2.visible=izq}const x=izq?tA:t,ce=x>=h('12-19',21);cm.color.copy(suelo(x));canales.forEach(r=>pinta(r,()=>ce?OCR:VCA));tinta(ce,x>=h('11-27',22));plantas.forEach(o=>o.c.color.set(o.det&&x>=h('12-1',12)?'#b3261e':'#2f9bd6'));izq?R.setScissor(0,0,k,g):R.setScissor(k,0,w-k,g);R.render(S,cam)}R.setScissorTest(false)}else R.render(S,cam);rotulos();sucio=false}}
+ if(sucio||crece){if(cp){const w=box.clientWidth,g=box.clientHeight,k=Math.round(w*cx);R.setScissorTest(true);for(const izq of[true,false]){for(const r of[sf,ma,mb]){r.m.visible=!izq;r.m2.visible=izq}const x=izq?tA:t,ce=x>=CIE;cm.color.copy(suelo(x));canales.forEach(r=>pinta(r,()=>ce?OCR:VCA));tinta(ce,x>=h('11-27',22));plantas.forEach(o=>o.c.color.set(o.det&&x>=h('12-1',12)?'#b3261e':'#2f9bd6'));izq?R.setScissor(0,0,k,g):R.setScissor(k,0,w-k,g);R.render(S,cam)}R.setScissorTest(false)}else R.render(S,cam);rotulos();sucio=false}}
 let pre=performance.now(),vive=true;function bucle(n){if(!vive)return;const dt=Math.min(.1,(n-pre)/1000);pre=n;if(!document.hidden&&!EXPL.abierto()&&!box.classList.contains('plano'))cuadro(dt,n);requestAnimationFrame(bucle)}
 rg.observe($('gr'));
 window.SIM={tapa,verN,verRio,resalta,ficha,comparar,cerrarC,seguir,poner,irA:ir,ir:k=>ir(k,0),cuadro,muestra,grupo,escen,llega,satelite,xz,AN,AL,num,fuente,esc,slug,quieto,quita(){ficha('')},medir,para(){sigue=false;vuelo=null;if(anda)tocar()},redibuja(){sucio=true;medir()},arranca(){pre=performance.now();requestAnimationFrame(bucle)},
