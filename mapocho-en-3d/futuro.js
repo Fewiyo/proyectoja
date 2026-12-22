@@ -1,6 +1,13 @@
 // Proyección hasta el 15 de enero, riesgo por día, acciones, compuertas y grupos de cultivos. Depende de datos.js.
 Object.assign(F,{
-gefs:['NOAA: modelo GEFS, 31 pronósticos del 21 de diciembre, 15 h','https://registry.opendata.aws/noaa-gefs/'],
+sen:['Está Pasando, 21 dic: sesión especial del Senado','https://estapasando.cl/politica/senado-pone-bajo-la-lupa-los-derrames-de-los-bronces/'],
+mma:['Meganoticias, 21 dic: tres medidas de Medio Ambiente','https://www.meganoticias.cl/nacional/539193-ministerio-medio-ambiente-anuncia-tres-medidas-impacto-descargas-los-bronces-rio-mapocho-21-12-2026.html'],
+ser:['Sernageomin: exigencias del 18 de diciembre','https://www.sernageomin.cl/con-equipos-permanentes-en-los-bronces-ministerio-de-mineria-y-sernageomin-dan-plazo-hasta-el-22-de-diciembre-para-cumplir-medidas/'],
+lt22:['La Tercera, vía KioskNews, 22 dic: nueva citación y monitoreo','https://kiosknews.app/article/50ef03b3e7ac4499'],
+alc:['BioBío, 21 dic: alcaldes tras reunirse con el ministro Mas','https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/21/tras-reunion-con-ministro-mas-alcaldes-advierten-nuevos-derrames-al-rio-mapocho-y-anuncian-querellas.shtml'],
+cam2:['T13, 21 dic: ministro Campos y el riego','https://t13.cl/noticia/nacional/ministro-campos-por-emergencia-agricola-tras-descargas-rio-mapocho-no-hay-dano-21-12-2026'],
+ceo:['Canal 9, 22 dic: viaje del director mundial de Anglo American','https://www.canal9.cl/episodios/2026/12/22/ceo-mundial-de-anglo-american-llega-a-chile-en-medio-de-la-escalada-de-tension-con-el-gobierno'],
+gefs:['NOAA: modelo GEFS, 31 pronósticos del 21 de diciembre, 21 h','https://registry.opendata.aws/noaa-gefs/'],
 tie:['Tiempo.com: Santiago, consultado el 21 de diciembre','https://www.tiempo.com/santiago-de-chile.htm'],
 ter:['La Tercera, 21 dic: tranque Pérez Caldera y deshielo','https://www.latercera.com/nacional/noticia/emergencia-en-los-bronces-tranque-perez-caldera-dejara-de-recibir-liquidos-y-gobierno-alerta-por-peak-de-deshielos-a-mediados-de-enero/'],
 mas:['BioBío, 21 dic: ministro Mas','https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/21/mas-admite-que-emergencia-en-los-bronces-no-esta-contenida-y-advierte-eventuales-cortes-de-agua.shtml'],
@@ -35,13 +42,13 @@ dfc:['Diario Financiero: cronología y caudales','https://www.df.cl/empresas/min
 });
 const HOY=h('12-21',23);
 // Modelo GEFS, corrida del 21-dic 18Z. Por día: máxima en el valle de riego (percentil 10, mediana, percentil 90), mínima, máxima sobre la mina, litros de agua por m2 que piden los cultivos (Hargreaves)
-const PRON=[[27,28,28,14,15,5.9],[22,23,24,11,12,5],[25,26,27,10,14,6.1],[24,26,28,9,13,6.1],[30,31,32,11,18,7.2],[29,31,32,14,18,7],[29,31,32,14,18,6.8],[29,30,33,14,18,6.7],[28,31,33,14,18,6.7],[28,31,34,14,18,6.9],[29,31,33,14,18,7],[29,31,33,14,19,6.8],[28,30,33,14,18,6.7],[28,31,34,13,18,6.8],
-// desde el 5 de enero: corrida larga del 21-dic 00Z (llega a 35 días)
-[28,31,34,14,19,7],[29,32,33,13,19,7.1],[29,31,32,13,19,6.8],[28,31,33,13,18,6.7],[28,31,34,13,19,7.1],[29,32,34,13,20,7.2],[29,32,34,14,19,7],[28,31,36,14,19,6.9],[28,32,35,14,19,6.9],[28,30,35,14,18,6.7],[28,32,34,13,19,6.9]];
+const PRON=[[27,28,29,14,14,6],[22,23,24,11,11,5],[25,26,27,10,13,5.9],[24,26,27,9,13,6.1],[31,31,32,11,18,7.3],[30,31,32,14,18,6.9],[29,30,32,14,17,6.6],[28,30,33,13,17,6.6],[27,29,33,12,16,6.6],[27,31,34,13,18,7.1],[28,32,34,15,19,7.1],[30,32,34,15,19,7],[29,31,32,15,19,6.9],[28,31,33,14,19,6.8],[29,31,33,13,18,7],[29,31,33,13,18,6.9],
+// desde el 7 de enero: corrida larga del 21-dic 00Z (llega a 35 días)
+[29,31,32,13,19,6.8],[28,31,33,13,18,6.7],[28,31,34,13,19,7.1],[29,32,34,13,20,7.2],[29,32,34,14,19,7],[28,31,36,14,19,6.9],[28,32,35,14,19,6.9],[28,30,35,14,18,6.7],[28,32,34,13,19,6.9]];
 const CIE=h('12-19',21),TB=h('12-26',15);
 // Un texto por día, del 22 de diciembre al 15 de enero
 const PROY=[
-['Las hortalizas ya están en la cuenta','Pasaron más de dos días desde el cierre. La SNA dice que una hortaliza aguanta de 2 a 4. En la mina, el Gobierno pidió que el tranque Pérez Caldera, casi lleno, deje de recibir líquidos.',['sna','ter']],
+['Vence el plazo para reparar las bombas','Sernageomin exige cuatro bombas reparadas, respaldo eléctrico y no sumar más líquido al tranque Pérez Caldera. En el campo van más de dos días sin riego, y una hortaliza aguanta de 2 a 4. Podría caer algo de lluvia en la mina, unos 2 mm.',['ser','sna','gefs']],
 ['El día más fresco de todo el período','El fresco ayuda: los cultivos piden menos agua. Pero a las 21 h se cumplen 4 días sin riego, el máximo que la SNA da para las hortalizas.',['gefs','sna']],
 ['Vuelve a subir la temperatura','Los cultivos piden cerca de un 20% más de agua que ayer.',['gefs']],
 ['El choclo llega a su límite','A las 21 h se cumplen 6 días sin riego, lo que aguanta el choclo según la SNA.',['sna']],
@@ -54,10 +61,10 @@ const PROY=[
 ['Más presión sobre los pozos','Con los canales cerrados, quien tenga pozo lo usará más. Es una deducción mía: no encontré una medición del nivel de las napas en estos días.',['uch2']],
 ['Dos semanas sin riego','A las 21 h se cumplen 14 días. Es la cuenta si las compuertas siguen cerradas. No hay fecha para reabrirlas.',['lt21']],
 ['Podrían llegar los análisis','Talagante estimó unos 15 días para sus resultados. Si se cumple, aparecen a comienzos de enero.',['rad']],
-['Sigue el calor sobre la mina','Unos 18 grados de máxima. El deshielo no para, y la planta tiene que tratar esa agua aunque la mina esté detenida.',['gefs','ter']],
-['Desde aquí el pronóstico es menos seguro','Uso un cálculo más largo de la NOAA. La máxima del valle podría ir de 28 a 34 grados.',['gefs']],
-['Más calor en el valle','El valle llega a unos 32 grados. En la mina la máxima sigue cerca de 19.',['gefs']],
-['Diecinueve días sin riego','Es la cuenta a las 21 h si las compuertas siguen cerradas. No hay fecha para reabrirlas.',['lt21']],
+['Sigue el calor sobre la mina','Unos 19 grados de máxima. El deshielo no para, y la planta tiene que tratar esa agua aunque la mina esté detenida.',['gefs','ter']],
+['Se mantiene el calor','La máxima del valle podría ir de 29 a 33 grados. En la mina rondaría los 18.',['gefs']],
+['Sin alivio en el valle','El valle ronda los 31 grados y la mina, los 18. No aparece un cambio de tiempo claro.',['gefs']],
+['Desde aquí el pronóstico es menos seguro','Uso un cálculo más largo de la NOAA, hecho un día antes. A las 21 h se cumplirían 19 días sin riego, si las compuertas siguen cerradas.',['gefs','lt21']],
 ['Se acerca el máximo del deshielo','El Gobierno lo espera entre el 10 y el 15 de enero. Sirve mirar si la planta y las bombas están funcionando.',['ter']],
 ['La víspera del máximo','El modelo no permite distinguir bien un día de otro a esta distancia. Lo que importa es la semana que viene.',['gefs','ter']],
 ['Empieza el máximo del deshielo','El Gobierno lo espera entre hoy y el 15. Si entra más agua de la que la planta puede tratar, unos 4.500 m³ por hora, advierte que puede haber otra descarga.',['ter','mas']],
@@ -75,16 +82,19 @@ const MI=[-70.29,-33.15],CTR=[-70.65,-33.44],LC=[-70.6,-33.415],TAL=[-70.93,-33.
 const ACCI={
 em:['Minera','#FF6B4A',MI,'Dice que detuvo la descarga. Falta confirmarlo.',[
  [1,'Detener la descarga','Descarga detenida','20 dic','La empresa dice que paró a las 23:51. Al día siguiente, el Gobierno dijo que la emergencia no estaba contenida.',['inf','ter'],MI],
- [1,'Reparar bombas y tener respaldo eléctrico','Bombas y respaldo','Plazo: 22 dic','Lo ordenó Sernageomin, el servicio que fiscaliza las minas. También debe dejar de sumar líquido al tranque Pérez Caldera.',['ult'],[-70.31,-33.19]],
- [2,'Obras de contención y asesores externos','Obras de contención','20 dic','Es el plan que presentó la empresa. La nota que revisé no trae plazos ni montos.',['plan'],[-70.33,-33.23]]]],
+ [1,'Reparar bombas y tener respaldo eléctrico','Bombas y respaldo','Plazo: 22 dic','Sernageomin exige reparar cuatro bombas, sumar respaldo eléctrico y una segunda línea para los drenajes, y arreglar filtraciones. También no echar más líquido al tranque Pérez Caldera. Hasta las 8:45 no encontré una verificación publicada.',['ser'],[-70.31,-33.19]],
+ [2,'Obras de contención y asesores externos','Obras de contención','20 dic','Es el plan que presentó la empresa. La nota que revisé no trae plazos ni montos.',['plan'],[-70.33,-33.23]],
+ [2,'Venir a dar explicaciones','Viaje del jefe mundial','22 dic','Duncan Wanblad, director mundial de la empresa, debía llegar a Chile este martes. La reunión con el Gobierno no estaba confirmada.',['ceo'],LC]]],
 go:['Gobierno y justicia','#8EC9F5',CTR,'Pararon la mina y cerraron el riego. Hay investigaciones abiertas.',[
  [0,'Paralizar la mina por 10 días','Mina paralizada','Hasta el 29 dic','La pidió la Superintendencia del Medio Ambiente y la autorizó el Tribunal Ambiental. Se puede renovar.',['em19','lt21'],MI],
- [0,'Cerrar 19 compuertas de riego','Compuertas cerradas','Desde el 19 dic','Con la emergencia agrícola, además, deben identificar a los productores afectados y coordinar apoyos.',['lt21','mag'],[-70.86,-33.56]],
+ [0,'Cerrar 19 compuertas de riego','Compuertas cerradas','Desde el 19 dic','Se evaluará abrirlas cuando el río lleve al menos diez horas sin descargas. El ministro de Agricultura dice que podría ser pronto si las mediciones siguen bien, pero no hay fecha.',['lt22','cam2'],[-70.86,-33.56]],
  [3,'Medidas urgentes al Tribunal Ambiental','Medidas al tribunal','21 dic','El Consejo de Defensa del Estado pide una alerta temprana, una bomba de respaldo y cal para 72 horas.',['cde'],CTR],
- [0,'Investigar a la empresa','Investigaciones','Desde diciembre','La Superintendencia formuló tres cargos y la Fiscalía lleva una causa penal. La Cámara aprobó una comisión que revisará lo que hizo el Gobierno.',['em20','ult'],LC]]],
+ [0,'Investigar a la empresa','Investigaciones','Desde diciembre','La Superintendencia formuló tres cargos y la Fiscalía lleva una causa penal. La Cámara aprobó una comisión que revisará lo que hizo el Gobierno, y el Senado citó a seis ministros a una sesión especial hoy a las 12:45. Hoy a las 8, la Superintendencia tenía citados a declarar a ejecutivos, por tercera vez.',['em20','ult','lt22','sen'],LC],
+ [2,'Vigilar el río por tres meses','Monitoreo del río','21 dic','El Ministerio del Medio Ambiente anunció más mediciones hasta la unión con el Maipo, incluida la vida en el fondo del río, y una evaluación del daño a las especies. Un equipo asesor con organizaciones civiles se reúne por primera vez hoy a las 17:30.',['lt22','mma'],[-70.8,-33.5]]]],
 co:['Comunas y agua potable','#7BD8B0',TAL,'Los alcaldes piden que la mina siga parada. El agua de la llave cambió de fuente.',[
  [3,'Mantener la mina parada','41 alcaldes','21 dic','41 alcaldes y alcaldesas lo piden hasta que se demuestre que no habrá otro episodio. También piden revisar los permisos.',['a41'],CTR],
  [3,'Llevar el caso a la justicia','Recurso de Talagante','Diciembre','El alcalde de Talagante presentó un recurso de protección para frenar las descargas y tener inspecciones independientes.',['em20'],TAL],
+ [2,'Acciones legales en conjunto','Querellas','21 dic','Tras reunirse con el ministro Mas, los alcaldes anunciaron querellas. El de Talagante contó que el Gobierno ve probable que haya nuevos derrames por el deshielo y el calor.',['alc'],[-70.72,-33.5]],
  [0,'Cambiar la fuente del agua potable','Agua de otra fuente','Desde el 1 dic','Aguas Andinas lleva agua del Maipo y de pozos a Las Condes, Vitacura y Lo Barnechea.',['cnn'],[-70.53,-33.385]]]],
 po:['Población','#F59CC8',LC,'Hay protestas y agricultores pidiendo que vuelva el riego.',[
  [3,'Parar la mina sin plazo y reparar el río','Protesta','21 dic','Lo pidió la organización No + Zonas de Sacrificio al convocar a una protesta frente a la empresa. También hubo caceroleos.',['ruc'],LC],

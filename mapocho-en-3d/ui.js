@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i);
 const X={};                                            // funciones de SIM, disponibles al partir
 const fu=ks=>`<p class="f fu">Fuente: ${ks.map(X.fuente).join(' · ')}</p>`;
 const Q={paso:'¿Qué pasó?',hoy:'¿Cómo está hoy?',quien:'¿A quién afecta?',hace:'¿Qué se hace?',viene:'¿Qué viene?'};
-const DEF={inicio:'relieve',paso:'relieve',hoy:'esquema',quien:'comunas',hace:'accion',viene:'pronostico'};
+const DEF={inicio:'relieve',paso:'relieve',hoy:'esquema',quien:'comunas',hace:'accion',viene:matchMedia('(max-width:860px) and (orientation:portrait)').matches?'relieve':'pronostico'};
 const TIPOS={relieve:['Relieve 3D','Cómo baja el agua'],esquema:['Esquema','El río como línea de metro'],comunas:['Comunas','Cómo le afecta a cada una'],accion:['Quién hace qué','Las acciones, en su lugar'],pronostico:['Pronóstico','Temperatura de cada día'],napas:['Bajo tierra','Las napas y los pozos'],satelite:['Satélite','Foto del 8 de noviembre']};
 // momentos: hora, fecha corta, título, dato, qué es, texto, fuentes, vista, animación, etiquetas
 const MOM=[
@@ -22,7 +22,7 @@ const PAR=[
 ['Los Almendros','Sin dato de metales','ojo','gota','El pH volvió a lo normal','El sensor marcó pH 7,07 el 21 de diciembre. Es buena señal, pero no mide metales. No encontré cifras de manganeso posteriores al vertido verde.',['dga'],''],
 ['Plantas de agua','6 de 8 detenidas','mal','planta','No sacan agua del Mapocho','Para reabrir, el manganeso debe bajar a entre 0,6 y 0,8 mg/L. El 14 de diciembre había 8,28.',['siss','mt'],'agua:5'],
 ['Agua de la llave','Se puede tomar','bien','casa','El agua de la llave se puede tomar','Lo dicen Aguas Andinas y la autoridad de Salud. Viene del río Maipo y de pozos, no del Mapocho.',['cnn'],'agua:6'],
-['Riego','19 compuertas cerradas','mal','puerta','El campo está sin agua del Mapocho','Se cerraron el 19 de diciembre para que el agua contaminada no llegue a los cultivos. No hay fecha para abrirlas.',['lt21','agro'],'riego'],
+['Riego','19 compuertas cerradas','mal','puerta','El campo está sin agua del Mapocho','Se cerraron el 19 de diciembre para que el agua contaminada no llegue a los cultivos. Se evaluará abrirlas cuando el río lleve al menos diez horas sin descargas. No hay fecha.',['lt22','agro'],'riego'],
 ['El mar','Falta el análisis','ojo','ola','Llegó agua verde al mar','La Armada tomó muestras el 20 de diciembre. Los resultados estaban pendientes.',['df'],'']];
 const SEG_RIEGO=c=>{const r=RIEGO.find(r=>r[0]===c.n);return r?['mal',`Concentra el ${r[2]}% del riego en riesgo`]:c.can.length||MERCEDES.includes(c.n)?['ojo','Recibe agua por un canal del Mapocho']:['nada','Sin información de riego con el Mapocho']};
 const SEG_AGUA=c=>c.n==='Maipú'?['bien','Viene de pozos profundos, según SMAPA']:ORIENTE.includes(c.n)?['ojo','Se puede tomar, según la autoridad. Cambió de fuente']:['bien','Se puede tomar, según la autoridad'];
@@ -35,9 +35,9 @@ const dato=(n,s)=>`<p class="da"><strong>${n}</strong><span>${s}</span></p>`;
 const fdia=i=>new Date(Date.UTC(2026,11,22+i)),fl=(i,o)=>fdia(i).toLocaleString('es-CL',{timeZone:'UTC',...o});
 // ---------- tarjetas ----------
 const CAR={
-inicio:()=>`<p class="tag">Al 21 de diciembre de 2026</p><h2>El Mapocho sigue en emergencia</h2><p>Los derrames de la mina Los Bronces lo contaminan desde el 25 de noviembre.</p>
+inicio:()=>`<p class="tag">Al 22 de diciembre de 2026, 8:45</p><h2>El Mapocho sigue en emergencia</h2><p>Los derrames de la mina Los Bronces lo contaminan desde el 25 de noviembre.</p>
  <div class="ls">${fila('bien','casa','Agua de la llave','Se puede tomar, según la autoridad','hoy')}${fila('mal','puerta','Riego','Cortado, sin fecha para volver','quien')}${fila('ojo','gota','El río','Mejora, pero faltan mediciones de metales','hoy')}</div>
- <button class="av" data-go="viene">${ico('sol',30)}<span><b>Los días con más riesgo de otra descarga</b>Del 30 de diciembre al 1 de enero y del 10 al 15 de enero</span></button><button class="pri" data-ac="cuento">Ver la historia paso a paso</button>`,
+ <button class="av" data-go="viene">${ico('sol',30)}<span><b>Los días con más riesgo de otra descarga</b>El 31 de diciembre, el 1 de enero y del 10 al 15 de enero</span></button><button class="pri" data-ac="cuento">Ver la historia paso a paso</button>`,
 paso:()=>{const m=MOM[mi];return `<div aria-live="polite"><h2>${m[2]}</h2>${dato(m[3],m[4])}<p>${m[5]}</p>${fu(m[6])}</div>
  ${mas([[m[8],/^agua/.test(m[8])?'Por qué se cerró la planta':'Qué falló en la mina','Animación paso a paso'],['@hora','Mover la hora','Una barra para ir hora por hora'],['@seguir','Seguir el agua','Baja con el vertido verde hasta el mar'],['@comparar','Comparar dos momentos','El río antes y después'],['@dice','¿Quién dice qué?','Las cifras que no calzan']])}`},
 hoy:()=>`<h2>El agua de la llave está cubierta. El río y el riego, no</h2>${dato('0','cifras de manganeso publicadas desde el vertido verde, que yo haya encontrado')}<p>Del Mapocho no se está sacando agua para beber ni para regar. ${tp==='esquema'?'Toca una parada del esquema para ver su estado.':''}</p>${fu(['cnn','lt21'])}
@@ -52,16 +52,17 @@ quien:()=>{const op=`<option value="">Elige tu comuna</option>${COMUNAS.map(c=>c
 hace:()=>{const sg=`<div class="sg" role="group" aria-label="Ver"><button data-v="acc" aria-pressed="${vis==='acc'}">Acciones</button><button data-v="pos" aria-pressed="${vis==='pos'}">Posibilidades</button></div>`;
  if(vis==='pos')return `${sg}<h2>Seis salidas que ya están sobre la mesa</h2><p>Ninguna basta por sí sola. Toca una para ver qué lograría y qué le falta.</p><div class="ac">${POSI.map((p,i)=>`<details name="pos"><summary>${p[0]}</summary><p><b>Quién:</b> ${p[2]}.</p><p><b>Qué lograría:</b> ${p[3]}</p><p><b>Qué falta:</b> ${p[4]}</p>${fu(p[5])}</details>`).join('')}</div><p class="f">Un grupo de expertos propuso otras cinco o seis alternativas. No encontré su detalle publicado. ${X.fuente('t13')}</p>`;
  const g=ACCI[grupo];if(g)return `<button class="vo" data-g="">‹ Todos</button><h2>${g[0]}</h2><p>${g[3]}</p><div class="ac">${g[4].map(a=>`<article><span class="et" style="background:${EA[a[0]][1]}">${EA[a[0]][0]}</span><span class="f">${a[3]}</span><h3>${a[1]}</h3><p>${a[4]}</p>${fu(a[5])}</article>`).join('')}</div>`;
- return `${sg}<h2>Hay órdenes y planes. Falta comprobar que funcionen</h2><p>Hoy, 22 de diciembre, vence el plazo para que la minera repare bombas y deje de llenar el tranque.</p>${fu(['ult'])}<div class="ls">${Object.entries(ACCI).map(([k,g])=>`<button class="es" data-g="${k}"><i style="background:${g[1]}">${ico(GI[k],24)}</i><span><b>${g[0]}</b>${g[3]}</span></button>`).join('')}</div>`},
+ return `${sg}<h2>Hay órdenes y planes. Falta comprobar que funcionen</h2><p>Hoy, 22 de diciembre, vence el plazo para que la minera repare bombas y deje de llenar el tranque. A las 8:45 no encontré publicado si cumplió.</p>${fu(['ser'])}<div class="ls">${Object.entries(ACCI).map(([k,g])=>`<button class="es" data-g="${k}"><i style="background:${g[1]}">${ico(GI[k],24)}</i><span><b>${g[0]}</b>${g[3]}</span></button>`).join('')}</div>`},
 viene:()=>{const p=PRON[dia],z=PROY[dia],r=nr(dia);
  if(otra)return `<div aria-live="polite"><p class="tag">Ejemplo, no pronóstico</p><h2>Si pasara el ${fl(dia,{day:'numeric',month:'long'})}</h2><p>El mapa repite el vertido del 19 de diciembre como si partiera a las 15 h. El agua llegaría a:</p></div><div class="ls">${[['Lo Barnechea','Lo Barnechea'],['Santiago','Santiago centro'],['Talagante','Talagante']].map(([c,n])=>{const x=Math.round(SIM.llega(COMUNAS.find(q=>q.n===c))-h('12-19',4)),y=new Date(Date.UTC(2026,11,22+dia,15)+x*36e5);return `<p class="es"><i>${ico('gota',24)}</i><span><b>${n}</b>${x<1?'En menos de una hora':'Unas '+x+' horas después, el '+y.toLocaleString('es-CL',{timeZone:'UTC',day:'numeric',month:'long'})+' cerca de las '+y.getUTCHours()+' h'}</span></p>`}).join('')}</div><p class="f">Son horas estimadas con la velocidad observada el 19 de diciembre. Pueden variar en varias horas.</p><p class="pa"><button class="pri" data-ac="otra">Verlo de nuevo</button><button data-ac="quita">Quitar el ejemplo</button></p>`;
  return `<div aria-live="polite"><p class="tag">${fl(dia,{weekday:'long',day:'numeric',month:'long'})} · proyección</p><h2>${z[0]}</h2><p class="da"><strong class="ri"><i style="background:${CL[RC[r]]}"></i>Riesgo ${NR[r]}</strong><span>de otra descarga, comparado con los demás días${RSG[dia].length?'. '+RSG[dia].join('. ')+'.':''}</span></p><p>${z[1]}</p>${fu(z[2])}</div>
  <nav class="pa">${r?'<button class="pri" data-ac="otra">¿Y si pasa este día?</button>':''}</nav>
  ${mas([['@criterio','Cómo calculé el riesgo','Tres señales, y lo que no se sabe'],['fut:'+dia,'Temperatura y cultivos','Las primeras dos semanas, día a día'],['@napas','Los pozos con este calor','El agua bajo la tierra']])}`}};
 const FEC=[[4,6,'26 dic'],[7,7,'29 dic'],[8,10,'31 dic',9],[19,24,'10 ene']],RC=['bien','ojo','mal'],GI={em:'mina',go:'puerta',co:'casa',po:'ola'};
+const MV=matchMedia('(max-width:860px) and (orientation:portrait)'),movil=()=>MV.matches;
 const tresD=()=>/relieve|satelite|napas/.test(tp);
-function carta(){det=false;pinta();$('res').innerHTML=CAR[q]();$('res').scrollTop=0;$('res').dataset.q=q}
-function detalle(t,cuerpo,f){det=true;$('res').innerHTML=`<button class="vo" data-ac="volver">‹ Volver</button><h2>${t}</h2><div class="de">${cuerpo}</div><p class="f fu">Fuente: ${f}</p>`;$('res').scrollTop=0;$('res').querySelector('.vo').focus({preventScroll:true})}
+function carta(){det=false;$('res').classList.remove('pasa');pinta();$('res').innerHTML=CAR[q]();$('res').scrollTop=0;$('res').dataset.q=q}
+function detalle(t,cuerpo,f){det=true;if(movil()&&est==='pico')hoja('medio');$('res').innerHTML=`<button class="vo" data-ac="volver">‹ Volver</button><h2>${t}</h2><div class="de">${cuerpo}</div><p class="f fu">Fuente: ${f}</p>`;$('res').scrollTop=0;$('res').querySelector('.vo').focus({preventScroll:true})}
 // ---------- mapas planos ----------
 const caja=()=>[$('m2').clientWidth||800,$('m2').clientHeight||600];
 const an=()=>innerWidth<=860;
@@ -77,65 +78,99 @@ const pol=c=>c.b.map(a=>ruta(a)+'z').join('');
 const marco=(o,s,e,n)=>{const [a,b]=X.xz(o,n),[c,d]=X.xz(e,s),[w,g]=caja(),r=w/g;let W=c-a,H=d-b;if(W/H<r)W=H*r;else H=W/r;return [(a+c)/2-W/2,(b+d)/2-H/2,W,H,W/w]};
 const dentro=m=>{const A=X.AN/2,B=X.AL/2,k=Math.min(1,2*A/m[2],2*B/m[3]);const [x,y,w,h,u]=m,W=w*k,H=h*k;return [Math.max(-A,Math.min(A-W,x+(w-W)/2)),Math.max(-B,Math.min(B-H,y+(h-H)/2)),W,H,u*k]};
 const rios=(u,c='#2f86c4')=>['mapocho','sf','maipoBajo','maipoAlto'].map(k=>`<path d="${ruta(TERRENO.rios[k])}" fill="none" stroke="${c}" stroke-width="${(k==='mapocho'?5:3)*u}" stroke-linejoin="round"/>`).join('');
-function comunas(){const sel=an()&&COMUNAS.find(c=>c.n===com),[x,y,w,g,u]=sel?marco(sel.c[0]-.2,sel.c[1]-.12,sel.c[0]+.2,sel.c[1]+.14):an()?marco(-71.06,-33.76,-70.42,-33.24):marco(-71.12,-33.8,-70.3,-33.22),f=CAPA[capa][1],or=COMUNAS.slice().sort((a,b)=>(a.n===com)-(b.n===com)),oc=[];
+function comunas(){const sel=an()&&COMUNAS.find(c=>c.n===com),[x,y,w,g,u]=sel?marco(sel.c[0]-.2,sel.c[1]-.12,sel.c[0]+.2,sel.c[1]+.14):movil()?marco(-71.1,-33.8,-70.42,-33.1):an()?marco(-71.06,-33.76,-70.42,-33.24):marco(-71.12,-33.8,-70.3,-33.22),f=CAPA[capa][1],or=COMUNAS.slice().sort((a,b)=>(a.n===com)-(b.n===com)),oc=[];
  const et=COMUNAS.slice().sort((a,b)=>(b.n===com)-(a.n===com)||(f(a)[0]==='nada')-(f(b)[0]==='nada')||b.a-a.a).filter(c=>{const [cx,cz]=X.xz(...c.c),tw=c.n.length*4*u+4*u,th=10*u;if(cx-tw<x||cx+tw>x+w||cz-th<y+58*u||cz+th>y+g-60*u)return false;if(oc.some(o=>Math.abs(o[0]-cx)<o[2]+tw&&Math.abs(o[1]-cz)<o[3]+th))return false;oc.push([cx,cz,tw,th]);c._=[cx,cz];return true});
  return `<svg viewBox="${x} ${y} ${w} ${g}" role="group" aria-label="Comunas según ${CAPA[capa][0].toLowerCase()}"><g stroke="#1E2A3A" stroke-width="${1.6*u}" stroke-linejoin="round">${or.map(c=>`<path data-n="${c.n}" d="${pol(c)}" fill="${CL[f(c)[0]]}" ${c.n===com?`stroke-width="${5*u}"`:''}><title>${c.n}: ${f(c)[1]}</title></path>`).join('')}</g><g pointer-events="none">${rios(u)}${et.map(c=>`<text x="${c._[0]}" y="${c._[1]+4*u}" text-anchor="middle" style="font-size:${13*u}px;stroke-width:${3.5*u}px" class="ct">${c.n}</text>`).join('')}</g></svg>`}
 const colV=v=>v>=30?'mal':v>=26?'ojo':'bien',colM=v=>v>=17?'ojo':'bien';
-function pronostico(){const [x,y,w,g,u]=dentro(an()?marco(-71.12,-33.82,-70.18,-33.08):marco(-71.3,-33.86,-70.16,-33.07)),p=PRON[dia],z=(ns,c)=>ns.map(n=>pol(COMUNAS.find(c=>c.n===n))).join(''),R=RIEGO.map(r=>r[0]);
- const bur=(ll,t,s,c)=>{const [cx,cz]=X.xz(...ll),f=an()?.78:1,bw=150*u*f,bh=84*u*f;return `<g><rect x="${cx-bw/2+4*u}" y="${cz-bh/2+5*u}" width="${bw}" height="${bh}" rx="${20*u}" fill="#1E2A3A"/><rect x="${cx-bw/2}" y="${cz-bh/2}" width="${bw}" height="${bh}" rx="${20*u}" fill="${CL[c]}" stroke="#1E2A3A" stroke-width="${3*u}"/><text x="${cx}" y="${cz+6*u*f}" text-anchor="middle" class="nt" style="font-size:${38*u*f}px">${t}</text><text x="${cx}" y="${cz+29*u*f}" text-anchor="middle" class="nt" style="font-size:${15*u*f}px">${s}</text></g>`};
+function pronostico(){const [x,y,w,g,u]=dentro(movil()?marco(-71.15,-33.9,-70.04,-32.98):an()?marco(-71.12,-33.82,-70.18,-33.08):marco(-71.3,-33.86,-70.16,-33.07)),p=PRON[dia],z=(ns,c)=>ns.map(n=>pol(COMUNAS.find(c=>c.n===n))).join(''),R=RIEGO.map(r=>r[0]);
+ const bur=(ll,t,s,c)=>{const [c0,cz]=X.xz(...ll),f=an()?.78:1,bw=150*u*f,bh=84*u*f,cx=movil()?Math.max(x+bw/2+10*u,Math.min(x+w-bw/2-68*u,c0)):c0;return `<g><rect x="${cx-bw/2+4*u}" y="${cz-bh/2+5*u}" width="${bw}" height="${bh}" rx="${20*u}" fill="#1E2A3A"/><rect x="${cx-bw/2}" y="${cz-bh/2}" width="${bw}" height="${bh}" rx="${20*u}" fill="${CL[c]}" stroke="#1E2A3A" stroke-width="${3*u}"/><text x="${cx}" y="${cz+6*u*f}" text-anchor="middle" class="nt" style="font-size:${38*u*f}px">${t}</text><text x="${cx}" y="${cz+29*u*f}" text-anchor="middle" class="nt" style="font-size:${15*u*f}px">${s}</text></g>`};
  return `<svg viewBox="${x} ${y} ${w} ${g}" role="img" aria-label="Valle: ${p[1]} grados. Sobre la mina: ${p[4]} grados."><image href="${TERRENO.textura}" x="${-X.AN/2}" y="${-X.AL/2}" width="${X.AN}" height="${X.AL}" preserveAspectRatio="none" opacity=".75"/><g fill-opacity=".72" stroke="#1E2A3A" stroke-width="${2*u}" stroke-linejoin="round"><path d="${z(R)}" fill="${CL[colV(p[1])]}"/><path d="${z(['Lo Barnechea'])}" fill="${CL[colM(p[4])]}"/></g>${rios(u)}${bur([-70.96,-33.52],p[1]+'°','Valle de riego',colV(p[1]))}${bur(an()?[-70.42,-33.28]:[-70.33,-33.24],p[4]+'°','Sobre la mina',colM(p[4]))}</svg>`}
 // quién hace qué: etiquetas con línea hasta su lugar, sin que se tapen
-function accion(){const [x,y,w,g,u]=dentro(an()?marco(-71.12,-33.8,-70.18,-33.1):marco(-71.2,-33.8,-70.2,-33.09)),L=vis==='pos'?POSI.map((p,i)=>[p[1],p[6],'#FFF4DD',`data-o2="${i}"`]):ACCI[grupo]?ACCI[grupo][4].map(a=>[a[2],a[6],EA[a[0]][1],'']):Object.entries(ACCI).map(([k,a])=>[a[0],a[2],a[1],`data-g="${k}"`]);
- const f=(an()?14:17)*u,H=f*2.1,arr=y+(an()?14:20)*u,P=L.map(l=>{const [cx,cz]=X.xz(...l[1]),W=(l[0].length*.56+1.9)*f;return{l,cx,cz,W,X:Math.max(x+10*u,Math.min(x+w-W-10*u,cx-W/2)),Y:cz-H-16*u}}).sort((a,b)=>a.cz-b.cz);
- const top=q=>q.X<x+(an()?120:190)*u?y+66*u:arr;P.forEach((q,i)=>{q.Y=Math.max(q.Y,top(q));for(let k=0;k<9;k++){const c=P.slice(0,i).find(o=>q.X<o.X+o.W+6*u&&q.X+q.W+6*u>o.X&&q.Y<o.Y+H+7*u&&q.Y+H+7*u>o.Y);if(!c)break;q.Y=c.Y+H+8*u}});
+function accion(){const [x,y,w,g,u]=dentro(movil()?marco(-71.12,-33.9,-70.04,-32.98):an()?marco(-71.12,-33.8,-70.18,-33.1):marco(-71.2,-33.8,-70.2,-33.09)),L=vis==='pos'?POSI.map((p,i)=>[p[1],p[6],'#FFF4DD',`data-o2="${i}"`]):ACCI[grupo]?ACCI[grupo][4].map(a=>[a[2],a[6],EA[a[0]][1],'']):Object.entries(ACCI).map(([k,a])=>[a[0],a[2],a[1],`data-g="${k}"`]);
+ const f=(an()?14:17)*u,H=f*2.1,arr=y+(movil()?126:an()?14:20)*u,P=L.map(l=>{const [cx,cz]=X.xz(...l[1]),W=(l[0].length*.56+1.9)*f;return{l,cx,cz,W,X:Math.max(x+10*u,Math.min(x+w-W-10*u,cx-W/2)),Y:cz-H-16*u}}).sort((a,b)=>a.cz-b.cz);
+ const top=q=>q.X<x+(an()?120:190)*u?Math.max(arr,y+66*u):arr;P.forEach((q,i)=>{q.Y=Math.max(q.Y,top(q));for(let k=0;k<9;k++){const c=P.slice(0,i).find(o=>q.X<o.X+o.W+6*u&&q.X+q.W+6*u>o.X&&q.Y<o.Y+H+7*u&&q.Y+H+7*u>o.Y);if(!c)break;q.Y=c.Y+H+8*u}});
  return `<svg viewBox="${x} ${y} ${w} ${g}" role="group" aria-label="Quién hace qué, en el mapa"><image href="${TERRENO.textura}" x="${-X.AN/2}" y="${-X.AL/2}" width="${X.AN}" height="${X.AL}" preserveAspectRatio="none" opacity=".6"/>${rios(u)}${P.map(q=>`<path d="M${q.X+q.W/2} ${q.Y+H/2}L${q.cx} ${q.cz}" stroke="#1E2A3A" stroke-width="${3*u}"/><circle cx="${q.cx}" cy="${q.cz}" r="${7*u}" fill="${q.l[2]}" stroke="#1E2A3A" stroke-width="${3*u}"/>`).join('')}${P.map(q=>`<g ${q.l[3]?`role="button" tabindex="0" ${q.l[3]}`:''}><rect x="${q.X}" y="${q.Y}" width="${q.W}" height="${H}" rx="${H/2}" fill="${q.l[2]}" stroke="#1E2A3A" stroke-width="${2.5*u}"/><text x="${q.X+q.W/2}" y="${q.Y+H*.66}" text-anchor="middle" class="nt" style="font-size:${f}px">${q.l[0]}</text></g>`).join('')}</svg>`}
 const LEY={esquema:[['mal','Problema'],['ojo','Atención'],['bien','Bien']],pronostico:[['bien','Bajo 26°'],['ojo','26° o más'],['mal','30° o más']]};
-function leyenda(){$('esc').dataset.t=tp;const l=tp==='comunas'?CAPA[capa][2]:LEY[tp];if(tp==='accion'){$('lg').innerHTML=(vis==='acc'&&ACCI[grupo]?[...new Set(ACCI[grupo][4].map(a=>a[0]))].map(k=>`<span><i style="background:${EA[k][1]}"></i>${EA[k][0]}</span>`).join(''):'<span>Ubicaciones aproximadas</span>');return}$('lg').innerHTML=(tp==='napas'?['<span><i style="background:#5b93c4"></i>Agua bajo la tierra (esquema)</span>']:l?l.map(([c,t])=>`<span><i style="background:${CL[c]}"></i>${t}</span>`):[['#c8480f','Ácido'],['#00d391','Verde'],['#7f9db0','pH normal']].map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).concat('<span><i class="pu"></i>Estimado</span>',tp==='satelite'?'<span>Sentinel-2, 8 nov, antes del derrame</span>':q==='paso'?'<span class="xm">Etiquetas: manganeso en mg/L</span>':'')).join('')}
+function leyenda(){$('esc').dataset.t=tp;const l=tp==='comunas'?CAPA[capa][2]:LEY[tp];if(tp==='accion'){$('lg').innerHTML=(vis==='acc'&&ACCI[grupo]?[...new Set(ACCI[grupo][4].map(a=>a[0]))].map(k=>`<span><i style="background:${EA[k][1]}"></i>${EA[k][0]}</span>`).join(''):'<span>Ubicaciones aproximadas</span>');return}if(movil()&&q==='viene'&&tp!=='pronostico'){$('lg').innerHTML='<b>Riesgo de<br>otra descarga</b>'+NR.map((n,i)=>`<span><i style="background:${CL[RC[i]]}"></i>${n[0].toUpperCase()+n.slice(1)}</span>`).join('');return}$('lg').innerHTML=(tp==='napas'?['<span><i style="background:#5b93c4"></i>Agua bajo la tierra (esquema)</span>']:l?l.map(([c,t])=>`<span><i style="background:${CL[c]}"></i>${t}</span>`):[['#c8480f','Ácido'],['#00d391','Verde'],['#7f9db0','pH normal']].map(([c,t])=>`<span><i style="background:${c}"></i>${t}</span>`).concat('<span><i class="pu"></i>Estimado</span>',tp==='satelite'?'<span>Sentinel-2, 8 nov, antes del derrame</span>':q==='paso'?'<span class="xm">Etiquetas: manganeso en mg/L</span>':'')).join('')}
 // ---------- mapa ----------
-function mapa(vuela){const p3=tresD();$('esc').classList.toggle('plano',!p3);$('m2').hidden=p3;$('m2').classList.toggle('lar',tp==='esquema');
+function mapa(vuela){const p3=tresD(),irC=(...a)=>{if(!(auto&&mano))SIM.irA(...a)};if(q==='viene'&&!otra){cancelAnimationFrame(anim);SIM.poner(h('12-22',14)+dia*24)}$('esc').classList.toggle('plano',!p3);$('m2').hidden=p3;$('m2').classList.toggle('lar',tp==='esquema');
  $('mt').innerHTML=`<button id="mb" aria-expanded="false" aria-controls="ml">Mapa<span>: ${TIPOS[tp][0]}</span></button><div id="ml" hidden>${Object.entries(TIPOS).map(([k,[a,b]])=>`<button data-t="${k}" aria-pressed="${k===tp}"><b>${a}</b><small>${b}</small></button>`).join('')}${p3?`<label><input type="checkbox" id="td" ${tod?'checked':''}> Mostrar todas las etiquetas</label>`:''}</div>${tp==='comunas'?`<div id="cc" role="group" aria-label="Pintar por">${Object.entries(CAPA).map(([k,[a]])=>`<button data-k="${k}" aria-pressed="${k===capa}">${a}</button>`).join('')}</div>`:''}`;
  leyenda();
  if(!p3){SIM.para();$('m2').innerHTML={esquema,comunas,pronostico,accion}[tp]();return}
  SIM.satelite(tp==='satelite');const seg_=vuela===0?0:1.6;
  if(tod){SIM.muestra({com:1,med:1,agua:1,riego:1,vida:1,chi:1,nap:tp==='napas'?1:0})}
- if(tp==='napas'){if(!tod)SIM.muestra({nap:1},o=>o.capa==='nap');SIM.poner(HOY);SIM.irA('napas',seg_);return}
+ if(tp==='napas'){if(!tod)SIM.muestra({nap:1},o=>o.capa==='nap');SIM.poner(HOY);irC('napas',seg_);return}
  const M=(o,f)=>tod||SIM.muestra(o,f);
- if(q==='inicio'){M({},o=>!o.capa&&/lug/.test(o.e.className));SIM.poner(HOY);SIM.irA('todo',seg_)}
- if(q==='paso'){etiq();SIM.irA(MOM[mi][7],seg_)}
+ if(q==='inicio'){M({},o=>!o.capa&&/lug/.test(o.e.className));SIM.poner(HOY);irC('todo',seg_)}
+ if(q==='paso'){etiq();irC(MOM[mi][7],seg_)}
  if(q==='hoy'){M({com:1,agua:1},o=>o.capa==='com'||(o.capa==='agua'&&/ agua/.test(o.e.className))||(!o.capa));SIM.poner(HOY);SIM.irA('x',seg_,[0,[-70.70,-33.49],[-7,46,48]])}
  if(q==='quien'){M(seg==='cul'?{riego:1}:{riego:1},o=>seg==='cul'?/ cul/.test(o.e.className):/ rie/.test(o.e.className)||!o.capa);SIM.poner(HOY);if(com)SIM.ficha(com);else SIM.irA('riego',seg_)}
  if(q==='hace'){M({},o=>!o.capa);SIM.poner(HOY);SIM.irA('todo',seg_)}
- if(q==='viene'){M({com:1},o=>/ tem/.test(o.e.className)||!o.capa);SIM.escen(otra);SIM.poner(h('12-22',14)+dia*24);SIM.irA('todo',seg_)}}
+ if(q==='viene'){M({com:1},o=>/ tem/.test(o.e.className)||!o.capa);SIM.escen(otra);if(otra)SIM.poner(h('12-22',14)+dia*24);irC('todo',seg_)}}
 function etiq(){if(!tod)SIM.muestra({med:1,agua:mi===1||mi===3?1:0},o=>(!o.capa&&!/ tem/.test(o.e.className))||(o.capa==='med'&&mi>1)||(o.capa==='agua'&&/ agua/.test(o.e.className)))}
 // ---------- navegación ----------
 function go(n,o={}){if(!o.auto)alto();if(listo){SIM.para();SIM.cerrarC()}const nueva=n!==q;q=n;if(o.m!=null)mi=o.m;if(o.dia!=null)dia=o.dia;if(o.seg)seg=o.seg;if(o.com!=null)com=o.com;if(o.otra!=null)otra=o.otra;if(n!=='viene')otra=0;if(n==='hace'&&nueva){grupo='';vis='acc'}if(n==='quien'&&nueva&&!o.capa)capa='riego';if(nueva&&n==='viene'&&o.dia==null)dia=4;
  tp=o.tipo||(nueva?DEF[n]:tp);if(n!=='quien'||!com||!tresD())SIM.quita();SIM.escen(otra);
- document.querySelectorAll('#nav [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===n?'page':'false'));$('app').dataset.q=n;$('tie').hidden=n!=='paso';$('fm').hidden=n!=='viene';dias();
- if(n==='paso')tiempoA(MOM[mi][0],o.v0);carta();SIM.redibuja();mapa(o.v);try{history.replaceState(null,'',n==='inicio'?'#':'#'+(n==='quien'&&com?slugC(com):n))}catch(e){}}
+ document.querySelectorAll('#nav [data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(n==='viene'&&movil()?'paso':n)?'page':'false'));$('app').dataset.q=n;$('tie').hidden=n!=='paso';$('fm').hidden=n!=='viene';dias();
+ if(n==='paso')tiempoA(MOM[mi][0],o.v0);carta();SIM.redibuja();mapa(o.v);if(movil()){if(nueva&&!o.auto)hoja('pico');else ajusta()}try{history.replaceState(null,'',n==='inicio'?'#':'#'+(n==='quien'&&com?slugC(com):n))}catch(e){}}
 const slugC=s=>X.slug(s);
 function dias(){$('fm').innerHTML=`<p><b>Riesgo<span class="xl"> de otra descarga</span></b>${NR.map((n,i)=>`<span><i style="background:${CL[RC[i]]}"></i>${n}</span>`).join('')}</p><div>${PRON.map((p,i)=>`<button data-d="${i}" aria-pressed="${i===dia}" aria-label="${fl(i,{weekday:'long',day:'numeric',month:'long'})}: riesgo ${NR[nr(i)]}, ${p[1]} grados"><i style="height:${10+nr(i)*13}px;background:${CL[RC[nr(i)]]}"></i><b>${fdia(i).getUTCDate()}</b><span>${p[1]}°</span></button>`).join('')}</div>`;const c=$('fm').lastChild,b=c.querySelector('[aria-pressed=true]');if(b)c.scrollLeft=b.offsetLeft-c.clientWidth/2+20}
 function tiempoA(x,ya){cancelAnimationFrame(anim);const a=SIM.info().t,s=performance.now();if(X.quieto||ya||!listo)return SIM.poner(x);const f=n=>{const k=Math.min(1,(n-s)/(auto?3600:2200)),e=k*k*(3-2*k);SIM.poner(a+(x-a)*e);if(k<1)anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
 function momento(i,a){if(!a)alto();cancelAnimationFrame(anim);SIM.para();SIM.cerrarC();mi=Math.max(0,Math.min(4,i));if(!tresD()){tp='relieve';SIM.redibuja()}carta();mapa();tiempoA(MOM[mi][0])}
 // ---------- reproductor: 5 momentos y 4 fechas que vienen ----------
 const NP=MOM.length+FEC.length,cual=()=>q==='paso'?mi:q==='viene'?5+Math.max(0,FEC.reduce((a,f,i)=>dia>=f[0]?i:a,0)):-1;
-$('pl').innerHTML=`<div id="ps" role="group" aria-label="Pasos de la historia">${[...MOM.map(m=>m[1]),...FEC.map(f=>f[2]+', proyección')].map((n,i)=>`<button data-ps="${i}" class="${i>4?'pro':''}" aria-label="Paso ${i+1}: ${n}"><i><b></b></i></button>`).join('')}</div><p><b id="pf"></b><span id="pn"></span></p><button id="pa" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="pp"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></button><button id="pz" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
+$('pl').innerHTML=`<div id="ps" role="group" aria-label="Pasos de la historia">${[...MOM.map(m=>m[1]),...FEC.map(f=>f[2]+', proyección')].map((n,i)=>`<button data-ps="${i}" class="${i>4?'pro':''}" aria-label="Paso ${i+1}: ${n}"><i><b></b></i><span>${n.split(',')[0]}</span></button>`).join('')}</div><p><b id="pf"></b><span id="pn"></span></p><button id="pa" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button id="pp"><svg viewBox="0 0 24 24" aria-hidden="true"><path/></svg><span></span></button><button id="pz" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>`;
 function pinta(){const i=cual();$('pl').hidden=i<0;if(i<0)return;
  $('ps').querySelectorAll('button').forEach((b,k)=>{b.classList.toggle('ya',k<i||(k===i&&!auto));b.setAttribute('aria-current',k===i?'step':'false');if(k!==i||!auto)b.classList.remove('va')});
  $('pf').textContent=q==='paso'?MOM[mi][1]:fdia(dia).getUTCDate()+(dia>9?' ene':' dic');$('pn').textContent=`Paso ${i+1} de ${NP}`;
  $('pa').disabled=!i;$('pz').disabled=i===NP-1;$('pp').querySelector('path').setAttribute('d',auto?'M8 5v14M16 5v14':'M8 5l11 7-11 7z');$('pp').querySelector('span').textContent=auto?'Pausa':i===NP-1?'Repetir':'Reproducir'}
-function irPaso(i,a){if(i<0||i>=NP)return;if(i<5){q==='paso'?momento(i,a):go('paso',{m:i,auto:a})}else{const f=FEC[i-5];go('viene',{dia:f[3]??f[0],auto:a,tipo:'pronostico'})}}
+function irPaso(i,a){if(i<0||i>=NP)return;if(movil()&&!a)return viaja(i,true);if(i<5){q==='paso'?momento(i,a):go('paso',{m:i,auto:a})}else{const f=FEC[i-5];go('viene',{dia:f[3]??f[0],auto:a,tipo:'pronostico'})}}
 // cada paso dura lo que toma leerlo
 const dura=i=>4200+42*(i<5?MOM[i][2].length+MOM[i][5].length:PROY[FEC[i-5][3]??FEC[i-5][0]].slice(0,2).join('').length+60);
-function corre(i){clearTimeout(auto);auto=1;if(i<5){cancelAnimationFrame(anim);SIM.poner(i?MOM[i-1][0]:0)}irPaso(i,true);const d=dura(i),b=$('ps').children[i];b.classList.remove('va');void b.offsetWidth;b.style.setProperty('--d',d+'ms');b.classList.add('va');
+function corre(i){if(movil()){SIM.poner(0);mano=false;hoja('pico');return viaja(0)}clearTimeout(auto);auto=1;if(i<5){cancelAnimationFrame(anim);SIM.poner(i?MOM[i-1][0]:0)}irPaso(i,true);const d=dura(i),b=$('ps').children[i];b.classList.remove('va');void b.offsetWidth;b.style.setProperty('--d',d+'ms');b.classList.add('va');
  const sig=()=>{if(document.hidden||EXPL.abierto()||document.querySelector('dialog[open]')){auto=setTimeout(sig,1000);return}if(i<NP-1)corre(i+1);else alto()};auto=setTimeout(sig,d)}
-function alto(){if(auto){clearTimeout(auto);auto=0;pinta()}}
-function historia(){if(auto)return alto();const i=cual();corre(i<0||i===NP-1?0:i)}
+function alto(){if(auto){clearTimeout(auto);cancelAnimationFrame(cua);auto=0;pinta();boton()}}
+// ---------- teléfono: una barra de tiempo y un panel que se desliza ----------
+const FINB=h('1-15',23),PT=i=>i<5?MOM[i][0]:h('12-22',14)+24*(FEC[i-5][3]??FEC[i-5][0]);
+let cua=0,mano=false,est='pico';
+function boton(p=0){$('bp').setAttribute('aria-label',auto?'Pausar':'Reproducir la historia');$('bp').querySelector('path').setAttribute('d',auto?'M8 5v14M16 5v14':'M8 5l11 7-11 7z');$('bp').style.setProperty('--p',p)}
+function barra(t){if(!movil())return;const x=t/FINB*100;$('bk').style.left=x+'%';$('bt').value=t;const f=new Date(Date.UTC(2026,10,25)+t*36e5),s=f.toLocaleString('es-CL',{timeZone:'UTC',weekday:'short',day:'numeric',month:'short'}).replace(/\./g,'');if($('bf').textContent!==s){$('bf').textContent=s;$('bs').textContent=t>HOY+.5?'Proyección':t>HOY-24?'Última medición':'';$('bt').setAttribute('aria-valuetext',s)}}
+// lleva fecha, mapa y texto juntos hasta la parada i; el texto cambia al llegar
+function viaja(i,uno){cancelAnimationFrame(cua);cancelAnimationFrame(anim);SIM.para();SIM.cerrarC();auto=1;if(uno)mano=false;if(!tresD()||otra)go(q==='viene'?'viene':'paso',{tipo:'relieve',auto:1,v0:1,otra:0});
+ const a=SIM.info().t,b=PT(i),d=X.quieto?1:1300+Math.min(1700,Math.abs(b-a)*7);let s=0,pr=performance.now(),fase=0,lee=0;boton();$('res').classList.add('pasa');if(!mano)SIM.irA(i<5?MOM[i][7]:'todo',d/1000);
+ const f=n=>{if(!auto)return;const dt=Math.min(90,n-pr);pr=n;if(document.hidden||EXPL.abierto()||document.querySelector('dialog[open]')){cua=requestAnimationFrame(f);return}s+=dt;
+  if(!fase){const k=Math.min(1,s/d);SIM.poner(a+(b-a)*k*k*(3-2*k));if(k===1){go(i<5?'paso':'viene',i<5?{m:i,tipo:'relieve',auto:1,v0:1}:{dia:FEC[i-5][3]??FEC[i-5][0],tipo:'relieve',auto:1});if(uno)return alto();fase=1;s=0;lee=1700+34*$('res').innerText.slice(0,90).length}}
+  else{boton(Math.min(1,s/lee));if(s>=lee)return i<NP-1?viaja(i+1):alto()}
+  cua=requestAnimationFrame(f)};cua=requestAnimationFrame(f)}
+function sigueM(){mano=false;hoja('pico');const t=SIM.info().t,i=q==='inicio'?-1:[...Array(NP).keys()].findIndex(i=>PT(i)>t+1);if(i<0){SIM.poner(0);viaja(0)}else viaja(i)}
+// mover la barra con el dedo
+function irT(t){if(t<=HOY){const m=Math.max(0,MOM.reduce((a,x,k)=>x[0]<=t+.5?k:a,0));if(q!=='paso'||m!==mi||det||!tresD())go('paso',{m,tipo:'relieve',v0:1,auto:1})}
+ else{const d=Math.max(0,Math.min(PRON.length-1,Math.floor((t-h('12-22'))/24)));if(q!=='viene'||d!==dia||det||otra)go('viene',{dia:d,otra:0,auto:1,tipo:tp==='pronostico'?tp:'relieve'})}
+ cancelAnimationFrame(anim);SIM.poner(t)}
+const alt_=()=>{const H=$('esc').clientHeight;return{pico:Math.min(166,H*.36),medio:H*.54,lleno:H-62}};
+function ajusta(){if(!movil()){$('app').style.removeProperty('--hh');SIM.tapa(0);return}const A=alt_(),b=/inicio|paso|viene/.test(q);$('app').style.setProperty('--hh',A[est]+'px');$('app').style.setProperty('--tapa',A.pico+(b?88:0)-22+'px');SIM.tapa((est==='pico'?A.pico+(b?88:0):A.medio)-40)}
+function hoja(e){est=e;$('app').dataset.hoja=e;$('asa').setAttribute('aria-expanded',e!=='pico');$('asa').setAttribute('aria-label',e==='pico'?'Abrir el panel':'Bajar el panel');if(e!=='pico')alto();else $('res').scrollTop=0;ajusta()}
+function prepara(){hoja('pico');boton();
+ const c=$('bc').getContext('2d');c.drawImage($('pc'),0,0,648,1,0,0,HOY,1);PRON.forEach((p,i)=>{c.fillStyle=CL[RC[nr(i)]];c.fillRect(h('12-22')+i*24,0,25,1)});c.fillStyle='#1E2A3A';
+ $('bh').style.left=HOY/FINB*100+'%';$('bt').max=FINB;
+ $('bt').addEventListener('input',e=>{alto();irT(+e.target.value)});$('bp').onclick=historia;
+ $('asa').onclick=()=>hoja(est==='pico'?'medio':'pico');
+ const H=$('hoja'),R=$('res');let y0=null,x0=0,h0=0,mv=0,tm=0;
+ H.addEventListener('touchstart',e=>{if(!movil()||e.target.closest('select,input'))return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;h0=H.offsetHeight;mv=0;tm=performance.now()},{passive:true});
+ H.addEventListener('touchmove',e=>{if(y0==null)return;const dy=e.touches[0].clientY-y0,dx=e.touches[0].clientX-x0;if(!mv){if(Math.hypot(dx,dy)<9)return;mv=Math.abs(dx)>Math.abs(dy)||(est!=='pico'&&!e.target.closest('#asa')&&(R.scrollTop>0||dy<0&&est==='lleno'||dy<0&&R.scrollHeight>R.clientHeight+4))?2:1}
+  if(mv===1){e.preventDefault();H.style.transition='none';$('app').style.setProperty('--hh',Math.max(90,Math.min(alt_().lleno,h0-dy))+'px')}},{passive:false});
+ const fin=e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0,v=dy/(performance.now()-tm),o=['pico','medio','lleno'];y0=null;H.style.transition='';if(mv!==1)return;
+  const A=alt_(),z=h0-dy;let i=o.reduce((a,k,j)=>Math.abs(A[k]-z)<Math.abs(A[o[a]]-z)?j:a,0);if(Math.abs(v)>.45)i=Math.max(0,Math.min(2,o.indexOf(est)+(v<0?1:-1)));hoja(o[i])};
+ H.addEventListener('touchend',fin);H.addEventListener('touchcancel',fin);
+ R.addEventListener('click',e=>{if(movil()&&est==='pico'&&!e.target.closest('button,a,select,summary,input'))hoja('medio')});
+ MV.addEventListener('change',()=>{alto();ajusta();pinta();go(q,{v:0})})}
+function historia(){if(auto)return alto();if(movil())return sigueM();const i=cual();corre(i<0||i===NP-1?0:i)}
 {const R=$('res');let x0=0,y0=0;R.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
- R.addEventListener('touchmove',e=>{if(auto&&Math.abs(e.touches[0].clientY-y0)>24)alto()},{passive:true});
+ R.addEventListener('touchmove',e=>{if(auto&&!movil()&&Math.abs(e.touches[0].clientY-y0)>24)alto()},{passive:true});
  R.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0,i=cual();if(i>=0&&!det&&!otra&&Math.abs(dx)>56&&Math.abs(dx)>2*Math.abs(dy)){alto();irPaso(i+(dx<0?1:-1))}},{passive:true});
- R.addEventListener('wheel',alto,{passive:true});$('esc').addEventListener('pointerdown',alto)}
+ R.addEventListener('wheel',alto,{passive:true});$('esc').addEventListener('pointerdown',()=>{if(!movil())alto()})}
 let ht='';
-function tiempo(t){if(!listo)return;const x=HITOS.filter(x=>x[0]<=t+.02).pop(),n=x?x[1]:'Antes del derrame';if(n!==ht){ht=n;$('hit').textContent=n}
+function tiempo(t){if(!listo)return;barra(t);const x=HITOS.filter(x=>x[0]<=t+.02).pop(),n=x?x[1]:'Antes del derrame';if(n!==ht){ht=n;$('hit').textContent=n}
  if(q==='paso'){let i=0;MOM.forEach((m,k)=>{if(m[0]<=t+.5)i=k});if(i!==mi&&(SIM.info().anda||document.activeElement===$('t'))){mi=i;if(!det)carta();etiq();if(tresD()&&document.activeElement===$('t'))SIM.irA(MOM[mi][7])}}}
 const ACC={cuento:()=>corre(0),hora:()=>{$('app').classList.toggle('hora');SIM.redibuja()},volver:()=>{SIM.cerrarC();SIM.resalta();carta()},comparar:()=>{if(q!=='paso')go('paso');alto();cancelAnimationFrame(anim);tp='relieve';mapa(0);detalle('Dos momentos del río','<p>Mueve la línea del medio. A la izquierda está el antes y a la derecha, el momento que marca la línea de tiempo.</p>',X.fuente('dga'));SIM.comparar(0)},seguir:()=>{alto();cancelAnimationFrame(anim);tp='relieve';mapa(0);SIM.seguir()},dice:()=>$('qd').showModal(),sensor:()=>$('sd').showModal(),napas:()=>{tp='napas';SIM.redibuja();mapa();carta();detalle('Las napas: el agua bajo la tierra','<p>El Mapocho las alimenta al salir de la cordillera, y de ahí salen muchos pozos. El Ministerio de Obras Públicas no ha detectado efectos en los pozos rurales que revisa.</p><p>La forma azul es un esquema, con la profundidad exagerada.</p><p><button class="pri" data-ex="napa:3">¿Pueden bajar los metales?</button></p>',X.fuente('g5')+' · '+X.fuente('uch'))},
  ficha:()=>{SIM.ficha(com);$('fd').showModal();$('fd').scrollTop=0},limpia:()=>go('quien',{com:''}),otra:()=>proyecta(1,dia),quita:()=>{cancelAnimationFrame(anim);go('viene',{otra:0,dia})},criterio:()=>detalle('Cómo calculé el riesgo','<p>Nadie ha publicado un pronóstico diario de descargas, así que este criterio es mío. Cada día suma una señal por:</p><ul><li><b>Calor sobre la mina:</b> 17 grados o más, porque hay más deshielo.</li><li><b>Tranque cerca del borde:</b> del 30 de diciembre al 1 de enero. Un acta de Sernageomin proyectó el 31 si nada cambiaba.</li><li><b>Máximo del deshielo:</b> del 10 al 15 de enero, según el Gobierno.</li></ul><p>Ninguna señal es riesgo menor, una es medio y dos es mayor. Sirve para comparar días, no es una probabilidad.</p><p><b>Lo que falta:</b> cuánta agua entra hoy a la mina. La última cifra que encontré es del 3 de diciembre: 2.800 m³ por hora.</p>',['bbt','des','ter','dfc'].map(X.fuente).join(' · '))};
@@ -146,18 +181,19 @@ const cierra=()=>{const l=$('ml');if(l&&!l.hidden){l.hidden=true;$('mb').setAttr
 document.addEventListener('click',e=>{const g=s=>e.target.closest?.(s);let b;
  if(!g('#mt'))cierra();
  if(g('#cmp button')&&!SIM.info().cp)return carta();
+ if(movil()&&(b=g('#nav [data-go]'))&&b.getAttribute('aria-current')==='page'&&!det)return hoja(est==='pico'?'medio':'pico');
  if(b=g('[data-go]'))return go(b.dataset.go,b.dataset.go==='quien'?{com:''}:{});
  if(b=g('[data-ps]')){alto();return irPaso(+b.dataset.ps)}
  if(g('#pp'))return historia();
  if(g('#pa')||g('#pz')){const i=cual()+(g('#pa')?-1:1);alto();return irPaso(i)}
- if(g('summary'))alto();
+ if(g('summary')){alto();if(movil()&&est==='pico')hoja('medio')}
  if(b=g('[data-ac]'))return ACC[b.dataset.ac]();
  if(b=g('#res [data-s]')){seg=b.dataset.s;com='';SIM.quita();if(seg==='cul')capa='riego';carta();mapa();return}
  if(b=g('[data-g]')){grupo=b.dataset.g;carta();mapa();return}
  if(b=g('#res [data-v]')){vis=b.dataset.v;grupo='';carta();mapa();return}
  if(b=g('[data-o2]')){const d=$('res').querySelectorAll('details')[b.dataset.o2];d.open=true;d.scrollIntoView({block:'nearest'});return}
  if(b=g('[data-d]')){alto();dia=+b.dataset.d;otra=0;cancelAnimationFrame(anim);dias();carta();mapa();return}
- if(g('#mb')){const l=$('ml');l.hidden=!l.hidden;if(an())l.style.maxHeight=$('esc').clientHeight-76+'px';$('mb').setAttribute('aria-expanded',!l.hidden);return}
+ if(g('#mb')){const l=$('ml');l.hidden=!l.hidden;if(movil()){if(!l.hidden&&est!=='pico')hoja('pico');l.style.maxHeight=$('esc').clientHeight-alt_().pico-138+'px'}else if(an())l.style.maxHeight=$('esc').clientHeight-76+'px';$('mb').setAttribute('aria-expanded',!l.hidden);return}
  if(b=g('#ml [data-t]')){alto();cancelAnimationFrame(anim);SIM.cerrarC();const t=b.dataset.t;if(t==='napas')return ACC.napas();tp=t;SIM.redibuja();carta();mapa();$('mb').focus();return}
  if(b=g('#cc [data-k]')){capa=b.dataset.k;mapa();return}
  if(b=g('[data-n]'))return go('quien',{com:b.dataset.n,seg:'com',tipo:'comunas',capa:1});
@@ -167,6 +203,6 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')cierra();const g=e.t
 $('sc').onclick=()=>$('sd').close();$('fc').onclick=()=>$('fd').close();
 function parte(){Object.assign(X,{fuente:SIM.fuente,xz:SIM.xz,AN:SIM.AN,AL:SIM.AL,slug:SIM.slug,quieto:SIM.quieto});
  const r=()=>{const k=decodeURIComponent(location.hash.slice(1)),c=COMUNAS.find(c=>SIM.slug(c.n)===k);c?go('quien',{com:c.n,capa:1,tipo:'comunas',v:0}):go(Q[k]?k:'inicio',{v:0})};
- r();listo=true;$('t').addEventListener('input',()=>cancelAnimationFrame(anim));$('play').onclick=historia;tiempo(SIM.info().t);SIM.arranca();addEventListener('hashchange',r);new ResizeObserver(()=>{if(!tresD())$('m2').innerHTML={esquema,comunas,pronostico,accion}[tp]()}).observe($('esc'))}
-return{parte,go,detalle,tiempo,alto,proyecta,libre,salta,momento,tipo:()=>tp,todas:()=>tod,pon:t=>{tp=t;SIM.redibuja();carta();mapa(0)}}})();
+ r();listo=true;prepara();$('t').addEventListener('input',()=>cancelAnimationFrame(anim));$('play').onclick=historia;tiempo(SIM.info().t);SIM.arranca();addEventListener('hashchange',r);const obs=new ResizeObserver(()=>{if(!tresD())$('m2').innerHTML={esquema,comunas,pronostico,accion}[tp]();ajusta()});obs.observe($('esc'));obs.observe($('m2'))}
+return{movil,suelta:()=>{if(auto)mano=true},parte,go,detalle,tiempo,alto,proyecta,libre,salta,momento,tipo:()=>tp,todas:()=>tod,pon:t=>{tp=t;SIM.redibuja();carta();mapa(0)}}})();
 UI.parte();

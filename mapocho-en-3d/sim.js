@@ -13,7 +13,7 @@ const alt=(x,z)=>{const u=Math.min(W-1.001,Math.max(0,(x/AN+.5)*(W-1))),v=Math.m
 const pos=([lo,la],up=0)=>{const [x,z]=xz(lo,la);return new THREE.Vector3(x,alt(x,z)+up,z)};
 const box=$('esc');
 let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){$('car').textContent='Este navegador no puede mostrar gráficos 3D.';throw e}
-R.outputEncoding=THREE.LinearEncoding;R.setPixelRatio(Math.min(devicePixelRatio||1,2));box.prepend(R.domElement);
+R.outputEncoding=THREE.LinearEncoding;R.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<=860&&innerHeight>innerWidth?1.75:2));box.prepend(R.domElement);
 const S=new THREE.Scene();S.fog=new THREE.Fog('#FFF4DD',190,460);
 const cam=new THREE.PerspectiveCamera(38,1,.3,800),ctl=new THREE.OrbitControls(cam,box);
 let terr;ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=1.42;ctl.minDistance=5;ctl.maxDistance=260;ctl.screenSpacePanning=false;
@@ -195,12 +195,14 @@ function poner(n){t=Math.max(0,Math.min(FIN,n));if(Math.abs(t-ult)<.02)return;ul
 // ---------- cámara ----------
 const VISTAS={todo:['Mapa completo',[-70.93,-33.49],[-8,101,122]],mina:['La mina',[-70.325,-33.205],[-15,20,25]],chicos:['Ríos chicos',[-70.40,-33.30],[-20,31,38]],plantas:['Agua potable',[-70.45,-33.365],[-7,10,15]],ciudad:['Santiago',[-70.62,-33.425],[-9,17,25]],riego:['Riego',[-70.93,-33.612],[-6,28,24]],comp:['Compuertas',[-70.845,-33.545],[-4,16,17]],napas:['Napas',[-70.79,-33.52],[-10,34,44]],mar:['El mar',[-71.54,-33.67],[17,20,26]]};
 let vuelo=null;
-function ir(k,seg=1.6,otra){const v=otra||VISTAS[k],a=pos(v[1]);let [dx,dy,dz]=v[2];const f=cam.aspect<1?1.45:1;const b=a.clone().add(new THREE.Vector3(dx*f,dy*f,dz*f));sigue=false;
+// en un teléfono vertical el mapa completo se acerca a la cuenca, de la mina al valle de riego
+const DEPIE=['Mapa completo',[-70.66,-33.42],[-5,84,71]];
+function ir(k,seg=1.6,otra){const v=otra||(k==='todo'&&cam.aspect<.9?DEPIE:VISTAS[k]),a=pos(v[1]);let [dx,dy,dz]=v[2];const f=cam.aspect<1?1.45:1;const b=a.clone().add(new THREE.Vector3(dx*f,dy*f,dz*f));sigue=false;
  if(quieto||!seg){vuelo=null;ctl.target.copy(a);cam.position.copy(b);ctl.update();sucio=true;return}
  vuelo={a0:ctl.target.clone(),b0:cam.position.clone(),a,b,s:performance.now(),d:seg*1000}}
 for(const i of['rot','cmp','mt','lg','m2'])$(i).addEventListener('pointerdown',e=>e.stopPropagation());
 function seguir(){poner(h('12-19',4));const p=fr.position;ir('mina',0);ctl.target.copy(p);cam.position.set(p.x+9,p.y+15,p.z+19);sigue=true;if(!anda)tocar()}
-ctl.addEventListener('start',()=>{vuelo=null});ctl.addEventListener('change',()=>{sucio=true});
+ctl.addEventListener('start',()=>{vuelo=null;UI.suelta()});ctl.addEventListener('change',()=>{sucio=true});
 let filtro=null;
 function muestra(o,f){Object.assign(capas,{com:0,med:0,agua:0,riego:0,vida:0,ciu:1,chi:0,nap:0},o);filtro=f||null;plantas.forEach(o=>o.g.visible=!!capas.agua);canales.forEach(r=>r.m.visible=!!(capas.riego||capas.com||capas.chi));bio.forEach(g=>g.visible=!!capas.agua);vida.forEach(o=>o.visible=!!capas.vida);comp.forEach(o=>o.g.visible=!!capas.com);if(!capas.chi)resalta();verN(capas.nap);sucio=true}
 let relieve=null,foto=null;
@@ -275,18 +277,22 @@ $('lf').innerHTML=Object.keys(F).map(k=>`<li>${fuente(k)}</li>`).join('');
 // ---------- dibujo ----------
 const v3=new THREE.Vector3();let dcam=100;
 function rotulos(){const w=box.clientWidth,H2=box.clientHeight,oc=[],bo=box.getBoundingClientRect();
- let nr=0,nl=0;for(const i of['ca','cb','cp','mt','lg']){const b=$(i).getBoundingClientRect();if(b.height)oc.push([b.left-bo.left,b.top-bo.top,b.right-bo.left,b.bottom-bo.top])}
+ let nr=0,nl=0;for(const i of['ca','cb','cp','mb','cc','lg','tb','hoja','cab','fue']){if(!$(i))continue;if(i==='cab'&&!UI.movil())continue;if(/tb|hoja|cab|fue/.test(i)&&!UI.movil())continue;const b=(i==='cab'?$('cab').querySelector('h1'):$(i)).getBoundingClientRect();if(b.height)oc.push([b.left-bo.left,b.top-bo.top,b.right-bo.left,b.bottom-bo.top])}
  const leer=rot.filter(o=>o.mide);leer.forEach(o=>o.e.style.display='');leer.forEach(o=>{o.w=o.e.offsetWidth;o.h=o.e.offsetHeight;o.mide=false});
  rot.slice().sort((a,b)=>b.pr-a.pr).forEach(o=>{const lu=/ lug/.test(o.e.className);let ok=o.on&&(!filtro||filtro(o))&&(UI.todas()||(lu?nl<4:nr<6))&&(!o.capa||capas[o.capa])&&!o.nn&&!(o.lej&&dcam>o.lej)&&!(cp&&/med|agua/.test(o.capa));if(ok){v3.copy(o.p).project(cam);const ax=(v3.x+1)/2*w,x=lu||ax<0||ax>w?ax-o.w/2:Math.max(6,Math.min(w-o.w-6,ax-o.w/2)),y=(1-v3.y)/2*H2-o.h-4;
   ok=v3.z<1&&x>4&&x+o.w<w-4&&y>4&&!oc.some(b=>x<b[2]+3&&x+o.w>b[0]-3&&y<b[3]+2&&y+o.h>b[1]-2);
   if(ok){lu?nl++:nr++;oc.push([x,y,x+o.w,y+o.h]);o.e.style.transform=`translate(${x|0}px,${y|0}px)`}}o.e.style.display=ok?'':'none'})}
-function medir(){const w=box.clientWidth,g=box.clientHeight;if(!w||!g)return;R.setSize(w,g);cam.aspect=w/g;cam.updateProjectionMatrix();sucio=true}
+// el centro del mapa sube cuando el panel tapa la parte de abajo
+let tap=0,tapM=0;const vista=()=>{const w=box.clientWidth,g=box.clientHeight;tap>1?cam.setViewOffset(w,g,0,tap/2,w,g):cam.clearViewOffset()};
+function tapa(px){tapM=px;sucio=true}
+function medir(){const w=box.clientWidth,g=box.clientHeight;if(!w||!g)return;R.setSize(w,g);cam.aspect=w/g;cam.updateProjectionMatrix();vista();sucio=true}
 const ro=new ResizeObserver(medir);ro.observe(box);medir();
 document.fonts?.ready.then(()=>{rot.forEach(o=>o.mide=true);sucio=true});
 function cuadro(dt,ahora){
  if(anda){if(espera>0)espera-=dt;else{const pr=HITOS.find(x=>x[0]>t+.02),n=t+dt*(sigue?3.2:t>=h('12-19',3)?5:22);if(pr&&n>=pr[0]&&!sigue){poner(pr[0]);espera=quieto?4:1.6}else poner(n);if(t>=HOY){poner(HOY);tocar();sigue=false}}}
  if(sigue&&fr.visible){const d=fr.position.clone().sub(ctl.target).multiplyScalar(Math.min(1,dt*4));ctl.target.add(d);cam.position.add(d)}
  if(vuelo){let f=Math.min(1,(ahora-vuelo.s)/vuelo.d);f=f*f*(3-2*f);ctl.target.lerpVectors(vuelo.a0,vuelo.a,f);cam.position.lerpVectors(vuelo.b0,vuelo.b,f);if(f>=1)vuelo=null;sucio=true}
+ if(Math.abs(tap-tapM)>.5){tap+=(tapM-tap)*(quieto?1:Math.min(1,dt*9));vista();sucio=true}
  ctl.update();const dist=dcam=cam.position.distanceTo(ctl.target);edi.visible=dist<80;calles[0].visible=dist<55;calles[1].visible=dist<95;uni.pd.value=Math.max(.5,dist*.017);uni.an.value=Math.min(.62,Math.max(.1,dist*.0042));
  let crece=false;const es=Math.min(1,Math.max(.22,dist/120));cols.forEach(s=>{const o=s.act&&capas.med?altura(s.act[3])*es*1.5:0;s.a+=(o-s.a)*(quieto?1:Math.min(1,dt*5));if(Math.abs(o-s.a)>.01)crece=true;s.m.visible=s.a>.02&&!cp;const r=.95*es;s.m.scale.set(r,Math.max(.01,s.a),r);s.r.p.y=s.m.position.y+s.a+.1});
  const ee=Math.min(1,Math.max(.3,dist/110));plantas.forEach(o=>o.g.scale.setScalar(ee));vida.forEach(o=>o.scale.setScalar(ee*1.2));fr.scale.setScalar(ee*1.2);
@@ -296,6 +302,6 @@ function cuadro(dt,ahora){
  if(sucio||crece){if(cp){const w=box.clientWidth,g=box.clientHeight,k=Math.round(w*cx);R.setScissorTest(true);for(const izq of[true,false]){for(const r of[sf,ma,mb]){r.m.visible=!izq;r.m2.visible=izq}const x=izq?tA:t,ce=x>=h('12-19',21);cm.color.copy(suelo(x));canales.forEach(r=>pinta(r,()=>ce?OCR:VCA));tinta(ce,x>=h('11-27',22));plantas.forEach(o=>o.c.color.set(o.det&&x>=h('12-1',12)?'#b3261e':'#2f9bd6'));izq?R.setScissor(0,0,k,g):R.setScissor(k,0,w-k,g);R.render(S,cam)}R.setScissorTest(false)}else R.render(S,cam);rotulos();sucio=false}}
 let pre=performance.now(),vive=true;function bucle(n){if(!vive)return;const dt=Math.min(.1,(n-pre)/1000);pre=n;if(!document.hidden&&!EXPL.abierto()&&!box.classList.contains('plano'))cuadro(dt,n);requestAnimationFrame(bucle)}
 rg.observe($('gr'));
-window.SIM={verN,verRio,resalta,ficha,comparar,cerrarC,seguir,poner,irA:ir,ir:k=>ir(k,0),cuadro,muestra,grupo,escen,llega,satelite,xz,AN,AL,num,fuente,esc,slug,quieto,quita(){ficha('')},medir,para(){sigue=false;vuelo=null;if(anda)tocar()},redibuja(){sucio=true;medir()},arranca(){pre=performance.now();requestAnimationFrame(bucle)},
+window.SIM={tapa,verN,verRio,resalta,ficha,comparar,cerrarC,seguir,poner,irA:ir,ir:k=>ir(k,0),cuadro,muestra,grupo,escen,llega,satelite,xz,AN,AL,num,fuente,esc,slug,quieto,quita(){ficha('')},medir,para(){sigue=false;vuelo=null;if(anda)tocar()},redibuja(){sucio=true;medir()},arranca(){pre=performance.now();requestAnimationFrame(bucle)},
  fichas:()=>COMUNAS.map(c=>{ficha(c.n);return $('fic').innerText}),parar(){vive=false},info:()=>({t,anda,cp,vis:rot.filter(o=>o.e.style.display!=='none'&&o.on).map(o=>o.e.textContent)})};
 }
