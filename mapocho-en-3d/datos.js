@@ -61,7 +61,8 @@ const HITOS=[
 [h('12-21',9),'La descarga seguía','La Superintendencia del Medio Ambiente fiscaliza en la mañana y encuentra 10 litros por segundo de solución ácida. Dice que la empresa entregó información incorrecta y presenta una tercera denuncia. La hora exacta no está publicada.','sma3','Constatado por la SMA','mina','mina:5'],
 [h('12-21',13),'El Gobierno dice que no está contenida','El ministro Mas advierte que puede haber otro derrame si el deshielo supera los 4.500 m³ por hora que la mina puede tratar. Espera el máximo entre el 10 y el 15 de enero.','ter','Informado por el Gobierno','mina','fut'],
 [h('12-21',16),'El Gobierno anuncia una fuerza de tarea','El Presidente Kast convoca a mineras, académicos y expertos, y pide al Consejo de Defensa del Estado evaluar acciones judiciales.','bbc','Publicado en prensa','todo'],
-[h('12-21',21,44),'Los Almendros vuelve a pH neutro','El pH pasa de 4,34 a medianoche a 7,07, y la conductividad baja de 1.298 a 317 µS/cm. Es una señal de que la descarga se cortó, pero estos sensores no miden metales.','dga','Datos preliminares de la DGA','plantas']
+[h('12-21',21,44),'Los Almendros vuelve a pH neutro','El pH pasa de 4,34 a medianoche a 7,07, y la conductividad baja de 1.298 a 317 µS/cm. Es una señal de que la descarga se cortó, pero estos sensores no miden metales.','dga','Datos preliminares de la DGA','plantas'],
+[h('12-22',14),'El Senado pide plazos al Gobierno','Aprueba por unanimidad 13 peticiones al Presidente, como un informe preliminar del daño en 15 días.','sen2','Publicado en prensa','todo']
 ];
 // Mediciones de manganeso disuelto o total, mg/L: lugar, [lon,lat], hora, valor, quién, fuente, nota
 const MED=[
@@ -85,7 +86,8 @@ const RIEGO=[['Pudahuel',[-70.835,-33.44],8],['Maipú',[-70.835,-33.525],10],['P
 const VIDA=[
 ['Santuario Yerba Loca',[-70.325,-33.28],'El río San Francisco es su límite. La SMA advierte un riesgo potencial para la flora y la fauna.','sma'],
 ['Humedal urbano del Mapocho',[-70.72,-33.424],'Unas 647 hectáreas en 13 comunas, con 83 especies de fauna registradas. No hay estudios publicados del daño.','aus'],
-['Humedal del río Maipo',[-71.625,-33.622],'Alimentación y nidos de aves como el pilpilén. No se ha publicado una medición que vincule la descarga con daño a su fauna.','dup']];
+['Humedal del río Maipo',[-71.625,-33.622],'Alimentación y nidos de aves como el pilpilén. No se ha publicado una medición que vincule la descarga con daño a su fauna.','dup'],
+['Laguna del Club de Golf Los Leones',[-70.594,-33.408],'Murieron cisnes, patos y peces. La laguna recibía agua del Mapocho hasta el 1 de diciembre. No está confirmada la causa: los análisis se esperan a fines de diciembre. Ubicación aproximada.','gol']];
 const AGUA=[
 ['San Enrique y otras',[-70.503,-33.352],'Aguas Cordillera detuvo 6 de sus 8 plantas. Abastecen Las Condes, Vitacura y Lo Barnechea.','aa',1],
 ['Las Vizcachas',[-70.525,-33.598],'Toma agua del Maipo, antes de que reciba al Mapocho. El 7 de diciembre, el Maipo aportaba el 60% del suministro y los pozos el 40%.','bbi',0],

@@ -231,7 +231,7 @@ button.es{background:none;border:0;box-shadow:none;border-radius:16px;min-height
 <dialog id="fd" aria-label="Ficha de la comuna"><button id="fc">Cerrar</button><div id="fic" hidden></div></dialog>
 <dialog id="dlg" aria-label="Fuentes y límites">
 <h2 tabindex="-1" autofocus style="outline:0">Fuentes y límites</h2>
-<p>Proyecto independiente, hecho con lo publicado hasta el 22 de diciembre de 2026 a las 13:20. No reemplaza los avisos de la autoridad.</p>
+<p>Proyecto independiente, hecho con lo publicado hasta el 23 de diciembre de 2026 a las 10:15. No reemplaza los avisos de la autoridad.</p>
 <h3>Qué es dato y qué es estimación</h3>
 <ul>
 <li><b>Dato:</b> en el relieve, cada columna es una medición publicada, con fecha y autor. Su altura usa escala logarítmica.</li>
@@ -243,11 +243,11 @@ button.es{background:none;border:0;box-shadow:none;border-radius:16px;min-height
 <li><b>Cultivos:</b> las hectáreas son de toda la Región Metropolitana. No encontré una superficie por cultivo y comuna, así que el lugar de cada ícono es ilustrativo. Los efectos vienen de guías agrícolas y no de mediciones hechas en estos campos.</li>
 <li><b>Grupos de cultivos:</b> el orden es mío. Usa los días sin riego que da la SNA (2 a 4 para hortalizas, 6 para choclo, 7 u 8 para frutales), el largo de la raíz y las guías sobre manganeso. No mide daño.</li>
 <li><b>Compuertas:</b> el Gobierno habla de 19 bocatomas de riego cerradas, sin publicar cuáles. Puse 9 de riego que pude ubicar en OpenStreetMap y la de agua potable de San Enrique. El estado de cada una de riego supone que está entre las 19. No encontré la hora exacta del cierre: el anuncio estaba publicado el 19 de diciembre a las 13:16, así que cuento los días sin riego desde ese mediodía.</li>
-<li><b>Proyección:</b> las temperaturas vienen de 31 cálculos del modelo GEFS de la NOAA, del 21 de diciembre a las 21 h, para el sector de Talagante y para la mina. Uso el valor del medio y muestro el rango donde cae el 80%. El modelo ve la zona en cuadros de unos 50 km, así que puede quedar unos grados bajo o sobre un pronóstico local. Hasta el 28 es más confiable que después. Desde el 7 de enero uso la corrida larga del mismo modelo, del 20 de diciembre a las 21 h.</li>
+<li><b>Proyección:</b> las temperaturas vienen de 31 cálculos del modelo GEFS de la NOAA, del 22 de diciembre a las 21 h, para el sector de Talagante y para la mina. Uso el valor del medio y muestro el rango donde cae el 80%. El modelo ve la zona en cuadros de unos 50 km, así que puede quedar unos grados bajo o sobre un pronóstico local. Hasta el 28 es más confiable que después. Desde el 7 de enero uso la corrida larga del mismo modelo, del 21 de diciembre a las 21 h.</li>
 <li><b>Sed de los cultivos:</b> la calculé con la fórmula de Hargreaves, que usa solo la temperatura y la época del año.</li>
 <li><b>Riesgo por día:</b> el criterio es mío y compara días entre sí. Suma calor sobre la mina, el tranque cerca del borde y el máximo del deshielo. No es una probabilidad. La fecha del 31 de diciembre viene de un acta de Sernageomin citada por la prensa, y suponía que el tranque seguía recibiendo líquido. La empresa dice que no hay riesgo de rebalse.</li>
 <li><b>Otra descarga:</b> es un ejemplo. Repite la señal del 19 de diciembre con otra fecha. No dice que vaya a ocurrir.</li>
-<li><b>Quién hace qué:</b> es una selección de lo publicado hasta el 22 de diciembre a las 13:20, no una lista completa. El estado de cada acción lo puse yo según su fuente. Los puntos del mapa son aproximados.</li>
+<li><b>Quién hace qué:</b> es una selección de lo publicado hasta el 23 de diciembre a las 10:15, no una lista completa. El estado de cada acción lo puse yo según su fuente. Los puntos del mapa son aproximados.</li>
 <li><b>Napas:</b> la superficie azul es un esquema, con la profundidad muy exagerada. Solo tengo cifras de profundidad para Providencia. En el resto muestra la idea general: más honda al oriente y más cerca de la superficie al poniente.</li>
 <li><b>Animaciones:</b> son esquemas sin escala. Las etapas de la planta de agua potable son las habituales; no encontré un diagrama público de San Enrique.</li>
 <li><b>Sin confirmar:</b> que ese color verde en la costa traiga metales de la mina. Los análisis del mar estaban pendientes.</li>
@@ -260,6 +260,7 @@ button.es{background:none;border:0;box-shadow:none;border-radius:16px;min-height
 </ul>
 <h3>Donde las cifras no calzan</h3>
 <ul>
+<li>El manganeso del 22 de diciembre: el ministro Mas dijo que estaba entre 1,2 y 1,6, sin precisar unidad, lugar ni hora. Supongo que son mg/L. También habló de llegar a 0,8 para abrir las compuertas: un medio lo entendió para el riego y otros, para el agua potable. La norma de riego es 0,2.</li>
 <li>Entre el 8 y el 16 de diciembre, Anglo American informó en Puente Ñilhue un máximo de 2,8 mg/L de manganeso. Aguas Andinas informó 8,28 mg/L en su captación el día 14.</li>
 <li>El 5 de diciembre, la tabla citada por Austerra da pH 4,6 en Los Almendros. Ese día el sensor de la DGA no bajó de 5,16; el 4 de diciembre sí llegó a 4,43.</li>
 <li>El fin de la descarga: la empresa dijo que fue el 20 de diciembre a las 23:51. La Superintendencia del Medio Ambiente encontró que el 21 en la mañana seguían saliendo 10 litros por segundo.</li>
@@ -286,11 +287,11 @@ button.es{background:none;border:0;box-shadow:none;border-radius:16px;min-height
 <script src="terreno.js?v=bd168652"></script>
 <script src="ciudad.js?v=b76cf010"></script>
 <script src="dga.js?v=90945601"></script>
-<script src="datos.js?v=549c742a"></script>
-<script src="futuro.js?v=71e2ad6c"></script>
+<script src="datos.js?v=5011887c"></script>
+<script src="futuro.js?v=a574f699"></script>
 <script src="chicos.js?v=c2387219"></script>
-<script src="explica.js?v=e5a4129b"></script>
+<script src="explica.js?v=07df67eb"></script>
 <script src="sim.js?v=1341f255"></script>
-<script src="ui.js?v=280e0abe"></script>
+<script src="ui.js?v=deabd77a"></script>
 </body>
 </html>
