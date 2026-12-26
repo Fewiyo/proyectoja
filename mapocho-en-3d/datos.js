@@ -62,7 +62,11 @@ const HITOS=[
 [h('12-21',13),'El Gobierno dice que no está contenida','El ministro Mas advierte que puede haber otro derrame si el deshielo supera los 4.500 m³ por hora que la mina puede tratar. Espera el máximo entre el 10 y el 15 de enero.','ter','Informado por el Gobierno','mina','fut'],
 [h('12-21',16),'El Gobierno anuncia una fuerza de tarea','El Presidente Kast convoca a mineras, académicos y expertos, y pide al Consejo de Defensa del Estado evaluar acciones judiciales.','bbc','Publicado en prensa','todo'],
 [h('12-21',21,44),'Los Almendros vuelve a pH neutro','El pH pasa de 4,34 a medianoche a 7,07, y la conductividad baja de 1.298 a 317 µS/cm. Es una señal de que la descarga se cortó, pero estos sensores no miden metales.','dga','Datos preliminares de la DGA','plantas'],
-[h('12-22',14),'El Senado pide plazos al Gobierno','Aprueba por unanimidad 13 peticiones al Presidente, como un informe preliminar del daño en 15 días.','sen2','Publicado en prensa','todo']
+[h('12-22',14),'El Senado pide plazos al Gobierno','Aprueba por unanimidad 13 peticiones al Presidente, como un informe preliminar del daño en 15 días.','sen2','Publicado en prensa','todo'],
+[h('12-23',14),'Sernageomin clausura Los Bronces','La empresa no completó las cuatro exigencias que vencían el 22. La producción queda cerrada hasta que cumpla. La hora es aproximada.','clau','Ordenado por Sernageomin','mina'],
+[h('12-24',13),'Autorizan abrir la primera compuerta','Es la del canal Mallarauco. Las otras 18 siguen cerradas. Salud pide no vender lechugas regadas por surcos con agua del Mapocho. La hora es aproximada.','aper','Informado por el Gobierno','riego','riego'],
+[h('12-24',17),'El Tribunal Ambiental ordena medidas','La empresa debe asegurar bombas, cal y avisos rápidos, y medir agua, suelos y campos. La hora es aproximada.','trib','Publicado en prensa','mina'],
+[h('12-25',21),'Autorizan abrir todas las compuertas','Salud ordena abrir las 18 que seguían cerradas. Dice que el agua es segura para regar. Si hay otro derrame, revisarán la medida. La hora es aproximada.','tod','Informado por el Gobierno','riego','riego']
 ];
 // Mediciones de manganeso disuelto o total, mg/L: lugar, [lon,lat], hora, valor, quién, fuente, nota
 const MED=[
