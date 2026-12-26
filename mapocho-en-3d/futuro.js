@@ -54,6 +54,8 @@ cat:['El Dínamo, 23 dic: la ministra de Salud y el estado de catástrofe','http
 ach:['BioBío, 23 dic: plan de contingencia de los alcaldes','https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/23/alcaldes-de-comunas-afectadas-por-contaminacion-del-mapocho-definiran-plan-de-contingencia-conjunto.shtml'],
 gol:['El Mostrador, 22 dic: animales muertos en una laguna','https://www.elmostrador.cl/noticias/pais/2026/12/22/club-de-golf-los-leones-investiga-mortandad-de-animales-en-laguna-abastecida-por-el-mapocho/'],
 // cuidado de la salud
+sis24:['El Mostrador, 22 dic: análisis del agua potable (nota pagada por Aguas Andinas)','https://www.elmostrador.cl/noticias/pais/2026/12/22/a-dias-de-navidad-aguas-andinas-no-preve-cortes-inminentes-en-sector-oriente-de-santiago/'],
+uchg:['El Ciudadano, 24 dic: guía de la Universidad de Chile','https://www.elciudadano.com/actualidad/se-puede-tomar-agua-de-la-llave-y-consumir-hortalizas-la-guia-de-la-u-de-chile-tras-el-derrame-de-quimicos-en-el-mapocho/12/24/'],
 gor:['Meganoticias, 19 dic: recomendaciones del Gobierno de Santiago','https://www.meganoticias.cl/nacional/539047-contaminacion-rio-mapocho-recomendaciones-19-12-2026.html'],
 msa:['La Tercera, 22 dic: la ministra de Salud y las 110 muestras','https://www.latercera.com/nacional/noticia/ministra-chomali-remarca-que-la-situacion-todavia-no-esta-controlada-en-los-bronces-hasta-anoche-tarde-todavia-seguia-un-pequeno-flujo/'],
 mia:['24 Horas, 21 dic: el Ministerio de Salud y los alimentos','https://www.24horas.cl/actualidad/nacional/rio-mapocho-minsal-aclara-que-alimentos-pueden-consumir'],
