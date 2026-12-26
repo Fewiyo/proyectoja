@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El cuerpo por dentro · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D del cuerpo humano para 2° básico en Chile, ligado al OA 7 de Ciencias Naturales. Una figura infantil se ve por fuera, con sus órganos, con su esqueleto y con sus músculos; el corazón late, los pulmones respiran, la comida baja al estómago y el brazo se dobla. Estilo de juguete sobre fondo claro. También: corazón, pulmones, estómago, huesos, músculos, partes del cuerpo.">
+<meta name="description" content="Simulador 3D para la clase: mira el corazón, los pulmones, el estómago, los huesos y los músculos, y descubre para qué sirven.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="El cuerpo por dentro · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: mira el corazón, los pulmones, el estómago, los huesos y los músculos, y descubre para qué sirven.">
+<meta property="og:image" content="https://proyectoja.cl/img/el-cuerpo-por-dentro.webp"><meta property="og:url" content="https://proyectoja.cl/el-cuerpo-por-dentro/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<style>
+#esc{background:radial-gradient(circle at 50% 40%,#FFFBEF,#FBE3C4)}
+#rep .gr{display:flex;flex-wrap:wrap;gap:7px}#rep .gr button{padding:0 13px}
+#inf h3{font-size:24px}#inf p{font-size:18px;margin:0 0 8px}#inf .como{background:var(--calido);border:2px solid var(--tinta);border-radius:12px;padding:8px 12px;font-size:16px}
+#est article{padding:14px 16px}#est .chips{margin:8px 0 0}
+@media(max-width:760px){#rep .gr button{padding:0 11px;font-size:14px}}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Preparando el modelo…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>El cuerpo por dentro</h1><p>Ciencias Naturales, 2° básico · OA 7</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div class="gr" role="group" aria-label="Qué mirar"><button data-c="fuera">Por fuera</button><button data-c="organos">Órganos</button><button data-c="huesos">Huesos</button><button data-c="musculos">Músculos</button></div>
+   <button id="bplay">Correr</button><button id="bco">Comer</button><button id="bbr">Doblar el brazo</button><button id="bq" style="background:var(--lila)">Jugar</button>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Qué hace" data-i="ctl"><h2>Qué hace</h2>
+<div class="pan">
+   <div id="inf" aria-live="polite"><h3 id="in" data-ficha></h3><p id="if"></p><p class="como" id="ic"></p></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Todas las partes" data-i="datos"><h2>Todas las partes</h2>
+<div id="est"><article class="card"><h3>Órganos</h3><p>Trabajan sin que lo pienses.</p><div class="chips" id="c0"></div></article><article class="card"><h3>Esqueleto</h3><p>Sostiene y protege.</p><div class="chips" id="c1"></div></article><article class="card"><h3>Músculos</h3><p>Mueven el cuerpo.</p><div class="chips" id="c2"></div></article></div>
+
+</section>
+
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Conversa y prueba</h2>
+<details><summary>Pon dos dedos en tu cuello y siente el pulso. ¿Qué lo produce?</summary><p>El corazón. Cada vez que late, empuja sangre por el cuerpo. Cuenten los latidos en medio minuto, corran un poco y vuelvan a contar.</p></details>
+<details><summary>¿Por qué respiras más rápido cuando corres?</summary><p>Tus músculos trabajan más y necesitan más oxígeno. Los pulmones lo toman del aire y el corazón lo reparte más rápido.</p></details>
+<details><summary>Toca tus costillas. ¿Qué hay detrás de ellas?</summary><p>El corazón y los pulmones. Las costillas los protegen de los golpes, como una jaula.</p></details>
+<details><summary>¿Qué pasaría si no tuviéramos huesos?</summary><p>No podríamos estar de pie ni mantener la forma del cuerpo. Los huesos nos sostienen.</p></details>
+<details><summary>Dobla tu brazo y toca la parte de arriba. ¿Qué se pone duro?</summary><p>Un músculo que se llama bíceps. Se acorta y tira del hueso para doblar el brazo.</p></details>
+<details><summary>¿Qué puedes hacer para cuidar tu corazón, tus huesos y tus músculos?</summary><p>Jugar y moverte todos los días, comer sano y dormir bien. Conversen qué hacen en su casa y en el recreo.</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/sites/default/files/newtenberg/614/articles-218219_recurso_pdf.pdf">Ciencias Naturales 2° básico, OA 7</a>: identificar la ubicación y explicar la función de algunas partes del cuerpo que son fundamentales para vivir: corazón, pulmones, estómago, esqueleto y músculos.</p><ul><li>Corazón, pulmones, huesos, músculos y digestión: KidsHealth, <a href="https://kidshealth.org/Partnership/es/kids/heart.html">corazón</a>, <a href="https://kidshealth.org/ChildrensWI/es/kids/lungs.html">pulmones</a>, <a href="https://kidshealth.org/BarbaraBushChildrens/es/kids/bones.html">huesos</a>, <a href="https://kidshealth.org/BarbaraBushChildrens/es/kids/muscles.html">músculos</a> y <a href="https://kidshealth.org/BarbaraBushChildrens/es/kids/digest.html">digestión</a></li><li>Comparaciones y preguntas: elaboración propia</li></ul></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>Es una figura de juguete. Las proporciones están cambiadas para que cada parte se vea bien.</li>
+<li>Se muestran pocas partes. Faltan el cerebro, el hígado, los intestinos, los riñones y muchas más.</li>
+<li>Los huesos y músculos están agrupados. Una persona adulta tiene más de 200 huesos.</li>
+<li>Los colores ayudan a distinguir. Las venas no son azules de verdad.</li>
+<li>La velocidad de los latidos y de la respiración es un ejemplo. En cada persona es distinta.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Esculpido: une formas simples con bordes suaves y entrega una sola malla (surface nets). */
+const seg=(x,y,z,ax,ay,az_,bx,by,bz,r,q=r)=>{const dx=bx-ax,dy=by-ay,dz=bz-az_,t=clamp(((x-ax)*dx+(y-ay)*dy+(z-az_)*dz)/(dx*dx+dy*dy+dz*dz),0,1);return Math.hypot(x-ax-dx*t,y-ay-dy*t,z-az_-dz*t)-r-(q-r)*t};
+const eli=(x,y,z,a,b,c)=>{const k=Math.hypot(x/a,y/b,z/c),g=Math.hypot(x/a/a,y/b/b,z/c/c);return g<1e-6?-Math.min(a,b,c):k*(k-1)/g};
+const une=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25}, quita=(a,b,k)=>-une(-a,b,k);
+function esculpir(f,[x0,y0,z0],[x1,y1,z1],p,col){
+ const nx=Math.ceil((x1-x0)/p)+1,ny=Math.ceil((y1-y0)/p)+1,nz=Math.ceil((z1-z0)/p)+1,V=new Float32Array(nx*ny*nz),id=new Int32Array(nx*ny*nz).fill(-1),P=[],N=[],I=[],K=[],sx=1,sy=nx,sz=nx*ny;
+ for(let k=0,q=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)V[q++]=f(x0+i*p,y0+j*p,z0+k*p);
+ const E8=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],v=new Array(8);
+ for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const q=i+j*sy+k*sz;let m=0;for(let c=0;c<8;c++){v[c]=V[q+(c&1)+(c>>1&1)*sy+(c>>2)*sz];if(v[c]<0)m++}if(!m||m==8)continue;
+  let X=0,Y=0,Z=0,n=0;for(const[a,b]of E8)if(v[a]<0!=v[b]<0){const t=v[a]/(v[a]-v[b]);X+=mix(a&1,b&1,t);Y+=mix(a>>1&1,b>>1&1,t);Z+=mix(a>>2,b>>2,t);n++}
+  X=x0+(i+X/n)*p;Y=y0+(j+Y/n)*p;Z=z0+(k+Z/n)*p;id[q]=P.length/3;P.push(X,Y,Z);const e=p*.4,g=[f(X+e,Y,Z)-f(X-e,Y,Z),f(X,Y+e,Z)-f(X,Y-e,Z),f(X,Y,Z+e)-f(X,Y,Z-e)],l=Math.hypot(...g)||1;N.push(g[0]/l,g[1]/l,g[2]/l);if(col){const c=col(X,Y,Z);K.push(c.r,c.g,c.b)}}
+ const cara=(a,b,c,d,s)=>{if(a<0||b<0||c<0||d<0)return;s?I.push(a,b,c,a,c,d):I.push(a,c,b,a,d,c)};
+ for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const q=i+j*sy+k*sz,s=V[q]<0;
+  if(s!=V[q+sx]<0)cara(id[q-sy-sz],id[q-sz],id[q],id[q-sy],s);if(s!=V[q+sy]<0)cara(id[q-sx-sz],id[q-sx],id[q],id[q-sz],s);if(s!=V[q+sz]<0)cara(id[q-sx-sy],id[q-sy],id[q],id[q-sx],s)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));if(col)g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.setIndex(I);return g}
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+const E={c:'fuera',sel:'cuerpo',quiz:null,ok:false,ac:0,play:false,tx:'Correr',vista:'todo',etq:true};
+const O={
+ cuerpo:['Tu cuerpo','Por fuera ves la piel, el pelo y la ropa. Por dentro hay muchas partes que trabajan juntas para que vivas, juegues y crezcas.','Elige «Órganos», «Huesos» o «Músculos» para mirar adentro.','fuera'],
+ corazon:['Corazón','Está en el pecho, entre los pulmones. Late todo el día y toda la noche. En cada latido empuja la sangre, que lleva oxígeno y alimento a todo el cuerpo.','Es como una bomba que nunca descansa.','organos'],
+ pulmones:['Pulmones','Tienes dos, uno a cada lado del pecho. Se inflan cuando tomas aire y se achican cuando lo botas. Sacan del aire el oxígeno que necesitas.','Son como dos globos que se inflan y desinflan.','organos'],
+ estomago:['Estómago','Está debajo de las costillas. Recibe la comida que tragas, la mezcla y la deshace para que tu cuerpo la pueda usar.','Es como una bolsa que mezcla la comida.','organos'],
+ craneo:['Cráneo','Son los huesos de la cabeza. Protegen el cerebro y dan forma a la cara.','Es como un casco.','huesos'],
+ costillas:['Costillas','Rodean el pecho y protegen el corazón y los pulmones. Se mueven un poco cuando respiras.','Son como una jaula que cuida lo de adentro.','huesos'],
+ columna:['Columna','Está en tu espalda y va desde el cuello hasta las caderas. Te mantiene derecho y te deja doblarte, porque está hecha de muchos huesos pequeños.','Es como una torre de bloques.','huesos'],
+ extremidades:['Huesos de brazos y piernas','Son largos y firmes. Sostienen tu peso y, junto con los músculos, te permiten caminar, saltar y tomar cosas.','Son como las vigas de una casa.','huesos'],
+ biceps:['Músculos del brazo','El bíceps se acorta y tira del hueso para doblar el brazo. Para estirarlo trabaja otro músculo, que está atrás.','Son como elásticos que tiran de los huesos.','musculos'],
+ tronco:['Músculos del pecho y del abdomen','Te ayudan a mantenerte derecho, a doblarte y a mover los brazos.','Son como un cinturón que te sostiene.','musculos'],
+ piernas:['Músculos de las piernas','Son grandes y fuertes. Los usas para caminar, correr, saltar y pedalear.','Son como el motor de una bicicleta.','musculos']};
+/* ---------- Escena ---------- */
+ren.toneMappingExposure=1.03;const pm=new THREE.PMREMGenerator(ren);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.5;
+S.add(new THREE.HemisphereLight('#fff','#F3D3AE',.8));const sol=new THREE.DirectionalLight('#FFF4E2',2.2);sol.position.set(-9,19,14);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-10,right:10,top:12,bottom:-10,near:1,far:50});sol.shadow.bias=-.0005;sol.shadow.normalBias=.025;S.add(sol);sol.target.position.set(0,7,0);S.add(sol.target);const rel=new THREE.DirectionalLight('#BFD9FF',.7);rel.position.set(10,8,-9);S.add(rel);
+const br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.45,clearcoat:.3,clearcoatRoughness:.4,...o});
+{const o=malla(new THREE.CylinderGeometry(5.2,5.5,.5,96),br('#B9A7F2',{roughness:.6}));o.position.y=-.3;const p=malla(new THREE.CylinderGeometry(4.7,4.7,.06,96),br('#CFC2F8',{roughness:.7}));p.position.y=-.03;const s=new THREE.Mesh(new THREE.PlaneGeometry(120,120),new THREE.ShadowMaterial({opacity:.15,color:'#6b4a24'}));s.rotation.x=-Math.PI/2;s.position.y=-.55;s.receiveShadow=true;S.add(s)}
+const g_=(k,p=S)=>{const g=new THREE.Group();if(k)g.userData.k=k;p.add(g);return g};
+/* ---------- Piel, ropa y cara ---------- */
+const cabeza=(a,y,z)=>{let d=eli(a,y-15.05,z,1.66,1.86,1.68);d=une(d,eli(a,y-14.3,z-.12,1.36,1.1,1.36),.4);d=une(d,eli(a-1.66,y-14.8,z,.2,.42,.3),.12);return une(d,eli(a,y-14.65,z-1.66,.2,.17,.2),.14)};
+const tronco=(a,y,z)=>{let d=eli(a,y-10.75,z,1.78,1.9,1.1);d=une(d,eli(a,y-8.7,z-.05,1.48,1.7,1.05),.6);return une(d,eli(a,y-7.2,z,1.62,1.05,1.1),.5)};
+const cuerpo=(x,y,z)=>{const a=Math.abs(x);let d=tronco(a,y,z);if(y>11)d=une(d,seg(a,y,z,0,12.1,0,0,13.5,0,.64,.62),.35);
+ d=une(d,seg(a,y,z,1.4,11.8,0,2.5,9.4,-.05,.63,.5),.35);d=une(d,seg(a,y,z,2.5,9.4,-.05,3.25,7.15,.2,.49,.34),.12);d=une(d,eli(a-3.44,y-6.5,z-.3,.36,.6,.26),.2);d=une(d,seg(a,y,z,3.2,6.75,.42,3.0,6.35,.62,.14,.12),.1);
+ if(y<8.5){let p=seg(a,y,z,.82,7,0,.9,4.1,.05,.86,.58);p=une(p,seg(a,y,z,.9,4.1,.05,.95,.9,-.05,.58,.38),.12);p=une(p,seg(a,y,z,.95,.4,-.2,1.05,.33,1,.42,.34),.2);d=une(d,p,.22)}
+ return y>12?une(d,cabeza(a,y,z),.18):d};
+const piel=br('#E3A877',{roughness:.62,clearcoat:.12}),gPiel=esculpir(cuerpo,[-4.1,-.15,-2],[4.1,17.1,2.15],.115),FU=g_('cuerpo');malla(gPiel,piel,FU);
+const vid=new THREE.MeshPhysicalMaterial({color:'#F3B98A',roughness:.25,transparent:true,envMapIntensity:1.2,clearcoat:.6});const uA={value:.2};vid.onBeforeCompile=s=>{s.uniforms.uA=uA;s.fragmentShader='uniform float uA;\n'+s.fragmentShader;s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>','float fr=pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),1.7);diffuseColor.a=mix(uA*.5,uA*3.6,fr);\n#include <opaque_fragment>')};
+const CAB=g_('cuerpo');malla(esculpir((x,y,z)=>Math.max(cuerpo(x,y,z)-.015,13.3-y),[-2,13.1,-2],[2,17.1,2.15],.1),piel,CAB);
+const VI=g_();{const a=new THREE.Mesh(gPiel,new THREE.MeshBasicMaterial({colorWrite:false,transparent:true}));a.renderOrder=5;const b=new THREE.Mesh(gPiel,vid);b.renderOrder=6;VI.add(a,b)}
+const ROPA=g_('cuerpo',FU);
+malla(esculpir((x,y,z)=>{const a=Math.abs(x);const m=(a-1.4)*.42-(y-11.8)*.91-1.55;let d=tronco(a,y,z)-.13;d=une(d,Math.max(seg(a,y,z,1.4,11.8,0,2.5,9.4,-.05,.76,.8),m),.3);d=une(d,seg(a,y,z,0,12.1,0,0,13.5,0,.72,.72),.3);return Math.max(d,7.35-y+.05*Math.sin(x*3),y-12.62-.22*a+(z>0?z*.32:0))},[-3,7.1,-1.7],[3,13.4,1.7],.1),br('#7BD8B0',{roughness:.8,clearcoat:0}),ROPA);
+malla(esculpir((x,y,z)=>{const a=Math.abs(x);let d=tronco(a,y,z);d=une(d,seg(a,y,z,.82,7,0,.9,4.1,.05,.92,.8),.2)-.09;return Math.max(d,y-7.75,4.95-y)},[-2.2,4.7,-1.7],[2.2,8,1.7],.1),br('#3E6FB8',{roughness:.85,clearcoat:0}),ROPA);
+malla(esculpir((x,y,z)=>{const a=Math.abs(x);let d=seg(a,y,z,.95,.42,-.22,1.05,.36,1.02,.54,.48);d=une(d,seg(a,y,z,.95,.5,-.1,.95,1.1,-.07,.5,.48),.2);return Math.max(d,-.02-y,y-1.12)},[-1.8,-.15,-1],[1.8,1.3,1.8],.09),br('#FF6B4A',{roughness:.6}),ROPA);
+const CARA=g_('cuerpo');{const n=br('#22303F',{roughness:.2,clearcoat:1}),w=new THREE.MeshBasicMaterial({color:'#fff'});for(const s of[-1,1]){const o=malla(new THREE.SphereGeometry(.2,24,18).scale(.85,1.2,.45),n,CARA,false);o.position.set(s*.56,15.02,1.57);o.rotation.y=s*.3;const q=new THREE.Mesh(new THREE.SphereGeometry(.055,12,10),w);q.position.set(s*.56+.06,15.12,1.68);CARA.add(q);const m=malla(new THREE.SphereGeometry(.24,20,14).scale(1,.62,.2),mat('#F08E78',{roughness:1}),CARA,false);m.position.set(s*.98,14.42,1.24);m.rotation.y=s*.7;
+  const c=malla(new THREE.CapsuleGeometry(.05,.26,4,10),mat('#4A3020'),CARA,false);c.position.set(s*.58,15.47,1.56);c.rotation.z=Math.PI/2+s*.14;c.rotation.y=s*-.3}
+  const b=malla(new THREE.TorusGeometry(.42,.05,10,30,Math.PI*.72),mat('#9C3E34'),CARA,false);b.position.set(0,14.4,1.5);b.rotation.set(-.12,0,Math.PI+Math.PI*.14)}
+malla(esculpir((x,y,z)=>{const a=Math.abs(x);let d=eli(a,y-15.12,z+.06,1.86,2.02,1.88);d=une(d,eli(x-.35,y-16.75,z-.55,1.15,.5,.95),.5)+.05*Math.sin(x*4.2+z*2.1)*Math.sin(z*3.4-x);const borde=y-15.65-.3*Math.cos(x*2.4+.6)-(z<0?1:0)*0,frente=z>-.15?-(borde):-(y-13.75-.25*a);return Math.max(d,frente*.75)},[-2.1,13.4,-2.2],[2.1,17.6,2.1],.1),br('#4A3020',{roughness:.7}),CARA);
+/* ---------- Huesos ---------- */
+const mH=br('#FBF1DA',{roughness:.55,clearcoat:.15}),HU=g_(),V3=(...p)=>new THREE.Vector3(...p),UP=V3(0,1,0);let CRA;
+const PH=[[0,0],[.9,.004],[1.45,.03],[1.6,.065],[1.35,.11],[.9,.19],[.74,.35],[.72,.6],[.85,.79],[1.3,.885],[1.62,.935],[1.45,.972],[.9,.997],[0,1]];
+const entre=(o,a,b)=>{const A=V3(...a),B=V3(...b);o.position.copy(A);o.quaternion.setFromUnitVectors(UP,B.sub(A).normalize());return o};
+const largo=(a,b)=>V3(...a).distanceTo(V3(...b));
+const hueso=(a,b,r,G,m=mH)=>{const l=largo(a,b);return entre(malla(new THREE.LatheGeometry(new THREE.SplineCurve(PH.map(([q,t])=>new THREE.Vector2(q*r,t*l))).getPoints(36).map(p=>new THREE.Vector2(Math.max(0,p.x),p.y)),20),m,G),a,b)};
+{const C_=CRA=g_('craneo',HU);malla(esculpir((x,y,z)=>{const a=Math.abs(x);let d=eli(a,y-15.35,z+.12,1.36,1.36,1.46);d=une(d,eli(a,y-14.35,z-.62,.84,.86,.74),.35);d=une(d,eli(a-.78,y-14.55,z-.62,.34,.2,.42),.2);let j=eli(a,y-13.62,z-.62,.8,.3,.72);j=une(j,seg(a,y,z,.82,13.7,.35,.98,14.5,-.1,.16,.18),.15);d=Math.min(quita(d,eli(a,y-13.83,z-.9,.9,.055,.9),.05),j);
+  d=quita(d,eli(a-.5,y-14.92,z-1.32,.36,.34,.55),.12);d=quita(d,eli(a,y-14.42,z-1.42,.17,.22,.3),.08);return quita(d,eli(a-1.4,y-14.95,z-.5,.2,.5,.5),.3)},[-1.6,13.1,-1.8],[1.6,16.9,1.6],.085),mH,C_);
+ for(const y of[13.93,13.73])for(let i=-3;i<4;i++){const o=malla(new THREE.BoxGeometry(.15,.17,.1),mat('#fff',{roughness:.3}),C_);const t=i*.24;o.position.set(.72*Math.sin(t),y,.62+.72*Math.cos(t));o.rotation.y=t}
+ const co=g_('columna',HU);for(let i=0;i<19;i++){const y=7.55+i*.325,t=i/18,z=-.52+.16*Math.sin(t*6.6+.5),r=mix(.33,.2,t),v=malla(new THREE.CylinderGeometry(r,r,.2,22),mH,co);v.position.set(0,y,z);const q=malla(new THREE.SphereGeometry(1,12,8).scale(.07,.08,.26),mH,co);q.position.set(0,y-.06,z-r-.12);const w=malla(new THREE.CapsuleGeometry(.055,r*2.3,4,8),mH,co);w.rotation.z=Math.PI/2;w.position.set(0,y,z-r*.75);if(i<18){const d=malla(new THREE.CylinderGeometry(r*.92,r*.92,.125,20),mat('#9CCBEA',{roughness:.5}),co);d.position.set(0,y+.163,z)}}
+ const K=g_('costillas',HU);for(let i=0;i<10;i++){const w=[.95,1.2,1.36,1.46,1.52,1.54,1.52,1.46,1.34,1.15][i],yb=12.05-i*.37,cae=.42+.05*i,fin=i<7?1:i==7?.92:i==8?.8:.62;for(const s of[-1,1]){const p=[];for(let k=0;k<=18;k++){const t=k/18*fin;p.push(V3(s*(.14+w*Math.pow(Math.sin(Math.PI*Math.min(t,.955)),.72)),yb+.1*Math.sin(Math.PI*t)-cae*t*1.15,.1-.68*Math.cos(Math.PI*t)*1.1))}malla(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),44,.082,9),mH,K)}}
+ malla(esculpir((x,y,z)=>une(seg(x,y,z,0,11.65,.8,0,11.4,.84,.24,.2),seg(x,y,z,0,11.4,.86,0,9.5,.9,.15,.13),.1),[-.5,9.2,.4],[.5,12,1.2],.06).scale(1,1,1),mH,K);
+ const X=g_('extremidades',HU);malla(esculpir((x,y,z)=>{const a=Math.abs(x);let d=eli(a-.72,y-7.75,z+.02,.68,.66,.56);d=quita(d,eli(a-.42,y-8.05,z-.42,.72,.8,.6),.12);d=quita(d,eli(a-.75,y-8.1,z+.95,.7,.6,.55),.1);let s=eli(a,y-7.35,z+.42,.36,.6,.2);d=une(d,s,.15);const i=Math.hypot(Math.hypot(a-.5,(y-6.85)*.9)-.33,z-.12)-.13;d=une(d,i,.15);return une(d,seg(a,y,z,.62,7.2,.15,.95,7.1,.05,.24,.26),.15)},[-1.6,6.2,-.9],[1.6,8.6,1],.075),mH,X);
+ for(const s of[-1,1]){hueso([s*.18,11.86,.72],[s*1.5,12.12,.06],.085,X);const e=malla(esculpir((x,y,z)=>quita(eli(x,y,z,.5,.72,.1),eli(x,y,z-.14,.4,.6,.09),.05),[-.7,-.9,-.3],[.7,.9,.3],.06),mH,X);e.position.set(s*1.02,11.05,-.82);e.rotation.set(.1,s*.35,s*.12);
+  hueso([s*1.56,11.92,-.02],[s*2.46,9.52,-.05],.155,X);
+  hueso([s*.95,7.05,.04],[s*.9,4.28,.08],.2,X);const r=malla(new THREE.SphereGeometry(.2,18,14).scale(1,1.1,.55),mH,X);r.position.set(s*.9,4.15,.46);hueso([s*.86,4.08,.08],[s*.93,.86,-.05],.165,X);hueso([s*1.18,3.95,-.06],[s*1.14,.8,-.1],.085,X);
+  malla(esculpir((x,y,z)=>une(eli(x,y-.42,z+.28,.25,.28,.4),eli(x,y-.42,z-.18,.3,.2,.36),.12),[-.5,0,-.9],[.5,.9,.8],.07),mH,X).position.x=s*.98;for(let i=0;i<5;i++){const x=s*(.72+i*.145),l=1.02-.06*i;hueso([x*.98+s*.03,.36,.35],[x+s*.02,.24,l],.055,X);hueso([x+s*.02,.22,l+.03],[x+s*.03,.18,l+.32-.03*i],.05,X)}}}
+/* antebrazos: cuelgan del codo para poder doblarlos */
+const COD=[],MUS=g_(),mM=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.5,clearcoat:.35,clearcoatRoughness:.4});
+const cR=C('#D9483B'),cR2=C('#B9352C'),cT=C('#F6E3C8');
+function musc(a,b,r,G,pl=1,gi=0){const l=largo(a,b),nu=26,nv=30,P=[],K=[],I=[];for(let j=0;j<=nv;j++){const t=j/nv,q=r*(.16+.84*Math.pow(Math.sin(Math.PI*clamp((t-.06)/.88,0,1)),1.15));for(let i=0;i<=nu;i++){const w=i/nu*Math.PI*2,e=1+.025*Math.cos(w*9);P.push(q*e*Math.cos(w),t*l,q*e*pl*Math.sin(w));const c=cR.clone().lerp(cR2,.5+.5*Math.cos(w*9)).lerp(cT,1-sst(.05,.2,t)*sst(.05,.2,1-t));K.push(c.r,c.g,c.b);if(i<nu&&j<nv){const m=j*(nu+1)+i,n=m+nu+1;I.push(m,n,m+1,m+1,n,n+1)}}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.setIndex(I);g.computeVertexNormals();g.rotateY(gi);const h=new THREE.Group();malla(g,mM,h);G.add(h);return entre(h,a,b)}
+const mAb=br('#D9483B');malla(esculpir((x,y,z)=>{const d=tronco(Math.abs(x),y,z);return Math.max(d+.2,-(d+.4),y-10.15-.25*Math.abs(x)+(z<0?-.4*z:0),7.0-y+.35*Math.abs(x))},[-1.9,6.8,-1.3],[1.9,11.6,1.3],.09),br('#BF3B31'),g_('tronco',MUS));
+const CB=[],MB=g_('biceps',MUS);
+for(const s of[-1,1]){const A=g_('extremidades',HU),B=g_('biceps',MUS);A.position.set(s*2.5,9.4,-.05);B.position.copy(A.position);COD.push([A,B,s]);const r=(x,y,z)=>[s*(x-2.5),y-9.4,z+.05];
+ hueso(r(2.42,9.36,.06),r(3.15,7.2,.28),.1,A);hueso(r(2.66,9.42,-.12),r(3.36,7.2,.12),.095,A);for(let i=0;i<4;i++){const x=3.18+i*.15;hueso(r(x,7.02,.3-.02*i),r(x+.04+.03*i,6.55,.34-.02*i),.05,A);hueso(r(x+.045+.03*i,6.5,.35),r(x+.05+.04*i,6.18+(i==3?.07:i==0?.05:0),.38),.045,A);hueso(r(x+.05+.04*i,6.15+(i==3?.07:i==0?.05:0),.38),r(x+.05+.04*i,5.95+(i==3?.09:i==0?.06:0),.4),.04,A)}hueso(r(3.12,6.95,.4),r(3.0,6.6,.58),.055,A);hueso(r(2.99,6.57,.6),r(2.95,6.35,.7),.05,A);
+ musc(r(2.38,9.55,.18),r(3.12,7.25,.36),.27,B);musc(r(2.7,9.5,.05),r(3.35,7.25,.2),.25,B);musc(r(2.6,9.4,-.22),r(3.3,7.25,.02),.24,B);
+ const bi=musc([s*1.55,11.85,.28],[s*2.5,9.3,.2],.37,MB),tr=musc([s*1.6,11.7,-.3],[s*2.52,9.45,-.28],.34,MB);CB.push([bi,tr,s]);
+ const T=g_('tronco',MUS);musc([s*1.05,12.2,.12],[s*1.95,10.75,.05],.46,T,1.15);for(let i=0;i<3;i++)musc([s*.12,11.55-i*.4,.95+.06*i],[s*1.6,11.5-i*.16,.42],.36,T,.55,s*.15);
+ for(let i=0;i<4;i++){const o=malla(new THREE.SphereGeometry(1,28,20).scale(.4,.34,.17),mAb,T);o.position.set(s*.4,9.75-i*.6,.86+.03*Math.sin(i*1.2))}musc([s*1.35,10.2,.45],[s*1.2,7.6,.45],.42,T,.6,s*.8);musc([s*1.5,10.5,-.2],[s*1.3,7.6,-.15],.44,T,.8,s*1.4);
+ musc([s*.12,13.3,-.45],[s*1.45,11.9,-.35],.42,T,.6);musc([s*.2,11.9,-.95],[s*1.5,10.4,-.62],.6,T,.4);musc([s*.32,10.9,-.95],[s*.4,7.4,-.85],.36,T,.7);musc([s*.9,13.6,.05],[s*.2,11.9,.75],.17,T);
+ const P=g_('piernas',MUS);musc([s*.75,7.6,.42],[s*.72,4.2,.42],.46,P);musc([s*1.15,7.7,.25],[s*1.08,4.3,.32],.45,P);musc([s*.5,7.0,.1],[s*.68,4.3,.12],.42,P);musc([s*.75,7.2,-.45],[s*.72,4.1,-.3],.42,P);musc([s*1.12,7.2,-.4],[s*1.12,4.1,-.3],.4,P);const q=malla(new THREE.SphereGeometry(1,28,20).scale(.72,.7,.55),br('#CF4338'),P);q.position.set(s*.72,7.1,-.68);
+ musc([s*.76,4.2,-.25],[s*.92,1,-.3],.38,P);musc([s*1.1,4.15,-.25],[s*.98,1,-.3],.36,P);musc([s*1.08,3.9,.2],[s*.9,.75,.2],.24,P)}
+/* ---------- Órganos ---------- */
+const OR=g_(),PU=g_('pulmones',OR),CO=g_('corazon',OR),ES=g_('estomago',OR);
+const lob=(s)=>(x,y,z)=>{const a=s*x;let d=une(eli(a-.8,y+.35,z,.62,.98,.72),eli(a-.62,y-.55,z,.44,.72,.56),.5);d=quita(d,eli(a+.0,y+.2,z-.15,s>0?.52:.38,.8,.7),.15);const c=Math.abs((y+.15)+.5*(z)-.1*a)-.012;d=quita(d,c,.09);return d};
+const LU=[-1,1].map(s=>{const o=malla(esculpir(lob(s),[s<0?-1.6:-.1,-1.6,-1],[s<0?.1:1.6,1.5,1],.07),br('#F597A6',{roughness:.55}),PU);o.position.y=10.75;o.position.z=-.02;return o});
+{const m=br('#F7D7C4'),tb=(p,r,mm,G)=>malla(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(q=>V3(...q))),40,r,12),mm,G);tb([[0,13.7,.35],[0,12.9,.18],[0,11.7,.02]],.15,m,PU);for(let i=0;i<8;i++){const o=malla(new THREE.TorusGeometry(.155,.035,8,24),br('#EDB59B'),PU);o.rotation.x=Math.PI/2+.1;o.position.set(0,13.35-i*.21,.27-i*.033)}for(const s of[-1,1])tb([[0,11.75,.02],[s*.2,11.5,0],[s*.62,11.1,-.05]],.1,m,PU);
+ /* corazón */
+ const mr=br('#E2382F',{roughness:.35,clearcoat:.7}),az2=br('#4F7FCB',{roughness:.4}),ar=br('#C92A2A',{roughness:.4});malla(esculpir((x,y,z)=>{let d=une(eli(x+.1,y-.05,z,.44,.5,.4),seg(x,y,z,.05,0,.05,.3,-.5,.14,.42,.14),.25);d=une(d,eli(x+.26,y-.42,z+.02,.26,.24,.27),.12);d=une(d,eli(x-.24,y-.42,z+.05,.27,.23,.26),.12);return quita(d,Math.hypot(x-.02-(y*-.25),z-.52)-.055,.08)},[-.8,-.85,-.65],[.9,.85,.75],.05),mr,CO);
+ tb([[-.02,.4,.05],[-.04,.8,.05],[.12,1.02,-.02],[.32,.92,-.14],[.34,.5,-.25]],.13,ar,CO);tb([[.14,.42,.16],[.12,.68,.16],[-.1,.82,.05]],.11,az2,CO);tb([[-.36,1.05,0],[-.36,.5,.0]],.1,az2,CO);for(const[x,z]of[[0,.03],[.12,-.02],[.24,-.08]])tb([[x,.98,z],[x*1.3-.02,1.3,z]],.05,ar,CO);tb([[.2,.35,.36],[.1,.05,.44],[.2,-.3,.38]],.022,br('#FFC4A8'),CO);
+ CO.position.set(.14,10.55,.42);
+ /* estómago y esófago */
+ const me=br('#F2A65A',{roughness:.5});tb([[0,14.05,1],[0,13.75,.35],[0,13.2,-.05],[0,11.6,-.2],[.05,10,-.1],[.42,9.5,.12]],.1,br('#E8B08A'),ES);malla(esculpir((x,y,z)=>{let d=seg(x,y,z,.72,9.3,.25,.82,8.85,.35,.44,.5);d=une(d,seg(x,y,z,.82,8.85,.35,.4,8.3,.45,.5,.34),.2);d=une(d,seg(x,y,z,.4,8.3,.45,-.25,8.3,.4,.32,.16),.15);return une(d,seg(x,y,z,.45,9.6,.12,.62,9.3,.22,.12,.2),.2)},[-.6,7.7,-.4],[1.6,9.9,1.1],.07),me,ES)}
+const BOC=new THREE.Mesh(new THREE.SphereGeometry(.17,20,16),br('#7CC04B'));BOC.visible=false;BOC.renderOrder=7;S.add(BOC);const RUTA=new THREE.CatmullRomCurve3([[0,14.05,1.9],[0,14.05,1],[0,13.75,.35],[0,13.2,-.05],[0,11.6,-.2],[.05,10,-.1],[.42,9.5,.12],[.75,8.95,.35]].map(p=>V3(...p)));
+/* ---------- Estado ---------- */
+const CX={organos:['corazon','pulmones','estomago'],huesos:['craneo','costillas','columna','extremidades'],musculos:['biceps','tronco','piernas']};
+const chip=k=>`<button data-k="${k}">${O[k][0]}</button>`;Object.values(CX).forEach((l,i)=>$('c'+i).innerHTML=l.map(chip).join(''));
+const SIT={corazon:[.25,10.6,.9],pulmones:[-.9,10.9,.7],estomago:[.75,8.8,.9],craneo:[0,16.2,1.2],costillas:[1.1,10.2,.9],columna:[0,8.7,-.4],extremidades:[.95,2.6,.2],biceps:[-1.95,10.7,.5],tronco:[.4,9.1,1.1],piernas:[.95,6,.6]};
+const LAB={corazon:[1.1,12,.7],estomago:[1.5,8.3,.9],pulmones:[-1.7,11.2,.6],costillas:[1.7,9.9,.8],biceps:[-3,11.2,.3],tronco:[.4,8.3,1.1],piernas:[1.5,5.7,.6],columna:[-.9,8.7,-.4]};
+for(const k in SIT)et(k=='extremidades'?'Huesos largos':k=='biceps'?'Bíceps':k=='tronco'?'Músculos del abdomen':O[k][0],()=>LAB[k]||SIT[k],'',()=>O[k][3]==E.c&&!E.quiz).k=k;
+et('Aquí va la comida',()=>BOC.position.toArray(),'hi',()=>BOC.visible);
+const clon=(m)=>{const c=m.clone();c.emissive=C('#FFB627');c.emissiveIntensity=0;return c};const mPorK={};for(const G of[HU,MUS,OR])G.traverse(o=>{if(!o.isMesh)return;let q=o;while(q&&!q.userData.k)q=q.parent;const k=q?.userData.k;if(!k)return;const m=mPorK[k]??=new Map();if(!m.has(o.material))m.set(o.material,clon(o.material));o.material=m.get(o.material)});
+let brillo=0,fl=0,tcom=-1,fase=0,resp_=0,br_=0,brM=0;
+function estado(){const c=E.c;FU.visible=c=='fuera';CARA.visible=c!='huesos';CAB.visible=c=='organos'||c=='musculos';CRA.visible=c=='huesos';uA.value=c=='huesos'?.09:.2;$('esc').style.background=c=='huesos'?'radial-gradient(circle at 50% 40%,#DCEDF8,#A9CDE6)':'';VI.visible=c=='organos'||c=='huesos';OR.visible=c=='organos'||c=='huesos';ES.visible=c=='organos';HU.visible=c=='huesos'||c=='musculos';MUS.visible=c=='musculos';
+ document.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c==c));document.querySelectorAll('#est button').forEach(b=>b.setAttribute('aria-pressed',!E.quiz&&b.dataset.k==E.sel));ets.forEach(q=>q.k&&q.e.classList.toggle('hi',q.k==E.sel));
+ const o=O[E.sel],q=E.quiz&&!E.ok;$('in').textContent=q?'¿Dónde está?':o[0];$('if').textContent=q?`Busca y toca: ${O[E.quiz][0].toLowerCase()}.`:o[1];$('ic').textContent=o[2];$('ic').hidden=q;$('bq').textContent=E.quiz?'Salir del juego':'Jugar';$('bbr').textContent=brM?'Estirar el brazo':'Doblar el brazo';
+ $('aviso').innerHTML=E.quiz?E.msg:E.play&&c!='fuera'?'<b>¡A correr!</b> El corazón late más rápido y los pulmones se mueven más.':{fuera:'Elige qué quieres mirar por dentro.',organos:'Toca un órgano para saber qué hace.',huesos:'Toca un hueso. Mira cómo las costillas protegen el corazón.',musculos:'Toca un músculo o dobla el brazo.'}[c];sucio=true}
+const capa=c=>{E.c=c;if(O[E.sel][3]!=c)E.sel=c=='fuera'?'cuerpo':CX[c][0];estado()};
+function elegir(k,v=true){E.sel=k;E.c=O[k][3];brillo=1;estado();if(v)volar(k=='cuerpo'?'todo':'foco')}
+function pregunta(){const L=Object.keys(SIT).filter(k=>k!=E.quiz);E.quiz=L[Math.floor(Math.random()*L.length)];E.ok=false;E.c=O[E.quiz][3];E.msg=`<b>¿Dónde está? ${O[E.quiz][0]}.</b> Llevas ${E.ac}.`;estado()}
+const CER=['corazon','pulmones','estomago','costillas','craneo','biceps','tronco'];
+const VISTAS={todo:{n:'Cuerpo completo',cam:()=>[[4.8,10.6,32.5],[0,8.7,0]]},pecho:{n:'El pecho',cam:()=>[[2.6,11.8,15.5],[0,10.4,0]]},espalda:{n:'La espalda',cam:()=>[[-6,11,-29],[0,8.3,0]]},foco:{cam:()=>{const s=SIT[E.sel]||[0,8,0];return E.sel=='columna'?[[-13,11,-15],[0,10,0]]:CER.includes(E.sel)?[[s[0]*.6+2.2,s[1]+1.2,14.5],[s[0]*.6,s[1]-.3,0]]:[[7,5.5,21],[.3,4.6,0]]}}};
+const fin=()=>{E.quiz=null},quietos=()=>{fin();jugar(false);brM=0;tcom=-1;BOC.visible=false};
+const comer=()=>{fin();E.c='organos';E.sel='estomago';estado();if(quieto)return;tcom=0;volar('pecho')};
+const PASOS=[
+ ['Por fuera y por dentro','Este es un cuerpo como el tuyo. Por fuera está la piel. ¿Qué crees que hay adentro?',()=>{quietos();elegir('cuerpo')}],
+ ['El corazón','El corazón late en tu pecho y empuja la sangre por todo el cuerpo. Pon tu mano en el pecho: ¿lo sientes?',()=>{quietos();elegir('corazon')}],
+ ['Los pulmones','Toma aire: tus pulmones se inflan. Ahora bótalo: se achican. Si corres, respiras más rápido.',()=>{quietos();elegir('pulmones');if(!quieto)jugar(true);estado()}],
+ ['El estómago','La comida baja por un tubo hasta el estómago. Ahí se mezcla y se deshace, para que tu cuerpo la use.',()=>{quietos();elegir('estomago',false);comer()}],
+ ['Los huesos','El esqueleto sostiene tu cuerpo y protege lo de adentro. Busca las costillas: ¿qué cuidan?',()=>{quietos();elegir('costillas',false);volar('todo')}],
+ ['Los músculos','Los músculos tiran de los huesos para moverte. Mira cómo se dobla el brazo y dobla el tuyo.',()=>{quietos();elegir('biceps');brM=1;if(quieto)br_=1;estado()}]];
+const CTL={minDistance:7,maxDistance:60,maxPolarAngle:1.62};
+const kDe=o=>{for(;o;o=o.parent)if(o.userData.k)return o.userData.k};
+alTocar(()=>E.c=='fuera'?[FU,CARA]:E.c=='organos'?[OR]:E.c=='huesos'?[HU]:[MUS],h=>{const k=kDe(h.object);if(!k)return;if(E.quiz){if(E.ok)return pregunta();if(k==E.quiz){E.ac++;E.ok=true;E.sel=k;brillo=1;E.msg=`<b>¡Muy bien! ${O[k][0]}.</b> Llevas ${E.ac}. Toca de nuevo para seguir.`}else E.msg=`Eso es: ${O[k][0].toLowerCase()}. <b>Busca: ${O[E.quiz][0].toLowerCase()}.</b>`;estado()}else elegir(k,false)});
+$('est').onclick=e=>{const k=e.target.dataset.k;if(k){fin();elegir(k)}};document.querySelector('.gr').onclick=e=>{const c=e.target.dataset.c;if(c){fin();capa(c);volar('todo')}};
+$('bplay').onclick=()=>{fin();jugar(!E.play);if(E.play){E.c='organos';E.sel='corazon';volar('pecho')}estado()};$('bco').onclick=comer;$('bbr').onclick=()=>{fin();brM=brM?0:1;if(quieto)br_=brM;if(E.c!='musculos'){E.c='musculos'}E.sel='biceps';brillo=1;estado();volar('foco')};
+$('bq').onclick=()=>{if(E.quiz){fin();estado()}else{E.ac=0;pregunta();volar('todo')}};
+function doblar(){for(const[A,B,s]of COD){const q=s<0?br_:0;A.rotation.set(-q*2.05,0,0);B.rotation.copy(A.rotation)}for(const[b,t,s]of CB){const q=s<0?br_:0;b.children[0].scale.set(1+.42*q,1-.1*q,1+.42*q);t.children[0].scale.set(1-.18*q,1,1-.18*q)}}
+let vel=1;function alCuadro(dt){vel+=((E.play?2.1:1)-vel)*Math.min(1,dt*1.6);
+ if(!quieto&&OR.visible){fase+=dt*vel*1.35;resp_+=dt*(E.play?2.1:1)*1.5;const f=fase%1,l=Math.exp(-Math.pow((f-.12)/.07,2))+.6*Math.exp(-Math.pow((f-.36)/.08,2));CO.scale.setScalar(1+.1*l);const r=.5-.5*Math.cos(resp_);LU.forEach((o,i)=>o.scale.set(1+.07*r,1+.05*r,1+.12*r));sucio=true}
+ if(Math.abs(brM-br_)>.002){br_+=clamp(brM-br_,-dt/.9,dt/.9);sucio=true}doblar();
+ if(tcom>=0){tcom+=dt/5;if(tcom>=1.15){tcom=-1;BOC.visible=false}else{BOC.visible=true;BOC.position.copy(RUTA.getPoint(Math.min(1,tcom)));BOC.scale.setScalar(1-sst(1,1.15,tcom))}sucio=true}
+ if(brillo>0||fl){brillo=Math.max(0,brillo-dt*.9);fl=brillo>0;for(const k in mPorK)for(const m of mPorK[k].values())m.emissiveIntensity=k==E.sel?.55*Math.sin(Math.min(1,brillo)*Math.PI):0;sucio=true}}
+function fichas(){}
+function inicio(){doblar();estado();irPaso(0,false)}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+</script>
+</body>
+</html>
