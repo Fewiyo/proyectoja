@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Las cualidades del sonido · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de las cualidades del sonido para 3° básico en Chile, ligado al OA 1 de Música. Un escenario con metalófono, flauta dulce, guitarra y bombo que suenan al tocarlos, y una máquina que dibuja cada sonido para ver su altura, intensidad, duración y timbre, más un patrón de ocho pulsos con acentos. También: agudo, grave, fuerte, suave, largo, corto, ritmo, pulso, acento, instrumentos musicales.">
+<meta name="description" content="Simulador 3D para la clase: toca cuatro instrumentos, mira el dibujo de cada sonido y arma un patrón de pulsos y acentos.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Las cualidades del sonido · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: toca cuatro instrumentos, mira el dibujo de cada sonido y arma un patrón de pulsos y acentos.">
+<meta property="og:image" content="https://proyectoja.cl/img/las-cualidades-del-sonido.webp"><meta property="og:url" content="https://proyectoja.cl/las-cualidades-del-sonido/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<style>
+#esc{background:radial-gradient(circle at 50% 38%,#6A5BB0,#2D2A5C 75%)}#car{color:#FFF4DD}
+.gr{display:flex;flex-wrap:wrap;gap:7px}#rep .gr button{padding:0 13px}
+#pt{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;max-width:460px;margin:8px 0 12px}#pt button{min-height:56px;padding:0;border-radius:12px;box-shadow:none;font-size:13px}#pt button[data-n="1"]{background:var(--azul)}#pt button[data-n="2"]{background:var(--coral)}#pt button.ya{outline:4px solid var(--tinta)}
+#est article{padding:14px 16px}#est .va{font:800 24px/1.15 var(--fd);margin:4px 0 6px}#est p{margin:0}
+@media(min-width:901px){.pan{display:grid;grid-template-columns:1fr 1.1fr;gap:10px 40px;align-items:start}}
+@media(max-width:760px){#pt{grid-template-columns:repeat(4,1fr)}#rep .gr button{padding:0 10px;font-size:14px}}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Afinando los instrumentos…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>Las cualidades del sonido</h1><p>Música, 3° básico · OA 1</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div class="gr" id="gi" role="group" aria-label="Instrumento"><button data-k="metal">Metalófono</button><button data-k="flauta">Flauta</button><button data-k="guitarra">Guitarra</button><button data-k="bombo">Bombo</button><button id="bj" style="background:var(--menta)">¿Qué cambió?</button></div>
+   <div class="gr" id="gj" hidden role="group" aria-label="Qué cambió"><button data-c="altura">Altura</button><button data-c="intensidad">Intensidad</button><button data-c="duración">Duración</button><button data-c="timbre">Timbre</button><button id="bo">Otra vez</button><button id="bs">Salir</button></div>
+   <div class="desl"><label for="al"><span>Altura</span><input id="al" type="range" min="0" max="7" step="1"></label><output id="alo" for="al"></output></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Sonido y pulsos" data-i="ctl"><h2>Sonido y pulsos</h2>
+<div class="pan">
+   <div><h3>El sonido</h3><label class="sl" for="iz">Intensidad <b id="izo"></b><input id="iz" type="range" min="0" max="100" step="1"></label><label class="sl" for="du">Duración <b id="duo"></b><input id="du" type="range" min="2" max="20" step="1"></label><button id="bt" style="background:var(--ambar);margin:4px 0 18px">Tocar</button></div>
+   <div><h3>Patrón de ocho pulsos</h3><p class="sub">Toca cada pulso: silencio, suave o acento.</p><div id="pt"></div><div class="gr" style="margin-bottom:8px"><button id="bplay">Tocar patrón</button><button id="bv">Vaciar</button></div><label class="sl" for="te">Tempo <b id="teo"></b><input id="te" type="range" min="60" max="180" step="5"></label></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Las cuatro cualidades" data-i="datos"><h2>Las cuatro cualidades</h2>
+<div id="est"><article class="card"><h3>Altura</h3><p class="va" id="v0"></p><p>Agudo o grave. En el dibujo, un sonido agudo tiene las ondas más juntas.</p></article><article class="card"><h3>Intensidad</h3><p class="va" id="v1"></p><p>Fuerte o suave. Un sonido fuerte se dibuja más alto.</p></article><article class="card"><h3>Duración</h3><p class="va" id="v2"></p><p>Largo o corto. Un sonido largo ocupa más espacio en el dibujo.</p></article><article class="card"><h3>Timbre</h3><p class="va" id="v3"></p><p>La voz propia de cada instrumento. Cambia la forma de las ondas.</p></article></div>
+
+</section>
+
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Escucha y crea</h2>
+<details><summary>Toca la misma nota en la flauta y en la guitarra. ¿Qué cambia y qué sigue igual?</summary><p>Cambia el timbre. La altura es la misma, por eso las ondas quedan igual de separadas.</p></details>
+<details><summary>¿Agudo y fuerte son lo mismo?</summary><p>No. Agudo o grave es la altura. Fuerte o suave es la intensidad. Un sonido puede ser agudo y suave.</p></details>
+<details><summary>¿En qué se diferencian el dibujo de la flauta y el del metalófono?</summary><p>La flauta suena pareja mientras alguien sopla. El metalófono suena fuerte al golpearlo y se va apagando.</p></details>
+<details><summary>Armen un patrón con acentos en los pulsos 1, 4 y 7. ¿Cómo se siente?</summary><p>Los grupos quedan de 3, 3 y 2 pulsos. Prueben marcarlo con palmas y con los pies.</p></details>
+<details><summary>Representen un sonido largo y suave con el cuerpo, y otro corto y fuerte con una línea en papel.</summary><p>No hay una sola forma correcta. Pidan a otro grupo que adivine las cualidades.</p></details>
+<details><summary>Escuchen un minuto de silencio en el patio. ¿Qué sonidos anotan?</summary><p>Clasifíquenlos: agudos o graves, fuertes o suaves, largos o cortos.</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-22292_recurso_pdf.pdf">Música 3° básico, OA 1</a>: escuchar cualidades del sonido (altura, timbre, intensidad, duración) y elementos del lenguaje musical (pulsos, acentos, patrones, reiteraciones, contrastes, variaciones, dinámica, tempo, entre otros), y representarlos de distintas formas.</p><ul><li>Notas en afinación temperada, con la en 440 Hz</li><li>Sonidos, preguntas y actividades: elaboración propia. El simulador no reemplaza escuchar y tocar instrumentos reales</li></ul></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>Los sonidos los fabrica el computador imitando cada instrumento. Los reales tienen un timbre mucho más rico.</li>
+<li>El dibujo muestra menos ondas que las verdaderas. La nota la vibra 440 veces por segundo, y tantas ondas no se podrían distinguir.</li>
+<li>El bombo no da una nota definida, así que aquí la altura no lo cambia.</li>
+<li>Que escuches fuerte o suave depende también del parlante y de la distancia.</li>
+<li>Aquí los tres instrumentos con notas suenan en la misma octava. Los reales pueden sonar en octavas distintas.</li>
+<li>Un parlante pequeño reproduce mal los sonidos graves. Conviene conectar uno más grande para el bombo.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+const E={k:'metal',n:0,i:65,d:12,pa:[2,1,1,2,1,1,2,1],te:110,juego:null,ok:null,ac:0,tot:0,play:false,tx:'Tocar patrón',vista:'todo',etq:true};
+const NOT=['do','re','mi','fa','sol','la','si','do agudo'],SEM=[0,2,4,5,7,9,11,12],hz=n=>261.63*2**(SEM[n]/12);
+const IN={metal:{n:'Metalófono',c:'#FFB627'},flauta:{n:'Flauta dulce',c:'#7BD8B0'},guitarra:{n:'Guitarra',c:'#FF8A5C'},bombo:{n:'Bombo',c:'#F59CC8'}};
+ren.toneMappingExposure=1.1;const pm=new THREE.PMREMGenerator(ren);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.42;
+S.add(new THREE.HemisphereLight('#E4DCFF','#6B4A3A',.6));const sol=new THREE.SpotLight('#FFE9C4',900,0,.62,.6,2);sol.position.set(-5,15,13);sol.target.position.set(0,1,0);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;sol.shadow.camera.near=6;sol.shadow.camera.far=40;S.add(sol,sol.target);
+const l2=new THREE.SpotLight('#B9A7F2',420,0,.7,.8,2);l2.position.set(11,10,9);l2.target.position.set(0,2,-1);S.add(l2,l2.target);
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.3,clearcoat:.7,clearcoatRoughness:.2,...o}),me=mat('#D9DEE6',{metalness:.9,roughness:.24}),tin=mat('#1E2A3A',{roughness:.5});
+const lz=(f,w=512,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const veta=(a,b)=>lz((x,w,h)=>{x.fillStyle=a;x.fillRect(0,0,w,h);for(let i=0;i<130;i++){const y=az(i,1)*h;x.globalAlpha=.06+.2*az(i,2);x.strokeStyle=b;x.lineWidth=.6+az(i,5)*2.4;x.beginPath();for(let k=0;k<=w;k+=12)x.lineTo(k,y+4*Math.sin(k*.012+az(i,4)*6));x.stroke()}});
+const barra=(a,b,r,m,p,r2=r)=>{const d=b.clone().sub(a),o=malla(new THREE.CylinderGeometry(r2,r,d.length(),20),m,p);o.position.copy(a).add(b).multiplyScalar(.5);o.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());return o};
+const rr=(w,d,r)=>{const s=new THREE.Shape(),a=w/2,b=d/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);return s};
+/* ---------- Escenario ---------- */
+{const m=veta('#A8663A','#5B2F16');m.wrapS=m.wrapT=THREE.RepeatWrapping;m.repeat.set(.09,.18);const g=new THREE.ExtrudeGeometry(rr(20.5,11.6,2.2),{depth:.8,bevelSize:.12,bevelThickness:.12,bevelSegments:4,curveSegments:24}).rotateX(-Math.PI/2);malla(g,new THREE.MeshPhysicalMaterial({map:m,roughness:.42,clearcoat:.35})).position.set(0,-.92,.4);
+ const f=malla(new THREE.CylinderGeometry(17,17,.3,96),mat('#3B3570',{roughness:.9}));f.position.set(0,-1.15,.4);
+ /* máquina que dibuja */
+ const p=malla(new THREE.ExtrudeGeometry(rr(19.4,5.9,.6),{depth:.4,bevelSize:.14,bevelThickness:.14,bevelSegments:5}),br('#FFF4DD',{roughness:.5}));p.position.set(0,5.75,-4.6);const q=malla(new THREE.ShapeGeometry(rr(18.7,5.2,.4)),mat('#141B2E',{roughness:.45}),S,false);q.position.set(0,5.75,-4.04);q.receiveShadow=false;
+ const li=new THREE.MeshBasicMaterial({color:'#3A4A6B'});for(const y of[7.05,4.4]){const l=malla(new THREE.BoxGeometry(17.6,.025,.01),li,S,false);l.position.set(0,y,-4.02)}for(let i=0;i<=4;i++){const l=malla(new THREE.BoxGeometry(.02,4.7,.01),new THREE.MeshBasicMaterial({color:'#26324C'}),S,false);l.position.set(-8.7+i*4.35,5.75,-4.03)}
+ for(const x of[-7,7])malla(new THREE.CylinderGeometry(.22,.3,3.4,24),me).position.set(x,1.3,-4.5)}
+const GR={};const grupo=(k,x,z,ry=0)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;g.userData.k=k;S.add(g);GR[k]=g;return g};
+/* metalófono: la barra grave es la más larga */
+const BAR=[],CO=['#E2372B','#F5862A','#FBD52F','#7CC24A','#2FA88F','#3E8FE0','#6A5AD0','#D04A9A'];let maza;
+{const g=grupo('metal',0,2.3),m=br('#fff',{map:veta('#E2B47A','#9C6A34'),roughness:.5}),lar=i=>2.5-i*.17;for(const s of[-1,1])barra(V(-3.15,.5,s*.86),V(3.15,.5,s*.5),.13,m,g);for(const x of[-3.15,3.15]){const h=x<0?1.2:.75;const o=malla(new THREE.BoxGeometry(.3,.62,h*2),m,g);o.position.set(x,.32,0)}
+ for(let i=0;i<8;i++){const o=malla(new THREE.ExtrudeGeometry(rr(.6,lar(i),.1),{depth:.09,bevelSize:.03,bevelThickness:.03,bevelSegments:3}).rotateX(-Math.PI/2),br(CO[i],{metalness:.35,roughness:.25}),g);o.position.set(-2.66+i*.76,.7,0);o.userData.n=i;BAR.push(o);for(const s of[-1,1]){const c=malla(new THREE.SphereGeometry(.055,14,10),me,g);c.position.set(o.position.x,.85,s*(lar(i)/2-.28))}}
+ maza=new THREE.Group();g.add(maza);barra(V(0,0,0),V(0,.75,2.1),.045,m,maza);malla(new THREE.SphereGeometry(.2,24,18),br('#1E2A3A'),maza)}
+/* bombo con cuerdas */
+let PAR,mazo;{const g=grupo('bombo',-6.4,-.5,.5),R=1.45,h=1.7,p=mat('#fff',{map:lz((x,w)=>{x.fillStyle='#F6E7CC';x.fillRect(0,0,w,w);for(let i=0;i<60;i++){x.fillStyle=`rgba(170,125,70,${.03+.06*az(i,2)})`;x.beginPath();x.arc(az(i,1)*w,az(i,3)*w,20+60*az(i,4),0,7);x.fill()}}),roughness:.7});const G=new THREE.Group();G.position.y=1.75;G.rotation.x=.5;g.add(G);malla(new THREE.CylinderGeometry(R,R,h,72),br('#fff',{map:veta('#B5512F','#5E2210'),roughness:.45}),G);PAR=malla(new THREE.CylinderGeometry(R-.06,R-.06,.05,72),p,G);PAR.position.y=h/2+.05;for(const s of[-1,1])malla(new THREE.TorusGeometry(R+.03,.1,14,72).rotateX(Math.PI/2),br('#fff',{map:veta('#E2B47A','#9C6A34')}),G).position.y=s*(h/2-.06);
+ const cu=mat('#FFF4DD',{roughness:.9});for(let i=0;i<14;i++){const a=i/14*2*Math.PI,b=a+Math.PI/14,c=a+Math.PI/7,P=(a,y)=>V((R+.09)*Math.cos(a),y,(R+.09)*Math.sin(a));barra(P(a,h/2-.1),P(b,-h/2+.1),.028,cu,G);barra(P(b,-h/2+.1),P(c,h/2-.1),.028,cu,G)}
+ for(const a of[.5,2.6,4.7])barra(V(1.15*Math.cos(a),1.15,1.15*Math.sin(a)*.9),V(1.5*Math.cos(a),0,1.5*Math.sin(a)),.08,me,g);mazo=new THREE.Group();G.add(mazo);barra(V(0,0,0),V(1.5,.9,.9),.06,br('#fff',{map:veta('#E2B47A','#9C6A34')}),mazo);malla(new THREE.SphereGeometry(.26,24,18),mat('#FFF4DD',{roughness:1}),mazo)}
+/* guitarra en su atril */
+const CU=[];{const g=grupo('guitarra',4.55,-1.15,-.22),G=new THREE.Group();G.position.set(0,1.42,0);G.rotation.x=-.2;G.scale.setScalar(.84);g.add(G);const L=[[0,-1.42],[.75,-1.36],[1.16,-.85],[1.08,-.3],[.76,.08],[.82,.5],[.86,.85],[.62,1.18],[.2,1.24],[0,1.22]],pt=[...L,...L.slice(1,-1).reverse().map(([x,y])=>[-x,y])].map(p=>new THREE.Vector2(...p)),s=new THREE.Shape(new THREE.SplineCurve([...pt,pt[0]]).getPoints(120));
+ const tp=veta('#EDB56B','#B9752E');tp.wrapS=tp.wrapT=THREE.RepeatWrapping;tp.repeat.set(.4,.4);tp.rotation=Math.PI/2;malla(new THREE.ExtrudeGeometry(s,{depth:.5,bevelSize:.05,bevelThickness:.05,bevelSegments:4,curveSegments:40}),[br('#fff',{map:tp}),br('#8A3F1E')],G).position.z=-.28;
+ const z=.285,d=(r,c,k)=>{const o=malla(new THREE.CircleGeometry(r,48),mat(c),G,false);o.position.set(0,.38,z+k)};d(.44,'#7A3B1C',0);d(.39,'#F6E3BE',.004);d(.35,'#24140C',.008);const cf=br('#3A2116',{roughness:.5}),b=(w,h,p,x,y,zz,m=cf)=>{const o=malla(new THREE.BoxGeometry(w,h,p),m,G);o.position.set(x,y,zz);return o};b(.36,2.55,.13,0,1.95,.27);b(1,.13,.1,0,-.72,.31);b(.52,.72,.13,0,3.55,.22).rotation.x=-.12;for(let i=0;i<11;i++)b(.36,.018,.02,0,.92+2.28*(1-2**(-i/9))/(1-2**(-10/9)),.345,me);b(.36,.04,.05,0,3.21,.35,mat('#FFF4DD'));
+ for(let i=0;i<6;i++){const x=-.14+i*.056,o=barra(V(x*1.25,-.7,.375),V(x,3.2,.375),.0085+.002*(5-i),me,G);CU.push(o)}for(const s of[-1,1])for(let i=0;i<3;i++){const y=3.33+i*.2;barra(V(s*.24,y,.22),V(s*.42,y,.22),.03,me,G);malla(new THREE.SphereGeometry(.06,14,10).scale(1,1.4,.6),mat('#FFF4DD'),G).position.set(s*.46,y,.22)}
+ for(const s of[-1,1]){barra(V(0,1.1,-.55),V(s*.95,0,.65),.055,tin,g);barra(V(s*.55,.36,.2),V(s*.5,.42,.75),.05,tin,g)}barra(V(0,1.7,-.45),V(0,0,-1.05),.055,tin,g)}
+/* flauta dulce */
+const HOY=[];{const g=grupo('flauta',7.7,.5,-.3),G=new THREE.Group();G.position.set(0,.5,0);G.scale.setScalar(.86);g.add(G);const m=br('#F7ECD6',{roughness:.3}),o=malla(new THREE.LatheGeometry([[.12,0],[.24,0],[.27,.06],[.27,.42],[.2,.5],[.19,.6],[.21,2.55],[.27,2.62],[.27,2.95],[.23,3.02],[.23,3.55],[.18,3.8],[.1,3.92],[0,3.92]].map(q=>new THREE.Vector2(...q)),48),m,G);for(const y of[.5,2.6,2.98]){const a=malla(new THREE.TorusGeometry(y==.5?.23:.265,.025,10,48).rotateX(Math.PI/2),br('#B9773E'),G);a.position.y=y}
+ for(let i=0;i<7;i++){const h=malla(new THREE.CylinderGeometry(.062,.062,.05,20).rotateX(Math.PI/2),new THREE.MeshStandardMaterial({color:'#20140C',emissive:'#7BD8B0',emissiveIntensity:0}),G,false);h.position.set(0,.8+i*.27,.19+.002*i);HOY.push(h)}const v=malla(new THREE.BoxGeometry(.17,.2,.1),mat('#20140C'),G,false);v.position.set(0,3.2,.2);
+ malla(new THREE.CylinderGeometry(.5,.62,.14,48),tin,g).position.y=.07;malla(new THREE.CylinderGeometry(.1,.1,.5,16),tin,g).position.y=.35}
+/* ocho luces del patrón */
+const LU=[];for(let i=0;i<8;i++){const x=-5.25+i*1.5,g=new THREE.Group();g.position.set(x,0,5.05);S.add(g);malla(new THREE.CylinderGeometry(.42,.48,.16,40),tin,g).position.y=.06;const o=malla(new THREE.SphereGeometry(.33,32,16,0,7,0,Math.PI/2).scale(1,.6,1),new THREE.MeshPhysicalMaterial({color:'#5B6480',roughness:.2,clearcoat:1,emissive:'#000'}),g);o.position.y=.14;g.userData.p=i;LU.push({g,o,b:0})}
+/* ---------- Dibujo del sonido: dos filas de bolitas. La de arriba es el sonido actual; la de abajo, el anterior. ---------- */
+const N=290,XT=17.4,fila=(y,r)=>{const b=new THREE.InstancedMesh(new THREE.SphereGeometry(r,10,8),new THREE.MeshBasicMaterial(),N),t=new THREE.InstancedMesh(new THREE.BoxGeometry(.018,1,.018),new THREE.MeshBasicMaterial({transparent:true,opacity:.45}),N);b.frustumCulled=t.frustumCulled=false;S.add(b,t);return{b,t,y}},F1=fila(7.05,.062),F2=fila(4.4,.05),M4=new THREE.Matrix4();
+const env=(k,t,d)=>t<0||t>d?0:sst(0,k=='flauta'?.09:.006,t)*sst(0,.05,d-t)*{metal:Math.exp(-t*1.5),guitarra:Math.exp(-t*1.25),bombo:Math.exp(-t*3.6),flauta:1}[k];
+const onda=(k,a,t)=>{const s=Math.sin;return{metal:.86*s(a)+.4*Math.exp(-t*7)*s(3.93*a),flauta:.92*s(a)+.16*s(2*a),guitarra:.62*(s(a)+.55*s(2*a)+.42*s(3*a)+.25*s(4*a)*Math.exp(-t*3)+.2*s(5*a)*Math.exp(-t*4)),bombo:.8*s(a)+.45*Math.exp(-t*9)*(az(Math.floor(a*4),3)*2-1)}[k]};
+const altv=q=>q.k=='bombo'?.42:hz(q.n)/261.63;
+function dibuja(f,q,hasta){const c=q&&C(IN[q.k].c);for(let i=0;i<N;i++){const t=i/N*2,x=-XT/2+t/2*XT;let y=0,v=0;if(q&&t<=hasta){v=(.13+.87*(q.i/100)**1.2)*env(q.k,t,q.d/10);y=1.12*v*onda(q.k,t*2*Math.PI*5.2*altv(q),t)}const on=q&&t<=hasta&&t<=q.d/10;M4.makeScale(on?1:.35,on?1:.35,on?1:.35).setPosition(x,f.y+y,-3.93);f.b.setMatrixAt(i,M4);f.b.setColorAt(i,on?c:C('#4A5A7E'));M4.makeScale(1,Math.max(.001,Math.abs(y)),1).setPosition(x,f.y+y/2,-3.95);f.t.setMatrixAt(i,M4);f.t.setColorAt(i,c||C('#4A5A7E'))}for(const o of[f.b,f.t]){o.instanceMatrix.needsUpdate=true;o.instanceColor.needsUpdate=true}sucio=true}
+/* ---------- Audio ---------- */
+let AC=null;const cache=new Map();
+function ctx(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume()}catch(e){AC=null}return AC}
+function sinte(q){const id=[q.k,q.k=='bombo'?0:q.n,q.d].join();if(cache.has(id))return cache.get(id);const sr=AC.sampleRate,d=q.d/10,n=Math.ceil((d+.03)*sr),B=AC.createBuffer(1,n,sr),o=B.getChannelData(0),f=hz(q.n),w=2*Math.PI*f/sr;
+ if(q.k=='metal')for(let i=0;i<n;i++){const t=i/sr;o[i]=Math.sin(w*i)*Math.exp(-t*2.4)+.3*Math.sin(w*3.93*i)*Math.exp(-t*9)+.1*Math.sin(w*9.2*i)*Math.exp(-t*22)}
+ else if(q.k=='flauta'){let r=0,ph=0;for(let i=0;i<n;i++){const t=i/sr;ph+=w*(1+.003*Math.sin(2*Math.PI*5*t)*sst(.25,.6,t));r+=(Math.random()*2-1-r)*.25;o[i]=sst(0,.07,t)*(Math.sin(ph)+.13*Math.sin(2*ph)+.07*Math.sin(3*ph)+.05*r)}}
+ else if(q.k=='guitarra'){const T=sr/f,L=Math.floor(T-.5),fr=T-.5-L,b=new Float32Array(L+2);let s=0;for(let i=0;i<b.length;i++){s+=(Math.random()*2-1-s)*.55;b[i]=s}const D=b.length;let p=0,ant=0;for(let i=0;i<n;i++){const x=b[p],y=b[(p-L+2*D)%D],z=b[(p-L-1+2*D)%D],v=y*(1-fr)+z*fr;const u=.4985*(v+ant);ant=v;const viejo=i<L?b[i%D]:0;const w2=i<L?viejo:u;b[p]=w2;o[i]=w2;p=(p+1)%D}}
+ else{let ph=0,r=0;for(let i=0;i<n;i++){const t=i/sr;ph+=2*Math.PI*(72+85*Math.exp(-t*26))/sr;r+=(Math.random()*2-1-r)*.12;o[i]=(Math.sin(ph)+.35*Math.sin(2*ph)*Math.exp(-t*9))*Math.exp(-t*5)+1.4*r*Math.exp(-t*45)}}
+ let m=0;for(let i=0;i<n;i++){o[i]*=sst(0,.04,(n-i)/sr-.02);m=Math.max(m,Math.abs(o[i]))}for(let i=0;i<n;i++)o[i]/=m||1;if(cache.size>60)cache.clear();cache.set(id,B);return B}
+function suena(q,cuando=0){if(!ctx())return;const s=AC.createBufferSource(),g=AC.createGain();s.buffer=sinte(q);g.gain.value=(.035+.75*(q.i/100)**1.8)*{metal:.55,flauta:.45,guitarra:.8,bombo:1}[q.k];s.connect(g).connect(AC.destination);s.start(Math.max(AC.currentTime,cuando))}
+/* ---------- Tocar ---------- */
+let act=null,pre=null,tt=9,golpe={k:'',t:9},cola=[];
+const copia=()=>({k:E.k,n:E.n,i:E.i,d:E.d});
+function toca(q=copia(),son=true){if(act)pre=act;act=q;tt=quieto?2:0;golpe={k:q.k,n:q.n,i:q.i,d:q.d/10,t:0};if(son)suena(q);dibuja(F2,pre,2);dibuja(F1,act,tt);estado()}
+const rango=(v,a)=>a.find(x=>v<=x[0])[1];
+function estado(){const b=E.k=='bombo';document.querySelectorAll('#gi [data-k]').forEach(o=>o.setAttribute('aria-pressed',o.dataset.k==E.k));$('gi').hidden=!!E.juego;$('gj').hidden=!E.juego;$('al').value=E.n;$('al').disabled=b||!!E.juego;$('alo').textContent=b?'sin nota':NOT[E.n];$('iz').value=E.i;$('du').value=E.d;$('te').value=E.te;
+ const I=rango(E.i,[[30,'suave'],[65,'media'],[101,'fuerte']]),D=num(E.d/10,1)+' s';$('izo').textContent=I;$('duo').textContent=D;$('teo').textContent=E.te+' pulsos por minuto';$('v0').textContent=b?'Muy grave, sin nota definida':`${NOT[E.n][0].toUpperCase()+NOT[E.n].slice(1)}, ${num(hz(E.n))} Hz`;$('v1').textContent=I[0].toUpperCase()+I.slice(1);$('v2').textContent=D;$('v3').textContent=IN[E.k].n;
+ document.querySelectorAll('#gj [data-c]').forEach(o=>{o.disabled=E.ok!==null&&o.dataset.c!=E.juego;o.classList.toggle('on',E.ok!==null&&o.dataset.c==E.juego)});$('bo').textContent=E.ok!==null?'Otro par':'Otra vez';
+ document.querySelectorAll('#pt button').forEach((o,i)=>{o.dataset.n=E.pa[i];o.textContent=['·','suave','¡Acento!'][E.pa[i]].replace('¡Acento!','fuerte');o.setAttribute('aria-label',`Pulso ${i+1}: ${['silencio','suave','acento'][E.pa[i]]}`)});LU.forEach((l,i)=>l.o.material.color.set(['#5B6480','#8EC9F5','#FF6B4A'][E.pa[i]]));
+ $('aviso').innerHTML=E.juego?(E.ok===null?'<b>¿Qué cambió entre los dos sonidos?</b> Escucha y mira los dibujos.':`<b>${E.ok?'¡Eso es!':'No era esa.'}</b> Cambió ${E.juego=='altura'||E.juego=='intensidad'||E.juego=='duración'?'la '+E.juego:'el timbre'}. Llevas ${E.ac} de ${E.tot}.`):E.play?'<b>Patrón de ocho pulsos.</b> Los rojos llevan acento: suenan más fuertes.':act?`<b>${IN[act.k].n}.</b> Toca otro instrumento y compara los dos dibujos.`:'Toca un instrumento para escucharlo. Revisa que el volumen esté encendido.';sucio=true}
+$('pt').innerHTML=E.pa.map((_,i)=>`<button data-p="${i}"></button>`).join('');
+/* juego: dos sonidos que se diferencian en una sola cualidad */
+let par=null;function reto(){jugar(false);const L=['altura','intensidad','duración','timbre'].filter(c=>c!=E.juego),c=L[Math.floor(Math.random()*3)],K=['metal','flauta','guitarra'],k=K[Math.floor(Math.random()*(c=='duración'?2:3))],a={k:c=='duración'?'flauta':k,n:Math.floor(Math.random()*3)+(Math.random()<.5?0:4),i:60,d:12},b={...a};if(c=='altura')b.n=a.n>3?a.n-4:a.n+4;if(c=='intensidad')[a.i,b.i]=Math.random()<.5?[95,18]:[18,95];if(c=='duración')[a.d,b.d]=Math.random()<.5?[4,18]:[18,4];if(c=='timbre')b.k=K.filter(q=>q!=k)[Math.floor(Math.random()*2)];E.juego=c;E.ok=null;par=[a,b];suenaPar()}
+function suenaPar(){act=pre=null;const[a,b]=par;cola=[{t:.15,q:a},{t:.75+a.d/10,q:b}];estado()}
+function responde(c){if(E.ok!==null)return;E.ok=c==E.juego;E.tot++;if(E.ok)E.ac++;estado()}
+function salir(){E.juego=null;E.ok=null;cola=[];estado()}
+let prox=0,ip=0,luces=[];
+const patron=v=>{if(E.juego)salir();if(v&&ctx()){prox=AC.currentTime+.12;ip=0;luces=[]}jugar(v);estado()};
+/* ---------- Etiquetas y vistas ---------- */
+const E2=(k,x,y,z)=>et(IN[k].n,()=>{const p=GR[k].position;return[p.x+x,y,p.z+z]},'',()=>!E.juego);E2('metal',0,.2,1.75);E2('bombo',.3,.1,2.1);E2('guitarra',0,.12,1);E2('flauta',0,.12,1);
+et('Este sonido',()=>[-7.7,8.25,-3.9],'hi',()=>!!act);et('El anterior',()=>[-7.7,5.6,-3.9],'',()=>!!pre);et('Pulsos',()=>[-6.6,.2,5.05]);
+const VISTAS={todo:{n:'Todo el escenario',cam:()=>[[0,8,25],[0,3.5,-.4]]},maquina:{n:'El dibujo',cam:()=>[[0,7,15.5],[0,5.3,-4]]},metal:{n:'El metalófono',cam:()=>[[0,5.6,9.8],[0,.9,2]]},pulsos:{n:'Los pulsos',cam:()=>[[0,6.2,15],[0,.9,2.6]]}};
+const pon=(o)=>{if(E.juego)salir();if(E.play)jugar(false);Object.assign(E,o)};
+const dos=(a,b)=>{act=pre=null;cola=[{t:.5,q:{k:E.k,n:E.n,i:E.i,d:E.d,...a}},{t:1.3+((a.d||E.d)/10),q:{k:E.k,n:E.n,i:E.i,d:E.d,...b}}];Object.assign(E,b);estado()};
+const PASOS=[
+ ['Cuatro voces distintas','Toca cada instrumento. La máquina del fondo dibuja lo que suena, de izquierda a derecha.',()=>{pon({k:'metal',n:0,i:65,d:12});toca();volar('todo')}],
+ ['Altura: grave y agudo','Suenan un do grave y un do agudo. Mira las ondas: en el agudo están más juntas.',()=>{pon({k:'flauta',i:65,d:12});dos({n:0},{n:7});volar('maquina')}],
+ ['Intensidad: suave y fuerte','Es la misma nota, primero suave y después fuerte. El dibujo del fuerte es más alto.',()=>{pon({k:'flauta',n:2,d:12});dos({i:15},{i:95});volar('maquina')}],
+ ['Duración: corto y largo','El primero dura poco y el segundo se alarga. ¿Cuánto espacio ocupa cada uno?',()=>{pon({k:'flauta',n:2,i:65});dos({d:3},{d:18});volar('maquina')}],
+ ['Timbre: quién suena','La nota es la misma, pero cambia el instrumento. La forma de las ondas también cambia.',()=>{pon({n:2,i:70,d:14});dos({k:'flauta'},{k:'guitarra'});volar('maquina')}],
+ ['Pulsos y acentos','Ocho pulsos parejos se repiten. Los rojos llevan acento. Toca las luces para armar tu propio patrón.',()=>{pon({k:'bombo',pa:[2,1,1,2,1,1,2,1]});volar('pulsos');patron(true)}]];
+const CTL={minDistance:7,maxDistance:48,maxPolarAngle:1.52,minAzimuthAngle:-1.1,maxAzimuthAngle:1.1};
+const tocaK=(k,n)=>{if(E.juego)return;if(E.play&&k!=E.k){E.k=k;estado();return}E.k=k;if(n!==undefined)E.n=n;cola=[];toca()};
+$('gi').onclick=e=>{const k=e.target.dataset.k;if(k)tocaK(k)};$('gj').onclick=e=>{const c=e.target.dataset.c;if(c)responde(c)};$('bj').onclick=()=>{volar('maquina');reto()};$('bs').onclick=()=>{salir();volar('todo')};$('bo').onclick=()=>E.ok!==null?reto():suenaPar();
+$('al').oninput=e=>{E.n=+e.target.value;cola=[];toca()};for(const[i,k]of[['iz','i'],['du','d']]){$(i).oninput=e=>{E[k]=+e.target.value;estado()};$(i).onchange=()=>{if(!E.juego&&!E.play)toca()}}$('te').oninput=e=>{E.te=+e.target.value;estado()};$('bt').onclick=()=>{if(!E.juego){cola=[];toca()}};
+const cambia=i=>{E.pa[i]=(E.pa[i]+1)%3;estado()};$('pt').onclick=e=>{const p=e.target.dataset.p;if(p)cambia(+p)};$('bv').onclick=()=>{E.pa=Array(8).fill(0);estado()};$('bplay').onclick=()=>patron(!E.play);
+alTocar(()=>[...Object.values(GR),...LU.map(l=>l.g)],h=>{let o=h.object;const n=o.userData.n;while(o&&!o.userData.k&&o.userData.p===undefined)o=o.parent;if(!o)return;o.userData.p!==undefined?cambia(o.userData.p):tocaK(o.userData.k,n)});
+function alCuadro(dt){
+ if(cola.length){cola.forEach(c=>c.t-=dt);while(cola.length&&cola[0].t<=0)toca(cola.shift().q)}
+ if(act&&tt<2){tt=Math.min(2,tt+dt);dibuja(F1,act,tt)}
+ if(E.play){const p=60/E.te,ah=AC?AC.currentTime:0;if(AC&&AC.state=='running'){if(prox<ah-.3)prox=ah+.05;while(prox<ah+.14){const v=E.pa[ip];if(v)suena({k:E.k,n:E.n,i:v==2?95:32,d:5},prox);luces.push({t:prox,i:ip,v});ip=(ip+1)%8;prox+=p}while(luces.length&&luces[0].t<=ah){const l=luces.shift();LU[l.i].b=1;if(l.v)golpe={k:E.k,n:E.n,i:l.v==2?95:32,d:.5,t:0};document.querySelectorAll('#pt button').forEach((b,i)=>b.classList.toggle('ya',i==l.i))}}sucio=true}
+ for(const l of LU){if(l.b>0||l.o.scale.y>1.001){l.b=Math.max(0,l.b-dt*3.2);l.o.material.emissive.copy(l.o.material.color).multiplyScalar(l.b);l.o.scale.setScalar(1+.28*l.b);sucio=true}}
+ if(golpe.t<3){golpe.t+=dt;const t=golpe.t,a=golpe.i/100,k=golpe.k,v=quieto?0:1;const b=BAR[golpe.n]||BAR[0];
+  if(k=='metal'){maza.position.set(b.position.x,.98+1.1*sst(0,.35,t),.35);BAR.forEach((o,i)=>o.position.y=.7+(i==golpe.n?v*.035*a*Math.exp(-t*4)*Math.sin(t*70):0))}
+  if(k=='bombo'){mazo.position.set(.1,1.15+.95*sst(0,.3,t),.1);PAR.scale.y=1+v*1.6*a*Math.exp(-t*7)*Math.abs(Math.sin(t*40))}
+  if(k=='guitarra')CU.forEach((o,i)=>o.scale.x=o.scale.z=1+v*(i%2?1.5:3)*a*Math.exp(-t*2)*Math.abs(Math.sin(t*50+i)));
+  HOY.forEach((h,i)=>h.material.emissiveIntensity=k=='flauta'&&t<golpe.d&&i>=7-golpe.n?1:0);
+  for(const q in GR)GR[q].scale.setScalar(1+(q==k?v*.045*Math.exp(-t*5)*Math.sin(Math.min(1,t*14)*Math.PI/2):0));sucio=true}}
+function fichas(){}
+function inicio(){maza.position.set(-3.6,1.5,.9);mazo.position.set(.1,2.1,.1);dibuja(F2,null,0);act={k:'metal',n:0,i:65,d:12};tt=2;dibuja(F1,act,2);estado();irPaso(0,false)}
+window.__son={sinte:q=>{ctx();return sinte(q).getChannelData(0)},hz};
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+</script>
+</body>
+</html>

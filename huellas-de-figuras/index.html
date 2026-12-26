@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Huellas de figuras · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de figuras 3D y figuras 2D para 1° básico en Chile, ligado al OA 14 de Matemática. Un cubo, una caja, un cilindro, un cono, una esfera y una pirámide se mojan en pintura y dejan su huella en una hoja: cuadrado, rectángulo, círculo o triángulo. Mesa de juego con timbres de colores. También: cuerpos geométricos, caras, objetos del entorno, dado, pelota, tarro, gorro.">
+<meta name="description" content="Simulador 3D para la clase: elige una figura con volumen, estámpala con pintura y descubre qué figura plana deja.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Huellas de figuras · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: elige una figura con volumen, estámpala con pintura y descubre qué figura plana deja.">
+<meta property="og:image" content="https://proyectoja.cl/img/huellas-de-figuras.webp"><meta property="og:url" content="https://proyectoja.cl/huellas-de-figuras/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<style>
+#esc{background:linear-gradient(#FFF3D6,#FFD9B0)}
+#rep .gr{display:flex;flex-wrap:wrap;gap:7px}#rep .gr button{padding:0 12px}
+#cu button i,#tq i{display:inline-block;width:14px;height:14px;border:2px solid var(--tinta);border-radius:5px;margin-right:7px;vertical-align:-2px}
+#in{font-size:22px;margin:0 0 6px}
+#est article{padding:14px 16px;display:grid;grid-template-columns:64px 1fr;gap:4px 14px;align-items:center}#est svg{width:64px;height:64px}#est p{margin:0}
+#tq{width:100%;border-collapse:collapse;margin-top:16px;max-width:760px}#tq td,#tq th{text-align:left;padding:9px 10px 9px 0;border-bottom:2px solid var(--calido);vertical-align:top}#tq th{font:800 15px var(--fd)}
+@media(min-width:901px){.pan{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;align-items:start}}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Preparando la pintura…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>Huellas de figuras</h1><p>Matemática, 1° básico · OA 14</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div class="gr"><button id="be" style="background:var(--ambar)">Estampar</button><button id="bc">Otra cara</button><button id="bo">Ver objetos</button><button id="bq" style="background:var(--menta)">¿Quién fue?</button><button id="bl">Limpiar</button><button id="bplay" hidden></button></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Elige una figura" data-i="ctl"><h2>Elige una figura</h2>
+<div class="pan">
+   <div><div class="chips" id="cu"></div></div>
+   <div id="inf" aria-live="polite"><h3 id="in" data-ficha></h3><p id="if"></p><p class="sub" id="io"></p></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Figuras y huellas" data-i="datos"><h2>Figuras y huellas</h2>
+<div id="est"><article class="card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 10h44v44H10z" fill="#FF6B4A" stroke="#1E2A3A" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>Cuadrado</h3><p>Tiene cuatro lados iguales.</p></div></article><article class="card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M5 16h54v32H5z" fill="#FFB627" stroke="#1E2A3A" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>Rectángulo</h3><p>Tiene dos lados largos y dos cortos.</p></div></article><article class="card"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7l26 47H6z" fill="#9B83EC" stroke="#1E2A3A" stroke-width="3" stroke-linejoin="round"/></svg><div><h3>Triángulo</h3><p>Tiene tres lados y tres puntas.</p></div></article><article class="card"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="25" fill="#4FA8E8" stroke="#1E2A3A" stroke-width="3"/></svg><div><h3>Círculo</h3><p>Es redondo. No tiene puntas.</p></div></article></div>
+<table id="tq"></table>
+</section>
+
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Observa y conversa</h2>
+<details><summary>Estampa el cubo por todas sus caras. ¿Cambia la huella?</summary><p>No. Todas sus caras son cuadrados iguales.</p></details>
+<details><summary>¿Qué dos figuras pueden dejar un círculo?</summary><p>El cilindro y el cono. Los dos tienen una cara plana y redonda.</p></details>
+<details><summary>¿Por qué la pelota casi no deja huella?</summary><p>Porque no tiene caras planas. Solo toca la hoja en un puntito.</p></details>
+<details><summary>El cilindro también deja un rectángulo. ¿Cómo lo hace?</summary><p>Cuando rueda acostado. Su parte curva pinta una franja en la hoja.</p></details>
+<details><summary>Busquen en la sala un objeto que deje un círculo y otro que deje un rectángulo.</summary><p>Pueden comprobarlo poniendo el objeto sobre una hoja y marcando su borde con un lápiz.</p></details>
+<details><summary>Con témpera y bloques, hagan un dibujo usando solo huellas.</summary><p>Por ejemplo, una casa: un cuadrado, un triángulo encima y un rectángulo para la puerta. Pregunten a otro grupo qué bloques usaron.</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://static.sumaysigue.uchile.cl/Sumo%20Primero/websp/oas/oas_1.pdf">Matemática 1° básico, OA 14</a>: identificar en el entorno figuras 3D y figuras 2D y relacionarlas, usando material concreto.</p><ul><li>Las huellas se calculan con las caras reales de cada figura</li><li>Preguntas y actividades: elaboración propia. El simulador acompaña al material concreto, no lo reemplaza</li></ul></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>La pirámide de este simulador tiene la base cuadrada. Hay pirámides con otras bases.</li>
+<li>Decimos rectángulo para el que tiene dos lados largos y dos cortos. En cursos mayores se aprende que el cuadrado también es un rectángulo.</li>
+<li>La esfera deja un punto muy pequeño. Una pelota real se aplasta un poco y su marca es algo más grande.</li>
+<li>Los objetos se parecen a las figuras, pero no son iguales: un tarro real tiene bordes y un gorro está hueco.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+const E={sel:'cubo',cara:0,obj:false,quiz:null,ok:false,ac:0,msg:'',play:false,tx:'',vista:'todo',etq:true};
+ren.toneMappingExposure=1.04;const pm=new THREE.PMREMGenerator(ren);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.55;
+S.add(new THREE.HemisphereLight('#fff','#F3C99A',.8));const sol=new THREE.DirectionalLight('#FFF0D8',2.5);sol.position.set(-6,14,7);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-10,right:10,top:9,bottom:-9,near:1,far:40});sol.shadow.bias=-.0004;sol.shadow.normalBias=.02;sol.shadow.radius=4;S.add(sol);
+const V=(...a)=>new THREE.Vector3(...a),lz=(f,w=256,h=w)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+const rr=(w,d,r)=>{const s=new THREE.Shape(),a=w/2,b=d/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b);return s};
+/* ---------- Mesa, hoja, repisa y tarros de pintura ---------- */
+{const m=lz((x,w,h)=>{x.fillStyle='#E8B878';x.fillRect(0,0,w,h);for(let i=0;i<7;i++){x.fillStyle=`rgba(150,90,35,${.05+.07*az(i,3)})`;x.fillRect(0,i*h/7,w,h/7);x.fillStyle='rgba(90,50,15,.35)';x.fillRect(0,i*h/7,w,2)}for(let i=0;i<170;i++){const y=az(i,1)*h;x.strokeStyle=`rgba(120,70,25,${.05+.12*az(i,2)})`;x.lineWidth=.6+az(i,5)*1.8;x.beginPath();for(let k=0;k<=w;k+=16)x.lineTo(k,y+3*Math.sin(k*.01+az(i,4)*6));x.stroke()}},1024,1024);
+ const g=new THREE.ExtrudeGeometry(rr(17,12.6,1),{depth:.5,bevelSize:.14,bevelThickness:.14,bevelSegments:5,curveSegments:14}).rotateX(-Math.PI/2),u=g.attributes.uv,p=g.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,p.getX(i)/17+.5,p.getZ(i)/12.6+.5);malla(g,new THREE.MeshPhysicalMaterial({map:m,roughness:.55,clearcoat:.2})).position.y=-.66;
+ const s=malla(new THREE.PlaneGeometry(200,200).rotateX(-Math.PI/2),new THREE.ShadowMaterial({opacity:.16,color:'#7a4a20'}));s.position.y=-1.2;s.castShadow=false;
+ const h=malla(new THREE.ExtrudeGeometry(rr(9.4,5.6,.12),{depth:.025,bevelEnabled:false}).rotateX(-Math.PI/2),mat('#FFFDF7',{roughness:.95}));h.position.set(0,0,1.75);h.castShadow=false;
+ const r=malla(new THREE.ExtrudeGeometry(rr(13.8,2.3,.4),{depth:.32,bevelSize:.1,bevelThickness:.08,bevelSegments:4}).rotateX(-Math.PI/2),mat('#FFF1D2',{roughness:.6}));r.position.set(0,.06,-3.9);
+ ['#FF6B4A','#FFB627','#4FA8E8'].forEach((c,i)=>{const G=new THREE.Group(),v=new THREE.MeshPhysicalMaterial({color:'#fff',roughness:.25,clearcoat:.6});malla(new THREE.LatheGeometry([[0,0],[.5,0],[.56,.06],[.56,.72],[.5,.72],[.5,.1],[0,.1]].map(q=>new THREE.Vector2(...q)),48),v,G);malla(new THREE.CylinderGeometry(.5,.5,.05,48),new THREE.MeshPhysicalMaterial({color:c,roughness:.12,clearcoat:1}),G).position.y=.56;malla(new THREE.CylinderGeometry(.565,.565,.3,48,1,true),mat(c,{side:THREE.DoubleSide}),G,false).position.y=.36;G.position.set([-6.4,-6.9,-6.2][i],0,[.3,1.9,3.5][i]);S.add(G)});
+ const G=new THREE.Group();const pal=malla(new THREE.CylinderGeometry(.07,.11,2.3,16),new THREE.MeshPhysicalMaterial({color:'#3FBF8A',roughness:.3,clearcoat:.7}),G);pal.position.y=1.4;malla(new THREE.CylinderGeometry(.12,.12,.35,20),mat('#C9D1DB',{metalness:.8,roughness:.3}),G).position.y=.1;malla(new THREE.LatheGeometry([[0,-.75],[.05,-.6],[.13,-.3],[.12,0],[0,0]].map(q=>new THREE.Vector2(...q)),20),mat('#F07FB5'),G).position.y=-.05;G.rotation.set(0,.5,Math.PI/2+.02);G.position.set(7.5,.13,2.6);G.rotation.order='YXZ';S.add(G)}
+/* ---------- Figuras ---------- */
+const br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.38,clearcoat:.45,clearcoatRoughness:.3,...o});
+const A=1.45,CX=1.95,CY=1.35,CZ=.95,R=.72,H=1.6,HP=1.5,BP=1.6;
+/* caja con bordes suaves; seis grupos de caras para poner una textura a cada una */
+const suave=(w,h,d,r)=>{const g=new THREE.BoxGeometry(w,h,d,14,14,14),p=g.attributes.position,n=g.attributes.normal,v=V();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const c=v.clone().clamp(V(-w/2+r,-h/2+r,-d/2+r),V(w/2-r,h/2-r,d/2-r));v.sub(c);if(v.lengthSq()>1e-9){v.normalize();n.setXYZ(i,v.x,v.y,v.z);v.multiplyScalar(r).add(c);p.setXYZ(i,v.x,v.y,v.z)}}return g};
+const pun=[[0,0],[-.27,-.27],[.27,.27],[-.27,.27],[.27,-.27],[-.27,0],[.27,0]],dado=[1,6,2,5,3,4].map(n=>lz((x,w)=>{x.fillStyle='#FFFDF6';x.fillRect(0,0,w,w);x.fillStyle=n==1?'#E2372B':'#1E2A3A';({1:[0],2:[1,2],3:[0,1,2],4:[1,2,3,4],5:[0,1,2,3,4],6:[1,2,3,4,5,6]})[n].forEach(k=>{x.beginPath();x.arc(w/2+pun[k][0]*w,w/2+pun[k][1]*w,w*.095,0,7);x.fill()})}));
+const rot=(x,t,px,y,m,c='#1E2A3A')=>{x.fillStyle=c;x.font=`800 ${px}px "Bricolage Grotesque",system-ui`;x.textAlign='center';x.textBaseline='middle';x.fillText(t,m,y)};
+const cereal=(w,h,frente)=>lz((x,W,Hh)=>{x.fillStyle='#FFB627';x.fillRect(0,0,W,Hh);x.fillStyle='#FF6B4A';x.beginPath();x.ellipse(W/2,Hh*1.02,W*.8,Hh*.44,0,0,7);x.fill();if(frente){rot(x,'AVENA',W*.2,Hh*.2,W/2);x.fillStyle='#FFFDF6';x.beginPath();x.ellipse(W/2,Hh*.6,W*.3,Hh*.1,0,0,7);x.fill();x.beginPath();x.ellipse(W/2,Hh*.6,W*.3,Hh*.27,0,0,Math.PI);x.fill();for(let i=0;i<26;i++){const a=az(i,1)*7,r=Math.sqrt(az(i,2));x.fillStyle=['#E0A24C','#C98435','#F0C078'][i%3];x.beginPath();x.ellipse(W/2+Math.cos(a)*r*W*.24,Hh*.6+Math.sin(a)*r*Hh*.065,W*.035,W*.022,a,0,7);x.fill()}}else{x.fillStyle='rgba(30,42,58,.75)';for(let i=0;i<6;i++)x.fillRect(W*.18,Hh*(.14+i*.07),W*(.35+.3*az(i,7)),Hh*.022)}},Math.round(256*w/h*1.2),Math.round(256*1.2));
+const etiq=lz((x,w,h)=>{x.fillStyle='#E9F4FF';x.fillRect(0,0,w,h);x.fillStyle='#4FA8E8';x.fillRect(0,0,w,h*.2);x.fillRect(0,h*.8,w,h*.2);for(const k of[.25,.75]){const m=w*k;rot(x,'DURAZNOS',h*.15,h*.34,m);for(const d of[-1,0,1]){x.fillStyle=['#FFB04A','#FF9A3C','#FFBE66'][d+1];x.beginPath();x.arc(m+d*h*.19,h*.6-(d?0:.05*h),h*.13,0,7);x.fill();x.strokeStyle='#D9742A';x.lineWidth=3;x.beginPath();x.arc(m+d*h*.19-h*.09,h*.6-(d?0:.05*h),h*.1,-.8,.8);x.stroke()}}},1024,360);
+const gorro=lz((x,w,h)=>{x.fillStyle='#3FBF8A';x.fillRect(0,0,w,h);const c=['#FFF4DD','#FFB627','#FF6B4A'];for(let i=0;i<60;i++){x.fillStyle=c[i%3];x.beginPath();x.arc(((i*.618)%1)*w,h*(.12+.86*((i+.5)/60)),h*.045,0,7);x.fill()}},1024,512);
+const play=lz((x,w,h)=>{['#F07FB5','#FFFDF6','#FFB627','#FFFDF6','#4FA8E8','#FFFDF6'].forEach((c,i)=>{x.fillStyle=c;x.fillRect(i*w/6,0,w/6+1,h)});x.fillStyle='#FFFDF6';x.fillRect(0,0,w,h*.07);x.fillRect(0,h*.93,w,h*.07)},768,384);
+const carpa=puerta=>lz((x,w,h)=>{for(let i=0;i<8;i++){x.fillStyle=i%2?'#FFF4DD':'#9B83EC';x.fillRect(i*w/8,0,w/8+1,h)}if(puerta){x.fillStyle='#3A2F5E';x.beginPath();x.moveTo(w*.5,h*.38);x.lineTo(w*.68,h);x.lineTo(w*.32,h);x.fill()}},512,512);
+/* pirámide: base cuadrada y cuatro triángulos con su textura */
+const piram=()=>{const b=BP/2,h=HP/2,q=[[-b,-h,b],[b,-h,b],[b,-h,-b],[-b,-h,-b]],t=[0,h,0],P=[],U=[],g=new THREE.BufferGeometry();for(let i=0;i<4;i++){P.push(...q[i],...q[(i+1)%4],...t);U.push(0,0,1,0,.5,1);g.addGroup(i*3,3,i?1:0)}P.push(...q[0],...q[2],...q[1],...q[0],...q[3],...q[2]);U.push(0,0,1,1,1,0,0,0,0,1,1,1);g.addGroup(12,6,2);g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.computeVertexNormals();return g};
+const cir=(r,n=64)=>Array.from({length:n},(_,i)=>[r*Math.cos(i/n*2*Math.PI),r*Math.sin(i/n*2*Math.PI)]);
+const cuadro4=(w,d)=>[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]];
+const qx=a=>new THREE.Quaternion().setFromAxisAngle(V(1,0,0),a),qz=a=>new THREE.Quaternion().setFromAxisAngle(V(0,0,1),a),qy=a=>new THREE.Quaternion().setFromAxisAngle(V(0,1,0),a);
+/* caras: q lleva la cara hacia abajo; c es su centro en la figura; f, el contorno de la huella (x, z) */
+const incl=Math.atan2(BP/2,HP),ap=Math.hypot(HP,BP/2);
+const F={
+ cubo:{n:'Cubo',c:'#FF6B4A',o:'un dado',y:A/2,x:-5.55,t:'Tiene seis caras. Todas son cuadrados iguales.',caras:[{n:'cuadrado',q:qy(0),c:V(0,-A/2,0),f:cuadro4(A-.1,A-.1)}]},
+ caja:{n:'Caja',c:'#FFB627',o:'una caja de avena',y:CX/2,x:-3.75,t:'También se llama paralelepípedo. Tiene seis caras. En esta caja todas son rectángulos.',caras:[{n:'rectángulo',q:qx(-Math.PI/2),c:V(0,0,-CZ/2),f:cuadro4(CY-.1,CX-.1)},{n:'rectángulo',q:qy(0),c:V(0,-CX/2,0),f:cuadro4(CY-.1,CZ-.1)},{n:'rectángulo',q:qz(Math.PI/2),c:V(-CY/2,0,0),f:cuadro4(CX-.1,CZ-.1)}]},
+ cilindro:{n:'Cilindro',c:'#4FA8E8',o:'un tarro de duraznos',y:H/2,x:-2,t:'Tiene dos caras planas que son círculos. Su parte curva puede rodar.',caras:[{n:'círculo',q:qy(0),c:V(0,-H/2,0),f:cir(R-.04)},{n:'rectángulo',rueda:1,q:qx(Math.PI/2),c:V(0,0,R),f:cuadro4(2.05,H-.08)}]},
+ cono:{n:'Cono',c:'#3FBF8A',o:'un gorro de cumpleaños',y:.85,x:2,t:'Tiene una sola cara plana, que es un círculo, y termina en una punta.',caras:[{n:'círculo',q:qy(0),c:V(0,-.85,0),f:cir(.78)}]},
+ esfera:{n:'Esfera',c:'#F07FB5',o:'una pelota',y:.82,x:3.75,t:'Es redonda por todos lados. No tiene caras planas, por eso rueda.',caras:[{n:'un puntito',q:qy(0),c:V(0,-.82,0),f:cir(.11,24)}]},
+ piramide:{n:'Pirámide',c:'#9B83EC',o:'una carpa',y:HP/2,x:5.55,t:'Su base es un cuadrado y sus otras cuatro caras son triángulos.',caras:[{n:'triángulo',q:qx(-(Math.PI/2+incl)).premultiply(qy(0)),tri:1},{n:'cuadrado',q:qy(0),c:V(0,-HP/2,0),f:cuadro4(BP-.08,BP-.08)}]}};
+{const k=F.piramide.caras[0],a=V(-BP/2,-HP/2,BP/2),b=V(BP/2,-HP/2,BP/2),t=V(0,HP/2,0),n=b.clone().sub(a).cross(t.clone().sub(a)).normalize();k.q=new THREE.Quaternion().setFromUnitVectors(n,V(0,-1,0)).premultiply(qy(Math.PI));k.c=a.clone().add(b).add(t).divideScalar(3);k.f=[a,b,t].map(p=>{const q=p.clone().sub(k.c).multiplyScalar(.96).applyQuaternion(k.q);return[q.x,q.z]})}
+const forma=f=>new THREE.ShapeGeometry(new THREE.Shape(f.map(p=>new THREE.Vector2(p[0],-p[1])))).rotateX(-Math.PI/2);
+const cos=(g,m)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=true;return o};
+{const g=(k,fig,obj)=>{const G=new THREE.Group(),a=new THREE.Group(),b=new THREE.Group();a.add(...fig);b.add(...obj);G.add(a,b);G.traverse(o=>o.userData.k=k);S.add(G);Object.assign(F[k],{G,a,b,h:V(F[k].x,.46+F[k].y,-3.9),hq:qy({cubo:-.35,caja:-.3,piramide:.35}[k]||0)});F[k].caras.forEach(q=>{const w=new THREE.Mesh(forma(q.f).rotateX(Math.PI).scale(1,1,1),new THREE.MeshPhysicalMaterial({color:C(F[k].c).multiplyScalar(.62),roughness:.08,clearcoat:1,side:THREE.DoubleSide}));w.geometry.rotateX(-Math.PI);w.visible=false;const iq=q.q.clone().invert();w.quaternion.copy(iq);w.position.copy(q.c).add(V(0,-.012,0).applyQuaternion(iq));if(q.rueda){w.geometry=new THREE.CylinderGeometry(R+.012,R+.012,H-.14,64,1,true);w.quaternion.identity();w.position.set(0,0,0)}G.add(w);q.w=w})},m=k=>br(F[k].c);
+ g('cubo',[cos(suave(A,A,A,.09),m('cubo'))],[cos(suave(A,A,A,.16),dado.map(t=>br('#fff',{map:t})))]);
+ const fr=cereal(CY,CX,true),la=cereal(CZ,CX,false),ta=mat('#FFB627');g('caja',[cos(suave(CY,CX,CZ,.08),m('caja'))],[cos(suave(CY,CX,CZ,.03),[la,la,0,0,fr,fr].map(t=>t?mat('#fff',{map:t,roughness:.6}):ta))]);
+ const lat=(p,n=72)=>new THREE.LatheGeometry(p.map(q=>new THREE.Vector2(...q)),n),me=mat('#D5DBE3',{metalness:.85,roughness:.28});
+ g('cilindro',[cos(lat([[0,-H/2],[R-.07,-H/2],[R-.02,-H/2+.02],[R,-H/2+.07],[R,H/2-.07],[R-.02,H/2-.02],[R-.07,H/2],[0,H/2]]),m('cilindro'))],[cos(lat([[0,-H/2+.04],[R-.08,-H/2+.04],[R-.05,-H/2],[R,-H/2+.02],[R,-H/2+.08],[R-.03,-H/2+.1],[R-.03,H/2-.1],[R,H/2-.08],[R,H/2-.02],[R-.05,H/2],[R-.08,H/2-.05],[0,H/2-.05]]),me),cos(new THREE.CylinderGeometry(R-.02,R-.02,H-.26,72,1,true),mat('#fff',{map:etiq,roughness:.6}))]);
+ g('cono',[cos(lat([[0,-.85],[.74,-.85],[.8,-.82],[.81,-.76],[.05,.8],[.02,.84],[0,.85]]),m('cono'))],[cos(new THREE.ConeGeometry(.8,1.66,72,1,true).translate(0,0,0),br('#fff',{map:gorro,side:THREE.DoubleSide})),cos(new THREE.TorusGeometry(.8,.05,12,72).rotateX(Math.PI/2).translate(0,-.8,0),br('#FFB627')),...Array.from({length:26},(_,i)=>{const a=i*2.4,y=1-2*(i+.5)/26,r=Math.sqrt(1-y*y);return cos(new THREE.ConeGeometry(.05,.3,6).translate(0,.13,0).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(V(0,1,0),V(r*Math.cos(a),y,r*Math.sin(a)))).translate(0,.84,0),mat('#FF6B4A'))})]);
+ g('esfera',[cos(new THREE.SphereGeometry(.82,64,48),m('esfera'))],[cos(new THREE.SphereGeometry(.82,64,48).rotateZ(.4),br('#fff',{map:play}))]);
+ g('piramide',[cos(piram(),[0,1,2].map(()=>m('piramide')))],[cos(piram(),[mat('#fff',{map:carpa(true),roughness:.8}),mat('#fff',{map:carpa(false),roughness:.8}),mat('#6B57B8')])])}
+/* ---------- Huellas ---------- */
+const PX=[-3.45,-1.15,1.15,3.45],PZ=[.6,2.95],HU=[],mancha=lz((x,w)=>{x.fillStyle='#fff';x.fillRect(0,0,w,w);for(let i=0;i<500;i++){x.fillStyle=`rgba(${i%2?'255,255,255':'205,205,215'},${.1+.3*az(i,9)})`;x.beginPath();x.ellipse(az(i,1)*w,az(i,2)*w,2+16*az(i,3),1+4*az(i,4),az(i,5)*3,0,7);x.fill()}},512);mancha.wrapS=mancha.wrapT=THREE.RepeatWrapping;
+const lugar=i=>V(PX[i%4],.03,PZ[i>>2]);
+function huella(k,c,i){const q=F[k].caras[c],g=forma(q.f),u=g.attributes.uv;for(let j=0;j<u.count;j++)u.setXY(j,u.getX(j)*.3+i*.13,u.getY(j)*.3);const o=malla(g,new THREE.MeshPhysicalMaterial({color:F[k].c,map:mancha,roughness:.35,clearcoat:.5}),S,false);o.receiveShadow=true;o.position.copy(lugar(i));o.position.y=.032;HU.push({o,n:q.n,k,i,f:q.f});return o}
+function limpia(){for(const h of HU){h.o.geometry.dispose();h.o.material.dispose();S.remove(h.o)}HU.length=0;sucio=true}
+for(let i=0;i<8;i++){const o=et('',()=>{const p=lugar(i),z=Math.max(...(HU.find(h=>h.i==i)?.f||[[0,0]]).map(f=>f[1]));return[p.x,.05,p.z+z+.27]},'',()=>{const h=HU.find(h=>h.i==i);return!!h&&!h.sec&&!!ets.find(q=>q.i==i).e.textContent});o.i=i}
+const nombra=()=>ets.forEach(o=>{if(o.i!==undefined){const h=HU.find(h=>h.i==o.i);if(h)o.e.textContent=h.n}});
+et('',()=>{const p=F[E.sel].G.position;return[p.x,p.y+1.45,p.z]},'hi',()=>!E.quiz&&!!E.sel).act=1;const eS=ets.at(-1);
+/* ---------- Movimiento ---------- */
+const MANO=V(0,2.5,-2.9),cola=[];let act=null;
+const pose=(k,c)=>F[k].caras[c].q.clone().premultiply(qy(F[k].caras[c].rueda?1.35:0)).premultiply(qx(-1.02));
+const sube=(k)=>{const f=F[k];return{d:.45,p:MANO.clone(),q:pose(k,E.cara)}},casa=k=>({k,d:.45,p:F[k].h.clone(),q:F[k].hq.clone()});
+function mueve(...L){cola.push(...L);if(quieto){while(cola.length||act)avanza(9)}}
+function avanza(dt){if(!act){if(!cola.length)return false;act=cola.shift();const f=F[act.k||E.sel];act.f=f;act.t=0;act.p0=f.G.position.clone();act.q0=f.G.quaternion.clone();act.ini?.()}
+ act.t=Math.min(1,act.t+dt/act.d);const k=sst(0,1,act.t);if(act.p)act.f.G.position.lerpVectors(act.p0,act.p,k);if(act.arco)act.f.G.position.y+=act.arco*Math.sin(k*Math.PI);if(act.q)act.f.G.quaternion.slerpQuaternions(act.q0,act.q,k);act.cada?.(k);if(act.t>=1){const a=act;act=null;a.fin?.()}sucio=true;return true}
+const moja=()=>{for(const k in F)F[k].caras.forEach((c,i)=>c.w.visible=k==E.sel&&i==E.cara&&!E.quiz)};
+function elige(k,c=0){if(k==E.sel&&!E.quiz&&F[k].G.position.distanceTo(MANO)<.1){estampa();return}termina();if(E.sel&&E.sel!=k)mueve({...casa(E.sel),d:.25});E.sel=k;E.cara=c;moja();mueve(sube(k));estado()}
+function termina(){let n=0;while((act||cola.length)&&n++<60)avanza(9)}
+function sitio(){let i=0;while(HU.some(h=>h.i==i))i++;if(i>7){limpia();i=0}return i}
+function estampa(fin){termina();const k=E.sel,c=E.cara,q=F[k].caras[c],i=sitio(),L=lugar(i);let h;const r0=-1.02,des=q.rueda?V(-1.02,0,0):V(0,0,0),base=L.clone().add(des).sub(q.c.clone().applyQuaternion(q.q));const alto=base.clone().add(V(0,1.5,0));
+ const paso=[{d:.5,p:alto,q:q.q.clone()},{d:.24,p:base}];
+ if(q.rueda)paso.push({d:.95,p:base.clone().add(V(2.04,0,0)),ini(){ets.find(o=>o.i==i).e.textContent='';h=huella(k,c,i);h.scale.x=.01},cada(t){F[k].G.quaternion.copy(q.q).premultiply(qz(-t*2.04/R));h.scale.x=Math.max(.01,t);h.position.x=L.x-1.02+1.02*t},fin(){nombra();estado()}});
+ else paso.push({d:.16,p:base,ini(){h=huella(k,c,i);nombra();estado()},cada(t){const s=1-.06*Math.sin(t*Math.PI);F[k].G.scale.set(1,s,1)},fin(){F[k].G.scale.set(1,1,1)}});
+ paso.push({d:.3,p:base.clone().add(V(q.rueda?2.04:0,1.6,0))},{...sube(k),fin(){fin?.()}});mueve(...paso);sucio=true}
+/* ---------- Información ---------- */
+$('cu').innerHTML=Object.entries(F).map(([k,f])=>`<button data-k="${k}"><i style="background:${f.c}"></i>${f.n}</button>`).join('');
+$('tq').innerHTML='<tr><th>Figura</th><th>Huellas que puede dejar</th><th>Se parece a</th></tr>'+Object.values(F).map(f=>`<tr><td><i style="background:${f.c}"></i>${f.n}</td><td>${[...new Set(f.caras.map(c=>c.n+(c.rueda?' (al rodar)':'')))].join(' y ')}</td><td>${f.o}</td></tr>`).join('');
+function estado(){const f=F[E.sel];for(const k in F){F[k].a.visible=!E.obj;F[k].b.visible=E.obj}moja();eS.e.textContent=E.obj?f.o[0].toUpperCase()+f.o.slice(1):f.n;$('in').textContent=f.n;$('if').textContent=f.t;$('io').textContent=`Se parece a ${f.o}.`;document.querySelectorAll('#cu button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==E.sel&&!E.quiz));
+ $('bo').textContent=E.obj?'Ver figuras':'Ver objetos';$('be').disabled=$('bl').disabled=!!E.quiz;$('bc').disabled=!!E.quiz||f.caras.length<2;$('bq').textContent=E.quiz?(E.ok?'Otra huella':'Salir del juego'):'¿Quién fue?';
+ const c=f.caras[E.cara];$('aviso').innerHTML=E.msg||`<b>${f.n}.</b> La cara pintada está hacia ti. ¿Qué huella dejará?`;if(!E.quiz&&!E.msg&&HU.length&&HU.at(-1).k==E.sel&&HU.at(-1).n==c.n)$('aviso').innerHTML=c.n=='un puntito'?'<b>La esfera deja solo un puntito.</b> No tiene caras planas.':c.rueda?'<b>Al rodar, el cilindro deja un rectángulo.</b>':`<b>${f.n}: deja un ${c.n}.</b>`;sucio=true}
+/* ---------- Juego ---------- */
+const DE={'cuadrado':['cubo','piramide'],'rectángulo':['caja','cilindro'],'círculo':['cilindro','cono'],'triángulo':['piramide'],'un puntito':['esfera']};
+function pregunta(){termina();limpia();if(E.sel)mueve({...casa(E.sel),d:.3});let n;const K=Object.keys(DE);do n=K[Math.floor(Math.random()*K.length)];while(n==E.quiz);E.quiz=n;E.ok=false;const k=DE[n][Math.floor(Math.random()*DE[n].length)],c=F[k].caras.findIndex(c=>c.n==n),o=huella(k,c,1);o.position.x=0;o.material.color.set('#4C5A72');HU[0].sec=true;E.msg='<b>¿Quién dejó esta huella?</b> Toca una figura de la repisa.';estado();volar('todo')}
+function responde(k){if(E.ok)return pregunta();if(DE[E.quiz].includes(k)){E.ac++;E.ok=true;const o=DE[E.quiz].find(q=>q!=k),n=E.quiz;E.msg=`<b>¡Muy bien!</b> ${n=='un puntito'?'La esfera toca la hoja en un puntito.':`La figura «${F[k].n.toLowerCase()}» deja un ${n}${k=='cilindro'&&n=='rectángulo'?' cuando rueda':''}.`}${o?` También pudo ser: ${F[o].n.toLowerCase()}${o=='cilindro'&&n=='rectángulo'?', rodando':''}.`:''} Llevas ${E.ac}.`;E.sel=k;E.cara=F[k].caras.findIndex(c=>c.n==n);mueve({k,d:.35,p:F[k].h.clone().add(V(0,1,0))},casa(k))}else{E.msg=`<b>Casi.</b> Mira bien las caras de «${F[k].n.toLowerCase()}» y prueba con otra.`;const h=F[k].h;mueve({k,d:.3,p:h.clone(),cada(t){F[k].G.position.x=h.x+.12*Math.sin(t*18)*(1-t)}})}estado()}
+function sale(){termina();E.quiz=null;E.ok=false;E.msg='';limpia()}
+const VISTAS={todo:{n:'Toda la mesa',cam:()=>[[0,9.6,14.6],[0,.55,-.35]]},hoja:{n:'La hoja',cam:()=>[[0,11.5,5.4],[0,0,1.2]]},repisa:{n:'La repisa',cam:()=>[[0,4.2,8.2],[0,1.2,-3.2]]}};
+const pone=(k,c=0)=>{if(E.quiz)sale();E.msg='';termina();if(E.sel!=k)mueve({...casa(E.sel),d:.25});E.sel=k;E.cara=c;moja();mueve(sube(k));estado()};
+const PASOS=[
+ ['Figuras con volumen','En la repisa hay seis figuras. Puedes tomarlas y girarlas. Toca una para traerla. ¿Cuáles podrían rodar?',()=>{pone('cubo');limpia();volar('todo')}],
+ ['Se parecen a cosas','Un dado parece un cubo y un tarro parece un cilindro. Mira los objetos. ¿Qué otros conoces con esas formas?',()=>{pone('cilindro');E.obj=true;estado();volar('repisa')}],
+ ['Una cara, una huella','Pintamos una cara del cubo y la apoyamos en la hoja. Queda una figura plana: un cuadrado.',()=>{E.obj=false;pone('cubo');limpia();volar('todo');estampa()}],
+ ['Más de una huella','La pirámide tiene caras distintas. Estampa una, toca «Otra cara» y estampa de nuevo.',()=>{E.obj=false;pone('piramide');volar('todo');estampa()}],
+ ['Lo que rueda','El cilindro deja un círculo si está parado. Acostado puede rodar. Mira qué huella pinta.',()=>{E.obj=false;pone('cilindro',1);volar('todo');estampa()}],
+ ['¿Quién fue?','Hay una huella misteriosa en la hoja. Busca en la repisa qué figura la pudo dejar.',()=>{E.obj=false;pregunta()}]];
+const CTL={minDistance:6,maxDistance:34,maxPolarAngle:1.45,minAzimuthAngle:-1.2,maxAzimuthAngle:1.2};
+$('be').onclick=()=>{E.msg='';estampa()};$('bc').onclick=()=>{termina();E.msg='';E.cara=(E.cara+1)%F[E.sel].caras.length;moja();mueve(sube(E.sel));estado()};$('bo').onclick=()=>{E.obj=!E.obj;estado()};$('bl').onclick=()=>{termina();limpia();estado()};
+$('bq').onclick=()=>{if(E.quiz&&!E.ok){sale();mueve(sube(E.sel));estado()}else pregunta()};
+$('cu').onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k){E.quiz?responde(k):(E.msg='',elige(k))}};
+alTocar(()=>Object.values(F).map(f=>f.G),h=>{let o=h.object;while(o&&!o.userData.k)o=o.parent;const k=o?.userData.k;if(!k)return;E.quiz?responde(k):(E.msg='',elige(k))});
+function alCuadro(dt){avanza(dt)}
+function fichas(){}
+function inicio(){for(const k in F){F[k].G.position.copy(F[k].h);F[k].G.quaternion.copy(F[k].hq)}F.cubo.G.position.copy(MANO);F.cubo.G.quaternion.copy(pose('cubo',0));estado();irPaso(0,false)}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+</script>
+</body>
+</html>

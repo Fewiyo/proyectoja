@@ -185,6 +185,8 @@ function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[\u030
 function palabras(s){return norm(s).match(/[a-z0-9]+/g)||[]}
 var VACIAS={};'a al con cual de del el en es la las lo los o para por que se sobre su sus un una unos unas y clase curso objetivo aprendizaje oa simulador simuladores quiero ensenar explicar aprender'.split(' ').forEach(function(p){VACIAS[p]=1});
 function nivel(c){return +c.charAt(0)+(/medio/.test(c)?8:0)}
+/* Un curso puede abarcar dos niveles, como «3° y 4° medio» */
+function enNivel(c,n){return (c.match(/\d/g)||[]).some(function(d){return +d+(/medio/.test(c)?8:0)===n})}
 var INDICE=TODOS.map(function(s){return [[s.t,6],[s.temas.join(' '),4],[s.claves||'',3],[s.asig+' '+s.eje,2],[s.curso,2],[s.oaTexto+' '+s.d,1]].map(function(c){return [palabras(c[0]),c[1]]})});
 /* Una letra de diferencia, para perdonar errores de tipeo */
 function casi(a,b){
@@ -206,7 +208,7 @@ function leer(q){
 }
 function puntaje(i,r){
  var s=TODOS[i],tot=1;
- if((r.oa&&s.oa!==r.oa)||(r.niv&&nivel(s.curso)!==r.niv)||(r.asig&&s.asig!==r.asig))return 0;
+ if((r.oa&&s.oa!==r.oa)||(r.niv&&!enNivel(s.curso,r.niv))||(r.asig&&s.asig!==r.asig))return 0;
  for(var k=0;k<r.pal.length;k++){
   var p=r.pal[k],raiz=p.length>4?p.replace(/(es|s)$/,''):p,mejor=0;
   INDICE[i].forEach(function(c){c[0].forEach(function(w){
