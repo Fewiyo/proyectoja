@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El volumen del cono · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de geometría para 1° medio en Chile, ligado al OA 7 de Matemática. Un embudo con forma de cono se vacía en un cilindro de igual base y altura hasta llenarlo, y el cono se abre en su red plana para calcular el área. Se cambian el radio y la altura y las fórmulas se recalculan. Mesa de trabajo clara con vidrio y agua. También: área y volumen del cono, cono y cilindro, red del cono.">
+<meta name="description" content="Simulador 3D para la clase: vacía un cono en un cilindro y descubre de dónde salen sus fórmulas de volumen y área.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="El volumen del cono · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: vacía un cono en un cilindro y descubre de dónde salen sus fórmulas de volumen y área.">
+<meta property="og:image" content="https://proyectoja.cl/img/el-volumen-del-cono.webp"><meta property="og:url" content="https://proyectoja.cl/el-volumen-del-cono/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#FFF4DD;--calido:#FFE9B8;--blanco:#fff;--tinta:#1E2A3A;--suave:#4C5A72;--ambar:#FFB627;--coral:#FF6B4A;--menta:#7BD8B0;--lila:#B9A7F2;--azul:#8EC9F5;--rosa:#F59CC8;
+--fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:Figtree,system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;--sh:5px 6px 0 var(--tinta);--sm:2px 3px 0 var(--tinta);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 var(--fb);overflow-x:clip}
+header{display:flex;align-items:center;gap:14px;padding:8px max(16px,2vw);border-bottom:3px solid var(--tinta);background:var(--papel)}
+.brand{display:flex;align-items:center;gap:8px;font:800 20px/1 var(--fd);letter-spacing:-.01em;color:var(--tinta);text-decoration:none}
+.brand svg{width:40px;height:40px;transform:rotate(4deg);flex:none}
+.app{display:flex;align-items:center;gap:10px;border-left:2px solid var(--tinta);padding-left:14px}
+.app svg{width:48px;height:48px;flex:none}
+h1{font:800 21px/1.1 var(--fd);margin:0}
+.app p{margin:0;font-size:14px;color:var(--suave)}
+h2{font:800 clamp(24px,3vw,32px)/1.1 var(--fd);margin:0 0 10px;text-wrap:balance}
+h3{font:800 17px/1.2 var(--fd);margin:0 0 4px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:inherit}
+button{font:700 15px/1.1 var(--fd);color:var(--tinta);background:var(--blanco);border:2px solid var(--tinta);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;box-shadow:var(--sm)}
+button:active{transform:translate(1px,2px);box-shadow:none}
+button[aria-pressed=true],button.on{background:var(--ambar)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--tinta);cursor:pointer}
+main{padding:16px max(16px,2vw) 0;max-width:1560px;margin:auto}
+#lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:stretch}
+.card{background:var(--blanco);border:3px solid var(--tinta);border-radius:18px;box-shadow:var(--sh)}
+#esc{position:relative;height:clamp(420px,64vh,760px);overflow:hidden;background:linear-gradient(#BFE1F7,#EAF6FC 62%,#F7E9CB);touch-action:pan-y}
+#esc canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#esc canvas:active{cursor:grabbing}
+#car{position:absolute;inset:0;display:grid;place-items:center;font:700 18px var(--fd);text-align:center;padding:24px}
+.et{position:absolute;left:0;top:0;pointer-events:none;font:700 13px/1.2 var(--fd);white-space:nowrap;padding:3px 9px;border-radius:9px;background:var(--blanco);border:2px solid var(--tinta);will-change:transform}
+.et.pl{background:none;border:0;font-size:15px;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 6px #fff}
+.et.hi{background:var(--ambar)}
+.et small{display:block;font:500 13px var(--fb)}
+#vis{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;right:12px}
+#vis button{min-height:40px;padding:0 13px;font-size:14px}
+#rep{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px;padding:10px 14px}
+#rep label{flex:1 1 220px;display:flex;align-items:center;gap:12px}#rep label span{flex:none}
+#rep output{font:500 18px var(--fm);min-width:5.5ch;text-align:right;font-variant-numeric:tabular-nums}
+#bplay{background:var(--menta);min-width:116px}
+#pan{display:flex;flex-direction:column;overflow:hidden}
+#pan>div{padding:14px 16px}
+#rec{background:var(--calido);border-bottom:3px solid var(--tinta);flex:1}
+#rec p{min-height:7.4em;font-size:16px}
+.nav{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.nav span{font-size:14px;font-weight:600}
+.seg{display:grid;gap:7px;margin:0 0 12px}
+.seg button{border-radius:12px;text-align:left;padding:7px 12px;box-shadow:none;font-size:15px}
+.seg small{display:block;font:500 13px/1.3 var(--fb)}
+.sl{display:block;margin-top:8px;font-weight:600;font-size:15px}
+.sl b{float:right;font:800 18px/1.2 var(--fd)}
+#dat{font-size:14px;color:var(--suave);margin:8px 0 0}
+#est{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0 0}
+#est article{padding:12px 14px 10px}
+#est .c{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#est canvas{display:block;width:100%;height:92px;margin:6px 0}
+#est p{font-size:14px;margin:0;min-height:3em}
+.sub{font-size:14px;color:var(--suave);margin:0}
+.band{margin-top:44px;border-top:3px solid var(--tinta);padding:36px max(16px,2vw)}
+.band>div{max-width:1240px;margin:auto}
+#preg{margin-top:0;background:var(--papel)}
+details{border-top:2px solid var(--tinta);padding:12px 0}
+summary{font:700 17px/1.35 var(--fd);cursor:pointer;min-height:30px}
+details p{margin:8px 0 0}
+#fue{margin-top:0;background:var(--calido)}
+#fue .g{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#fue li{margin-bottom:7px}ul{padding-left:20px;margin:0}
+
+main{padding-bottom:40px}
+.band{margin-top:0}
+#rec h3{font-size:20px}#rec p{font-size:18px;line-height:1.45}
+#rec{display:flex;flex-direction:column}#rec p{flex:1}
+#lab>section{display:flex;flex-direction:column}
+#esc{flex:1 0 auto}
+.cu{font:500 17px/1.5 var(--fm)}.cu b{font-weight:500;background:var(--ambar);border-radius:6px;padding:0 5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.chips button{min-height:40px;padding:0 12px;font-size:14px;box-shadow:none}
+.ab{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:flex-start;pointer-events:none}
+.ab div{background:var(--blanco);border:2px solid var(--tinta);border-radius:12px;padding:7px 12px;font-size:15px;line-height:1.35;max-width:430px}
+@media(max-width:1020px){#lab{grid-template-columns:minmax(0,1fr)}#rec p{min-height:0}#pan{overflow:visible}#rec{border-radius:15px 15px 0 0}}
+@media(max-width:760px){#rec p{font-size:16px}main{padding-top:10px}#est,#fue .g{grid-template-columns:minmax(0,1fr)}#esc{height:min(56vh,430px);margin:0 -4px}.brand span,.app p,.et.nm{display:none}#est p{min-height:0}#est{gap:14px}#vis{gap:6px;left:8px;top:8px}#vis button{padding:0 10px;font-size:13px;box-shadow:none}.et{font-size:13px;padding:2px 6px}#rep label{order:-1;flex-basis:calc(100% - 130px)}#rep output{order:-1}.ab{left:8px;right:8px;bottom:8px}.ab div{font-size:13px;padding:5px 9px}}
+#esc{background:linear-gradient(#FFF9EC,#FFE9C6)}
+#rec p{min-height:7.4em}
+#est .cu{margin:8px 0 4px;font-size:16px;line-height:1.75;min-height:0;max-width:none}
+#est .hl{font:800 25px/1.1 var(--fd)}
+#est p{min-height:0}
+#est article{padding:14px 16px}
+.barra{height:20px;border:2px solid var(--tinta);border-radius:999px;overflow:hidden;background:#fff;margin:10px 0 8px}
+.barra i{display:block;height:100%;background:var(--azul);border-right:2px solid var(--tinta)}
+.mas{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:700 15px/1.1 var(--fd);text-decoration:none;background:var(--blanco);border:2px solid var(--tinta);border-radius:999px;box-shadow:var(--sm)}.mas:active{transform:translate(1px,2px);box-shadow:none}.mas svg{width:20px;height:20px;flex:none}
+@media(max-width:760px){.mas span{display:none}.mas{width:44px;padding:0;justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+<div class="app"><svg viewBox="2 2 56 56" aria-hidden="true"><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" transform="translate(3 3.5)" fill="#1E2A3A"/><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" fill="#F59CC8" stroke="#1E2A3A" stroke-width="3.2" stroke-linejoin="round"/><path d="M28 14.5L17 36.5a11 4 0 0 0 22 0z" fill="#fff" stroke="#1E2A3A" stroke-width="2.8" stroke-linejoin="round"/><path d="M17 36.5a11 4 0 0 1 22 0" fill="none" stroke="#1E2A3A" stroke-width="2" stroke-dasharray="2.5 2.5"/></svg><div><h1>El volumen del cono</h1><p>Matemática, 1° medio · OA 7</p></div></div>
+<a class="mas" href="../simuladores-educativos/" aria-label="Más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Más simuladores</span></a>
+</header>
+<main>
+<div id="lab">
+ <section>
+  <div class="card" id="esc">
+   <div id="car">Preparando el vidrio…</div>
+   <div id="vis" role="group" aria-label="Vistas"></div>
+   <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+  </div>
+  <div class="card" id="rep">
+   <button id="bplay">Reproducir</button><button id="bcero">Al inicio</button>
+   <label for="vv"><span id="vn"></span><input id="vv" type="range" min="0" max="1000" step="1" value="0"></label><output id="vo" for="vv" style="min-width:9ch"></output>
+  </div>
+ </section>
+ <aside class="card" id="pan">
+  <div id="rec"><h3 id="rt"></h3><p id="rx" aria-live="polite"></p><div class="nav"><button id="ra">Anterior</button><span id="rn"></span><button id="rs">Siguiente</button></div></div>
+  <div>
+   <h3>Tu cono</h3>
+   <label class="sl" for="ra1">Radio de la base, r <b id="ro"></b><input id="ra1" type="range" min="3" max="7" step="0.5"></label>
+   <label class="sl" for="al1">Altura, h <b id="ho"></b><input id="al1" type="range" min="6" max="12" step="0.5"></label>
+   <p id="dat"></p>
+  </div>
+ </aside>
+</div>
+<section id="est" aria-label="Cálculos">
+ <article class="card"><h3>Volumen del cilindro</h3><p class="cu" id="k1"></p><p class="hl" id="r1"></p><p>Área de la base por la altura.</p></article>
+ <article class="card"><h3>Volumen del cono</h3><p class="cu" id="k2"></p><p class="hl" id="r2"></p><p>Un tercio del cilindro de igual base e igual altura.</p></article>
+ <article class="card"><h3>Área de la superficie del cono</h3><p class="cu" id="k3"></p><p class="hl" id="r3"></p><p>La base más el manto. La generatriz sale de Pitágoras: <span id="k4"></span></p></article>
+</section>
+</main>
+<section class="band" id="preg"><div><h2>Problemas para la clase</h2>
+<details><summary>Antes de reproducir: ¿cuántos conos crees que caben en el cilindro?</summary><p>Anoten las predicciones del curso y después vacíen el embudo. Son exactamente tres, con cualquier radio y cualquier altura, siempre que el cono y el cilindro tengan la misma base y la misma altura.</p></details>
+<details><summary>Un barquillo tiene 3 cm de radio y 12 cm de altura. ¿Cuánto helado cabe al ras?</summary><p>V = ⅓ · π · 3² · 12 = 36π, unos 113,1 cm³. Pon r = 3 y h = 12 para comprobarlo.</p></details>
+<details><summary>Si duplicas el radio, ¿se duplica el volumen? ¿Y si duplicas la altura?</summary><p>Con el doble de altura el volumen se duplica. Con el doble de radio se multiplica por cuatro, porque el radio está al cuadrado. Prueba con r = 3 y luego r = 6, sin cambiar la altura.</p></details>
+<details><summary>Un acopio de mineral tiene forma de cono, con 12 m de radio y 7 m de altura. ¿Cuántos metros cúbicos hay?</summary><p>V = ⅓ · π · 12² · 7 = 336π, unos 1.055,6 m³. ¿Cuántos viajes haría un camión que carga 20 m³? Serían 53, porque el último va incompleto.</p></details>
+<details><summary>Quieres hacer un gorro de cumpleaños de 7 cm de radio y 24 cm de altura. ¿Cuánto cartón necesitas?</summary><p>Un gorro no lleva base, así que basta el manto. La generatriz es √(7² + 24²) = 25 cm y el área es π · 7 · 25 = 175π, unos 549,8 cm², sin contar la pestaña para pegar.</p></details>
+</div></section>
+<section class="band" id="fue"><div class="g"><div><h2>Qué simplifica este modelo</h2><ul>
+<li>Llenar tres veces muestra la relación, pero no la demuestra. La demostración general usa otras ideas, como el principio de Cavalieri.</li>
+<li>El vidrio no ocupa volumen: el radio y la altura son las medidas interiores.</li>
+<li>El agua baja a ritmo constante. En un embudo real la salida se hace más lenta a medida que baja el nivel.</li>
+<li>Los resultados se muestran redondeados a un decimal.</li></ul></div>
+<div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-132036_recurso_2.pdf">Matemática 1° medio, OA 7</a>: desarrollar las fórmulas para encontrar el área de la superficie y el volumen del cono, desplegando su red, experimentando la relación entre el cilindro y el cono, y aplicándolas a problemas.</p><ul>
+<li>El experimento del embudo sigue una <a href="https://www.curriculumnacional.cl/614/articles-81520_recurso_doc.doc">actividad propuesta por el Ministerio de Educación</a></li>
+<li>Los volúmenes, los niveles de agua y la red se calculan con las fórmulas exactas</li></ul></div></div></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* ---------- Geometría. 1 unidad = 1 cm. ---------- */
+const E={r:4,h:9,v:0,a:0,vista:'llenar',modo:'llenar',play:false,etq:true};
+const PI=Math.PI, gen=()=>Math.hypot(E.r,E.h), vCil=()=>PI*E.r**2*E.h, vCon=()=>vCil()/3, ang=()=>360*E.r/gen();
+const LLENA=.2; // parte de cada vuelta en que se llena el embudo
+/* E.v va de 0 a 3. Entrega el contenido del embudo (0 a 1) y los conos ya vertidos (0 a 3). */
+function reparto(){if(E.v>=3)return[0,3];const n=Math.floor(E.v),f=E.v-n;return f<LLENA?[f/LLENA,n]:[1-(f-LLENA)/(1-LLENA),n+(f-LLENA)/(1-LLENA)]}
+const LIBRE=2.4;
+
+/* ---------- Escena ---------- */
+ren.toneMappingExposure=1.04;
+const pm=new THREE.PMREMGenerator(ren);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.55;
+S.add(new THREE.HemisphereLight('#FFFFFF','#F0CFA0',.8));
+const sol=new THREE.DirectionalLight('#FFF1DA',2.5);sol.position.set(-14,34,20);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-30,right:30,top:32,bottom:-26,near:1,far:100});sol.shadow.bias=-.0004;sol.shadow.normalBias=.04;sol.shadow.radius=5;S.add(sol);
+const piso=new THREE.Mesh(new THREE.PlaneGeometry(300,300),new THREE.ShadowMaterial({opacity:.2,color:'#6b4a24'}));piso.rotation.x=-PI/2;piso.position.y=-.8;piso.receiveShadow=true;S.add(piso);
+const vidrio=new THREE.MeshPhysicalMaterial({color:'#CFE9F7',roughness:.05,transparent:true,opacity:.2,depthWrite:false,side:THREE.DoubleSide,envMapIntensity:2.2,clearcoat:1});
+vidrio.onBeforeCompile=s=>{s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>','float fr=pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.2);diffuseColor.a=mix(.13,.62,fr);\n#include <opaque_fragment>')};
+const borde=new THREE.MeshPhysicalMaterial({color:'#8FC4E0',roughness:.1,transparent:true,opacity:.85,envMapIntensity:2});
+const agua=new THREE.MeshPhysicalMaterial({color:'#2E9BE0',roughness:.12,envMapIntensity:1.1,clearcoat:.6}), sup=mat('#7CC8F4',{roughness:.12});
+const madera=mat('#D9A05F',{roughness:.7}), metal=mat('#5E6B7E',{roughness:.32,metalness:.75}), tinta=new THREE.MeshBasicMaterial({color:'#1E2A3A'}), coral=mat('#FF6B4A',{roughness:.55});
+{const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');x.fillStyle='#DDA866';x.fillRect(0,0,512,256);for(let i=0;i<150;i++){const y=az(i,1)*256;x.strokeStyle=`rgba(120,70,25,${.05+.13*az(i,2)})`;x.lineWidth=.6+az(i,3)*2;x.beginPath();for(let k=0;k<=512;k+=16)x.lineTo(k,y+5*Math.sin(k*.012+az(i,4)*6)+2*Math.sin(k*.04+i));x.stroke()}
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;madera.map=t;madera.color.set('#fff')}
+/* tabla redondeada */
+const tabla=(w,d,rr)=>{const f=new THREE.Shape(),a=w/2,b=d/2;f.moveTo(-a+rr,-b);f.lineTo(a-rr,-b);f.quadraticCurveTo(a,-b,a,-b+rr);f.lineTo(a,b-rr);f.quadraticCurveTo(a,b,a-rr,b);f.lineTo(-a+rr,b);f.quadraticCurveTo(-a,b,-a,b-rr);f.lineTo(-a,-b+rr);f.quadraticCurveTo(-a,-b,-a+rr,-b);
+ const g=new THREE.ExtrudeGeometry(f,{depth:.6,bevelSize:.1,bevelThickness:.1,bevelSegments:3,curveSegments:10}).rotateX(-PI/2).translate(0,-.72,0),u=g.attributes.uv,p=g.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,p.getX(i)/w+.5,(p.getZ(i)+p.getY(i))/d+.5);return g};
+const GA=new THREE.Group(),GC=new THREE.Group();S.add(GA,GC); // GA: montaje del embudo; GC: red del cono
+let W={};
+function vaciar(G){G.traverse(o=>o.geometry?.dispose());G.clear()}
+function construir(){const{r,h}=E,g=gen(),ap=h+LIBRE;vaciar(GA);vaciar(GC);W={};
+ malla(tabla(2*r+9,2*r+5,1.2),madera,GA).position.x=-1.6;
+ /* cilindro de vidrio */
+ const cil=malla(new THREE.CylinderGeometry(r+.1,r+.1,h,96,1,true).translate(0,h/2,0),vidrio,GA,false);cil.renderOrder=5;
+ malla(new THREE.CylinderGeometry(r+.1,r+.1,.12,96).translate(0,.06,0),borde,GA,false);malla(new THREE.TorusGeometry(r+.1,.09,12,96).rotateX(PI/2).translate(0,h,0),borde,GA,false).renderOrder=6;
+ /* marcas en los tercios */
+ W.marcas=[1,2,3].map(k=>{const m=malla(new THREE.TorusGeometry(r+.12,.035,8,96).rotateX(PI/2).translate(0,h*k/3,0),tinta,GA,false);m.visible=k<3;return m});
+ /* agua del cilindro */
+ W.ac=malla(new THREE.CylinderGeometry(r-.03,r-.03,1,96).translate(0,.5,0),[agua,sup,agua],GA);W.ac.receiveShadow=false;
+ /* embudo: cono con el vértice abajo */
+ const E1=W.emb=new THREE.Group();E1.position.y=ap;GA.add(E1);
+ const co=malla(new THREE.CylinderGeometry(r+.1,.12,h,96,1,true).translate(0,h/2,0),vidrio,E1,false);co.renderOrder=5;malla(new THREE.TorusGeometry(r+.1,.09,12,96).rotateX(PI/2).translate(0,h,0),borde,E1,false).renderOrder=6;
+ malla(new THREE.CylinderGeometry(.2,.16,.7,20).translate(0,-.3,0),metal,E1);
+ W.ae=malla(new THREE.CylinderGeometry(1,.0001,1,96).translate(0,.5,0),[agua,sup,agua],E1);W.ae.receiveShadow=false;
+ W.ch=malla(new THREE.CylinderGeometry(.11,.09,1,14).translate(0,-.5,0),agua,GA);W.ch.position.y=ap-.6;
+ W.on=[0,1].map(()=>{const o=malla(new THREE.TorusGeometry(1,.03,6,60).rotateX(PI/2),new THREE.MeshBasicMaterial({color:'#E4F5FF',transparent:true}),GA,false);return o});
+ /* soporte */
+ const xs=-(r+3.2),ya=ap+h*.55,ra=r*.55+.16;malla(new THREE.CylinderGeometry(.2,.2,ap+h*.8,20).translate(xs,(ap+h*.8)/2-.1,0),metal,GA);malla(new THREE.SphereGeometry(.32,20,14).translate(xs,ap+h*.8,0),coral,GA);
+ malla(new THREE.CylinderGeometry(.75,.85,.35,28).translate(xs,.15,0),metal,GA);malla(new THREE.CylinderGeometry(.12,.12,-xs-ra,14).rotateZ(PI/2).translate((xs-ra)/2,ya,0),metal,GA);malla(new THREE.TorusGeometry(ra,.13,12,72).rotateX(PI/2).translate(0,ya,0),metal,GA);malla(new THREE.BoxGeometry(.75,.7,.75).translate(xs,ya,0),coral,GA);
+ /* cono macizo para la comparación */
+ W.dentro=malla(new THREE.ConeGeometry(r-.03,h,96).translate(0,h/2+.02,0),coral,GA);
+ /* medidas */
+ const lin=(a,b,G,rad=.05)=>{const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),o=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,A.distanceTo(B),8),tinta);o.position.copy(A).add(B).multiplyScalar(.5);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize());G.add(o);return o};
+ const xd=r+1.1;lin([xd,0,0],[xd,h,0],GA);lin([xd-.35,0,0],[xd+.35,0,0],GA);lin([xd-.35,h,0],[xd+.35,h,0],GA);
+ W.h2=new THREE.Group();GA.add(W.h2);lin([xd,ap,0],[xd,ap+h,0],W.h2);lin([xd-.35,ap,0],[xd+.35,ap,0],W.h2);lin([xd-.35,ap+h,0],[xd+.35,ap+h,0],W.h2);lin([0,ap+h,0],[r,ap+h,0],W.h2);
+ /* red: el manto se abre sin estirarse; cada punto conserva su distancia al vértice */
+ malla(tabla(2*g+4,2*g+4,1.5),madera,GC);
+ const nu=120,nv=24,p=new Float32Array((nu+1)*(nv+1)*3),uv=[],ix=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){uv.push(i/nu,j/nv);if(i<nu&&j<nv){const q=j*(nu+1)+i,w=q+nu+1;ix.push(q,w,q+1,q+1,w,w+1)}}
+ const G2=new THREE.BufferGeometry();G2.setAttribute('position',new THREE.BufferAttribute(p,3));G2.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));G2.setIndex(ix);
+ W.manto=malla(G2,mManto,GC);W.manto.frustumCulled=false;W.nu=nu;W.nv=nv;
+ W.base=malla(new THREE.CylinderGeometry(r,r,.07,96),[coral,coral,coral],GC);W.base.position.y=.05;W.rb=lin([0,.13,0],[r,.13,0],W.base,.06);W.rb.position.y=.07;
+ W.gl=lin([0,0,0],[0,1,0],GC,.07);W.hl=lin([0,0,0],[0,1,0],GC,.05)}
+/* textura del manto: borde y generatrices */
+const mManto=new THREE.MeshStandardMaterial({roughness:.7,side:THREE.DoubleSide});
+{const c=document.createElement('canvas');c.width=2048;c.height=512;const x=c.getContext('2d');x.fillStyle='#7BD8B0';x.fillRect(0,0,2048,512);x.strokeStyle='rgba(30,42,58,.28)';x.lineWidth=3;for(let i=1;i<12;i++){x.beginPath();x.moveTo(i*2048/12,0);x.lineTo(i*2048/12,512);x.stroke()}x.fillStyle='#1E2A3A';x.fillRect(0,0,2048,9);x.fillRect(0,0,9,512);x.fillRect(2039,0,9,512);
+ const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;mManto.map=t}
+function red(){const{r,h}=E,g=gen(),s0=r/g,t=sst(0,1,E.a),sg=mix(s0,1,t),co=Math.sqrt(Math.max(0,1-sg*sg)),y0=g*co,m=2*PI*s0/sg,P=W.manto.geometry.attributes.position;
+ GC.position.z=0;const zc=-t*(g*.5+r*.75);W.zc=zc;
+ for(let j=0,k=0;j<=W.nv;j++)for(let i=0;i<=W.nu;i++,k++){const s=j/W.nv*g,a=(i/W.nu-.5)*m;P.setXYZ(k,s*sg*Math.sin(a),y0-s*co+.1,s*sg*Math.cos(a)+zc)}
+ P.needsUpdate=true;W.manto.geometry.computeVertexNormals();
+ const e=sst(0,.6,E.a);W.base.position.z=mix(0,g*sg+r+.05,e)+zc;W.base.position.y=.05;
+ /* generatriz sobre el corte y altura al centro */
+ const a=-.5*m,A=new THREE.Vector3(0,y0+.12,zc),B=new THREE.Vector3(g*sg*Math.sin(a),.12,g*sg*Math.cos(a)+zc);
+ const est=(o,A,B)=>{o.position.copy(A).add(B).multiplyScalar(.5);o.scale.y=A.distanceTo(B)/o.geometry.parameters.height;o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),B.clone().sub(A).normalize())};
+ est(W.gl,A,B);W.gA=A;W.gB=B;W.hl.visible=E.a>.02&&E.a<.55;if(y0>.05)est(W.hl,new THREE.Vector3(0,.1,zc),new THREE.Vector3(0,y0,zc));W.arco=new THREE.Vector3(g*sg*Math.sin(m*.3),.3,g*sg*Math.cos(m*.3)+zc);W.ap=A}
+
+/* ---------- Etiquetas ---------- */
+const enLl=()=>E.modo!='red',enR=()=>E.modo=='red';
+const L1=et('',()=>[E.r+2.6,E.h/2,0],'hi',enLl),L2=et('',()=>[E.r+2.6,E.h*1.5+LIBRE,0],'hi',()=>E.modo=='llenar'),L3=et('',()=>[E.r*.5,2*E.h+LIBRE+.9,0],'hi',()=>E.modo=='llenar');
+const LM=[1,2,3].map(k=>et(k==1?'1 cono':k==2?'2 conos':'3 conos: lleno',()=>[-E.r-1.1,E.h*k/3,E.r*.4],'',()=>E.modo=='llenar'&&reparto()[1]>=k-.004));
+const N1=et('',()=>W.gA.clone().lerp(W.gB,.55).add(new THREE.Vector3(-1.1,.5,0)).toArray(),'hi',enR),N2=et('',()=>W.arco.toArray(),'',()=>enR()&&E.a>.35),N3=et('',()=>[E.r*.5,.4,W.base.position.z],'',()=>enR()&&E.a>.3),N4=et('Manto',()=>[0,.3,W.zc+gen()*.55],'',()=>enR()&&E.a>.9),N5=et('Base',()=>[-E.r*.45,.3,W.base.position.z+E.r*.45],'',()=>enR()&&E.a>.9);
+et('Vértice',()=>[W.ap.x,W.ap.y+.7,W.ap.z],'pl',()=>enR()&&E.a<.9);
+et('Cono',()=>[0,E.h*.35,E.r],'',()=>E.modo=='dentro');
+
+/* ---------- Interfaz ---------- */
+const fichas=()=>{const{r,h}=E,g=gen(),R=num(r,r%1?1:0),H=num(h,h%1?1:0);
+ $('ro').textContent=R+' cm';$('ho').textContent=H+' cm';$('ra1').value=r;$('al1').value=h;
+ $('k1').innerHTML=`V = π · r² · h<br>V = π · <b>${R}</b>² · <b>${H}</b>`;$('r1').textContent=num(vCil(),1)+' cm³';
+ $('k2').innerHTML=`V = 1/3 · π · r² · h<br>V = 1/3 · π · <b>${R}</b>² · <b>${H}</b>`;$('r2').textContent=num(vCon(),1)+' cm³';
+ $('k3').innerHTML=`A = π · r² + π · r · g<br>A = π · <b>${R}</b>² + π · <b>${R}</b> · <b>${num(g,1)}</b>`;$('r3').textContent=num(PI*r*r+PI*r*g,1)+' cm²';
+ $('k4').textContent=`g = √(${R}² + ${H}²) ${Math.abs(g*10-Math.round(g*10))<1e-9?'=':'≈'} ${num(g,1)} cm.`;
+ $('dat').textContent='El cono y el cilindro siempre tienen la misma base y la misma altura.';
+ L1.e.textContent=L2.e.textContent=`h = ${H} cm`;L3.e.textContent=`r = ${R} cm`;N1.e.textContent=`g ${Math.abs(g*10-Math.round(g*10))<1e-9?'=':'≈'} ${num(g,1)} cm`;N2.e.innerHTML=`Arco = 2πr<small>${num(2*PI*r,1)} cm</small>`;N3.e.textContent=`r = ${R} cm`};
+function estado(){const[c,n]=reparto(),{r,h}=E,ll=E.modo=='llenar',re=E.modo=='red',ap=h+LIBRE;
+ GA.visible=!re;GC.visible=re;W.emb.visible=W.h2.visible=ll;GA.children.forEach(o=>{if(o.material==metal||o.material==coral)o.visible=ll});W.dentro.visible=E.modo=='dentro';
+ const nv=n/3*h;W.ac.visible=ll&&n>.001;W.ac.scale.y=Math.max(nv,.001);W.ac.position.y=.02;
+ const s=Math.cbrt(c);W.ae.visible=c>.0005;W.ae.scale.set(Math.max(s*r-.02,.001),Math.max(s*h,.001),Math.max(s*r-.02,.001));
+ const cae=ll&&c>.0005&&E.v%1>LLENA+.002&&E.v<3;W.ch.visible=cae;W.ch.scale.y=ap-.6-nv;W.on.forEach(o=>{o.visible=cae;o.position.y=nv+.04});
+ W.marcas.forEach((m,k)=>m.visible=ll&&k<2);
+ if(re)red();
+ $('vn').textContent=re?'Abrir la red':'Conos vertidos';$('rep').hidden=E.modo=='dentro';
+ $('vv').value=re?E.a*1000:E.v/3*1000;$('vo').textContent=re?num(E.a*100)+' %':num(n,1)+' de 3';
+ const A=$('aviso');
+ if(re)A.innerHTML=E.a>.9?`<b>El manto es un sector circular.</b> Su ángulo es ${num(ang())}° y su área es ½ · 2πr · g = π · r · g.`:'Abre el cono: el manto se aplana sin estirarse.';
+ else if(!ll)A.innerHTML=`<b>Misma base y misma altura.</b> El cono ocupa ${num(vCon(),1)} de los ${num(vCil(),1)} cm³ del cilindro.`;
+ else A.innerHTML=E.v>=3?`<b>Tres conos llenan el cilindro.</b> 3 · ${num(vCon(),1)} ≈ ${num(vCil(),1)} cm³`:E.v<=0?'¿Cuántas veces habrá que vaciar el embudo para llenar el cilindro?':`<b>${num(n*vCon(),1)} cm³ en el cilindro.</b> En el embudo hay ${num(c*vCon(),1)} cm³.`;
+ sucio=true}
+const tam=()=>(2*E.h+LIBRE)/20.4;
+const VISTAS={llenar:{n:'Llenar el cilindro',cam:()=>{const k=Math.max(tam(),(E.r*2+8)/18);return[[9*k,E.h+7*k,50*k],[-.6,E.h+1.9,0]]}},dentro:{n:'Cono dentro del cilindro',cam:()=>{const k=Math.max(E.h/9,E.r/5);return[[6*k,11*k,29*k],[-.4,E.h*.42,0]]}},red:{n:'Red del cono',cam:()=>{const k=gen()/9.85;return[[2*k,34*k,25*k],[0,0,.2*k]]}}};
+function modo(m,ya){if(E.modo!=m)jugar(false);E.modo=m;estado();volar(m,ya)}
+for(const k in VISTAS)VISTAS[k].al=()=>modo(k);
+const pon=(r,h)=>{if(E.r!=r||E.h!=h){E.r=r;E.h=h;construir()}fichas()};
+const PASOS=[
+ ['¿Cuántos conos caben?','El embudo es un cono. Tiene la misma base y la misma altura que el cilindro de abajo. Antes de reproducir, hagan una predicción: ¿cuántas veces hay que vaciarlo?',()=>{jugar(false);E.v=LLENA;modo('llenar')}],
+ ['Vaciar y contar','El agua cae y el cilindro se va llenando. Fíjate en las marcas negras: cada cono lleno hace subir el nivel lo mismo.',()=>{E.v=0;modo('llenar');jugar(true)}],
+ ['Un tercio','Se necesitaron tres conos. Entonces el volumen del cono es un tercio del cilindro: V = ⅓ · π · r² · h. Cambia r y h y repite: siempre son tres.',()=>{jugar(false);E.v=3;modo('llenar')}],
+ ['Uno dentro del otro','El cono de coral toca la base y la tapa del cilindro. El espacio vacío que lo rodea equivale a los otros dos conos. Gíralo para mirarlo por todos lados.',()=>{jugar(false);modo('dentro')}],
+ ['Abrir el cono','Cortamos por una generatriz, la línea que va del vértice al borde. El manto se abre y queda plano, junto a la base.',()=>{E.a=0;modo('red');jugar(true)}],
+ ['El área de la superficie','El arco del sector mide lo mismo que el borde de la base, 2πr. Por eso el manto tiene área π · r · g. Al sumar la base queda A = πr² + πrg.',()=>{jugar(false);E.a=1;modo('red')}]];
+const CTL={minDistance:8,maxDistance:110,maxPolarAngle:1.6};
+for(const[i,k]of[['ra1','r'],['al1','h']]){$(i).oninput=e=>{E[k]=+e.target.value;construir();fichas();estado()};$(i).onchange=()=>volar(E.modo)}
+$('vv').oninput=e=>{jugar(false);const t=e.target.value/1000;E.modo=='red'?E.a=t:E.v=t*3;estado()};
+$('bplay').onclick=()=>{if(!E.play){if(E.modo=='red'){if(E.a>=1)E.a=0}else if(E.v>=3)E.v=0}jugar(!E.play);estado()};
+$('bcero').onclick=()=>{jugar(false);E.modo=='red'?E.a=0:E.v=0;estado()};
+function alCuadro(dt,t){if(E.play){if(E.modo=='red'){E.a=Math.min(1,E.a+dt/4.5);if(E.a>=1)jugar(false)}else{E.v=Math.min(3,E.v+dt/4.2);if(E.v>=3)jugar(false)}estado();
+  W.on.forEach((o,k)=>{const f=(t*.9+k*.5)%1;o.scale.setScalar(.2+f*(E.r*.8));o.scale.y=1;o.material.opacity=.9*(1-f)})}}
+function inicio(){construir();E.v=LLENA;fichas();estado();irPaso(0,false)}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of esc.querySelectorAll('#vis button,.ab div'))puestas.push([b.getBoundingClientRect()].map(r=>{const q=esc.getBoundingClientRect();return[r.left-q.left,r.top-q.top,r.right-q.left,r.bottom-q.top]})[0]);
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+</script>
+</body>
+</html>

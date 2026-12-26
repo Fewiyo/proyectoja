@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zonas naturales de Chile · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de las cinco zonas naturales de Chile para 5° básico, ligado al OA 9 de Historia, Geografía y Ciencias Sociales. Muestra un corte del relieve del mar a la cordillera en el Norte Grande, Norte Chico, Zona Central, Zona Sur y Zona Austral, con lluvia y nieve que cambian mes a mes según datos reales. Bloques de terreno sobre papel crema. También: relieve de Chile, climas de Chile, paisajes chilenos.">
+<meta name="description" content="Simulador 3D para la clase: recorre el relieve, el agua y el clima de las cinco zonas naturales de Chile, mes a mes.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Zonas naturales de Chile · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: recorre el relieve, el agua y el clima de las cinco zonas naturales de Chile, mes a mes.">
+<meta property="og:image" content="https://proyectoja.cl/img/zonas-naturales-de-chile.webp"><meta property="og:url" content="https://proyectoja.cl/zonas-naturales-de-chile/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#FFF4DD;--calido:#FFE9B8;--blanco:#fff;--tinta:#1E2A3A;--suave:#4C5A72;--ambar:#FFB627;--coral:#FF6B4A;--menta:#7BD8B0;--lila:#B9A7F2;--azul:#8EC9F5;--rosa:#F59CC8;
+--fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:Figtree,system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;--sh:5px 6px 0 var(--tinta);--sm:2px 3px 0 var(--tinta);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 var(--fb);overflow-x:clip}
+header{display:flex;align-items:center;gap:14px;padding:8px max(16px,2vw);border-bottom:3px solid var(--tinta);background:var(--papel)}
+.brand{display:flex;align-items:center;gap:8px;font:800 20px/1 var(--fd);letter-spacing:-.01em;color:var(--tinta);text-decoration:none}
+.brand svg{width:40px;height:40px;transform:rotate(4deg);flex:none}
+.app{display:flex;align-items:center;gap:10px;border-left:2px solid var(--tinta);padding-left:14px}
+.app svg{width:48px;height:48px;flex:none}
+h1{font:800 21px/1.1 var(--fd);margin:0}
+.app p{margin:0;font-size:14px;color:var(--suave)}
+h2{font:800 clamp(24px,3vw,32px)/1.1 var(--fd);margin:0 0 10px;text-wrap:balance}
+h3{font:800 17px/1.2 var(--fd);margin:0 0 4px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:inherit}
+button{font:700 15px/1.1 var(--fd);color:var(--tinta);background:var(--blanco);border:2px solid var(--tinta);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;box-shadow:var(--sm)}
+button:active{transform:translate(1px,2px);box-shadow:none}
+button[aria-pressed=true],button.on{background:var(--ambar)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--tinta);cursor:pointer}
+main{padding:16px max(16px,2vw) 0;max-width:1560px;margin:auto}
+#lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:stretch}
+.card{background:var(--blanco);border:3px solid var(--tinta);border-radius:18px;box-shadow:var(--sh)}
+#esc{position:relative;height:clamp(420px,64vh,760px);overflow:hidden;background:linear-gradient(#BFE1F7,#EAF6FC 62%,#F7E9CB);touch-action:pan-y}
+#esc canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#esc canvas:active{cursor:grabbing}
+#car{position:absolute;inset:0;display:grid;place-items:center;font:700 18px var(--fd);text-align:center;padding:24px}
+.et{position:absolute;left:0;top:0;pointer-events:none;font:700 13px/1.2 var(--fd);white-space:nowrap;padding:3px 9px;border-radius:9px;background:var(--blanco);border:2px solid var(--tinta);will-change:transform}
+.et.pl{background:none;border:0;font-size:15px;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 6px #fff}
+.et.hi{background:var(--ambar)}
+.et small{display:block;font:500 13px var(--fb)}
+#vis{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;right:12px}
+#vis button{min-height:40px;padding:0 13px;font-size:14px}
+#rep{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px;padding:10px 14px}
+#rep label{flex:1 1 220px;display:flex;align-items:center;gap:12px}#rep label span{flex:none}
+#rep output{font:500 18px var(--fm);min-width:5.5ch;text-align:right;font-variant-numeric:tabular-nums}
+#bplay{background:var(--menta);min-width:116px}
+#pan{display:flex;flex-direction:column;overflow:hidden}
+#pan>div{padding:14px 16px}
+#rec{background:var(--calido);border-bottom:3px solid var(--tinta);flex:1}
+#rec p{min-height:7.4em;font-size:16px}
+.nav{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.nav span{font-size:14px;font-weight:600}
+.seg{display:grid;gap:7px;margin:0 0 12px}
+.seg button{border-radius:12px;text-align:left;padding:7px 12px;box-shadow:none;font-size:15px}
+.seg small{display:block;font:500 13px/1.3 var(--fb)}
+.sl{display:block;margin-top:8px;font-weight:600;font-size:15px}
+.sl b{float:right;font:800 18px/1.2 var(--fd)}
+#dat{font-size:14px;color:var(--suave);margin:8px 0 0}
+#est{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0 0}
+#est article{padding:12px 14px 10px}
+#est .c{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#est canvas{display:block;width:100%;height:92px;margin:6px 0}
+#est p{font-size:14px;margin:0;min-height:3em}
+.sub{font-size:14px;color:var(--suave);margin:0}
+.band{margin-top:44px;border-top:3px solid var(--tinta);padding:36px max(16px,2vw)}
+.band>div{max-width:1240px;margin:auto}
+#preg{margin-top:0;background:var(--papel)}
+details{border-top:2px solid var(--tinta);padding:12px 0}
+summary{font:700 17px/1.35 var(--fd);cursor:pointer;min-height:30px}
+details p{margin:8px 0 0}
+#fue{margin-top:0;background:var(--calido)}
+#fue .g{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#fue li{margin-bottom:7px}ul{padding-left:20px;margin:0}
+
+main{padding-bottom:40px}
+.band{margin-top:0}
+#rec h3{font-size:20px}#rec p{font-size:18px;line-height:1.45}
+#rec{display:flex;flex-direction:column}#rec p{flex:1}
+#lab>section{display:flex;flex-direction:column}
+#esc{flex:1 0 auto}
+.cu{font:500 17px/1.5 var(--fm)}.cu b{font-weight:500;background:var(--ambar);border-radius:6px;padding:0 5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.chips button{min-height:40px;padding:0 12px;font-size:14px;box-shadow:none}
+.ab{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:flex-start;pointer-events:none}
+.ab div{background:var(--blanco);border:2px solid var(--tinta);border-radius:12px;padding:7px 12px;font-size:15px;line-height:1.35;max-width:430px}
+@media(max-width:1020px){#lab{grid-template-columns:minmax(0,1fr)}#rec p{min-height:0}#pan{overflow:visible}#rec{border-radius:15px 15px 0 0}}
+@media(max-width:760px){#rec p{font-size:16px}main{padding-top:10px}#est,#fue .g{grid-template-columns:minmax(0,1fr)}#esc{height:min(56vh,430px);margin:0 -4px}.brand span,.app p,.et.nm{display:none}#est p{min-height:0}#est{gap:14px}#vis{gap:6px;left:8px;top:8px}#vis button{padding:0 10px;font-size:13px;box-shadow:none}.et{font-size:13px;padding:2px 6px}#rep label{order:-1;flex-basis:calc(100% - 130px)}#rep output{order:-1}.ab{left:8px;right:8px;bottom:8px}.ab div{font-size:13px;padding:5px 9px}}
+#esc{background:linear-gradient(#BFE1F7,#EAF6FC 62%,#F7E9CB)}
+#lab{grid-template-columns:minmax(0,1fr) 384px}#rec p{min-height:7.4em}
+#pan>div{padding:12px 14px}#tem{gap:5px;flex-wrap:nowrap}#tem button{padding:0 10px;font-size:13.5px;min-height:40px;flex:auto}
+#zon{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;margin-bottom:12px}
+#zon svg{width:92px;height:246px;display:block}
+#zon path{stroke:var(--tinta);stroke-width:1.1;stroke-linejoin:round;cursor:pointer}
+#zb{display:grid;gap:6px;align-content:space-between}
+#zb button{border-radius:12px;text-align:left;padding:5px 11px;box-shadow:none;display:block;font-size:15px}
+#zb small{display:block;font:500 13px/1.3 var(--fb)}
+#zb button[aria-pressed=true]{box-shadow:var(--sm);background:var(--cz)}
+#zb button{border-left:12px solid var(--cz)}
+#txt{font-size:16px;margin:0;min-height:7.2em;line-height:1.42}
+#est{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+#est article{cursor:pointer}
+#est canvas{height:120px}
+#est p{min-height:0}
+#est .hl{font:800 20px/1.1 var(--fd)}
+@media(max-width:1200px){#est{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
+@media(max-width:1020px){#lab{grid-template-columns:minmax(0,1fr)}#rec p{min-height:0}#zon{max-width:460px}}@media(max-width:420px){#tem{flex-wrap:wrap}}
+.mas{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:700 15px/1.1 var(--fd);text-decoration:none;background:var(--blanco);border:2px solid var(--tinta);border-radius:999px;box-shadow:var(--sm)}.mas:active{transform:translate(1px,2px);box-shadow:none}.mas svg{width:20px;height:20px;flex:none}
+@media(max-width:760px){.mas span{display:none}.mas{width:44px;padding:0;justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+<div class="app"><svg viewBox="2 2 56 56" aria-hidden="true"><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" transform="translate(3 3.5)" fill="#1E2A3A"/><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" fill="#F59CC8" stroke="#1E2A3A" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 36l7-9 5 5 8-14 10 18z" fill="#fff" stroke="#1E2A3A" stroke-width="2.8" stroke-linejoin="round"/><path d="M13 40.5h30" stroke="#1E2A3A" stroke-width="2.8" stroke-linecap="round"/></svg><div><h1>Zonas naturales de Chile</h1><p>Historia, Geografía y Ciencias Sociales, 5° básico · OA 9</p></div></div>
+<a class="mas" href="../simuladores-educativos/" aria-label="Más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Más simuladores</span></a>
+</header>
+<main>
+<div id="lab">
+ <section>
+  <div class="card" id="esc">
+   <div id="car">Levantando la cordillera…</div>
+   <div id="vis" role="group" aria-label="Vistas"></div>
+   <div class="ab"><div id="aviso"></div></div>
+  </div>
+  <div class="card" id="rep">
+   <button id="bplay">Reproducir</button>
+   <label for="mm"><span>Mes</span><input id="mm" type="range" min="0" max="11" step="1" value="0"></label><output id="mmo" for="mm" style="min-width:10ch"></output>
+  </div>
+ </section>
+ <aside class="card" id="pan">
+  <div id="rec"><h3 id="rt"></h3><p id="rx" aria-live="polite"></p><div class="nav"><button id="ra">Anterior</button><span id="rn"></span><button id="rs">Siguiente</button></div></div>
+  <div>
+   <div id="zon"><svg id="mch" role="img" aria-label="Mapa de Chile con sus cinco zonas naturales"></svg><div id="zb" role="group" aria-label="Zona natural"></div></div>
+   <div class="chips" id="tem" role="group" aria-label="Tema"></div>
+   <p id="txt" aria-live="polite"></p>
+  </div>
+ </aside>
+</div>
+<section id="est" aria-label="Lluvia y temperatura por ciudad"></section>
+</main>
+<section class="band" id="preg"><div><h2>Preguntas para la clase</h2>
+<details><summary>¿Qué dos cordilleras aparecen casi en todo el país y cómo cambian de norte a sur?</summary><p>La cordillera de la Costa y la cordillera de los Andes. Las dos pierden altura hacia el sur. En la Zona Austral la de la Costa se convierte en islas y la depresión intermedia queda bajo el mar.</p></details>
+<details><summary>En el Norte Chico no se ve una depresión intermedia clara. ¿Qué hay en su lugar?</summary><p>Cordones de cerros que van de este a oeste y unen las dos cordilleras. Entre ellos quedan los valles transversales, donde se concentran los cultivos y la población.</p></details>
+<details><summary>Avanza de enero a julio en Santiago y en Temuco. ¿Qué diferencia ves en la lluvia?</summary><p>En las dos ciudades llueve más en invierno. Pero en Santiago el verano es casi seco, y en Temuco llueve todos los meses. En un año, en Temuco cae casi cuatro veces más agua.</p></details>
+<details><summary>¿Cómo se relacionan el agua, el relieve y los lugares donde vive la gente?</summary><p>Muchas ciudades crecieron en valles, con terreno más plano y agua para beber y cultivar. En el desierto la población se concentra en la costa, en oasis y cerca de la minería.</p></details>
+<details><summary>Elige dos zonas y un oficio. ¿Cómo cambiaría ese trabajo si te trasladaras de una a otra?</summary><p>No hay una sola respuesta. Consideren el clima del mes, el agua disponible, el relieve y los recursos naturales de cada zona.</p></details>
+</div></section>
+<section class="band" id="fue"><div class="g"><div><h2>Qué simplifica este modelo</h2><ul>
+<li>Cada bloque es un perfil típico de su zona, no un lugar exacto. Las ciudades, la mina y los bosques son ilustraciones.</li>
+<li>El relieve está muy exagerado en altura para que se note, y el ancho de cada franja no está a escala.</li>
+<li>El clima usa una ciudad por zona. Dentro de una misma zona hay grandes diferencias: Punta Arenas está en el lado seco de los Andes, y en los canales del oeste llueve muchísimo más.</li>
+<li>La altura de la nieve se estima con la temperatura del mes. No indica cuánta nieve hay en un año en particular.</li>
+<li>Los límites entre zonas son aproximados y cambian según el texto que se consulte. El territorio insular y antártico no aparece.</li></ul></div>
+<div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-218670_recurso_pdf.pdf">Historia, Geografía y Ciencias Sociales 5° básico, OA 9</a>: caracterizar las grandes zonas naturales de Chile y sus paisajes, considerando ubicación, clima, relieve, hidrografía, población y recursos naturales.</p><ul>
+<li>Lluvia y temperatura, promedios 1991-2020: Dirección Meteorológica de Chile, estaciones de <a href="https://climatologia.meteochile.gob.cl/application/historico/datosNormales/180005">Arica</a>, <a href="https://climatologia.meteochile.gob.cl/application/historico/datosNormales/290004">La Serena</a>, <a href="https://climatologia.meteochile.gob.cl/application/historico/datosNormales/330020">Santiago</a>, <a href="https://climatologia.meteochile.gob.cl/application/historico/datosNormales/380013">Temuco</a> y <a href="https://climatologia.meteochile.gob.cl/application/historico/datosNormales/520006">Punta Arenas</a></li>
+<li>Relieve: <a href="https://www.bcn.cl/siit/nuestropais/relieve.htm">Biblioteca del Congreso Nacional</a></li>
+<li>Límites de las zonas: <a href="https://en.wikipedia.org/wiki/Natural_regions_of_Chile">Wikipedia</a></li>
+<li>Contorno de Chile: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, dominio público</li></ul></div></div></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+const CHILE=[[-1408,-367,-1406,-366,-1404,-366,-1401,-366,-1399,-364,-1397,-362,-1396,-360,-1396,-358,-1397,-356,-1397,-354,-1396,-353,-1394,-353,-1392,-351,-1390,-350,-1390,-352,-1387,-355,-1386,-359,-1382,-361,-1382,-362,-1383,-363,-1383,-364,-1382,-366,-1382,-367,-1381,-369,-1381,-371,-1381,-373,-1380,-376,-1379,-378,-1379,-379,-1379,-381,-1377,-382,-1375,-383,-1374,-385,-1372,-386,-1371,-387,-1370,-388,-1369,-388,-1369,-389,-1370,-389,-1372,-391,-1374,-394,-1374,-395,-1372,-397,-1371,-398,-1371,-399,-1372,-401,-1375,-401,-1375,-402,-1375,-403,-1375,-405,-1374,-406,-1374,-407,-1375,-408,-1375,-409,-1374,-410,-1370,-412,-1370,-413,-1371,-414,-1371,-415,-1371,-417,-1371,-418,-1369,-419,-1366,-423,-1364,-426,-1364,-429,-1364,-432,-1362,-435,-1362,-437,-1362,-440,-1360,-441,-1359,-444,-1359,-446,-1359,-447,-1358,-450,-1357,-453,-1358,-455,-1358,-456,-1356,-457,-1356,-458,-1354,-458,-1352,-458,-1347,-457,-1344,-456,-1340,-460,-1342,-465,-1344,-473,-1346,-479,-1347,-480,-1347,-481,-1351,-482,-1358,-485,-1361,-486,-1365,-488,-1366,-489,-1367,-490,-1368,-491,-1369,-492,-1370,-493,-1371,-495,-1371,-497,-1371,-498,-1369,-498,-1369,-500,-1369,-501,-1368,-502,-1369,-503,-1370,-503,-1371,-505,-1372,-508,-1372,-510,-1371,-513,-1370,-515,-1369,-521,-1368,-523,-1371,-526,-1372,-527,-1372,-528,-1372,-529,-1372,-530,-1370,-533,-1367,-536,-1366,-538,-1366,-539,-1367,-541,-1368,-541,-1371,-542,-1372,-543,-1373,-543,-1374,-542,-1375,-542,-1377,-543,-1377,-545,-1379,-548,-1380,-549,-1381,-551,-1382,-555,-1383,-557,-1383,-558,-1385,-559,-1387,-561,-1388,-563,-1389,-564,-1390,-564,-1391,-566,-1393,-568,-1394,-571,-1395,-573,-1395,-576,-1396,-581,-1397,-582,-1398,-583,-1400,-585,-1401,-586,-1400,-591,-1399,-595,-1399,-597,-1399,-600,-1399,-602,-1397,-602,-1397,-603,-1398,-604,-1398,-606,-1399,-607,-1402,-608,-1403,-607,-1403,-608,-1403,-609,-1404,-610,-1405,-614,-1406,-617,-1407,-618,-1407,-619,-1406,-620,-1407,-621,-1408,-622,-1409,-623,-1409,-622,-1410,-623,-1411,-624,-1411,-626,-1411,-629,-1412,-631,-1411,-633,-1409,-637,-1408,-638,-1407,-638,-1406,-638,-1405,-639,-1406,-641,-1407,-641,-1407,-642,-1407,-644,-1406,-645,-1405,-646,-1405,-649,-1403,-649,-1404,-653,-1402,-656,-1401,-657,-1400,-658,-1401,-659,-1402,-661,-1402,-663,-1402,-664,-1400,-665,-1399,-666,-1398,-665,-1396,-666,-1396,-667,-1396,-668,-1397,-669,-1398,-672,-1398,-675,-1398,-679,-1397,-682,-1397,-684,-1398,-685,-1399,-685,-1400,-686,-1401,-686,-1401,-687,-1402,-689,-1403,-690,-1404,-692,-1405,-693,-1406,-695,-1406,-697,-1407,-698,-1408,-703,-1409,-704,-1411,-704,-1411,-705,-1411,-706,-1409,-707,-1409,-708,-1409,-709,-1408,-710,-1408,-712,-1408,-715,-1408,-718,-1408,-719,-1408,-721,-1409,-723,-1411,-723,-1412,-724,-1414,-726,-1415,-727,-1415,-728,-1416,-728,-1417,-728,-1418,-728,-1420,-730,-1421,-730,-1421,-732,-1421,-733,-1422,-734,-1423,-735,-1424,-737,-1423,-738,-1422,-741,-1422,-742,-1423,-745,-1424,-746,-1423,-748,-1423,-749,-1423,-751,-1424,-753,-1423,-755,-1422,-758,-1421,-761,-1420,-764,-1420,-766,-1419,-769,-1418,-770,-1417,-771,-1417,-772,-1418,-774,-1419,-775,-1422,-775,-1424,-776,-1426,-777,-1427,-778,-1428,-779,-1429,-780,-1428,-784,-1428,-786,-1429,-788,-1430,-790,-1431,-790,-1431,-791,-1431,-792,-1432,-792,-1433,-792,-1434,-792,-1434,-793,-1434,-794,-1433,-797,-1433,-798,-1433,-799,-1433,-800,-1434,-802,-1435,-802,-1436,-803,-1436,-804,-1436,-805,-1434,-806,-1434,-807,-1434,-808,-1435,-808,-1436,-809,-1437,-810,-1438,-812,-1439,-814,-1439,-816,-1437,-818,-1438,-820,-1438,-826,-1438,-828,-1437,-831,-1438,-832,-1438,-833,-1437,-835,-1435,-839,-1435,-841,-1435,-842,-1437,-843,-1439,-843,-1440,-843,-1441,-843,-1441,-844,-1442,-845,-1442,-846,-1442,-847,-1441,-849,-1442,-850,-1443,-852,-1443,-853,-1442,-856,-1443,-860,-1442,-861,-1441,-862,-1438,-863,-1436,-863,-1435,-865,-1435,-866,-1436,-866,-1438,-867,-1438,-869,-1437,-871,-1435,-872,-1435,-873,-1435,-874,-1436,-875,-1434,-877,-1434,-879,-1434,-880,-1435,-881,-1436,-882,-1436,-883,-1437,-885,-1437,-887,-1436,-888,-1427,-889,-1424,-889,-1423,-890,-1423,-891,-1424,-893,-1425,-895,-1427,-896,-1429,-895,-1431,-895,-1433,-895,-1436,-895,-1439,-896,-1441,-895,-1441,-896,-1441,-898,-1436,-899,-1432,-900,-1431,-901,-1429,-903,-1427,-905,-1427,-907,-1430,-909,-1430,-910,-1434,-911,-1435,-912,-1435,-914,-1435,-917,-1434,-918,-1433,-919,-1434,-921,-1436,-922,-1438,-923,-1437,-924,-1436,-926,-1435,-926,-1435,-929,-1434,-932,-1434,-933,-1435,-934,-1437,-936,-1439,-937,-1439,-939,-1439,-940,-1439,-942,-1438,-943,-1438,-944,-1440,-944,-1441,-945,-1442,-947,-1446,-949,-1447,-950,-1447,-951,-1448,-954,-1449,-956,-1450,-958,-1450,-959,-1448,-960,-1447,-962,-1446,-965,-1447,-967,-1450,-968,-1452,-970,-1452,-973,-1452,-975,-1452,-976,-1453,-977,-1455,-978,-1457,-979,-1460,-980,-1461,-980,-1462,-982,-1463,-984,-1463,-986,-1469,-986,-1470,-988,-1471,-989,-1472,-992,-1470,-994,-1469,-996,-1471,-998,-1470,-1001,-1470,-1002,-1468,-1005,-1466,-1007,-1465,-1009,-1465,-1011,-1464,-1012,-1464,-1013,-1463,-1015,-1462,-1015,-1459,-1014,-1457,-1013,-1456,-1013,-1452,-1013,-1450,-1012,-1449,-1012,-1448,-1013,-1447,-1014,-1446,-1016,-1446,-1018,-1446,-1021,-1447,-1021,-1448,-1022,-1447,-1023,-1446,-1024,-1446,-1026,-1447,-1029,-1448,-1031,-1447,-1032,-1445,-1034,-1443,-1035,-1441,-1036,-1439,-1038,-1439,-1039,-1438,-1040,-1434,-1040,-1428,-1040,-1419,-1040,-1410,-1040,-1399,-1040,-1394,-1042,-1390,-1043,-1384,-1043,-1378,-1044,-1374,-1045,-1372,-1045,-1369,-1046,-1369,-1047,-1380,-1045,-1383,-1044,-1385,-1044,-1389,-1045,-1391,-1048,-1392,-1049,-1395,-1050,-1398,-1050,-1408,-1053,-1411,-1053,-1414,-1054,-1416,-1055,-1417,-1058,-1416,-1059,-1419,-1065,-1420,-1067,-1420,-1069,-1419,-1071,-1420,-1076,-1422,-1076,-1426,-1078,-1429,-1077,-1434,-1076,-1437,-1074,-1442,-1073,-1444,-1073,-1448,-1069,-1448,-1068,-1448,-1067,-1446,-1065,-1445,-1065,-1442,-1065,-1439,-1065,-1437,-1066,-1437,-1068,-1437,-1069,-1438,-1070,-1436,-1070,-1435,-1065,-1428,-1062,-1426,-1061,-1424,-1058,-1423,-1058,-1423,-1057,-1425,-1056,-1428,-1055,-1438,-1060,-1443,-1061,-1446,-1063,-1449,-1065,-1450,-1066,-1451,-1067,-1451,-1069,-1455,-1068,-1460,-1066,-1461,-1065,-1460,-1064,-1458,-1062,-1458,-1059,-1458,-1057,-1457,-1056,-1455,-1055,-1454,-1055,-1453,-1055,-1453,-1056,-1449,-1056,-1442,-1053,-1440,-1053,-1436,-1054,-1432,-1053,-1431,-1053,-1430,-1052,-1433,-1051,-1436,-1051,-1445,-1050,-1446,-1051,-1449,-1053,-1450,-1052,-1450,-1051,-1453,-1051,-1454,-1051,-1456,-1052,-1455,-1053,-1456,-1054,-1459,-1056,-1460,-1058,-1460,-1060,-1461,-1061,-1462,-1061,-1467,-1061,-1469,-1059,-1470,-1058,-1473,-1057,-1467,-1055,-1465,-1054,-1463,-1052,-1461,-1051,-1462,-1050,-1464,-1050,-1464,-1051,-1465,-1052,-1468,-1052,-1472,-1054,-1474,-1053,-1478,-1054,-1480,-1053,-1481,-1052,-1480,-1050,-1481,-1048,-1482,-1048,-1483,-1048,-1484,-1046,-1485,-1044,-1485,-1043,-1486,-1042,-1485,-1042,-1484,-1042,-1483,-1043,-1481,-1043,-1477,-1045,-1475,-1044,-1474,-1044,-1474,-1043,-1474,-1042,-1473,-1042,-1471,-1043,-1469,-1043,-1467,-1043,-1465,-1043,-1463,-1043,-1459,-1041,-1457,-1039,-1456,-1039,-1455,-1039,-1454,-1040,-1454,-1041,-1453,-1042,-1452,-1043,-1451,-1044,-1452,-1045,-1454,-1047,-1454,-1048,-1453,-1047,-1451,-1047,-1451,-1046,-1450,-1045,-1450,-1044,-1450,-1043,-1452,-1041,-1453,-1040,-1453,-1039,-1450,-1038,-1450,-1037,-1450,-1035,-1451,-1034,-1455,-1031,-1463,-1029,-1464,-1030,-1463,-1030,-1462,-1030,-1456,-1032,-1454,-1034,-1453,-1034,-1452,-1035,-1452,-1036,-1459,-1037,-1464,-1040,-1468,-1041,-1470,-1041,-1472,-1039,-1473,-1037,-1475,-1036,-1476,-1036,-1477,-1036,-1478,-1035,-1479,-1036,-1483,-1034,-1484,-1034,-1481,-1032,-1479,-1032,-1478,-1027,-1479,-1025,-1482,-1024,-1484,-1024,-1487,-1024,-1488,-1023,-1490,-1023,-1492,-1023,-1494,-1022,-1496,-1021,-1500,-1018,-1501,-1016,-1502,-1014,-1497,-1014,-1494,-1013,-1493,-1012,-1494,-1011,-1495,-1009,-1494,-1008,-1493,-1007,-1491,-1008,-1487,-1010,-1487,-1011,-1484,-1016,-1483,-1016,-1477,-1019,-1476,-1019,-1476,-1017,-1475,-1014,-1473,-1013,-1472,-1013,-1474,-1011,-1473,-1010,-1474,-1010,-1475,-1011,-1478,-1016,-1480,-1017,-1482,-1014,-1483,-1013,-1484,-1012,-1484,-1010,-1479,-1010,-1481,-1009,-1486,-1008,-1487,-1007,-1489,-1007,-1490,-1005,-1493,-1004,-1489,-1001,-1487,-1000,-1480,-1000,-1479,-1000,-1480,-999,-1481,-999,-1483,-998,-1486,-996,-1486,-994,-1486,-992,-1485,-992,-1482,-991,-1479,-992,-1478,-992,-1477,-992,-1478,-990,-1480,-990,-1482,-989,-1482,-987,-1481,-986,-1480,-985,-1480,-983,-1480,-982,-1480,-981,-1479,-981,-1479,-980,-1481,-981,-1481,-982,-1481,-984,-1483,-985,-1483,-986,-1484,-988,-1484,-990,-1486,-989,-1487,-989,-1487,-988,-1487,-987,-1488,-981,-1488,-976,-1487,-972,-1485,-970,-1484,-970,-1483,-970,-1481,-970,-1480,-970,-1483,-969,-1485,-969,-1487,-970,-1490,-969,-1490,-967,-1492,-965,-1492,-963,-1492,-960,-1488,-960,-1485,-961,-1477,-961,-1471,-964,-1468,-964,-1468,-963,-1470,-962,-1471,-960,-1472,-960,-1473,-959,-1473,-958,-1474,-953,-1475,-953,-1476,-955,-1477,-957,-1479,-959,-1482,-959,-1485,-959,-1487,-959,-1488,-958,-1487,-957,-1489,-956,-1491,-955,-1492,-955,-1493,-954,-1492,-952,-1491,-951,-1489,-952,-1488,-952,-1486,-953,-1485,-954,-1483,-953,-1483,-952,-1484,-951,-1485,-951,-1486,-951,-1490,-949,-1488,-947,-1484,-944,-1483,-944,-1484,-942,-1483,-939,-1484,-938,-1486,-936,-1489,-935,-1490,-936,-1490,-937,-1489,-937,-1490,-938,-1494,-937,-1496,-936,-1500,-935,-1501,-934,-1501,-933,-1500,-930,-1503,-932,-1507,-933,-1510,-933,-1511,-934,-1511,-935,-1509,-935,-1508,-937,-1508,-938,-1509,-939,-1510,-939,-1513,-937,-1514,-935,-1514,-934,-1513,-932,-1509,-930,-1508,-929,-1505,-927,-1501,-925,-1499,-923,-1500,-922,-1501,-920,-1501,-918,-1495,-916,-1493,-917,-1489,-917,-1487,-916,-1486,-916,-1483,-915,-1482,-914,-1482,-913,-1482,-912,-1482,-910,-1482,-909,-1481,-908,-1479,-908,-1478,-908,-1476,-909,-1477,-910,-1478,-911,-1479,-917,-1480,-918,-1481,-919,-1480,-921,-1482,-923,-1487,-924,-1488,-924,-1487,-925,-1484,-925,-1482,-924,-1479,-923,-1479,-921,-1478,-917,-1476,-916,-1475,-916,-1474,-917,-1474,-919,-1474,-921,-1476,-928,-1479,-930,-1479,-931,-1477,-931,-1475,-930,-1474,-928,-1473,-926,-1473,-924,-1473,-923,-1473,-920,-1472,-918,-1472,-916,-1473,-915,-1475,-914,-1476,-913,-1475,-910,-1471,-910,-1468,-908,-1465,-907,-1464,-907,-1460,-909,-1459,-909,-1459,-908,-1461,-907,-1465,-905,-1469,-905,-1468,-902,-1467,-900,-1465,-899,-1462,-898,-1455,-895,-1454,-892,-1453,-889,-1457,-888,-1460,-886,-1463,-885,-1465,-883,-1465,-881,-1464,-878,-1461,-877,-1460,-873,-1462,-869,-1462,-866,-1459,-864,-1458,-863,-1458,-861,-1455,-861,-1455,-860,-1455,-858,-1457,-856,-1457,-853,-1455,-850,-1453,-850,-1454,-848,-1456,-846,-1455,-845,-1454,-844,-1453,-844,-1451,-845,-1449,-849,-1448,-848,-1449,-844,-1450,-840,-1453,-840,-1455,-840,-1456,-839,-1456,-838,-1456,-837,-1455,-836,-1453,-835,-1450,-834,-1447,-833,-1446,-830,-1447,-830,-1449,-833,-1451,-834,-1452,-834,-1453,-833,-1456,-831,-1458,-830,-1459,-830,-1460,-831,-1463,-835,-1465,-836,-1470,-836,-1472,-835,-1475,-835,-1474,-834,-1474,-833,-1473,-832,-1472,-832,-1474,-831,-1476,-830,-1477,-829,-1477,-826,-1479,-822,-1480,-819,-1478,-817,-1476,-809,-1475,-805,-1473,-802,-1473,-799,-1470,-797,-1468,-796,-1465,-788,-1465,-784,-1470,-772,-1470,-770,-1471,-767,-1469,-763,-1469,-761,-1470,-758,-1473,-754,-1473,-752,-1472,-750,-1473,-747,-1473,-745,-1472,-744,-1467,-744,-1465,-744,-1464,-743,-1463,-741,-1463,-738,-1463,-736,-1462,-734,-1460,-733,-1459,-731,-1457,-728,-1456,-720,-1454,-718,-1452,-715,-1453,-712,-1451,-710,-1450,-709,-1449,-707,-1448,-705,-1444,-702,-1444,-698,-1441,-692,-1441,-688,-1440,-686,-1440,-683,-1439,-680,-1437,-678,-1437,-676,-1433,-673,-1433,-670,-1434,-669,-1434,-666,-1435,-662,-1433,-660,-1432,-659,-1429,-653,-1429,-651,-1428,-648,-1430,-644,-1431,-636,-1432,-630,-1433,-623,-1433,-620,-1434,-615,-1434,-613,-1433,-607,-1428,-603,-1427,-599,-1426,-593,-1427,-589,-1427,-587,-1430,-584,-1430,-579,-1430,-577,-1428,-576,-1426,-573,-1425,-570,-1424,-568,-1423,-561,-1422,-556,-1421,-555,-1419,-552,-1418,-550,-1418,-546,-1418,-544,-1416,-539,-1416,-537,-1414,-532,-1414,-528,-1413,-527,-1413,-525,-1413,-520,-1414,-517,-1414,-516,-1413,-511,-1412,-510,-1410,-508,-1409,-505,-1409,-503,-1411,-496,-1411,-493,-1411,-487,-1410,-483,-1410,-479,-1410,-478,-1410,-476,-1408,-473,-1408,-471,-1410,-470,-1412,-467,-1412,-465,-1411,-463,-1411,-461,-1409,-461,-1408,-459,-1407,-457,-1405,-451,-1405,-444,-1404,-440,-1403,-437,-1403,-433,-1402,-430,-1402,-427,-1402,-425,-1404,-415,-1404,-411,-1403,-405,-1403,-396,-1403,-394,-1404,-392,-1404,-390,-1405,-385,-1407,-377,-1407,-372,-1407,-368,-1408,-367],[-1373,-1053,-1373,-1059,-1373,-1065,-1373,-1070,-1373,-1076,-1373,-1081,-1373,-1086,-1373,-1093,-1373,-1097,-1376,-1097,-1377,-1098,-1382,-1098,-1390,-1097,-1392,-1096,-1394,-1094,-1395,-1095,-1398,-1096,-1401,-1096,-1403,-1096,-1405,-1096,-1405,-1095,-1406,-1095,-1410,-1096,-1415,-1095,-1419,-1094,-1425,-1094,-1429,-1092,-1437,-1093,-1438,-1092,-1439,-1091,-1438,-1090,-1436,-1090,-1436,-1089,-1434,-1089,-1432,-1090,-1431,-1090,-1430,-1089,-1428,-1088,-1427,-1088,-1423,-1089,-1422,-1089,-1419,-1088,-1419,-1087,-1418,-1087,-1416,-1087,-1414,-1087,-1414,-1088,-1414,-1090,-1411,-1090,-1408,-1090,-1406,-1091,-1406,-1090,-1409,-1087,-1411,-1086,-1413,-1085,-1415,-1085,-1417,-1082,-1417,-1080,-1417,-1078,-1413,-1076,-1414,-1075,-1412,-1073,-1411,-1073,-1409,-1078,-1408,-1080,-1409,-1080,-1413,-1080,-1411,-1083,-1408,-1084,-1405,-1086,-1405,-1087,-1403,-1088,-1400,-1088,-1397,-1087,-1396,-1086,-1395,-1086,-1392,-1087,-1388,-1088,-1387,-1089,-1386,-1090,-1386,-1091,-1385,-1091,-1383,-1090,-1383,-1089,-1382,-1089,-1381,-1089,-1381,-1088,-1384,-1087,-1400,-1082,-1402,-1080,-1403,-1078,-1403,-1075,-1402,-1074,-1399,-1073,-1394,-1072,-1388,-1070,-1387,-1070,-1387,-1068,-1388,-1067,-1390,-1067,-1393,-1067,-1395,-1067,-1397,-1067,-1402,-1068,-1404,-1068,-1407,-1068,-1408,-1066,-1409,-1064,-1409,-1063,-1409,-1062,-1408,-1061,-1406,-1060,-1405,-1060,-1404,-1060,-1403,-1059,-1403,-1058,-1405,-1057,-1406,-1056,-1408,-1055,-1407,-1055,-1404,-1054,-1402,-1055,-1400,-1056,-1399,-1056,-1398,-1056,-1395,-1055,-1393,-1053,-1391,-1051,-1390,-1050,-1388,-1050,-1383,-1053,-1382,-1053,-1376,-1052,-1375,-1052,-1373,-1053],[-1342,-1103,-1342,-1104,-1343,-1105,-1345,-1106,-1347,-1106,-1348,-1105,-1349,-1105,-1349,-1104,-1350,-1104,-1351,-1104,-1352,-1104,-1354,-1105,-1355,-1105,-1361,-1104,-1362,-1104,-1363,-1103,-1364,-1101,-1366,-1100,-1362,-1099,-1357,-1099,-1348,-1099,-1345,-1100,-1342,-1101,-1342,-1102,-1342,-1103],[-1475,-867,-1477,-867,-1478,-867,-1480,-867,-1482,-867,-1485,-866,-1487,-865,-1488,-865,-1487,-864,-1486,-862,-1484,-858,-1483,-852,-1484,-850,-1484,-849,-1483,-848,-1483,-846,-1483,-845,-1483,-844,-1481,-842,-1481,-841,-1481,-840,-1480,-838,-1481,-837,-1481,-836,-1475,-838,-1471,-838,-1470,-840,-1470,-841,-1469,-843,-1468,-844,-1469,-846,-1471,-846,-1471,-848,-1469,-849,-1471,-850,-1473,-850,-1473,-851,-1474,-851,-1476,-852,-1475,-852,-1473,-854,-1471,-855,-1470,-857,-1469,-859,-1469,-860,-1471,-861,-1473,-863,-1475,-863,-1475,-866,-1475,-867],[-1490,-983,-1489,-986,-1490,-989,-1490,-992,-1490,-993,-1489,-993,-1489,-994,-1489,-996,-1490,-997,-1491,-998,-1491,-1000,-1492,-1000,-1494,-1000,-1495,-1000,-1496,-999,-1496,-998,-1496,-996,-1498,-995,-1498,-994,-1497,-993,-1496,-992,-1496,-990,-1495,-989,-1494,-989,-1494,-988,-1495,-988,-1499,-991,-1500,-991,-1500,-992,-1500,-995,-1501,-997,-1503,-997,-1506,-997,-1509,-995,-1511,-996,-1511,-994,-1510,-992,-1507,-993,-1506,-990,-1507,-989,-1509,-988,-1509,-987,-1509,-986,-1507,-985,-1505,-985,-1504,-986,-1502,-985,-1502,-984,-1504,-983,-1504,-982,-1501,-980,-1499,-979,-1499,-978,-1500,-976,-1499,-976,-1498,-975,-1496,-974,-1495,-974,-1493,-975,-1491,-975,-1491,-976,-1490,-983],[-1510,-975,-1512,-975,-1513,-972,-1510,-967,-1510,-965,-1511,-963,-1511,-962,-1511,-961,-1508,-960,-1507,-961,-1505,-964,-1503,-969,-1503,-972,-1504,-973,-1509,-974,-1510,-975],[-1488,-1058,-1487,-1059,-1485,-1059,-1481,-1059,-1478,-1060,-1476,-1061,-1473,-1061,-1471,-1063,-1470,-1063,-1469,-1063,-1466,-1065,-1463,-1067,-1465,-1067,-1468,-1066,-1470,-1066,-1471,-1066,-1472,-1066,-1472,-1065,-1476,-1062,-1477,-1062,-1480,-1062,-1483,-1062,-1485,-1062,-1488,-1060,-1491,-1058,-1492,-1057,-1494,-1055,-1493,-1055,-1491,-1055,-1490,-1057,-1488,-1057,-1488,-1058],[-1491,-972,-1492,-972,-1494,-972,-1498,-973,-1500,-971,-1501,-968,-1502,-967,-1503,-966,-1503,-965,-1504,-963,-1505,-961,-1504,-959,-1500,-958,-1498,-957,-1497,-957,-1497,-960,-1496,-962,-1495,-963,-1494,-963,-1494,-964,-1493,-966,-1492,-967,-1492,-968,-1492,-969,-1491,-972],[-1458,-1070,-1458,-1071,-1458,-1072,-1456,-1071,-1454,-1071,-1450,-1072,-1449,-1072,-1447,-1074,-1446,-1075,-1444,-1076,-1446,-1077,-1447,-1079,-1447,-1080,-1448,-1080,-1449,-1081,-1451,-1081,-1454,-1082,-1456,-1082,-1457,-1082,-1457,-1083,-1458,-1082,-1459,-1082,-1459,-1081,-1458,-1081,-1456,-1079,-1455,-1077,-1457,-1077,-1459,-1077,-1460,-1077,-1461,-1077,-1462,-1078,-1461,-1080,-1462,-1080,-1464,-1080,-1466,-1079,-1466,-1078,-1466,-1077,-1466,-1076,-1466,-1075,-1466,-1074,-1467,-1074,-1469,-1075,-1472,-1073,-1473,-1071,-1477,-1071,-1474,-1069,-1469,-1068,-1467,-1069,-1462,-1070,-1462,-1069,-1462,-1068,-1461,-1068,-1460,-1068,-1459,-1068,-1459,-1069,-1458,-1070],[-1496,-1033,-1496,-1036,-1495,-1037,-1493,-1037,-1491,-1039,-1491,-1040,-1493,-1043,-1494,-1046,-1497,-1045,-1498,-1043,-1500,-1041,-1501,-1038,-1502,-1036,-1500,-1034,-1498,-1035,-1498,-1033,-1496,-1033],[-1394,-1098,-1378,-1100,-1373,-1099,-1369,-1099,-1368,-1101,-1372,-1103,-1372,-1104,-1368,-1104,-1367,-1104,-1366,-1105,-1366,-1106,-1367,-1107,-1366,-1107,-1363,-1109,-1362,-1110,-1361,-1110,-1361,-1112,-1361,-1113,-1362,-1113,-1363,-1113,-1365,-1112,-1366,-1110,-1367,-1110,-1369,-1110,-1372,-1109,-1374,-1109,-1376,-1109,-1377,-1109,-1378,-1108,-1379,-1107,-1378,-1105,-1380,-1105,-1381,-1105,-1383,-1104,-1384,-1103,-1386,-1103,-1387,-1105,-1387,-1106,-1386,-1107,-1384,-1110,-1385,-1110,-1388,-1109,-1389,-1108,-1390,-1107,-1392,-1107,-1393,-1106,-1393,-1105,-1394,-1104,-1396,-1105,-1397,-1104,-1398,-1103,-1400,-1103,-1399,-1102,-1398,-1101,-1398,-1098,-1394,-1098],[-1428,-1081,-1423,-1082,-1420,-1082,-1420,-1083,-1420,-1085,-1421,-1086,-1422,-1086,-1422,-1087,-1423,-1087,-1426,-1086,-1429,-1085,-1431,-1085,-1433,-1085,-1435,-1085,-1436,-1086,-1439,-1086,-1439,-1084,-1442,-1082,-1444,-1081,-1443,-1079,-1441,-1078,-1440,-1078,-1434,-1078,-1431,-1079,-1428,-1081],[-1475,-888,-1476,-889,-1477,-889,-1480,-890,-1480,-891,-1480,-892,-1478,-893,-1478,-895,-1477,-897,-1476,-899,-1476,-900,-1476,-901,-1475,-902,-1474,-903,-1475,-904,-1475,-905,-1475,-906,-1477,-906,-1477,-907,-1480,-907,-1482,-906,-1482,-904,-1484,-903,-1485,-901,-1487,-898,-1488,-897,-1490,-895,-1492,-893,-1490,-892,-1490,-889,-1488,-889,-1486,-888,-1484,-889,-1483,-888,-1482,-888,-1482,-886,-1482,-884,-1480,-883,-1478,-883,-1477,-884,-1476,-885,-1474,-885,-1474,-886,-1475,-888],[-1460,-896,-1465,-897,-1467,-897,-1468,-895,-1468,-894,-1469,-893,-1468,-892,-1466,-891,-1466,-890,-1465,-889,-1465,-888,-1465,-887,-1464,-887,-1461,-888,-1457,-889,-1456,-890,-1455,-891,-1457,-893,-1458,-894,-1460,-896],[-1502,-977,-1502,-978,-1505,-981,-1508,-983,-1510,-985,-1512,-985,-1513,-984,-1511,-983,-1510,-982,-1510,-980,-1511,-980,-1512,-980,-1513,-979,-1512,-978,-1512,-977,-1511,-977,-1510,-977,-1506,-976,-1505,-976,-1502,-975,-1502,-977],[-1501,-1006,-1505,-1008,-1506,-1007,-1509,-1007,-1508,-1005,-1508,-1004,-1508,-1003,-1507,-1002,-1507,-1000,-1504,-1001,-1502,-1001,-1500,-1002,-1498,-1002,-1497,-1004,-1499,-1005,-1501,-1006],[-1486,-914,-1487,-915,-1489,-915,-1491,-914,-1494,-915,-1494,-913,-1493,-912,-1491,-911,-1490,-909,-1490,-906,-1489,-905,-1488,-904,-1486,-903,-1486,-906,-1486,-909,-1485,-911,-1485,-912,-1485,-913,-1486,-914],[-1420,-1097,-1419,-1099,-1416,-1099,-1415,-1099,-1412,-1099,-1411,-1098,-1408,-1098,-1406,-1101,-1406,-1102,-1408,-1103,-1410,-1104,-1411,-1103,-1411,-1102,-1412,-1102,-1413,-1102,-1414,-1102,-1415,-1102,-1416,-1102,-1419,-1101,-1419,-1100,-1420,-1100,-1422,-1099,-1424,-1098,-1426,-1098,-1427,-1098,-1428,-1099,-1429,-1098,-1428,-1097,-1427,-1097,-1424,-1097,-1422,-1097,-1420,-1097]];
+/* ---------- Datos. t: temperatura media °C; p: lluvia mm. Normales 1991-2020, Dirección Meteorológica de Chile. ---------- */
+const MES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const Z=[
+ {n:'Norte Grande',u:'Hasta el río Copiapó',c:'#FFB627',ci:'Arica',lat:[-17,-27.3],
+  t:[22.5,22.8,22,20.2,18.4,17.1,16.1,16.1,16.6,17.8,19.4,20.9],p:[.4,.3,.3,0,.1,.2,.5,.1,.3,0,0,.1],
+  x:{Relieve:'La costa es angosta y termina en un gran acantilado, el farellón costero. Detrás hay una pampa muy seca con salares. Hacia el este se sube al Altiplano, una planicie a unos 4.000 metros con volcanes.',
+   Agua:'Es uno de los lugares más secos del mundo. Muy pocos ríos alcanzan el mar, como el Loa. En la costa la niebla, llamada camanchaca, trae algo de humedad.',
+   Clima:'Desértico. En la ciudad de Arica casi no llueve en todo el año. En el Altiplano sí caen lluvias, sobre todo en verano, y las noches son muy frías.',
+   'Gente y recursos':'La mayoría vive en ciudades costeras, como Arica, Iquique y Antofagasta, y en centros como Calama. Destacan la minería del cobre, el litio y la pesca.'}},
+ {n:'Norte Chico',u:'Del Copiapó al Aconcagua',c:'#FF8E5E',ci:'La Serena',lat:[-27.3,-32.9],
+  t:[17.9,17.9,16.7,14.9,13.3,12,11.4,11.9,12.6,13.6,14.9,16.4],p:[.2,.1,1.1,.8,13.1,29.9,17.1,12.7,4.2,3.3,.4,.3],
+  x:{Relieve:'La planicie costera es ancha. La depresión intermedia desaparece: cordones de cerros unen los Andes con la costa y dejan valles que van de este a oeste, los valles transversales.',
+   Agua:'Los ríos bajan de los Andes con el agua de la nieve, como el Copiapó, el Huasco, el Elqui y el Limarí. Riegan los valles.',
+   Clima:'Semiárido. Llueve poco y casi todo en invierno. Algunos años con más lluvia aparece el desierto florido.',
+   'Gente y recursos':'La gente se concentra en La Serena, Coquimbo, Copiapó y los valles. Hay cultivos de uva y pisco, minería, pesca y observatorios que aprovechan los cielos despejados.'}},
+ {n:'Zona Central',u:'Del Aconcagua al Biobío',c:'#8CCB6B',ci:'Santiago',lat:[-32.9,-37.3],
+  t:[22,21.4,19.7,16.1,12.9,10.4,9.8,11.2,13.5,15.8,18.5,20.6],p:[.6,1.3,4.1,17.5,42.6,80.4,50.4,44.1,25.3,12.1,4.9,3],
+  x:{Relieve:'Las cuatro franjas se distinguen bien: planicies litorales, cordillera de la Costa, depresión intermedia y cordillera de los Andes, que aquí es muy alta.',
+   Agua:'Los ríos, como el Maipo, el Cachapoal y el Maule, nacen en los Andes. Crecen con la lluvia del invierno y con los deshielos de primavera y verano.',
+   Clima:'Mediterráneo. El verano es seco y caluroso y el invierno es fresco y lluvioso. La nieve baja por la cordillera en los meses fríos.',
+   'Gente y recursos':'Es la zona con más habitantes del país: aquí están Santiago, Valparaíso y Rancagua. Destacan las frutas, el vino, la minería del cobre y las industrias.'}},
+ {n:'Zona Sur',u:'Del Biobío al canal de Chacao',c:'#49B08B',ci:'Temuco',lat:[-37.3,-41.8],
+  t:[17.1,17.3,15.5,12.4,10.3,8.5,7.8,8.7,9.9,11.6,13.4,15.4],p:[27.8,34.2,43.8,85.6,148,209.6,156.7,135.4,86.4,81,57.3,49],
+  x:{Relieve:'La cordillera de la Costa es más baja y en una parte se llama Nahuelbuta. La depresión intermedia tiene lomas y grandes lagos. En los Andes, más bajos, asoman volcanes nevados.',
+   Agua:'Hay mucha. Ríos como el Biobío, el Toltén y el Calle-Calle llevan agua todo el año, y los lagos, como el Villarrica y el Llanquihue, se formaron con ayuda de antiguos glaciares.',
+   Clima:'Templado lluvioso. Llueve todos los meses, sobre todo en invierno. Por eso crecen bosques densos.',
+   'Gente y recursos':'Viven aquí muchas comunidades mapuche. Hay ciudades como Temuco, Valdivia y Puerto Montt. Destacan los bosques, la leche, la carne, el salmón y el turismo.'}},
+ {n:'Zona Austral',u:'Desde el canal de Chacao al sur',c:'#8EC9F5',ci:'Punta Arenas',lat:[-41.8,-56.5],
+  t:[10.7,10.3,8.9,6.6,4.2,1.9,1.7,2.7,4.6,6.4,8.3,9.7],p:[38.1,31.5,42.9,45.1,36.9,31.3,30.9,29.5,24.5,24.6,23.1,31.8],
+  x:{Relieve:'La cordillera de la Costa se hunde y forma islas. La depresión intermedia queda bajo el mar. Los hielos tallaron fiordos y canales. Al este de los Andes hay planicies: la pampa patagónica.',
+   Agua:'Aquí están los Campos de Hielo, enormes reservas de agua dulce, con glaciares que llegan hasta el mar o los lagos. El Baker es uno de los ríos más caudalosos del país.',
+   Clima:'Frío, con mucho viento. En las islas del oeste llueve muchísimo. Al este de los Andes, como en Punta Arenas, llueve bastante menos.',
+   'Gente y recursos':'Es la zona con menos habitantes. Las ciudades principales son Coyhaique y Punta Arenas. Destacan las ovejas, la pesca, el salmón, el gas y el turismo.'}}];
+const TEMAS=['Relieve','Agua','Clima','Gente y recursos'];
+const E={z:2,mes:0,tema:'Relieve',todas:false,play:false,vista:'corte',etq:true,rel:0};
+
+/* ---------- Relieve. x de 0 a 100 va del mar a los Andes; la altura está en km. ---------- */
+const AN=34, FO=12, KM=1.2, YB=-3.4, NX=230, NZ=80;
+const lom=(x,a,b,c,d)=>sst(a,b,x)*(1-sst(c,d,x));
+const cresta=(x,z,f,k)=>{const r=1-Math.abs(2*fbm(x*f+k,z*f*8+k*2)-1);return r*r};
+const RIO=[ // z del cauce en función de x (z de 0 a 1)
+ x=>.55+.09*Math.sin(x*.11)+.03*Math.sin(x*.31),x=>.42+.08*Math.sin(x*.09+1)+.02*Math.sin(x*.3),x=>.6+.08*Math.sin(x*.1+2)+.03*Math.sin(x*.27),x=>.4+.1*Math.sin(x*.12)+.03*Math.sin(x*.33),null];
+const VOLC=[[[88,.27,6.5],[93,.74,6.1]],[],[],[[77,.3,3.5],[88,.8,3]],[]];
+const LAGO=[null,null,null,[[61,.66,5.2,.17],[62,.2,4,.12]],null];
+const MINA=[59,.3];
+function altura(i,x,z){const n=fbm(x*.07+i*20,z*5+i*7);let h;
+ if(i==0){h=x<17?mix(-2.2,0,sst(0,17,x)):0;h+=.05*sst(17,18,x)+1.05*sst(19,23.5,x)+lom(x,23,28,30,37)*(.35+.9*n)+.2*sst(36,52,x)+(.15*(n-.5))*sst(24,40,x);
+  h+=2.6*sst(52,74,x)*(.75+.45*n)+ .45*sst(68,80,x);
+  const d=Math.hypot((x-MINA[0])/6.2,(z-MINA[1])/.17);if(d<1.15){const k=clamp((1-d)*1.25,0,1);h=mix(h,1.95-Math.round(k*6)/6*1.35,sst(1.15,1,d))}}
+ if(i==1){const zc=RIO[1](x),dz=Math.abs(z-zc),v=sst(.05,.3,dz);h=x<17?mix(-2,0,sst(0,17,x)):.08*sst(17,19,x)+.17*sst(20,29,x);
+  const base=.02*Math.max(0,x-28)*sst(28,40,x);h+=base+v*sst(27,40,x)*(.35+.045*Math.max(0,x-30))*(.45+1.1*cresta(x,z,.05,3))+.1*(n-.5)*sst(18,24,x)}
+ if(i==2){h=x<15?mix(-2,0,sst(0,15,x)):.1*sst(15,17,x)+.03*n;h+=lom(x,20,28,33,40)*(.55+1.6*cresta(x,z,.055,5))+.42*sst(34,42,x)+.05*(n-.5)*sst(16,20,x);
+  h+=sst(61,86,x)*(1.4+3.6*cresta(x,z,.05,1))}
+ if(i==3){h=x<14?mix(-2,0,sst(0,14,x)):.1*sst(14,17,x)+.05*n;h+=lom(x,20,27,31,38)*(.35+.85*cresta(x,z,.055,8))+.2*sst(30,40,x)+.22*(n-.45)*lom(x,34,42,58,66);
+  h+=sst(64,80,x)*(.55+1.35*cresta(x,z,.055,2))}
+ if(i==4){const isla=fbm(x*.11+3,z*4.2+9)*1.9-.86;h=mix(-1.6,isla,sst(2,20,x));h=mix(h,isla-.42,lom(x,34,38,44,49));
+  const f=Math.min(Math.abs(z-.3-.05*Math.sin(x*.2)),Math.abs(z-.74-.05*Math.sin(x*.17+1))),mo=sst(46,64,x)*(1-sst(78,88,x))*(1.1+1.5*cresta(x,z,.06,4));
+  h=mix(h,mo,sst(45,56,x));h=mix(-.6,h,Math.max(sst(.02,.085,f),sst(55,67,x)));h+=.35*sst(82,90,x)+.12*(n-.5)*sst(84,90,x)}
+ for(const[vx,vz,H]of VOLC[i]){const d=Math.hypot((x-vx)/11,(z-vz)/.31),b=i?.6:4.1;if(d<1)h=Math.max(h,b+(H-b)*Math.pow(1-d,1.3)-(d<.09?.22*(1-d/.09):0))}
+ if(LAGO[i])for(const[lx,lz,rx,rz]of LAGO[i]){const a=Math.atan2(z-lz,x/40-lx/40),d=Math.hypot((x-lx)/rx,(z-lz)/rz)*(1+.12*Math.sin(a*3+lx));h=mix(-.12+.24,h,sst(.8,1.2,d))}
+ const r=RIO[i];if(r&&x>16&&x<92){const d=Math.abs(z-r(x)),w=i==1?.035:.028,le=cauce(i,x);if(h>le)h=mix(le,h,sst(w*.45,w*(i==0?1.7:2.6)+(x>60?.05:0),d))}
+ return h}
+const cauce=(i,x)=>[()=>.0+1.0*sst(17,40,x)+1.6*sst(50,92,x),()=>.012+.1*sst(17,40,x)+2.2*sst(38,92,x),()=>.01+.36*sst(17,45,x)+1.6*sst(60,92,x),()=>.01+.12*sst(16,60,x)+.8*sst(68,92,x)][i]();
+const PX=x=>(x/100-.5)*AN, PZ=z=>(z-.5)*FO, aX=X=>(X/AN+.5)*100, aZ=q=>q/FO+.5;
+const PASOZ=FO+4.5, zZona=i=>(i-2)*PASOZ;
+
+/* ---------- Escena ---------- */
+ren.toneMappingExposure=1.02;ren.shadowMap.autoUpdate=false;
+const pm=new THREE.PMREMGenerator(ren);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.42;
+S.add(new THREE.HemisphereLight('#EAF5FF','#E8C79A',.75));
+const sol=new THREE.DirectionalLight('#FFF0D6',2.8);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);sol.shadow.bias=-.0005;sol.shadow.normalBias=.05;S.add(sol,sol.target);
+const piso=new THREE.Mesh(new THREE.PlaneGeometry(400,400),new THREE.ShadowMaterial({opacity:.2,color:'#5b4630'}));piso.rotation.x=-Math.PI/2;piso.position.y=YB-.02;piso.receiveShadow=true;S.add(piso);
+const P=Object.fromEntries(Object.entries({hondo:'#3E7C9E',arena:'#E3CB98',desierto:'#D9AE72',rojizo:'#B9794E',pardo:'#A98A62',seco:'#BFB072',pasto:'#93BF62',verde:'#6FA84F',bosque:'#4C8A4F',roca:'#8E7A6C',gris:'#8A8D94',nieve:'#FFFFFF',sal:'#FBF7EE',hielo:'#DDF1FA',tostado:'#C9B36F',mina:'#C78B62'}).map(([k,v])=>[k,C(v)]));
+const cc=new THREE.Color();
+const bloques=Z.map((zo,i)=>{const G=new THREE.Group();G.position.z=zZona(i);S.add(G);const nx=NX+1,nz=NZ+1,pos=new Float32Array(nx*nz*3),col=new Float32Array(nx*nz*3),ix=[],H=new Float32Array(nx*nz);
+ for(let j=0;j<nz;j++)for(let k=0;k<nx;k++){const q=j*nx+k,x=k/NX*100,z=j/NZ,h=altura(i,x,z);H[q]=h;pos.set([PX(x),h*KM,PZ(z)],q*3);if(j<NZ&&k<NX)ix.push(q,q+nx,q+1,q+1,q+nx,q+nx+1)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setIndex(ix);g.computeVertexNormals();
+ malla(g,mat('#fff',{vertexColors:true,roughness:.93}),G);
+ const base=new Float32Array(nx*nz*3),N=g.attributes.normal,ru1=new Float32Array(nx*nz);
+ for(let j=0;j<nz;j++)for(let k=0;k<nx;k++){const q=j*nx+k,x=k/NX*100,z=j/NZ,h=H[q],n=fbm(x*.35+i*9,z*14),pe=1-N.getY(q),r=RIO[i],dr=r&&x>17?Math.abs(z-r(x)):1;ru1[q]=n+pe*.6;
+  if(h<.012)cc.copy(P.hondo).lerp(P.arena,sst(-.7,0,h));
+  else if(i==0){cc.copy(P.arena).lerp(P.desierto,sst(.05,.6,h+n*.2));cc.lerp(P.rojizo,sst(.08,.35,pe)*.75);cc.lerp(P.pardo,sst(3,3.8,h)*.75);
+   cc.lerp(P.sal,(1-sst(.7,1,Math.hypot((x-44)/5.5,(z-.24)/.17)+(n-.5)*.5))*.95);cc.lerp(P.sal,(1-sst(.7,1,Math.hypot((x-83)/4,(z-.52)/.12)+(n-.5)*.5))*.9);
+   if(Math.hypot((x-MINA[0])/6.2,(z-MINA[1])/.17)<1.02)cc.copy(P.mina).multiplyScalar(.86+.28*(Math.floor(h*4.4)%2?1:0));
+   if(dr<.045&&x<92)cc.lerp(P.pasto,.75*(1-sst(.02,.045,dr)))}
+  else if(i==1){cc.copy(P.arena).lerp(P.tostado,sst(.04,.25,h));cc.lerp(P.pardo,sst(.4,1.4,h+(n-.5)*.5));cc.lerp(P.rojizo,sst(1.4,3,h)*.55);cc.lerp(P.roca,sst(2.6,3.6,h)*.8);
+   if(x>19&&x<88&&dr<.075){const pa=az(Math.floor(x/2.6),Math.floor(z*34));cc.lerp(pa>.5?P.verde:P.pasto,(1-sst(.05,.075,dr))*(1-sst(76,88,x)))}}
+  else if(i==2){cc.copy(P.arena).lerp(P.seco,sst(.03,.15,h));cc.lerp(P.verde,lom(x,21,26,35,40)*.65*(.5+n));
+   if(x>39&&x<62&&h<.62){const a=Math.floor(x/2.5),b=Math.floor((z*FO/AN*100)/3.1+a%2*.5),pa=az(a,b+3);cc.copy(pa<.25?P.verde:pa<.5?P.pasto:pa<.72?P.bosque:pa<.88?P.tostado:P.seco).multiplyScalar(.96+.08*pa);const fx=x/2.5%1,fz=((z*FO/AN*100)/3.1+a%2*.5)%1;if(fx<.09||fz<.09)cc.lerp(P.arena,.6)}
+   cc.lerp(P.pardo,sst(.7,1.5,h)*sst(60,66,x)*.9);cc.lerp(P.roca,sst(1.6,2.8,h))}
+  else if(i==3){cc.copy(P.arena).lerp(P.pasto,sst(.03,.12,h));cc.lerp(P.verde,sst(.3,.7,n)*.7);cc.lerp(P.bosque,Math.max(lom(x,20,25,34,39),sst(63,68,x))*.85);cc.lerp(P.roca,sst(1.35,1.9,h))}
+  else{cc.copy(P.gris).lerp(P.bosque,sst(.02,.08,h)*.85);cc.lerp(P.roca,sst(.6,1,h)*.8);cc.lerp(P.tostado,sst(80,86,x)*.95)}
+  cc.multiplyScalar(.93+.14*n);base.set([cc.r,cc.g,cc.b],q*3)}
+ /* paredes del bloque */
+ const pared=(pts,inv)=>{const p=[],c=[],id=[];const R=8;pts.forEach(([x,z],m)=>{const t=altura(i,x,z)*KM;for(let r=0;r<=R;r++){const y=mix(YB,t,r/R);p.push(PX(x),y,PZ(z));const e=t-y,s=Math.sin((y+.25*Math.sin(x*.09+i))*5)*.5+.5;cc.set(e<.22?'#8A6A48':'#C99A63').lerp(C('#A97747'),e<.22?0:s*.55).lerp(C('#7E6A60'),sst(1.2,-3.2,y)*0+sst(1.4,4,e)*.45);c.push(cc.r,cc.g,cc.b)}
+   if(m<pts.length-1)for(let r=0;r<R;r++){const q=m*(R+1)+r,w=q+R+1;inv?id.push(q,q+1,w,w,q+1,w+1):id.push(q,w,q+1,w,w+1,q+1)}});
+  const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(p,3));o.setAttribute('color',new THREE.Float32BufferAttribute(c,3));o.setIndex(id);o.computeVertexNormals();malla(o,mat('#fff',{vertexColors:true,roughness:.95}),G)};
+ const lx=[...Array(nx)].map((_,k)=>k/NX*100),lz=[...Array(nz)].map((_,j)=>j/NZ);
+ pared(lx.map(x=>[x,1]));pared(lx.map(x=>[x,0]),true);pared(lz.map(z=>[100,z]),true);pared(lz.map(z=>[0,z]));
+ /* mar: superficie y corte */
+ const agua=new THREE.MeshPhysicalMaterial({color:'#3FA3DB',roughness:.14,transparent:true,opacity:.7,depthWrite:false,envMapIntensity:1.5,side:THREE.DoubleSide});
+ const xm=i==4?72:18, m=new THREE.Mesh(new THREE.PlaneGeometry(AN*xm/100,FO).rotateX(-Math.PI/2),agua);m.position.set(PX(xm/2),0,0);m.renderOrder=2;G.add(m);
+ for(const zz of[1,0]){const p=[],id=[];let a=0;lx.filter(x=>x<=xm).forEach(x=>{p.push(PX(x),0,PZ(zz)+(zz?.01:-.01),PX(x),Math.min(0,altura(i,x,zz)*KM),PZ(zz)+(zz?.01:-.01));if(a)id.push(a-2,a-1,a,a,a-1,a+1);a+=2});const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(p,3));o.setIndex(id);o.computeVertexNormals();const w=new THREE.Mesh(o,agua);w.renderOrder=2;G.add(w)}
+ {const p=[],id=[];let a=0;lz.forEach(z=>{p.push(PX(0)-.01,0,PZ(z),PX(0)-.01,Math.min(0,altura(i,0,z)*KM),PZ(z));if(a)id.push(a-2,a-1,a,a,a-1,a+1);a+=2});const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(p,3));o.setIndex(id);o.computeVertexNormals();const w=new THREE.Mesh(o,agua);w.renderOrder=2;G.add(w)}
+ /* río */
+ const azul=mat('#3A9BD8',{roughness:.2,side:THREE.DoubleSide});
+ if(RIO[i]){const p=[],id=[];let a=0;const fin=i==3?61:91;for(let x=16.5;x<=fin;x+=.4){const z=RIO[i](x),e=.4,dz=(RIO[i](x+e)-RIO[i](x-e))*FO,dx=2*e/100*AN,l=Math.hypot(dx,dz),w=(i==0?.07:i==3?.17:.12)*(1-.55*sst(20,90,x));
+   const y=Math.max(altura(i,x,z),0)*KM+.045;p.push(PX(x)-dz/l*w,y,PZ(z)+dx/l*w,PX(x)+dz/l*w,y,PZ(z)-dx/l*w);if(a)id.push(a-2,a-1,a,a,a-1,a+1);a+=2}
+  const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(p,3));o.setIndex(id);o.computeVertexNormals();malla(o,azul,G,false)}
+ if(LAGO[i])for(const[lx0,lz0,rx,rz]of LAGO[i]){const o=malla(new THREE.CircleGeometry(1,48).rotateX(-Math.PI/2),azul,G,false);o.scale.set(rx/100*AN*1.12,1,rz*FO*1.12);o.position.set(PX(lx0),.17*KM,PZ(lz0))}
+ return{G,H,base,col:g.attributes.color,ru:ru1,g}});
+/* Nieve y hielo: se vuelven a pintar cuando cambia el mes */
+function pintar(i){const b=bloques[i],zo=Z[i],nx=NX+1,A=b.col.array,cota=i==0?5.1:zo.t[E.mes]/6.5+(i==1?1.1:i==2?.6:.25);
+ for(let q=0;q<b.H.length;q++){const h=b.H[q],k=q*3,x=(q%nx)/NX*100,z=Math.floor(q/nx)/NZ;let s=sst(cota-.12,cota+.28,h+(b.ru[q]-.55)*(-.7));if(h<.012)s=0;
+  let r=b.base[k],g=b.base[k+1],a=b.base[k+2];
+  if(i==4){const hi=Math.max(sst(.95,1.25,h+(b.ru[q]-.55)*-.5)*lom(x,48,56,80,86),sst(.02,.06,h)*(1-sst(.035,.06,Math.abs(z-.3-.05*Math.sin(x*.2))))*lom(x,56.5,58,80,84));r=mix(r,P.hielo.r,hi);g=mix(g,P.hielo.g,hi);a=mix(a,P.hielo.b,hi)}
+  A[k]=mix(r,1,s);A[k+1]=mix(g,1,s);A[k+2]=mix(a,1,s)}
+ b.col.needsUpdate=true}
+
+/* ---------- Vegetación, casas y objetos ---------- */
+const M4=new THREE.Matrix4(),Q0=new THREE.Quaternion(),UP=new THREE.Vector3(0,1,0);
+function sembrar(i,g,m,n,cond,e0=.7,e1=1.3,sem=0){const L=[];for(let k=0;L.length<n&&k<n*30;k++){const x=az(k,i+sem+1)*98+1,z=az(k,i+sem+51)*.96+.02,h=altura(i,x,z);if(cond(x,z,h,az(k,sem+7)))L.push([x,z,h,mix(e0,e1,az(k,sem+3)),az(k,sem+4)*6.3])}
+ const I=new THREE.InstancedMesh(g,m,L.length);L.forEach(([x,z,h,e,r],k)=>I.setMatrixAt(k,M4.compose(new THREE.Vector3(PX(x),h*KM-.02,PZ(z)),Q0.setFromAxisAngle(UP,r),new THREE.Vector3(e,e,e))));I.castShadow=true;I.receiveShadow=true;bloques[i].G.add(I)}
+function unir(L){const p=[],n=[];for(let g of L){g=g.index?g.toNonIndexed():g;p.push(...g.attributes.position.array);n.push(...g.attributes.normal.array)}const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(p,3));o.setAttribute('normal',new THREE.Float32BufferAttribute(n,3));return o}
+const gCono=unir([new THREE.ConeGeometry(.15,.34,7).translate(0,.24,0),new THREE.ConeGeometry(.115,.3,7).translate(0,.4,0),new THREE.CylinderGeometry(.03,.03,.12,5).translate(0,.05,0)]);
+const gCopa=unir([new THREE.IcosahedronGeometry(.14,1).translate(0,.22,0),new THREE.CylinderGeometry(.025,.03,.14,5).translate(0,.06,0)]);
+const gCac=unir([new THREE.CapsuleGeometry(.035,.3,3,6).translate(0,.17,0),new THREE.CapsuleGeometry(.025,.12,3,6).translate(.09,.22,0),new THREE.CapsuleGeometry(.025,.1,3,6).translate(-.08,.17,0)]);
+const gMata=new THREE.IcosahedronGeometry(.07,0).scale(1,.7,1);
+const lejosRio=(i,x,z,d)=>Math.abs(z-RIO[i](x))>d;
+sembrar(0,gCac,mat('#5E8F52'),34,(x,z,h)=>x>62&&x<78&&h>1.9&&h<3.6);sembrar(0,gMata,mat('#C8B45A'),120,(x,z,h)=>x>74&&h>3.3&&h<4.4,.6,1.2,5);sembrar(0,gCopa,mat('#5F9A4B'),26,(x,z,h)=>x>18&&x<80&&!lejosRio(0,x,z,.04)&&lejosRio(0,x,z,.014),.6,.9,9);
+sembrar(1,gCac,mat('#5E8F52'),90,(x,z,h)=>x>22&&h>.2&&h<1.7&&lejosRio(1,x,z,.1));sembrar(1,gMata,mat('#8B9A55'),320,(x,z,h)=>x>18&&h>.06&&h<2&&lejosRio(1,x,z,.09),.6,1.3,5);sembrar(1,gCopa,mat('#4F8F45'),110,(x,z,h)=>x>20&&x<78&&!lejosRio(1,x,z,.065)&&lejosRio(1,x,z,.018),.55,.85,9);
+sembrar(2,gCopa,mat('#5B8C46'),380,(x,z,h,r)=>h>.1&&lejosRio(2,x,z,.03)&&((x>21&&x<40)||(x>61&&h<1.5)||(x>39&&x<62&&r>.75)),.6,1.15);
+sembrar(3,gCono,mat('#2F6B46'),760,(x,z,h,r)=>h>.12&&h<1.45&&(lejosRio(3,x,z,.035)||x>62)&&((x>20&&x<38)||x>66||r>.86)&&LAGO[3].every(l=>Math.hypot((x-l[0])/l[2],(z-l[1])/l[3])>1.3),.7,1.25);sembrar(3,gCopa,mat('#6AA046'),130,(x,z,h)=>h>.15&&x>37&&x<66&&lejosRio(3,x,z,.035)&&LAGO[3].every(l=>Math.hypot((x-l[0])/l[2],(z-l[1])/l[3])>1.3),.6,1.1,5);
+sembrar(4,gCono,mat('#3B7350'),420,(x,z,h)=>h>.05&&h<.72&&x<80,.5,.9);sembrar(4,gMata,mat('#A99A55'),160,(x,z,h)=>x>84&&h>.1,.5,1,5);
+const colC=['#FFF4DD','#FFB627','#F59CC8','#8EC9F5','#7BD8B0'].map(c=>mat(c,{roughness:.8})),techo=mat('#FF6B4A',{roughness:.7}),gc=new THREE.BoxGeometry(.3,.24,.3).translate(0,.12,0),gt=new THREE.ConeGeometry(.27,.18,4).rotateY(Math.PI/4).translate(0,.33,0),gris=mat('#DDE6EE',{roughness:.4});
+function ciudad(i,x0,z0,n,torres=0){const G=bloques[i].G;for(let k=0;k<n;k++){const a=k*2.4,r=.34*Math.sqrt(k),x=x0+r*Math.cos(a)/AN*100,z=z0+r*Math.sin(a)/FO,h=altura(i,x,z);if(h<.02||z<.02||z>.98)continue;const c=new THREE.Group(),t=k<torres;malla(t?new THREE.BoxGeometry(.24,.7+az(k,2)*.8,.24).translate(0,.4,0):gc,t?gris:colC[(k+i)%5],c);if(!t)malla(gt,techo,c);c.scale.setScalar(.85+az(k,3)*.3);c.position.set(PX(x),h*KM-.05,PZ(z));c.rotation.y=az(k,9)*.6;G.add(c)}}
+ciudad(0,18.1,.8,9);ciudad(0,47,.62,7);ciudad(1,21,.55,13);ciudad(1,52,.47,5);ciudad(2,17.5,.36,11,1);ciudad(2,52,.36,34,9);ciudad(3,45,.62,15,2);ciudad(3,17,.7,7);ciudad(4,89,.5,13);ciudad(4,29,.55,4);
+/* objetos que ayudan a reconocer cada zona */
+{const ob=bloques[1].G;let mejor=[50,.75,0];for(let x=45;x<62;x+=.5)for(let z=.62;z<.92;z+=.02){const h=altura(1,x,z);if(h>mejor[2])mejor=[x,z,h]}
+ [[0,0,1],[1.7,.02,.7]].forEach(([dx,dz,e])=>{const x=mejor[0]+dx,z=mejor[1]+dz,o=new THREE.Group();malla(new THREE.CylinderGeometry(.3,.32,.34,24).translate(0,.1,0),gris,o);malla(new THREE.SphereGeometry(.3,24,14,0,7,0,1.6).translate(0,.27,0),mat('#fff',{roughness:.35}),o);malla(new THREE.BoxGeometry(.09,.3,.32).translate(0,.42,.14),mat('#1E2A3A'),o);o.scale.setScalar(e*1.25);o.position.set(PX(x),altura(1,x,z)*KM,PZ(z));ob.add(o)});Z[1].obs=mejor}
+{const G=bloques[4].G;for(let k=0;k<16;k++){const x=87+az(k,1)*11,z=.1+az(k,2)*.8,o=new THREE.Group();malla(new THREE.SphereGeometry(.1,10,8).scale(1.35,1,1).translate(0,.13,0),mat('#FFFDF5'),o);malla(new THREE.SphereGeometry(.05,8,6).translate(.15,.17,0),mat('#3B3330'),o);o.rotation.y=az(k,3)*6;o.position.set(PX(x),altura(4,x,z)*KM,PZ(z));G.add(o)}}
+{const barco=(i,x,z,r)=>{const o=new THREE.Group(),f=new THREE.Shape([[-.5,.22],[.45,.22],[.75,.3],[.45,0],[-.42,0]].map(p=>new THREE.Vector2(...p)));malla(new THREE.ExtrudeGeometry(f,{depth:.28,bevelEnabled:false}).translate(0,-.06,-.14),mat('#FF6B4A',{side:THREE.DoubleSide}),o);malla(new THREE.BoxGeometry(.26,.22,.2).translate(-.2,.27,0),mat('#fff'),o);malla(new THREE.CylinderGeometry(.015,.015,.5).translate(.12,.4,0),mat('#1E2A3A'),o);o.rotation.y=r;o.position.set(PX(x),0,PZ(z));bloques[i].G.add(o)};
+ barco(0,8,.7,.4);barco(1,8,.35,-.4);barco(2,7,.62,.3);barco(3,7,.4,2.6);barco(4,6,.28,.2)}
+/* camanchaca: niebla baja contra el farellón costero */
+const niebla=new THREE.Group();bloques[0].G.add(niebla);
+{const m=new THREE.MeshStandardMaterial({color:'#fff',transparent:true,opacity:.5,roughness:1,depthWrite:false});for(let k=0;k<18;k++){const o=new THREE.Mesh(new THREE.SphereGeometry(1,16,10),m);o.scale.set(1.3+az(k,1)*.8,.17+az(k,2)*.12,.7+az(k,3)*.5);o.position.set(PX(12+az(k,4)*8),.62+az(k,5)*.3,PZ(.06+k/18*.88));o.renderOrder=3;niebla.add(o)}}
+
+/* ---------- Lluvia y nubes: la cantidad de gotas sigue los milímetros del mes ---------- */
+const NUB=9.2, gGota=new THREE.BoxGeometry(.035,.42,.035), mGota=new THREE.MeshBasicMaterial({color:'#2F7FC4'}), mCopo=new THREE.MeshBasicMaterial({color:'#fff'});
+const mNube=mat('#fff',{roughness:1});mNube.emissive=C('#C7D6E4');mNube.emissiveIntensity=.25;
+const lluvia=Z.map((zo,i)=>{const n=Math.ceil(Math.max(...zo.p)*4.4)+4,I=new THREE.InstancedMesh(gGota,mGota,n);I.frustumCulled=false;bloques[i].G.add(I);
+ const d=[...Array(n)].map((_,k)=>{const x=az(k,i+11)*99+.5,z=az(k,i+23)*.98+.01;return[PX(x),PZ(z),Math.max(0,altura(i,x,z))*KM,az(k,i+31)]});
+ const nb=[...Array(9)].map((_,k)=>{const o=new THREE.Group();for(let q=0;q<6;q++){const a=new THREE.Mesh(new THREE.IcosahedronGeometry(.62+.45*az(q,k+i),3),mNube);a.position.set((q-2.5)*.72,az(q,k)*.45-.1,(az(k,q)-.5)*1.1);a.scale.y=.72;a.castShadow=false;o.add(a)}
+  const w=[4,1,7,2,6,0,8,3,5][k];o.position.set(PX(8+w*10.6),NUB+az(k,i)*.7,PZ(.18+.64*az(k,i+5)));bloques[i].G.add(o);return o});
+ return{I,d,nb}});
+function llover(t){Z.forEach((zo,i)=>{const L=lluvia[i],vis=bloques[i].G.visible,n=Math.min(L.d.length,Math.round(zo.p[E.mes]*4.4));L.I.count=n;if(!vis)return;
+ for(let k=0;k<n;k++){const[x,z,y,f]=L.d[k],u=((f+t*.55)%1),h=NUB-.3-(NUB-.3-y)*u;L.I.setMatrixAt(k,M4.makeTranslation(x,h,z))}L.I.instanceMatrix.needsUpdate=true})}
+
+/* ---------- Etiquetas ---------- */
+const ENZ=(i,x,z,dy=.6)=>()=>[PX(x),Math.max(0,altura(i,x,z))*KM+dy,PZ(z)+zZona(i)];
+const una=i=>()=>!E.todas&&E.z==i;
+[[0,[['Farellón costero',22,.95,.5],['Cordillera de la Costa',30,.45,1],['Pampa y salares',44,.3,.7],['Mina de cobre',59,.32,1.6],['Altiplano',84,.55,.9],['Volcanes',88,.27,.9],['Río Loa',38,.62,.5],['Camanchaca',14,.4,1.4]]],
+ [1,[['Planicie costera ancha',23,.8,.6],['Valle transversal',45,.45,.6],['Cordones de cerros',50,.94,.9],['Cordillera de los Andes',88,.5,1],['Observatorio',Z[1].obs[0],Z[1].obs[1],1.3]]],
+ [2,[['Planicies litorales',17,.8,.7],['Cordillera de la Costa',30,.6,1.1],['Depresión intermedia',50,.8,.8],['Cordillera de los Andes',86,.5,1]]],
+ [3,[['Planicies litorales',17,.35,.7],['Cordillera de la Costa',28,.7,1.1],['Depresión intermedia',46,.86,.8],['Lago',61,.66,.6],['Volcán',77,.3,.8],['Cordillera de los Andes',88,.45,1]]],
+ [4,[['Islas y canales',22,.75,.9],['Fiordo',52,.74,.7],['Campo de Hielo',70,.55,1],['Glaciar',59,.3,.8],['Pampa patagónica',91,.7,.8]]]].forEach(([i,L])=>L.forEach(([t,x,z,d],k)=>et(t,ENZ(i,x,z,d),k>4?'nm':'',una(i))));
+Z.forEach((zo,i)=>et(zo.n,()=>[PX(100)+.5,1.6,zZona(i)+FO/2],'hi',()=>E.todas));
+et('Océano Pacífico',()=>[PX(7),.7,(E.todas?2:E.z-2)*PASOZ+FO*.3],'pl',()=>true);
+
+/* ---------- Mapa de Chile ---------- */
+{const e=20,XR=[-76.2,-66],k=270/39.4,cx=.74;const X=lo=>(lo-XR[0])*cx*k+4,Yq=la=>(-17.2-la)*k+2;
+ const corta=(r,a,b)=>{ // recorta el contorno entre dos latitudes
+  const lado=(P,l,s)=>{const o=[];P.forEach((p,i)=>{const q=P[(i+1)%P.length],di=s*(p[1]-l)>=0,dq=s*(q[1]-l)>=0;if(di)o.push(p);if(di!=dq){const t=(l-p[1])/(q[1]-p[1]);o.push([mix(p[0],q[0],t),l])}});return o};
+  const P=[];for(let i=0;i<r.length;i+=2)P.push([r[i]/e,r[i+1]/e]);return lado(lado(P,a,-1),b,1)};
+ $('mch').setAttribute('viewBox','0 0 92 270');
+ $('mch').innerHTML=Z.map((zo,i)=>`<path data-i="${i}" fill="${zo.c}" d="${CHILE.map(r=>corta(r,...zo.lat)).filter(p=>p.length>2).map(p=>'M'+p.map(q=>X(q[0]).toFixed(1)+' '+Yq(q[1]).toFixed(1)).join('L')+'Z').join('')}"><title>${zo.n}</title></path>`).join('')}
+/* ---------- Interfaz ---------- */
+$('zb').innerHTML=Z.map((z,i)=>`<button data-i="${i}" style="--cz:${z.c}">${z.n}<small>${z.u}</small></button>`).join('');
+$('tem').innerHTML=TEMAS.map(t=>`<button data-t="${t}">${t}</button>`).join('');
+$('est').innerHTML=Z.map((z,i)=>`<article class="card" data-i="${i}" title="Ver ${z.n}"><h3>${z.ci}</h3><p class="sub">${z.n}</p><canvas id="lc${i}" role="img" aria-label="Lluvia mensual en ${z.ci}"></canvas><p class="hl" id="lh${i}"></p><p>${num(z.p.reduce((a,b)=>a+b,0),i?0:1)} mm de lluvia al año</p></article>`).join('');
+const mm=v=>num(v,v<10?1:0);
+function fichas(){Z.forEach((z,i)=>{const[x,w,h]=lienzo($('lc'+i));if(!w)return;const b=h-18,k=w/12,T=220;
+  x.strokeStyle='#d9dde4';x.lineWidth=1;x.fillStyle='#4C5A72';x.font='13px Figtree,sans-serif';for(const v of[100,200]){const y=b-v/T*(b-4);x.beginPath();x.moveTo(0,y);x.lineTo(w,y);x.stroke();if(!(i==3))x.fillText(v+' mm',0,y-3)}
+  z.p.forEach((p,m)=>{const a=Math.max(p/T*(b-4),1.5);x.fillStyle=m==E.mes?'#1E2A3A':'#8EC9F5';x.fillRect(m*k+1.5,b-a,k-3,a);x.fillStyle=m==E.mes?'#1E2A3A':'#4C5A72';x.font=(m==E.mes?'800 ':'')+'13px Figtree,sans-serif';x.textAlign='center';x.fillText(MES[m][0],m*k+k/2,h-3);x.textAlign='left'});
+  $('lh'+i).textContent=`${num(z.t[E.mes],1)} °C · ${mm(z.p[E.mes])} mm`})}
+function luzA(){const z=E.todas?0:zZona(E.z),r=E.todas?52:21;sol.position.set(-16,26,z+20);sol.target.position.set(1,0,z);Object.assign(sol.shadow.camera,{left:-r,right:r,top:r*.9,bottom:-r*.9,near:1,far:130});sol.shadow.camera.updateProjectionMatrix()}
+function estado(){const z=Z[E.z];bloques.forEach((b,i)=>b.G.visible=E.todas||i==E.z);
+ $('mm').value=E.mes;$('mmo').textContent=MES[E.mes];
+ document.querySelectorAll('#zb button').forEach((b,i)=>b.setAttribute('aria-pressed',!E.todas&&i==E.z));
+ document.querySelectorAll('#mch path').forEach((p,i)=>p.style.opacity=E.todas||i==E.z?1:.35);
+ document.querySelectorAll('#est article').forEach((a,i)=>a.style.background=!E.todas&&i==E.z?'var(--calido)':'');
+ document.querySelectorAll('#tem button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t==E.tema));
+ $('txt').textContent=z.x[E.tema];
+ Z.forEach((zo,i)=>{if(E.todas||i==E.z)pintar(i);const n=zo.p[E.mes]<3?0:clamp(Math.ceil(zo.p[E.mes]/18),1,9);lluvia[i].nb.forEach((o,k)=>o.visible=k<n)});
+ $('aviso').innerHTML=E.todas?`<b>${MES[E.mes]}.</b> De norte a sur: cada bloque va del océano, a la izquierda, a los Andes.`:`<b>${MES[E.mes]} en ${z.ci}:</b> ${num(z.t[E.mes],1)} °C de temperatura media y ${mm(z.p[E.mes])} mm de lluvia.`;
+ llover(E.rel);luzA();ren.shadowMap.needsUpdate=true;fichas();sucio=true}
+function ir(o,v){const antes=E.todas+'|'+E.z;Object.assign(E,o);estado();const k=E.todas?'todas':(v||(E.vista=='todas'?'corte':E.vista));if(k!=E.vista||antes!=E.todas+'|'+E.z||v)volar(k)}
+const vz=(p,o)=>()=>{const z=zZona(E.z);return[[p[0],p[1],p[2]+z],[o[0],o[1],o[2]+z]]};
+const VISTAS={corte:{n:'Vista 3D',cam:vz([-13.5,18,42],[.3,1.6,-.5]),al:()=>ir({todas:false},'corte')},perfil:{n:'Perfil',cam:vz([0,3.5,50],[0,2,0]),al:()=>ir({todas:false},'perfil')},aerea:{n:'Desde arriba',cam:vz([0,44,3],[0,0,0]),al:()=>ir({todas:false},'aerea')},todas:{n:'Las cinco zonas',cam:()=>[[-70,72,76],[2,-4,4]],al:()=>ir({todas:true},'todas')}};
+const PASOS=[
+ ['Cinco zonas, un país','Chile es tan largo que su paisaje cambia por completo de norte a sur. Cada bloque es un corte desde el océano, a la izquierda, hasta los Andes, a la derecha. ¿Qué diferencias ves?',()=>ir({todas:true,mes:0},'todas')],
+ ['Norte Grande: el desierto','Un acantilado enorme, una pampa sin plantas y un Altiplano a gran altura. Cambia el mes: en Arica casi no llueve en todo el año.',()=>ir({todas:false,z:0,mes:0,tema:'Relieve'},'corte')],
+ ['Norte Chico: los valles','Aquí los cerros cruzan de cordillera a mar y encierran valles verdes. Busca el río: a su alrededor están los cultivos y las casas.',()=>ir({todas:false,z:1,mes:5,tema:'Agua'},'corte')],
+ ['Zona Central: cuatro franjas','De izquierda a derecha: planicies litorales, cordillera de la Costa, depresión intermedia y Andes. Mira cómo la nieve baja en invierno.',()=>{ir({todas:false,z:2,mes:6,tema:'Relieve'},'perfil')}],
+ ['Zona Sur: lluvia y lagos','Es junio y en Temuco caen unos 210 mm en el mes. Con tanta agua crecen bosques y hay grandes lagos junto a los volcanes.',()=>ir({todas:false,z:3,mes:5,tema:'Agua'},'corte')],
+ ['Zona Austral: hielo y canales','La cordillera de la Costa se volvió islas y el mar entra por los fiordos. En lo alto hay campos de hielo, y al este, pampa con ovejas.',()=>ir({todas:false,z:4,mes:6,tema:'Relieve'},'corte')]];
+const CTL={minDistance:10,maxDistance:190,maxPolarAngle:1.55};
+const elegir=e=>{const b=e.target.closest('[data-i]');if(b)ir({todas:false,z:+b.dataset.i})};
+$('zb').onclick=$('mch').onclick=$('est').onclick=elegir;
+$('tem').onclick=e=>{const t=e.target.dataset.t;if(t){E.tema=t;estado()}};
+$('mm').oninput=e=>{jugar(false);E.mes=+e.target.value;estado()};$('bplay').onclick=()=>{E.ac=0;jugar(!E.play)};
+E.ac=0;
+function alCuadro(dt){if(E.play){E.ac+=dt;if(E.ac>1.3){E.ac=0;E.mes=(E.mes+1)%12;estado()}}
+ const llueve=Z.some((z,i)=>(E.todas||i==E.z)&&z.p[E.mes]>=.3);if(!quieto&&llueve){E.rel+=dt;llover(E.rel);sucio=true}}
+function inicio(){Object.assign(E,{todas:true,z:2,mes:0,vista:'todas'});estado();irPaso(0,false)}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of esc.querySelectorAll('#vis button,.ab div'))puestas.push([b.getBoundingClientRect()].map(r=>{const q=esc.getBoundingClientRect();return[r.left-q.left,r.top-q.top,r.right-q.left,r.bottom-q.top]})[0]);
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+</script>
+</body>
+</html>

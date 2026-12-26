@@ -65,7 +65,7 @@ nav a:hover{background:var(--ambar);border-color:var(--ink);box-shadow:2px 3px 0
   <a class="logo" href="#hubpin" aria-label="Proyecto Ja, inicio">Proyecto <img class="l1" src="marca/sticker-chico-oscuro.svg" alt="Ja"><img class="l2" src="marca/sticker-chico-claro.svg" alt="Ja"></a>
   <button class="mbtn" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
   <nav id="nav" aria-label="Secciones">
-    <a href="#proyectos">Proyectos</a><a href="#portafolio">Portafolio</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a>
+    <a href="#proyectos">Proyectos</a><a href="simuladores-educativos/">Simuladores</a><a href="#portafolio">Portafolio</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a>
   </nav>
 </div></header>
 
@@ -151,6 +151,7 @@ nav a:hover{background:var(--ambar);border-color:var(--ink);box-shadow:2px 3px 0
 <aside id="hcard" aria-live="polite"></aside>
 </section>
 </div>
+<script>document.write('<script src="simuladores-educativos/catalogo.js?h='+new Date().toISOString().slice(0,13)+'"><\/script>')</script>
 <script>
 window.JAI=(function(){
 var C=function(cx,cy,r){return 'M'+(cx-r)+' '+cy+'a'+r+' '+r+' 0 1 0 '+2*r+' 0 '+r+' '+r+' 0 1 0 '+(-2*r)+' 0z'};
@@ -177,6 +178,7 @@ var I={
  'maker-lab':[['M9 3h6v6l5 9.500a2 2 0 0 1-1.800 3H5.800A2 2 0 0 1 4 18.500L9 9z','w'],['M7.500 15h9','s'],['M8.500 3h7','s'],[C(10,18,1),'c'],[C(14.500,17,.8),'c']],
  cartas:[['M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z','w'],['M12 7.500l1.400 3 3.200.4-2.400 2.200.7 3.200L12 14.700 9.100 16.300l.7-3.200-2.400-2.200 3.200-.4z','c']],
  sismos:[['M3 19h18v2H3z','c'],[C(12,13,2),'f'],['M7.500 13a4.500 4.500 0 0 1 9 0','s'],['M4 13a8 8 0 0 1 16 0','s']],
+ simuladores:[['M4 11a7 7 0 1 0 14 0 7 7 0 1 0-14 0z','w'],['M16 16l5 5','s'],['M11 7l3.500 2v4L11 15l-3.500-2V9z','f'],['M7.500 9l3.500 2 3.500-2M11 11v4','s']],
  laboratorio:[[C(12,12,8.5),'f'],[C(12,12,3.2),'c'],[C(12,12,.9),'k'],['M19.5 4.5l-3 3','s']],
  trazando:[['M4 21C6 13 6 8 5 3','s'],['M10 21C12 13 12 9 11 5','s'],['M16 21C18 14 18 11 17 7','s'],[C(5,3,1.600),'f'],[C(11,5,1.600),'c'],[C(17,7,1.600),'f']],
  adivina:[['M9 18V5l11-2v13','s'],[C(6,18,3),'f'],[C(17.500,16,3),'c']],
@@ -247,6 +249,7 @@ const APPS=[
  {id:'sku',t:'SKU',k:'web',k2:[],s:'dev',d:'De una planilla de Excel a un inventario con etiquetas QR y una página por producto.',l:'/sku/'},
  {id:'ticketera',t:'Ticketera',k:'web',k2:[],s:'idea',d:'Boletería online para bandas chilenas que recién parten.'},
  {id:'mirada',t:'Mirada Activa',k:'edu',k2:['web'],s:'dev',d:'Juego de causa y efecto para niños con altas necesidades de apoyo: una luz sigue el movimiento de su cabeza.',img:'mirada-activa',l:'/mirada-activa/'},
+ {id:'simuladores',t:'Simuladores educativos',k:'edu',k2:['web'],s:'ok',d:'Buscas un simulador 3D para tu clase por tema, asignatura, curso u objetivo de aprendizaje (OA), como en una tienda, y lo abres con un clic.',img:'simuladores-educativos',l:'/simuladores-educativos/'},
  {id:'sismos',t:'Sismos en 3D',k:'edu',k2:['web'],s:'ok',d:'Mueves el hipocentro de un sismo bajo Chile, eliges su magnitud y ves en 3D cómo las ondas P y S llegan a la costa, el valle y la cordillera. Trae recorrido guiado y preguntas para la clase (OA 13 de Ciencias, 1° medio).',img:'sismos-en-3d',l:'/sismos-en-3d/'},
  {id:'laboratorio',t:'Laboratorio de sonidos',k:'edu',k2:['web'],s:'ok',d:'Grabas con el micrófono capas en bucle y sonidos en 16 pads para armar beats, les pones poderes (reverb, eco, distorsión) y arreglas la canción en una pista maestra. Exporta en WAV.',img:'laboratorio-de-sonidos',l:'/laboratorio-de-sonidos/'},
  {id:'trazando',t:'Trazando sonidos',k:'edu',k2:['web'],s:'ok',d:'Dibujas cuerdas en el aire con la mano frente a la cámara (o con el dedo) y las rasgas: cada una suena con su nota e instrumento, con bucles, ritmo y efectos.',img:'trazando-sonidos',l:'/trazando-sonidos/'},
@@ -812,7 +815,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 (function(){
   /* Para sumar un proyecto: agrega un objeto aquí. estado: dev | demo | idea */
   var PROYECTOS=[
-    {t:'Sismos en 3D',c:'Juego',e:'ok',d:'Mueves el hipocentro de un sismo bajo Chile, eliges su magnitud y ves en 3D cómo las ondas P y S llegan a la costa, el valle y la cordillera. Trae recorrido guiado y preguntas para la clase (OA 13 de Ciencias, 1° medio).',s:'sismos-en-3d',l:'sismos-en-3d/'},
+    {t:'Simuladores educativos',c:'Simuladores educativos',e:'ok',d:'Buscas un simulador 3D para tu clase por tema, asignatura, curso u objetivo de aprendizaje (OA), como en una tienda, y lo abres con un clic.',s:'simuladores-educativos',l:'simuladores-educativos/'},
     {t:'Mapocho en 3D',c:'Datos',e:'ok',d:'Recorres en 3D el derrame de la mina Los Bronces al río Mapocho: qué pasó paso a paso, cómo está el agua, a quién afecta, qué se está haciendo y qué podría venir. Cada dato lleva su fuente.',s:'mapocho-en-3d',l:'mapocho-en-3d/'},
     {t:'Revista Proyecto Ja',c:'Identidad',e:'ok',d:'Hojea tus proyectos como una revista de diseño chileno: página doble, esquinas que se doblan y un artículo por proyecto.',s:'revista',l:'revista/'},
     {t:'Identidad Proyecto Ja',c:'Identidad',e:'ok',d:'El sticker con perillas: edítalo y descarga el SVG o PNG. Debajo, toda la identidad: logo, color, tipografía, forma, estados e iconos.',s:'identidad',l:'identidad/'},
@@ -837,6 +840,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     {t:'Ticketera para bandas emergentes',c:'App',e:'idea',d:'Boletería online para bandas chilenas que recién parten.',s:'ticketera'},
     {t:'Adivina la canción',c:'Juego',e:'idea',d:'Adivinar canciones por niveles, primero digital y después en cartas.',s:'adivina-cancion'}
   ];
+  /* Los simuladores vienen de simuladores-educativos/catalogo.js: se ven al elegir su etiqueta, no en «Todos». */
+  (window.SIMULADORES||[]).forEach(function(s){PROYECTOS.push({t:s.t,c:'Simuladores educativos',e:'ok',d:s.d+' '+s.asig+', '+s.curso+', OA '+s.oa+'.',s:s.id,l:s.id+'/',sim:true})});
   var ESTADO={dev:'En el horno',demo:'Demo disponible',ok:'¡Listo!',idea:'Idea suelta'};
   /* Im\u00e1genes: archivo img/<s>.webp junto a esta p\u00e1gina. Mientras no exista, se muestra una forma de relleno. */
   function placeholder(i){
@@ -852,12 +857,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   var COLABS=[{n:'Ideo Maker'},{n:'Universidad de O’Higgins'},{n:'Universidad de Talca'}];
 
   var repo=document.getElementById('repo'),chips=document.getElementById('chips'),sel='Todos';
-  var ICOS={'sismos-en-3d':'sismos','mapocho-en-3d':'mapocho','medir-con-una-foto':'medir','revista':'revista','identidad':'identidad','gasto-publico':'gasto','plataforma-grasshopper':'grasshopper','nesting-laser':'nesting','construye-tu-idea':'construye','uniones-para-impresion-3d':'uniones','agarres-escalada':'agarres','app-escalada':'escalada','carta-astral':'carta-astral','ansiosos':'ansiosos','estudiar-futuro':'estudiar','granada':'granada','sku':'sku','mirada-activa':'mirada','maker-lab':'maker-lab','mercado-publico':'mercado','reporte-diseno':'reporte','proyecto-iot-01':'iot','ticketera':'ticketera','cartas':'cartas','adivina-cancion':'adivina','trazando-sonidos':'trazando','laboratorio-de-sonidos':'laboratorio'},CATC={'Identidad':'#FFE08A','Datos':'#8EC9F5','Diseño paramétrico':'#B9A7F2','Fabricación digital':'#FF6B4A','App':'#7BD8B0','Juego':'#F59CC8','Robótica y electrónica':'#FFB627'};
+  var ICOS={'simuladores-educativos':'simuladores','mapocho-en-3d':'mapocho','medir-con-una-foto':'medir','revista':'revista','identidad':'identidad','gasto-publico':'gasto','plataforma-grasshopper':'grasshopper','nesting-laser':'nesting','construye-tu-idea':'construye','uniones-para-impresion-3d':'uniones','agarres-escalada':'agarres','app-escalada':'escalada','carta-astral':'carta-astral','ansiosos':'ansiosos','estudiar-futuro':'estudiar','granada':'granada','sku':'sku','mirada-activa':'mirada','maker-lab':'maker-lab','mercado-publico':'mercado','reporte-diseno':'reporte','proyecto-iot-01':'iot','ticketera':'ticketera','cartas':'cartas','adivina-cancion':'adivina','trazando-sonidos':'trazando','laboratorio-de-sonidos':'laboratorio'},CATC={'Simuladores educativos':'#F59CC8','Identidad':'#FFE08A','Datos':'#8EC9F5','Diseño paramétrico':'#B9A7F2','Fabricación digital':'#FF6B4A','App':'#7BD8B0','Juego':'#F59CC8','Robótica y electrónica':'#FFB627'};
+  (window.SIMULADORES||[]).forEach(function(s){ICOS[s.id]=s.id;JAI.I[s.id]=s.ic});
   var cats=['Todos'];PROYECTOS.forEach(function(x){if(cats.indexOf(x.c)<0)cats.push(x.c)});
   function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function render(){
     chips.innerHTML=cats.map(function(c){return '<button type="button" class="chip" aria-pressed="'+(c===sel)+'" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('');
-    repo.innerHTML=PROYECTOS.map(function(x,i){return {x:x,i:i}}).filter(function(o){return sel==='Todos'||o.x.c===sel}).map(function(o){
+    repo.innerHTML=PROYECTOS.map(function(x,i){return {x:x,i:i}}).filter(function(o){return sel==='Todos'?!o.x.sim:o.x.c===sel}).map(function(o){
       var x=o.x,i=o.i,tag=x.l?'a':'article',href=x.l?' href="'+x.l+'"':'';
       return '<'+tag+' class="card"'+href+'><div class="thumb"><div class="ph c'+(i%4)+'">'+JAI.badge(ICOS[x.s],CATC[x.c])+'<small>imagen pendiente</small></div><img src="img/'+x.s+'.webp?v=20261205" alt="'+esc(x.t)+'" loading="lazy" onerror="this.remove()" onload="this.previousSibling.remove();this.nextSibling.hidden=false"><span class="ico" hidden>'+JAI.badge(ICOS[x.s],CATC[x.c])+'</span></div><div class="body"><span class="tag">'+esc(x.c)+'</span><h3>'+esc(x.t)+'</h3><p>'+esc(x.d)+'</p><div class="foot"><span class="pill '+x.e+'">'+JAI.st(x.e,14)+ESTADO[x.e]+'</span></div></div></'+tag+'>';
     }).join('');
