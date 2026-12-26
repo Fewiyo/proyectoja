@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moléculas del carbono · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de química orgánica para 2° medio en Chile, ligado al OA 17 de Ciencias Naturales. Muestra diez moléculas del carbono, desde el metano hasta la glucosa, como esferas y varillas o a tamaño lleno, con sus ángulos de enlace y su geometría. Esferas brillantes sobre papel crema. También: modelo molecular, geometría del carbono, hidrocarburos, biomoléculas, enlace simple doble y triple.">
+<meta name="description" content="Simulador 3D para la clase: gira moléculas del carbono, mide sus ángulos y descubre por qué forma tantas cosas.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Moléculas del carbono · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: gira moléculas del carbono, mide sus ángulos y descubre por qué forma tantas cosas.">
+<meta property="og:image" content="https://proyectoja.cl/img/moleculas-del-carbono.webp"><meta property="og:url" content="https://proyectoja.cl/moleculas-del-carbono/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#FFF4DD;--calido:#FFE9B8;--blanco:#fff;--tinta:#1E2A3A;--suave:#4C5A72;--ambar:#FFB627;--coral:#FF6B4A;--menta:#7BD8B0;--lila:#B9A7F2;--azul:#8EC9F5;--rosa:#F59CC8;
+--fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:Figtree,system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;--sh:5px 6px 0 var(--tinta);--sm:2px 3px 0 var(--tinta);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 var(--fb);overflow-x:clip}
+header{display:flex;align-items:center;gap:14px;padding:8px max(16px,2vw);border-bottom:3px solid var(--tinta);background:var(--papel)}
+.brand{display:flex;align-items:center;gap:8px;font:800 20px/1 var(--fd);letter-spacing:-.01em;color:var(--tinta);text-decoration:none}
+.brand svg{width:40px;height:40px;transform:rotate(4deg);flex:none}
+.app{display:flex;align-items:center;gap:10px;border-left:2px solid var(--tinta);padding-left:14px}
+.app svg{width:48px;height:48px;flex:none}
+h1{font:800 21px/1.1 var(--fd);margin:0}
+.app p{margin:0;font-size:14px;color:var(--suave)}
+h2{font:800 clamp(24px,3vw,32px)/1.1 var(--fd);margin:0 0 10px;text-wrap:balance}
+h3{font:800 17px/1.2 var(--fd);margin:0 0 4px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:inherit}
+button{font:700 15px/1.1 var(--fd);color:var(--tinta);background:var(--blanco);border:2px solid var(--tinta);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;box-shadow:var(--sm)}
+button:active{transform:translate(1px,2px);box-shadow:none}
+button[aria-pressed=true],button.on{background:var(--ambar)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--tinta);cursor:pointer}
+main{padding:16px max(16px,2vw) 0;max-width:1560px;margin:auto}
+#lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:stretch}
+.card{background:var(--blanco);border:3px solid var(--tinta);border-radius:18px;box-shadow:var(--sh)}
+#esc{position:relative;height:clamp(420px,64vh,760px);overflow:hidden;background:linear-gradient(#BFE1F7,#EAF6FC 62%,#F7E9CB);touch-action:pan-y}
+#esc canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#esc canvas:active{cursor:grabbing}
+#car{position:absolute;inset:0;display:grid;place-items:center;font:700 18px var(--fd);text-align:center;padding:24px}
+.et{position:absolute;left:0;top:0;pointer-events:none;font:700 13px/1.2 var(--fd);white-space:nowrap;padding:3px 9px;border-radius:9px;background:var(--blanco);border:2px solid var(--tinta);will-change:transform}
+.et.pl{background:none;border:0;font-size:15px;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 6px #fff}
+.et.hi{background:var(--ambar)}
+.et small{display:block;font:500 13px var(--fb)}
+#vis{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;right:12px}
+#vis button{min-height:40px;padding:0 13px;font-size:14px}
+#rep{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px;padding:10px 14px}
+#rep label{flex:1 1 220px;display:flex;align-items:center;gap:12px}#rep label span{flex:none}
+#rep output{font:500 18px var(--fm);min-width:5.5ch;text-align:right;font-variant-numeric:tabular-nums}
+#bplay{background:var(--menta);min-width:116px}
+#pan{display:flex;flex-direction:column;overflow:hidden}
+#pan>div{padding:14px 16px}
+#rec{background:var(--calido);border-bottom:3px solid var(--tinta);flex:1}
+#rec p{min-height:7.4em;font-size:16px}
+.nav{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.nav span{font-size:14px;font-weight:600}
+.seg{display:grid;gap:7px;margin:0 0 12px}
+.seg button{border-radius:12px;text-align:left;padding:7px 12px;box-shadow:none;font-size:15px}
+.seg small{display:block;font:500 13px/1.3 var(--fb)}
+.sl{display:block;margin-top:8px;font-weight:600;font-size:15px}
+.sl b{float:right;font:800 18px/1.2 var(--fd)}
+#dat{font-size:14px;color:var(--suave);margin:8px 0 0}
+#est{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0 0}
+#est article{padding:12px 14px 10px}
+#est .c{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#est canvas{display:block;width:100%;height:92px;margin:6px 0}
+#est p{font-size:14px;margin:0;min-height:3em}
+.sub{font-size:14px;color:var(--suave);margin:0}
+.band{margin-top:44px;border-top:3px solid var(--tinta);padding:36px max(16px,2vw)}
+.band>div{max-width:1240px;margin:auto}
+#preg{margin-top:0;background:var(--papel)}
+details{border-top:2px solid var(--tinta);padding:12px 0}
+summary{font:700 17px/1.35 var(--fd);cursor:pointer;min-height:30px}
+details p{margin:8px 0 0}
+#fue{margin-top:0;background:var(--calido)}
+#fue .g{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#fue li{margin-bottom:7px}ul{padding-left:20px;margin:0}
+
+main{padding-bottom:40px}
+.band{margin-top:0}
+#rec h3{font-size:20px}#rec p{font-size:18px;line-height:1.45}
+#rec{display:flex;flex-direction:column}#rec p{flex:1}
+#lab>section{display:flex;flex-direction:column}
+#esc{flex:1 0 auto}
+.cu{font:500 17px/1.5 var(--fm)}.cu b{font-weight:500;background:var(--ambar);border-radius:6px;padding:0 5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.chips button{min-height:40px;padding:0 12px;font-size:14px;box-shadow:none}
+.ab{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:flex-start;pointer-events:none}
+.ab div{background:var(--blanco);border:2px solid var(--tinta);border-radius:12px;padding:7px 12px;font-size:15px;line-height:1.35;max-width:430px}
+@media(max-width:1020px){#lab{grid-template-columns:minmax(0,1fr)}#rec p{min-height:0}#pan{overflow:visible}#rec{border-radius:15px 15px 0 0}}
+@media(max-width:760px){#rec p{font-size:16px}main{padding-top:10px}#est,#fue .g{grid-template-columns:minmax(0,1fr)}#esc{height:min(56vh,430px);margin:0 -4px}.brand span,.app p,.et.nm{display:none}#est p{min-height:0}#est{gap:14px}#vis{gap:6px;left:8px;top:8px}#vis button{padding:0 10px;font-size:13px;box-shadow:none}.et{font-size:13px;padding:2px 6px}#rep label{order:-1;flex-basis:calc(100% - 130px)}#rep output{order:-1}.ab{left:8px;right:8px;bottom:8px}.ab div{font-size:13px;padding:5px 9px}}
+#esc{background:radial-gradient(circle at 50% 35%,#FFFDF6,#FFE9C6)}
+#lab{grid-template-columns:minmax(0,1fr) 372px}
+@media(max-width:1020px){#lab{grid-template-columns:minmax(0,1fr)}}
+#ms h3{font-size:15px;margin:8px 0 5px;color:var(--suave)}
+#ms .chips{margin:0;gap:6px}
+#fic{margin:12px 0 0;border-top:2px solid var(--tinta);padding-top:10px}
+#fic h3{font-size:20px}#fic p{margin:0 0 4px;font-size:16px;min-height:4.4em}
+.fo{font:800 22px var(--fd)!important}
+#est article{cursor:pointer;padding:14px 16px}
+#est .hl{font:800 28px/1.1 var(--fd)}
+#est p{min-height:0;font-size:15px}
+#rec p{min-height:7.3em}
+.at{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;font-weight:600}.at i{display:inline-block;width:16px;height:16px;border-radius:50%;border:2px solid var(--tinta);vertical-align:-3px;margin-right:6px}
+.mas{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:700 15px/1.1 var(--fd);text-decoration:none;background:var(--blanco);border:2px solid var(--tinta);border-radius:999px;box-shadow:var(--sm)}.mas:active{transform:translate(1px,2px);box-shadow:none}.mas svg{width:20px;height:20px;flex:none}
+@media(max-width:760px){.mas span{display:none}.mas{width:44px;padding:0;justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+<div class="app"><svg viewBox="2 2 56 56" aria-hidden="true"><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" transform="translate(3 3.5)" fill="#1E2A3A"/><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" fill="#F59CC8" stroke="#1E2A3A" stroke-width="3.2" stroke-linejoin="round"/><g fill="none" stroke="#1E2A3A" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M20 34l8-10 9 8"/><circle cx="28" cy="22" r="6" fill="#fff"/><circle cx="19" cy="35" r="4" fill="#fff"/><circle cx="38" cy="34" r="4" fill="#fff"/></g></svg><div><h1>Moléculas del carbono</h1><p>Química, 2° medio · OA 17</p></div></div>
+<a class="mas" href="../simuladores-educativos/" aria-label="Más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Más simuladores</span></a>
+</header>
+<main>
+<div id="lab">
+ <section>
+  <div class="card" id="esc">
+   <div id="car">Uniendo átomos…</div>
+   <div id="vis" role="group" aria-label="Vistas"></div>
+   <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+  </div>
+  <div class="card" id="rep">
+   <button id="bplay">Girar sola</button><button id="best"></button><button id="bang">Ángulos</button>
+   <label for="gi" id="lgi"><span>Girar el enlace C–C</span><input id="gi" type="range" min="0" max="360" step="1" value="0"></label><output id="gio" for="gi"></output>
+   <div class="at"><span><i style="background:#3A4658"></i>Carbono</span><span><i style="background:#fff"></i>Hidrógeno</span><span><i style="background:#FF5B45"></i>Oxígeno</span><span><i style="background:#4E8FE8"></i>Nitrógeno</span></div>
+  </div>
+ </section>
+ <aside class="card" id="pan">
+  <div id="rec"><h3 id="rt"></h3><p id="rx" aria-live="polite"></p><div class="nav"><button id="ra">Anterior</button><span id="rn"></span><button id="rs">Siguiente</button></div></div>
+  <div>
+   <div id="ms"></div>
+   <div id="fic"><h3 id="fn"></h3><p id="fd"></p><p class="fo" id="ff" style="min-height:0"></p></div>
+  </div>
+ </aside>
+</div>
+<section id="est"><article class="card" data-m="metano"><h3>Cuatro enlaces simples</h3><p class="hl">109,5°</p><p><b>Tetraédrica.</b> Los cuatro vecinos se reparten lo más lejos posible entre sí. Ejemplo: metano.</p></article><article class="card" data-m="etileno"><h3>Un enlace doble</h3><p class="hl">cerca de 120°</p><p><b>Trigonal plana.</b> Los tres vecinos y el carbono quedan en un mismo plano. Ejemplo: etileno.</p></article><article class="card" data-m="acetileno"><h3>Un enlace triple</h3><p class="hl">180°</p><p><b>Lineal.</b> Los dos vecinos quedan en línea recta con el carbono. Ejemplo: acetileno.</p></article></section>
+</main>
+<section class="band" id="preg"><div><h2>Preguntas para la clase</h2>
+<details><summary>Cuenta los enlaces de un carbono en tres moléculas distintas. ¿Qué se repite?</summary><p>Siempre son cuatro. Un enlace doble cuenta por dos y uno triple por tres. A esa propiedad se le llama tetravalencia y es la base de la variedad de moléculas del carbono.</p></details>
+<details><summary>¿Por qué el ángulo del metano no es de 90°, como se ve en la pizarra?</summary><p>Porque la molécula tiene volumen. En tres dimensiones los cuatro enlaces pueden separarse más: 109,5° en vez de 90°. El dibujo plano es solo una representación.</p></details>
+<details><summary>Gira el enlace del etano. ¿Por qué no se puede hacer lo mismo en el etileno?</summary><p>El enlace simple permite girar un extremo respecto del otro. El doble lo impide, porque girarlo exige romper parte del enlace.</p></details>
+<details><summary>¿En qué se parecen y en qué se diferencian el butano y el ácido palmítico?</summary><p>Los dos tienen una cadena de carbonos con hidrógenos. El ácido palmítico tiene una cadena mucho más larga y un grupo con oxígeno en un extremo, por eso es un ácido graso.</p></details>
+<details><summary>Busca los grupos OH de la glucosa. ¿Qué relación tienen con que se disuelva en agua?</summary><p>Tiene cinco. El oxígeno y el hidrógeno de esos grupos atraen a las moléculas de agua, y así la glucosa se disuelve con facilidad.</p></details>
+</div></section>
+<section class="band" id="fue"><div class="g"><div><h2>Qué simplifica este modelo</h2><ul>
+<li>Los átomos no son bolas de colores ni los enlaces son varillas. Los colores son una convención.</li>
+<li>Las posiciones se calcularon con un programa de química para una molécula aislada. En la realidad los átomos vibran y las cadenas se doblan.</li>
+<li>Los ángulos mostrados se miden en cada modelo y pueden diferir algunos grados de los valores medidos en laboratorio.</li>
+<li>Al girar el enlace del etano no se muestra que algunas posiciones tienen un poco más de energía que otras.</li>
+<li>El benceno se dibuja con enlaces simples y dobles alternados. En la realidad sus seis enlaces son iguales.</li>
+<li>La glucosa se muestra solo en una de sus formas de anillo.</li>
+</ul></div>
+<div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/curriculum/7o-basico-2o-medio/ciencias-naturales/2-medio">Ciencias Naturales 2° medio, eje Química, OA 17</a>: crear modelos del carbono y explicar sus propiedades como base para la formación de moléculas útiles para los seres vivos y el entorno.</p><ul><li>Forma de las moléculas: calculada con <a href="https://www.rdkit.org/">RDKit</a> (campo de fuerza MMFF94)</li><li>Radios del modelo lleno: radios de Van der Waals de uso común (H 1,2; C 1,7; N 1,55; O 1,52 Å)</li></ul></div></div></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+const MOL={"metano":{"a":[["C",0.0,0.0,0.0],["H",-0.713,-0.285,-0.776],["H",0.116,1.086,0.007],["H",-0.368,-0.333,0.973],["H",0.966,-0.468,-0.203]],"b":[[0,1,1],[0,2,1],[0,3,1],[0,4,1]]},"etano":{"a":[["C",-0.756,0.0,0.0],["C",0.756,-0.0,-0.0],["H",-1.14,-0.808,0.63],["H",-1.14,-0.142,-1.014],["H",-1.14,0.949,0.384],["H",1.14,0.142,1.014],["H",1.14,0.808,-0.63],["H",1.14,-0.949,-0.384]],"b":[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[1,5,1],[1,6,1],[1,7,1]]},"butano":{"a":[["C",-1.929,-0.151,-0.0],["C",-0.563,0.516,0.0],["C",0.563,-0.516,0.0],["C",1.929,0.151,-0.0],["H",-2.06,-0.778,-0.887],["H",-2.72,0.606,0.0],["H",-2.06,-0.778,0.887],["H",-0.477,1.161,-0.882],["H",-0.477,1.161,0.882],["H",0.477,-1.161,-0.882],["H",0.477,-1.161,0.882],["H",2.72,-0.606,-0.0],["H",2.06,0.778,0.887],["H",2.06,0.778,-0.887]],"b":[[0,1,1],[1,2,1],[2,3,1],[0,4,1],[0,5,1],[0,6,1],[1,7,1],[1,8,1],[2,9,1],[2,10,1],[3,11,1],[3,12,1],[3,13,1]]},"etileno":{"a":[["C",-0.668,-0.0,-0.0],["C",0.668,0.0,0.0],["H",-1.228,0.929,0.036],["H",-1.228,-0.929,-0.036],["H",1.228,-0.929,-0.036],["H",1.228,0.929,0.036]],"b":[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]]},"acetileno":{"a":[["C",-0.6,-0.0,0.0],["C",0.6,-0.0,-0.0],["H",-1.666,0.0,0.0],["H",1.666,0.0,0.0]],"b":[[0,1,3],[0,2,1],[1,3,1]]},"benceno":{"a":[["C",-1.361,-0.305,0.0],["C",-0.945,1.026,0.0],["C",0.416,1.331,-0.0],["C",1.361,0.305,-0.0],["C",0.945,-1.026,0.0],["C",-0.416,-1.331,-0.0],["H",-2.421,-0.543,-0.0],["H",-1.681,1.825,-0.0],["H",0.74,2.369,-0.0],["H",2.421,0.543,-0.0],["H",1.681,-1.825,0.0],["H",-0.74,-2.369,-0.0]],"b":[[0,1,1],[1,2,2],[2,3,1],[3,4,2],[4,5,1],[5,0,2],[0,6,1],[1,7,1],[2,8,1],[3,9,1],[4,10,1],[5,11,1]]},"etanol":{"a":[["C",-1.225,0.264,-0.0],["C",0.046,-0.56,0.0],["O",1.179,0.296,-0.0],["H",-2.108,-0.381,-0.017],["H",-1.254,0.927,-0.871],["H",-1.272,0.903,0.888],["H",0.094,-1.207,0.881],["H",0.094,-1.19,-0.893],["H",1.132,0.844,0.802]],"b":[[0,1,1],[1,2,1],[0,3,1],[0,4,1],[0,5,1],[1,6,1],[1,7,1],[2,8,1]]},"glucosa":{"a":[["O",3.454,0.276,0.449],["C",2.421,-0.347,-0.317],["C",1.091,-0.315,0.453],["O",0.677,1.041,0.733],["C",-0.278,1.578,-0.169],["O",0.255,1.6,-1.481],["C",-1.6,0.778,-0.12],["O",-2.502,1.306,0.872],["C",-1.356,-0.698,0.223],["O",-2.372,-1.531,-0.361],["C",0.016,-1.146,-0.272],["O",0.194,-2.542,-0.011],["H",4.278,0.18,-0.058],["H",2.35,0.191,-1.266],["H",2.727,-1.379,-0.517],["H",1.284,-0.758,1.438],["H",-0.474,2.613,0.133],["H",0.883,2.344,-1.484],["H",-2.125,0.867,-1.078],["H",-1.997,1.4,1.702],["H",-1.429,-0.869,1.305],["H",-3.226,-1.143,-0.088],["H",0.076,-1.025,-1.36],["H",-0.657,-2.956,-0.266]],"b":[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[4,6,1],[6,7,1],[6,8,1],[8,9,1],[8,10,1],[10,11,1],[10,2,1],[0,12,1],[1,13,1],[1,14,1],[2,15,1],[4,16,1],[5,17,1],[6,18,1],[7,19,1],[8,20,1],[9,21,1],[10,22,1],[11,23,1]]},"alanina":{"a":[["C",-1.31,1.174,0.621],["C",-0.71,0.222,-0.405],["N",-1.443,-1.062,-0.424],["C",0.77,0.003,-0.085],["O",1.698,0.71,-0.445],["O",0.996,-1.048,0.738],["H",-1.261,0.757,1.633],["H",-0.764,2.124,0.634],["H",-2.359,1.393,0.392],["H",-0.773,0.657,-1.408],["H",-2.442,-0.891,-0.329],["H",-1.158,-1.595,0.402],["H",1.97,-1.057,0.835]],"b":[[0,1,1],[1,2,1],[1,3,1],[3,4,2],[3,5,1],[0,6,1],[0,7,1],[0,8,1],[1,9,1],[2,10,1],[2,11,1],[5,12,1]]},"palmitico":{"a":[["C",10.578,0.232,-0.054],["C",9.298,-0.572,0.112],["C",8.059,0.305,-0.066],["C",6.774,-0.507,0.103],["C",5.534,0.371,-0.075],["C",4.248,-0.442,0.093],["C",3.008,0.436,-0.085],["C",1.723,-0.377,0.083],["C",0.483,0.501,-0.095],["C",-0.802,-0.311,0.073],["C",-2.042,0.566,-0.105],["C",-3.327,-0.246,0.063],["C",-4.567,0.631,-0.115],["C",-5.852,-0.18,0.053],["C",-7.087,0.694,-0.124],["C",-8.339,-0.111,0.071],["O",-8.991,-0.194,1.098],["O",-8.696,-0.796,-1.031],["H",11.451,-0.415,0.077],["H",10.633,0.679,-1.052],["H",10.636,1.036,0.687],["H",9.289,-1.032,1.107],["H",9.287,-1.386,-0.622],["H",8.075,0.766,-1.061],["H",8.077,1.12,0.668],["H",6.758,-0.968,1.098],["H",6.755,-1.322,-0.631],["H",5.549,0.831,-1.071],["H",5.552,1.185,0.659],["H",4.23,-1.257,-0.641],["H",4.233,-0.902,1.088],["H",3.024,0.896,-1.08],["H",3.026,1.251,0.649],["H",1.705,-1.191,-0.651],["H",1.707,-0.837,1.078],["H",0.499,0.962,-1.09],["H",0.501,1.316,0.639],["H",-0.82,-1.126,-0.661],["H",-0.818,-0.772,1.068],["H",-2.026,1.027,-1.1],["H",-2.024,1.381,0.629],["H",-3.343,-0.707,1.059],["H",-3.345,-1.061,-0.671],["H",-4.552,1.092,-1.11],["H",-4.549,1.446,0.619],["H",-5.87,-1.0,-0.676],["H",-5.87,-0.646,1.047],["H",-7.113,1.156,-1.118],["H",-7.096,1.513,0.604],["H",-9.506,-1.277,-0.76]],"b":[[0,1,1],[1,2,1],[2,3,1],[3,4,1],[4,5,1],[5,6,1],[6,7,1],[7,8,1],[8,9,1],[9,10,1],[10,11,1],[11,12,1],[12,13,1],[13,14,1],[14,15,1],[15,16,2],[15,17,1],[0,18,1],[0,19,1],[0,20,1],[1,21,1],[1,22,1],[2,23,1],[2,24,1],[3,25,1],[3,26,1],[4,27,1],[4,28,1],[5,29,1],[5,30,1],[6,31,1],[6,32,1],[7,33,1],[7,34,1],[8,35,1],[8,36,1],[9,37,1],[9,38,1],[10,39,1],[10,40,1],[11,41,1],[11,42,1],[12,43,1],[12,44,1],[13,45,1],[13,46,1],[14,47,1],[14,48,1],[17,49,1]]}};
+const E={m:'metano',lleno:false,ang:true,giro:0,sel:null,play:false,tx:'Girar sola',vista:'mol',etq:true};
+const INFO={
+ metano:['Metano','CH₄','El hidrocarburo más simple y el principal componente del gas natural. También se forma cuando se descompone materia orgánica sin oxígeno.'],
+ etano:['Etano','C₂H₆','Dos carbonos con un enlace simple. Está en el gas natural y se usa para fabricar etileno.'],
+ butano:['Butano','C₄H₁₀','Una cadena de cuatro carbonos. Junto con el propano forma el gas licuado de los balones de cocina.'],
+ etileno:['Etileno o eteno','C₂H₄','Tiene un enlace doble. Las frutas lo liberan al madurar, y con él se fabrica el polietileno de bolsas y envases.'],
+ acetileno:['Acetileno o etino','C₂H₂','Tiene un enlace triple. Arde a muy alta temperatura, por eso se usa para soldar y cortar metales.'],
+ benceno:['Benceno','C₆H₆','Un anillo plano de seis carbonos. Está en el petróleo, sirve para fabricar plásticos y es tóxico.'],
+ etanol:['Etanol','C₂H₅OH','El alcohol del alcohol gel. Se obtiene al fermentar azúcares y también sirve como combustible.'],
+ glucosa:['Glucosa','C₆H₁₂O₆','Un carbohidrato. Las plantas la fabrican en la fotosíntesis y las células obtienen energía de ella.'],
+ alanina:['Alanina','C₃H₇NO₂','Un aminoácido, una de las piezas que se unen en cadena para formar las proteínas.'],
+ palmitico:['Ácido palmítico','C₁₆H₃₂O₂','Un ácido graso. Forma parte de grasas, aceites y membranas de las células.']};
+const GRU={'Hidrocarburos':['metano','etano','butano','etileno','acetileno','benceno'],'Alcohol':['etanol'],'Biomoléculas y sus piezas':['glucosa','alanina','palmitico']};
+/* ---------- Escena. 1 unidad = 1 ångström ---------- */
+ren.toneMappingExposure=1.05;const pm=new THREE.PMREMGenerator(ren);S.environment=pm.fromScene(new RoomEnvironment(),.03).texture;S.environmentIntensity=.75;
+S.add(new THREE.HemisphereLight('#fff','#F6D8AE',.6));const sol=new THREE.DirectionalLight('#FFF4E2',2.3);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol,sol.target);
+const piso=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.15,color:'#6b4a24'}));piso.rotation.x=-Math.PI/2;piso.receiveShadow=true;S.add(piso);
+const AT={C:{c:'#3A4658',r:.4,w:1.7,n:'Carbono'},H:{c:'#FFFFFF',r:.26,w:1.2,n:'Hidrógeno'},O:{c:'#FF5B45',r:.38,w:1.52,n:'Oxígeno'},N:{c:'#4E8FE8',r:.39,w:1.55,n:'Nitrógeno'}};
+for(const k in AT)AT[k].m=new THREE.MeshPhysicalMaterial({color:AT[k].c,roughness:.28,clearcoat:.7,clearcoatRoughness:.2});
+const gE=new THREE.SphereGeometry(1,48,32),gV=new THREE.CylinderGeometry(1,1,1,20),UP=new THREE.Vector3(0,1,0),mAnillo=new THREE.MeshBasicMaterial({color:'#FFB627'}),mArco=new THREE.MeshBasicMaterial({color:'#FFB627',transparent:true,opacity:.42,side:THREE.DoubleSide,depthWrite:false});
+const G=new THREE.Group();S.add(G);const arcos=new THREE.Group();let at=[],P=[],vec=[],tam=3;
+const palo=(a,b,r,m,g=G)=>{const o=new THREE.Mesh(gV,m);o.position.copy(a).add(b).multiplyScalar(.5);o.scale.set(r,a.distanceTo(b),r);o.quaternion.setFromUnitVectors(UP,b.clone().sub(a).normalize());o.castShadow=true;g.add(o);return o};
+function posiciones(){const M=MOL[E.m];P=M.a.map(a=>new THREE.Vector3(a[1],a[2],a[3]));
+ if(E.m=='etano'&&E.giro){const e=P[1].clone().sub(P[0]).normalize(),q=new THREE.Quaternion().setFromAxisAngle(e,E.giro*Math.PI/180);M.b.forEach(([a,b])=>{const h=a==1?b:b==1?a:-1;if(h>1)P[h].sub(P[1]).applyQuaternion(q).add(P[1])})}
+ vec=M.a.map((_,i)=>M.b.filter(b=>b[0]==i||b[1]==i).map(b=>[b[0]==i?b[1]:b[0],b[2]]))}
+function construir(){const M=MOL[E.m];posiciones();G.clear();at=[];
+ M.a.forEach(([e],i)=>{const o=malla(gE,AT[e].m,G);o.scale.setScalar(E.lleno?AT[e].w:AT[e].r);o.position.copy(P[i]);o.userData.i=i;at.push(o)});
+ if(!E.lleno)M.b.forEach(([a,b,n])=>{const A=P[a],B=P[b],d=B.clone().sub(A).normalize();let ref=vec[a].concat(vec[b]).map(v=>v[0]).find(k=>k!=a&&k!=b&&Math.abs(P[k].clone().sub(A).normalize().dot(d))<.98);let l=ref!=null?P[ref].clone().sub(A).cross(d).cross(d).normalize():new THREE.Vector3(0,1,0).cross(d).normalize();
+  const med=A.clone().add(B).multiplyScalar(.5);for(let k=0;k<n;k++){const s=l.clone().multiplyScalar((k-(n-1)/2)*.24),r=n>1?.07:.11;palo(A.clone().add(s),med.clone().add(s),r,AT[M.a[a][0]].m);palo(med.clone().add(s),B.clone().add(s),r,AT[M.a[b][0]].m)}});
+ tam=Math.max(1.6,...P.map((p,i)=>p.length()+.6));let y=0;P.forEach((p,i)=>y=Math.min(y,p.y-(E.lleno?AT[M.a[i][0]].w:AT[M.a[i][0]].r)));
+ piso.position.y=-tam*.95-.5;sol.position.set(-tam*1.2,tam*3,tam*1.6);const r=tam*1.7;Object.assign(sol.shadow.camera,{left:-r,right:r,top:r,bottom:-r,near:.1,far:tam*9});sol.shadow.camera.updateProjectionMatrix();
+ G.add(arcos);medirAng()}
+/* Ángulos reales del modelo alrededor del átomo elegido */
+let AN=[];
+function medirAng(){arcos.traverse(o=>o.geometry&&o.geometry!==gE&&o.geometry.dispose());arcos.clear();AN=[];const i=E.sel;if(i==null)return;const V=vec[i].map(v=>v[0]);
+ const halo=new THREE.Mesh(new THREE.TorusGeometry((E.lleno?AT[MOL[E.m].a[i][0]].w:AT[MOL[E.m].a[i][0]].r)*1.28,.035,10,60),mAnillo);halo.position.copy(P[i]);halo.userData.halo=1;arcos.add(halo);
+ for(let a=0;a<V.length;a++)for(let b=a+1;b<V.length;b++){const u=P[V[a]].clone().sub(P[i]).normalize(),v=P[V[b]].clone().sub(P[i]).normalize(),g=u.angleTo(v);AN.push({g:g*180/Math.PI,u,v})}
+ if(!AN.length||!E.ang||E.lleno)return;const A=AN[0],e=A.u.clone().cross(A.v);if(e.length()<.05)e.copy(Math.abs(A.u.y)<.9?UP:new THREE.Vector3(1,0,0)).cross(A.u).cross(A.u);e.normalize();if(A.u.clone().cross(A.v).length()<.05)e.copy(A.u).cross(UP).normalize();
+ const g=A.g*Math.PI/180,p=[0,0,0],ix=[],R=.72;for(let k=0;k<=30;k++){const w=A.u.clone().applyAxisAngle(e,g*k/30).multiplyScalar(R);p.push(...w.toArray());if(k)ix.push(0,k,k+1)}const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(p,3));q.setIndex(ix);const o=new THREE.Mesh(q,mArco);o.position.copy(P[i]);arcos.add(o);A.m=A.u.clone().applyAxisAngle(e,g/2).multiplyScalar(1.12).add(P[i])}
+/* ---------- Etiquetas e interfaz ---------- */
+const V3=new THREE.Vector3();
+const eA=et('',()=>G.localToWorld(V3.copy(AN[0].m)).toArray(),'hi',()=>E.ang&&!E.lleno&&!!AN[0]?.m);
+const eT=et('',()=>{const p=P[E.sel],r=E.lleno?1.9:.75;V3.copy(p);G.localToWorld(V3);return[V3.x,V3.y+r,V3.z]},'',()=>E.sel!=null);
+$('ms').innerHTML=Object.entries(GRU).map(([g,L])=>`<h3>${g}</h3><div class="chips">${L.map(k=>`<button data-m="${k}">${INFO[k][0].split(' o ')[0]}</button>`).join('')}</div>`).join('');
+function fichas(){}
+const FOR=n=>n==4?'tetraédrica':n==3?'trigonal plana':'lineal';
+function estado(){const I=INFO[E.m],M=MOL[E.m];document.querySelectorAll('#ms button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==E.m));
+ $('fn').textContent=I[0];$('ff').textContent=I[1];$('fd').textContent=I[2];$('best').textContent=E.lleno?'Ver esferas y varillas':'Ver tamaño lleno';$('bang').setAttribute('aria-pressed',E.ang);
+ const et2=E.m=='etano';$('lgi').hidden=$('gio').hidden=!et2;$('gi').value=E.giro;$('gio').textContent=num(E.giro)+'°';
+ const i=E.sel;if(i!=null){const e=M.a[i][0],n=vec[i].length,nom={1:'simple',2:'doble',3:'triple'};eT.e.textContent=AT[e].n;
+  const prom=AN.reduce((a,b)=>a+b.g,0)/AN.length;eA.e.textContent=AN.length?num(AN[0].g,Math.abs(AN[0].g-109.47)<.3?1:0)+'°':'';
+  const enl=vec[i].reduce((a,b)=>a+b[1],0);
+  $('aviso').innerHTML=e=='C'?`<b>Geometría ${FOR(n)}.</b> Este carbono tiene ${n} vecinos y ${enl} enlaces en total. Ángulo promedio: ${num(prom,1)}°.`:`<b>${AT[e].n}.</b> Forma ${enl} enlace${enl>1?'s':''} en esta molécula.`}
+ else $('aviso').textContent='Toca un átomo para conocerlo.';sucio=true}
+function mol(k,sel){E.m=k;E.giro=0;const c=MOL[k].a.map((a,i)=>[a[0],i]).filter(a=>a[0]=='C');E.sel=sel===undefined?c[0][1]:sel;posiciones();construir();estado();volar('mol')}
+const VISTAS={mol:{n:'Centrar',cam:()=>{const d=tam*4.5;return[[d*.32,d*.36,d*.9],[0,-tam*.12,0]]}}};
+const PASOS=[
+ ['El carbono hace cuatro enlaces','En el metano, un carbono se une a cuatro hidrógenos. Gíralo: no es plano. Los enlaces se separan lo más posible y forman un tetraedro.',()=>{E.lleno=false;E.ang=true;mol('metano')}],
+ ['Los enlaces simples giran','El carbono también se une a otros carbonos. En el etano hay un enlace simple entre ellos. Mueve el control de abajo: un extremo gira y el otro no.',()=>{E.lleno=false;mol('etano')}],
+ ['Un enlace doble aplana','En el etileno los dos carbonos comparten un enlace doble. Los seis átomos quedan en un mismo plano y el enlace ya no puede girar.',()=>{E.lleno=false;E.ang=true;mol('etileno')}],
+ ['Un enlace triple alinea','En el acetileno hay un enlace triple. Los cuatro átomos quedan en línea recta. Cuenta los enlaces de cada carbono: siguen siendo cuatro.',()=>{E.lleno=false;E.ang=true;mol('acetileno')}],
+ ['Cadenas y anillos','Al unirse entre sí, los carbonos forman cadenas y anillos. En el butano hay una cadena de cuatro. Prueba también con el benceno, un anillo plano.',()=>{E.lleno=false;mol('butano')}],
+ ['Moléculas de la vida','Con carbono, hidrógeno y oxígeno se arma la glucosa, la fuente de energía de las células. Mírala a tamaño lleno, que muestra el espacio que ocupan sus átomos.',()=>{E.lleno=true;mol('glucosa',null)}]];
+const CTL={minDistance:3,maxDistance:90,maxPolarAngle:Math.PI};
+const eligeM=e=>{const b=e.target.closest('[data-m]');if(b)mol(b.dataset.m)};$('ms').onclick=$('est').onclick=eligeM;
+$('best').onclick=()=>{E.lleno=!E.lleno;construir();estado()};$('bang').onclick=()=>{E.ang=!E.ang;medirAng();estado()};
+$('gi').oninput=e=>{E.giro=+e.target.value;construir();estado()};$('bplay').onclick=()=>jugar(!E.play);
+alTocar(()=>at,h=>{E.sel=h.object.userData.i;medirAng();estado()});
+function alCuadro(dt){if(E.play){G.rotation.y+=dt*.6;sucio=true}arcos.children.forEach(o=>{if(o.userData.halo)o.quaternion.copy(G.quaternion).invert().multiply(cam.quaternion)})}
+function inicio(){mol('metano');irPaso(0,false)}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of esc.querySelectorAll('#vis button,.ab div'))puestas.push([b.getBoundingClientRect()].map(r=>{const q=esc.getBoundingClientRect();return[r.left-q.left,r.top-q.top,r.right-q.left,r.bottom-q.top]})[0]);
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+</script>
+</body>
+</html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tenochtitlan, la ciudad sobre el lago · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de Tenochtitlan para 4° básico en Chile, ligado al OA 2 de Historia. Muestra la capital azteca o mexica sobre el lago, con el Templo Mayor, las calzadas, los canales, el mercado y las chinampas, que se construyen paso a paso. Ciudad en miniatura sobre papel crema. También: aztecas, mexicas, civilizaciones americanas, Mesoamérica, México antiguo.">
+<meta name="description" content="Simulador 3D para la clase: recorre la capital azteca, visita sus lugares y construye una chinampa paso a paso.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Tenochtitlan, la ciudad sobre el lago · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: recorre la capital azteca, visita sus lugares y construye una chinampa paso a paso.">
+<meta property="og:image" content="https://proyectoja.cl/img/tenochtitlan.webp"><meta property="og:url" content="https://proyectoja.cl/tenochtitlan/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#FFF4DD;--calido:#FFE9B8;--blanco:#fff;--tinta:#1E2A3A;--suave:#4C5A72;--ambar:#FFB627;--coral:#FF6B4A;--menta:#7BD8B0;--lila:#B9A7F2;--azul:#8EC9F5;--rosa:#F59CC8;
+--fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:Figtree,system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;--sh:5px 6px 0 var(--tinta);--sm:2px 3px 0 var(--tinta);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 var(--fb);overflow-x:clip}
+header{display:flex;align-items:center;gap:14px;padding:8px max(16px,2vw);border-bottom:3px solid var(--tinta);background:var(--papel)}
+.brand{display:flex;align-items:center;gap:8px;font:800 20px/1 var(--fd);letter-spacing:-.01em;color:var(--tinta);text-decoration:none}
+.brand svg{width:40px;height:40px;transform:rotate(4deg);flex:none}
+.app{display:flex;align-items:center;gap:10px;border-left:2px solid var(--tinta);padding-left:14px}
+.app svg{width:48px;height:48px;flex:none}
+h1{font:800 21px/1.1 var(--fd);margin:0}
+.app p{margin:0;font-size:14px;color:var(--suave)}
+h2{font:800 clamp(24px,3vw,32px)/1.1 var(--fd);margin:0 0 10px;text-wrap:balance}
+h3{font:800 17px/1.2 var(--fd);margin:0 0 4px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:inherit}
+button{font:700 15px/1.1 var(--fd);color:var(--tinta);background:var(--blanco);border:2px solid var(--tinta);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;box-shadow:var(--sm)}
+button:active{transform:translate(1px,2px);box-shadow:none}
+button[aria-pressed=true],button.on{background:var(--ambar)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--tinta);cursor:pointer}
+main{padding:16px max(16px,2vw) 0;max-width:1560px;margin:auto}
+#lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:stretch}
+.card{background:var(--blanco);border:3px solid var(--tinta);border-radius:18px;box-shadow:var(--sh)}
+#esc{position:relative;height:clamp(420px,64vh,760px);overflow:hidden;background:linear-gradient(#BFE1F7,#EAF6FC 62%,#F7E9CB);touch-action:pan-y}
+#esc canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#esc canvas:active{cursor:grabbing}
+#car{position:absolute;inset:0;display:grid;place-items:center;font:700 18px var(--fd);text-align:center;padding:24px}
+.et{position:absolute;left:0;top:0;pointer-events:none;font:700 13px/1.2 var(--fd);white-space:nowrap;padding:3px 9px;border-radius:9px;background:var(--blanco);border:2px solid var(--tinta);will-change:transform}
+.et.pl{background:none;border:0;font-size:15px;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 6px #fff}
+.et.hi{background:var(--ambar)}
+.et small{display:block;font:500 13px var(--fb)}
+#vis{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;right:12px}
+#vis button{min-height:40px;padding:0 13px;font-size:14px}
+#rep{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px;padding:10px 14px}
+#rep label{flex:1 1 220px;display:flex;align-items:center;gap:12px}#rep label span{flex:none}
+#rep output{font:500 18px var(--fm);min-width:5.5ch;text-align:right;font-variant-numeric:tabular-nums}
+#bplay{background:var(--menta);min-width:116px}
+#pan{display:flex;flex-direction:column;overflow:hidden}
+#pan>div{padding:14px 16px}
+#rec{background:var(--calido);border-bottom:3px solid var(--tinta);flex:1}
+#rec p{min-height:7.4em;font-size:16px}
+.nav{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.nav span{font-size:14px;font-weight:600}
+.seg{display:grid;gap:7px;margin:0 0 12px}
+.seg button{border-radius:12px;text-align:left;padding:7px 12px;box-shadow:none;font-size:15px}
+.seg small{display:block;font:500 13px/1.3 var(--fb)}
+.sl{display:block;margin-top:8px;font-weight:600;font-size:15px}
+.sl b{float:right;font:800 18px/1.2 var(--fd)}
+#dat{font-size:14px;color:var(--suave);margin:8px 0 0}
+#est{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0 0}
+#est article{padding:12px 14px 10px}
+#est .c{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#est canvas{display:block;width:100%;height:92px;margin:6px 0}
+#est p{font-size:14px;margin:0;min-height:3em}
+.sub{font-size:14px;color:var(--suave);margin:0}
+.band{margin-top:44px;border-top:3px solid var(--tinta);padding:36px max(16px,2vw)}
+.band>div{max-width:1240px;margin:auto}
+#preg{margin-top:0;background:var(--papel)}
+details{border-top:2px solid var(--tinta);padding:12px 0}
+summary{font:700 17px/1.35 var(--fd);cursor:pointer;min-height:30px}
+details p{margin:8px 0 0}
+#fue{margin-top:0;background:var(--calido)}
+#fue .g{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#fue li{margin-bottom:7px}ul{padding-left:20px;margin:0}
+
+main{padding-bottom:40px}
+.band{margin-top:0}
+#rec h3{font-size:20px}#rec p{font-size:18px;line-height:1.45}
+#rec{display:flex;flex-direction:column}#rec p{flex:1}
+#lab>section{display:flex;flex-direction:column}
+#esc{flex:1 0 auto}
+.cu{font:500 17px/1.5 var(--fm)}.cu b{font-weight:500;background:var(--ambar);border-radius:6px;padding:0 5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.chips button{min-height:40px;padding:0 12px;font-size:14px;box-shadow:none}
+.ab{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:flex-start;pointer-events:none}
+.ab div{background:var(--blanco);border:2px solid var(--tinta);border-radius:12px;padding:7px 12px;font-size:15px;line-height:1.35;max-width:430px}
+@media(max-width:1020px){#lab{grid-template-columns:minmax(0,1fr)}#rec p{min-height:0}#pan{overflow:visible}#rec{border-radius:15px 15px 0 0}}
+@media(max-width:760px){#rec p{font-size:16px}main{padding-top:10px}#est,#fue .g{grid-template-columns:minmax(0,1fr)}#esc{height:min(56vh,430px);margin:0 -4px}.brand span,.app p,.et.nm{display:none}#est p{min-height:0}#est{gap:14px}#vis{gap:6px;left:8px;top:8px}#vis button{padding:0 10px;font-size:13px;box-shadow:none}.et{font-size:13px;padding:2px 6px}#rep label{order:-1;flex-basis:calc(100% - 130px)}#rep output{order:-1}.ab{left:8px;right:8px;bottom:8px}.ab div{font-size:13px;padding:5px 9px}}
+#esc{background:linear-gradient(#CFE9F7,#F4F1DF)}
+#rec p{min-height:7.4em}
+#inf h3{font-size:22px}#inf p{font-size:17px;min-height:0;margin:0 0 8px}#inf{min-height:240px}#inf .como{background:var(--calido);border:2px solid var(--tinta);border-radius:12px;padding:8px 12px;font-size:15px}
+#est article{padding:14px 16px}#est .chips{margin:8px 0 0}#est p{min-height:0}
+#bs{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:15px}#bs i{display:inline-block;width:14px;height:14px;border:2px solid var(--tinta);border-radius:4px;margin-right:6px;vertical-align:-2px}
+.mas{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:700 15px/1.1 var(--fd);text-decoration:none;background:var(--blanco);border:2px solid var(--tinta);border-radius:999px;box-shadow:var(--sm)}.mas:active{transform:translate(1px,2px);box-shadow:none}.mas svg{width:20px;height:20px;flex:none}
+@media(max-width:760px){.mas span{display:none}.mas{width:44px;padding:0;justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+<div class="app"><svg viewBox="2 2 56 56" aria-hidden="true"><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" transform="translate(3 3.5)" fill="#1E2A3A"/><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" fill="#F59CC8" stroke="#1E2A3A" stroke-width="3.2" stroke-linejoin="round"/><g fill="none" stroke="#1E2A3A" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 38h28l-3-6h-3l-3-6h-2v-6h-6v6h-2l-3 6h-3z" fill="#fff"/><path d="M26 38V26h4v12z" fill="#FFB627"/></g></svg><div><h1>Tenochtitlan, la ciudad sobre el lago</h1><p>Historia, Geografía y Ciencias Sociales, 4° básico · OA 2</p></div></div>
+<a class="mas" href="../simuladores-educativos/" aria-label="Más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Más simuladores</span></a>
+</header>
+<main>
+<div id="lab">
+ <section>
+  <div class="card" id="esc">
+   <div id="car">Construyendo la ciudad…</div>
+   <div id="vis" role="group" aria-label="Vistas"></div>
+   <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+  </div>
+  <div class="card" id="rep">
+   <button id="bplay">Mover canoas</button><button id="bba" aria-pressed="false">Ver los barrios</button>
+   <label for="ch" style="flex:1 1 260px"><span>Construir una chinampa</span><input id="ch" type="range" min="0" max="5" step="0.01" value="5"></label><output id="cho" for="ch" style="min-width:8.5em"></output>
+  </div>
+ </section>
+ <aside class="card" id="pan">
+  <div id="rec"><h3 id="rt"></h3><p id="rx" aria-live="polite"></p><div class="nav"><button id="ra">Anterior</button><span id="rn"></span><button id="rs">Siguiente</button></div></div>
+  <div>
+   <div id="inf" aria-live="polite"><h3 id="in"></h3><p id="if"></p><p class="como" id="ic"></p></div>
+  </div>
+ </aside>
+</div>
+<section id="est"><article class="card"><h3>El centro</h3><p>Donde estaban los templos y el gobierno.</p><div class="chips" id="c0"></div></article><article class="card"><h3>Vivir sobre el lago</h3><p>Cómo se movían, comían y conseguían agua.</p><div class="chips" id="c1"></div></article><article class="card"><h3>Cuatro grandes barrios</h3><p>Se repartían alrededor del centro.</p><ul id="bs"></ul></article></section>
+</main>
+<section class="band" id="preg"><div><h2>Preguntas para la clase</h2>
+<details><summary>¿Qué ventajas y qué problemas tenía vivir en una isla en medio de un lago?</summary><p>Era más fácil defenderse y mover la carga en canoa. Pero faltaba tierra para cultivar, había riesgo de inundación y costaba conseguir agua limpia.</p></details>
+<details><summary>¿Cómo lograron cultivar tanto con tan poca tierra?</summary><p>Con las chinampas: parcelas construidas en el agua, con barro fértil del lago y riego permanente. Podían dar varias cosechas al año.</p></details>
+<details><summary>¿Por qué crees que las calzadas tenían puentes que se podían sacar?</summary><p>Para dejar pasar las canoas y para cortar el paso en caso de ataque.</p></details>
+<details><summary>¿Qué te dice el lugar del Templo Mayor sobre lo que era importante para los aztecas?</summary><p>Estaba al centro y era el edificio más alto. Eso muestra que la religión ocupaba un lugar central en su vida.</p></details>
+<details><summary>¿Qué muestran las obras en el lago sobre cómo se organizaban?</summary><p>Un dique, un acueducto y calzadas tan largas necesitan planificación, conocimientos y el trabajo de muchas personas coordinadas.</p></details>
+<details><summary>¿Qué se parece y qué es distinto entre Tenochtitlan y tu ciudad?</summary><p>Comparen calles, mercado, agua, barrios y transporte. Pidan una semejanza y una diferencia por grupo.</p></details>
+</div></section>
+<section class="band" id="fue"><div class="g"><div><h2>Qué simplifica este modelo</h2><ul>
+<li>La ciudad está achicada y ordenada para que se entienda. Los edificios están mucho más grandes en relación con la isla, y hay muchas menos casas que en la realidad.</li>
+<li>La ubicación de casas, canales menores, chinampas y puestos del mercado es inventada. La de los lugares principales es aproximada.</li>
+<li>Los colores y detalles de los edificios son una reconstrucción. La ciudad fue destruida en 1521 y los arqueólogos aún la estudian.</li>
+<li>La chinampa se arma en segundos. En la realidad tomaba mucho trabajo, y los árboles demoraban en crecer.</li>
+<li>Decimos "aztecas" porque así aparece en el currículum. Los habitantes de la ciudad se llamaban a sí mismos mexicas.</li>
+</ul></div>
+<div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-212407_recurso_pdf.pdf">Historia, Geografía y Ciencias Sociales 4° básico, OA 2</a>: describir la civilización azteca. Este simulador trabaja la ciudad, los cultivos, la religión y la organización.</p><ul><li>Fundación en 1325: <a href="https://lugares.inah.gob.mx/en/inicio/buscar/1699-templo-mayor.html">INAH, Templo Mayor</a></li><li>Recinto, Templo Mayor, barrios y mercado: <a href="https://www.noticonquista.unam.mx/sites/default/files/2020-06/garcia_c._-_la_ciudad_de_mexico_tenochtitlan-_final.pdf">Noticonquista, UNAM</a></li><li>Calzadas: <a href="https://www.noticonquista.unam.mx/sites/default/files/2019-11/mazzetto_-_el_recinto_ceremonial_-_final.pdf">Noticonquista, El recinto ceremonial</a></li><li>Dique y lago: <a href="https://historicas.unam.mx/publicaciones/publicadigital/libros/809/809a-05-01-islachinampas.pdf">Instituto de Investigaciones Históricas, UNAM</a></li><li>Chinampas: <a href="https://www.fao.org/giahs/giahs-around-the-world/mexico-chinampas-agricultural-system/en">FAO</a> y <a href="https://www.worldhistory.org/trans/es/1-25418/chinampas/">World History Encyclopedia</a></li></ul></div></div></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+const E={sel:'ciudad',ba:false,ch:5,play:false,tx:'Mover canoas',vista:'todo',etq:true};
+const L={
+ ciudad:['Tenochtitlan','Fue la capital de los aztecas. La fundaron en 1325 en una isla del lago de Texcoco. Hoy ahí está el centro de Ciudad de México.','Se podía llegar caminando por las calzadas o en canoa.',[4.5,9.5]],
+ recinto:['Recinto sagrado','Era una gran plaza rodeada por un muro, con muchos templos. Ahí se hacían las ceremonias más importantes. De sus puertas salían las calzadas.','Era el corazón religioso de la ciudad.',[-3.2,2.9],1.2],
+ templo:['Templo Mayor','Era el edificio más importante. Arriba tenía dos santuarios: uno para Tláloc, dios de la lluvia, y otro para Huitzilopochtli, dios de la guerra.','Lo agrandaron siete veces, construyendo encima del anterior.',[2.1,0],4.7],
+ ehecatl:['Templo de Ehécatl','Estaba frente al Templo Mayor y era redondo. Lo dedicaban a Ehécatl, el dios del viento.','Una forma curva deja pasar mejor el viento.',[-1.3,0],2.3],
+ pelota:['Juego de pelota','Era una cancha con forma de letra I. Se jugaba con una pelota de hule, que se golpeaba con la cadera.','Era un deporte y también una ceremonia.',[-2.7,-1.9],1],
+ palacio:['Palacio de Moctezuma','Aquí vivía y gobernaba el tlatoani, el gobernante de los aztecas. Tenía muchas salas, patios y jardines.','Era casa, oficina de gobierno y tribunal.',[3,6.4],1.7],
+ calzada:['Calzadas','Eran caminos anchos sobre el lago que unían la isla con la orilla. Iban al norte, al oeste y al sur, y tenían puentes de madera.','Los puentes dejaban pasar las canoas.',[0,21.5],.9],
+ canal:['Canales','La ciudad tenía calles de tierra y calles de agua. Las canoas llevaban personas, comida y materiales.','Las canoas eran el gran medio de carga: no había animales de carga ni carretas.',[-8.6,5.5],.9],
+ chinampa:['Chinampas','Eran parcelas construidas en el agua con barro del lago. Cultivaban maíz, porotos, zapallo, tomate y ají.','Podían dar hasta siete cosechas al año.',[-16.5,18.5],1.7],
+ mercado:['Mercado de Tlatelolco','Era el mercado principal, en la ciudad vecina del norte. Ahí se intercambiaban alimentos, telas, cerámica y muchas cosas más.','Usaban el trueque, y a veces granos de cacao como moneda.',[-7.6,-19.5],1.2],
+ acueducto:['Acueducto','Traía agua dulce desde los manantiales de Chapultepec, junto a la calzada del oeste.','El agua de una parte del lago era salada.',[-20.5,1.1],1.1],
+ dique:['Dique de Nezahualcóyotl','Era un muro de unos 15 kilómetros al este de la ciudad. Ayudaba a evitar inundaciones y a separar el agua salada de la dulce.','Se construyó cerca de 1449.',[24.6,3],1.1]};
+const BA=[['Cuepopan','#B9A7F2',-7.4,-7.4],['Atzacoalco','#7BD8B0',7.4,-7.4],['Moyotlan','#FFB627',-7.4,7.6],['Teopan','#FF8E72',8.8,7.6]];
+/* ---------- Escena ---------- */
+ren.toneMappingExposure=1.02;const pm=new THREE.PMREMGenerator(ren);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.4;S.fog=new THREE.Fog('#DDEBEC',75,190);
+S.add(new THREE.HemisphereLight('#EAF6FF','#CDBB95',1));const sol=new THREE.DirectionalLight('#FFEBC4',2.7);sol.position.set(-26,34,20);sol.castShadow=true;sol.shadow.mapSize.set(3072,3072);Object.assign(sol.shadow.camera,{left:-34,right:34,top:32,bottom:-32,near:1,far:110});sol.shadow.bias=-.0006;sol.shadow.normalBias=.03;S.add(sol);
+const mm=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,...o}),K={cal:mm('#F6ECD6'),pie:mm('#D9C6A2'),rojo:mm('#C9472F'),azul:mm('#3E86C4'),mad:mm('#8A5A34'),tie:mm('#7A5636'),paja:mm('#C99B4F'),osc:mm('#4B3A30'),agua:mm('#3F9CC0',{roughness:.18}),verde:mm('#5FA548'),borde:mm('#BFA47A')};
+const grupo=(k,x=0,z=0,y=.4)=>{const g=new THREE.Group();g.position.set(x,y,z);g.userData.k=k;S.add(g);return g};
+const caja=(w,h,d,m,G,x=0,y=0,z=0)=>{const o=malla(new THREE.BoxGeometry(w,h,d),m,G);o.position.set(x,y+h/2,z);return o};
+const tronco=(w,h,d,q,m,G,x=0,y=0,z=0)=>{const g=new THREE.BoxGeometry(w,h,d),p=g.attributes.position;for(let i=0;i<p.count;i++)if(p.getY(i)>0){p.setX(i,p.getX(i)*q);p.setZ(i,p.getZ(i)*q)}g.computeVertexNormals();const o=malla(g,m,G);o.position.set(x,y+h/2,z);return o};
+const ruido=t=>.5*Math.sin(3*t+1)+.35*Math.sin(5*t+2)+.2*Math.sin(9*t);
+const isla=(x,z)=>{const t=Math.atan2(z,x),R=13.2+.55*ruido(t),c=Math.pow(Math.pow(Math.abs(x),2.8)+Math.pow(Math.abs(z),2.8),1/2.8);const r2=Math.hypot(x+6.3,(z+19.6)*1.12);return Math.max(1-c/R,(1-r2/(4.9+.25*ruido(Math.atan2(z+19.6,x+6.3))))*.4)};
+const orilla=(x,z)=>Math.max(-27-x+1.1*Math.sin(z*.28)+.5*Math.sin(z*.7),-27.4-z+.9*Math.sin(x*.25+1),z-27.2+1*Math.sin(x*.22));
+const alto=(x,z)=>{const a=isla(x,z),o=orilla(x,z);let h=-1+1.4*sst(-.02,.035,a);const c=Math.hypot(x+30,z-4.6);h=Math.max(h,-1+1.5*sst(-.3,.9,o)+sst(0,6,o)*(1.1+.9*Math.sin(x*.3)*Math.cos(z*.23))+3.6*sst(4.2,0,c));return h};
+{const N=230,T=66,g=new THREE.PlaneGeometry(T,T,N,N);g.rotateX(-Math.PI/2);const p=g.attributes.position,c=[],a=C('#D8BF8F'),b=C('#8DB862'),d=C('#6C9C4B'),q=C('#C9AE7B');for(let i=0;i<p.count;i++){let x=p.getX(i),z=p.getZ(i);const e=Math.max(Math.abs(x),Math.abs(z))>T/2-.01;const X=clamp(x,-T/2+.29,T/2-.29),Z=clamp(z,-T/2+.29,T/2-.29),h=alto(X,Z);if(e){p.setX(i,X);p.setZ(i,Z)}p.setY(i,e?-2.4:h);const o=orilla(X,Z),k=new THREE.Color().copy(o>-.6?b:a);if(o>-.6)k.lerp(d,clamp(h/3+.25*Math.sin(X*2)*Math.sin(Z*1.7),0,1));else k.lerp(q,az(Math.round(X*2),Math.round(Z*2))*.5);if(h<.12)k.lerp(q,.6);if(e)k.set('#A98659');c.push(k.r,k.g,k.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));g.computeVertexNormals();malla(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}),S).userData.k='ciudad'}
+{const a=malla(new THREE.BoxGeometry(65.3,2.4,65.3),new THREE.MeshPhysicalMaterial({color:'#4BA9CC',roughness:.16,clearcoat:.6,envMapIntensity:.9}),S);a.position.y=-1.2;a.castShadow=false}
+/* Canales y calles */
+const LIN=[-11.2,-8.6,-5.6,5.6,8.6,11.2],libre=(x,z)=>isla(x,z)>.045;
+{const G=grupo('canal',0,0,0);for(const v of LIN)for(const eje of[0,1]){let a=null;for(let s=-14.5;s<=14.6;s+=.1){const q=isla(eje?s:v,eje?v:s)>-.045&&Math.abs(s)<14.4;if(q&&a===null)a=s;if((!q||s>14.45)&&a!==null){const l=s-a,c=(s+a)/2;if(l>1){const b=(w,h,m)=>{const o=caja(eje?l:w,h,eje?w:l,m,G,eje?c:v,.3,eje?v:c);o.castShadow=false};b(.72,.125+(eje?.002:0),K.borde);b(.5,.145+(eje?.002:0),K.agua)}a=null}}}}
+/* Calzadas con puentes, acueducto y dique */
+{const G=grupo('calzada',0,0,0),tr=(x0,z0,x1,z1)=>{const dx=x1-x0,dz=z1-z0,l=Math.hypot(dx,dz),n=Math.round(l/4.4),s=l/n;for(let i=0;i<n;i++){const o=new THREE.Group();o.position.set(x0+dx*(i+.5)/n,0,z0+dz*(i+.5)/n);o.rotation.y=-Math.atan2(dz,dx);G.add(o);caja(s-.75,1.3,1,K.pie,o,0,-.86);caja(s-.75,.05,.8,K.cal,o,0,.44);if(i<n-1){caja(.95,.07,.74,K.mad,o,s/2,.46);for(let q=-3;q<4;q++)caja(.035,.03,.76,K.osc,o,s/2+q*.13,.52)}}};
+ tr(-12.6,0,-27.4,0);tr(0,12.6,0,28);tr(0,-12.6,0,-28.2);for(const[w,d,x,z]of[[8.3,1,-8.4,0],[1,8.3,0,8.4],[1,8.3,0,-8.4],[8,.8,8.4,0]])caja(w,.14,d,K.cal,G,x,.32,z);
+ const A=grupo('acueducto',0,0,0);for(let i=0;i<13;i++)caja(.34,1.35,.3,K.pie,A,-13.4-i*1.18,-.6,1.02);for(const z of[.9,1.14])caja(15.6,.12,.2,K.cal,A,-20.6,.75,z);for(const z of[.9,1.14])caja(15.6,.03,.1,K.agua,A,-20.6,.86,z);
+ const D=grupo('dique',0,0,0),pt=[];for(let i=0;i<=30;i++){const z=-31+i*1.96;pt.push(new THREE.Vector3(24.4+1.1*Math.sin(z*.09),0,z))}for(let i=0;i<30;i++){const p=pt[i].clone().add(pt[i+1]).multiplyScalar(.5),o=caja(.75,1.1,2.02,K.pie,D,p.x,-.7,p.z);o.rotation.y=Math.atan2(pt[i+1].x-pt[i].x,pt[i+1].z-pt[i].z);for(const s of[-1,1])for(const q of[-.6,0,.6]){const e=malla(new THREE.CylinderGeometry(.05,.05,1.1,6),K.mad,D);e.position.set(p.x+s*.45,.05,p.z+q)}}}
+/* ---------- Pirámides y edificios ---------- */
+function escala(G,run,h,w,x0,z,n=13){/* sube hacia +x desde x0 */for(let i=0;i<n;i++){const o=caja(run*(1-i/n)+.1,h*(i+1)/n,w,K.cal,G,x0+run*i/n+(run*(1-i/n)+.1)/2,0,z);o.castShadow=i>n-3}const l=Math.hypot(run,h),a=Math.atan2(h,run);for(const s of[-1,1]){const o=malla(new THREE.BoxGeometry(l,.13,.12),K.rojo,G);o.position.set(x0+run/2-.03,h/2+.09,z+s*(w/2+.06));o.rotation.z=a}}
+function piram(G,w,d,h,n,esc2,q=.84){let y=0;for(let i=0;i<n;i++){const f=mix(1,q-.1,i/n);tronco(w*f,h/n,d*f,.95,K.cal,G,0,y);caja(w*f*.965,.05,d*f*.965,K.rojo,G,0,y+h/n-.045);y+=h/n}return y}
+function santuario(G,x,y,z,w,m,e=1){caja(w,.62*e,w*.95,K.cal,G,x,y,z);caja(.06,.44*e,w*.42,K.osc,G,x-w/2,y,z);tronco(w*1.12,.95*e,w*1.07,.72,m,G,x,y+.62*e,z);for(const f of[.18,.42,.66])caja(w*mix(1.12,.81,f)+.03,.05,w*mix(1.07,.77,f)+.03,K.cal,G,x,y+(.62+.95*f)*e,z);for(let i=-2;i<3;i++)caja(.09,.16,.1,K.cal,G,x-w*.33,y+1.57*e,z+i*w*.155)}
+{const R=grupo('recinto');caja(9.3,.1,9.3,K.cal,R,0,-.06).castShadow=false;for(const[x,z,w,d]of[[-4.6,-2.6,.2,4],[-4.6,2.6,.2,4],[4.6,0,.2,9.4],[-2.6,-4.6,4,.2],[2.6,-4.6,4,.2],[-2.6,4.6,4,.2],[2.6,4.6,4,.2]]){caja(w,.36,d,K.pie,R,x,0,z);const n=Math.round(Math.max(w,d)/.36);for(let i=0;i<n;i++){const t=(i+.5)/n-.5;caja(w>d?.18:.24,.1,w>d?.24:.18,K.rojo,R,x+(w>d?t*w:0),.36,z+(w>d?0:t*d))}}
+ const T=grupo('templo',2.25,0);const y=piram(T,3.7,4.1,2.5,4);for(const s of[-1,1])escala(T,1.5,y,1.25,-2.35,s*.85);santuario(T,.35,y,-.78,1.12,K.azul);santuario(T,.35,y,.78,1.12,K.rojo);for(const s of[-1.75,1.75]){const b=malla(new THREE.SphereGeometry(.16,14,10),K.azul,T);b.position.set(-2.45,.16,s)}
+ const H=grupo('ehecatl',-1.3,0);[[1.02,.4],[.84,.4],[.66,.35]].reduce((y,[r,h])=>{const o=malla(new THREE.CylinderGeometry(r*.94,r,h,40),K.cal,H);o.position.y=y+h/2;const a=malla(new THREE.CylinderGeometry(r*.955,r*.955,.05,40),K.rojo,H);a.position.y=y+h-.02;return y+h},0);const c=malla(new THREE.CylinderGeometry(.45,.45,.42,32),K.cal,H);c.position.y=1.36;const t=malla(new THREE.ConeGeometry(.62,.8,32),K.paja,H);t.position.y=1.95;escala(H,.55,1.1,.5,.55-1.75+.0,0,8);
+ const P=grupo('pelota',-2.7,-2.55);caja(2.5,.04,.62,K.pie,P,0,.02);for(const s of[-1,1]){caja(1.7,.42,.3,K.cal,P,0,0,s*.48);caja(1.7,.06,.32,K.rojo,P,0,.42,s*.48);caja(.4,.05,1.25,K.pie,P,s*1.05,.015);caja(.12,.34,1.3,K.cal,P,s*1.3,0);const a=malla(new THREE.TorusGeometry(.09,.035,8,16),K.osc,P);a.position.set(0,.32,s*.31)}
+ for(const[x,z,e,m]of[[-2.9,2.9,.8,K.verde],[1.2,3.55,.75,K.azul],[1.2,-3.55,.75,K.rojo],[-.6,3.3,.5,K.rojo],[3.6,3.4,.6,K.paja],[3.6,-3.4,.6,K.verde]]){const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(e);R.add(g);const y=piram(g,1.6,1.6,.8,2);escala(g,.6,y,.6,-1.05,0,7);santuario(g,.1,y,0,.8,m,.8)}
+ const Q=grupo('palacio',3.1,6.9);caja(4.3,.22,2.35,K.pie,Q);const u=(w,h,d,x,z,y=.22)=>{caja(w,h,d,K.cal,Q,x,y,z);caja(w+.06,.07,d+.06,K.rojo,Q,x,y+h-.1,z)};u(4,.75,.5,0,-.8);u(4,.55,.45,0,.85);u(.5,.65,1.5,-1.75,0);u(.5,.65,1.5,1.75,0);u(.45,.6,1.4,0,0);u(1.4,.5,.42,0,-.8,.97);for(let i=0;i<7;i++)caja(.2,.36,.04,K.osc,Q,-1.65+i*.55,.22,1.08);for(const[x,z]of[[-.85,.1],[.85,-.1],[.95,.3],[-1,-.25]]){const a=malla(new THREE.SphereGeometry(.2,12,9),K.verde,Q);a.position.set(x,.45,z)}
+ const M=grupo('mercado',-6.6,-19.6);const N=new THREE.Group();N.position.set(-1.2,0,-1.7);N.scale.setScalar(.72);M.add(N);const yy=piram(N,2.8,2.8,1.8,3);escala(N,1.1,yy,1.1,-1.9,0,10);santuario(N,.2,yy,-.45,.75,K.azul,.8);santuario(N,.2,yy,.45,.75,K.rojo,.8);caja(6.2,.06,3.2,K.cal,M,0,-.02,1.1).castShadow=false;const cl=['#FF6B4A','#FFB627','#7BD8B0','#B9A7F2','#8EC9F5','#F59CC8'].map(c=>mm(c,{side:THREE.DoubleSide}));for(let i=0;i<8;i++)for(let j=0;j<4;j++){const x=-2.7+i*.76,z=.05+j*.72;const o=tronco(.52,.12,.42,.6,cl[(i*3+j*5)%6],M,x,.36,z);for(const s of[-1,1])caja(.035,.36,.035,K.mad,M,x+s*.2,0,z+.15);caja(.36,.12,.2,K.mad,M,x,0,z);const b=malla(new THREE.SphereGeometry(.06,8,6),cl[(i+j)%6],M);b.position.set(x,.16,z)}}
+/* ---------- Casas ---------- */
+const casas=[],zonas=[[-4.95,-4.95,4.95,4.95],[.6,5,5.6,8.4],[-1,-14,1,14],[-14,-.75,-4,1.4],[4,-.7,14,.7],[-10.2,-21.8,-3.1,-16.4]];
+for(let x=-13;x<13.2;x+=.92)for(let z=-24;z<13.2;z+=.92){const k=Math.round(x*50+z*7),X=x+(az(k,1)-.5)*.3,Z=z+(az(k,2)-.5)*.3;if(!libre(X,Z)||az(k,5)<.08)continue;if(zonas.some(q=>X>q[0]-.3&&X<q[2]+.3&&Z>q[1]-.3&&Z<q[3]+.3))continue;if(Z>-14&&LIN.some(v=>Math.abs(X-v)<.66||Math.abs(Z-v)<.66))continue;casas.push([X,Z,.42+.26*az(k,3),.3+.28*az(k,4)*az(k,8)+(az(k,6)>.93?.25:0),.42+.24*az(k,7),k])}
+const Uc=new THREE.BoxGeometry(1,1,1).translate(0,.5,0),IC=new THREE.InstancedMesh(Uc,mm('#fff'),casas.length*2),IP=new THREE.InstancedMesh(Uc,K.osc,casas.length),Mx=new THREE.Matrix4();
+casas.forEach(([x,z,w,h,d],i)=>{IC.setMatrixAt(i*2,Mx.makeScale(w,h,d).setPosition(x,.38,z));IC.setMatrixAt(i*2+1,Mx.makeScale(w*1.08,.05,d*1.08).setPosition(x,.38+h,z));IP.setMatrixAt(i,Mx.makeScale(.13,.2,.03).setPosition(x,.38,z+d/2))});IC.castShadow=IC.receiveShadow=true;IC.userData.k='ciudad';S.add(IC,IP);
+let pin=null;function pintar(){if(pin===E.ba)return;pin=E.ba;const a=new THREE.Color();casas.forEach(([x,z,,,,k],i)=>{const p=['#F7EEDB','#EFDDBB','#F9F3E6','#E4CBA0'][Math.floor(az(k,9)*4)];a.set(p);let t=a.clone();if(E.ba&&z>-14)t.set(BA[(z>0?2:0)+(x>0?1:0)][1]);IC.setColorAt(i*2,t);IC.setColorAt(i*2+1,E.ba&&z>-14?t.clone().multiplyScalar(.9):a.set(p).multiplyScalar(.93))});IC.instanceColor.needsUpdate=true}
+/* ---------- Chinampas ---------- */
+{const G=grupo('chinampa',0,0,0),B=[],cr=[],ar=[];const pon=(x,z,w,d)=>{if(isla(x,z)>-.09||isla(x-w/2,z)>-.05||isla(x+w/2,z)>-.05||isla(x,z-d/2)>-.05||Math.hypot((x+16.5)/4,(z-18.5)/2.3)<1||Math.abs(x)<1+w/2&&Math.abs(z)>12||Math.abs(z)<1.6+d/2&&x<0)return;const k=Math.round(x*31+z*17);if(az(k,1)<.07)return;B.push([x,z,w,d]);const L2=Math.max(w,d),n=Math.floor(L2/.24);for(let i=0;i<n;i++)for(const s of[-.17,.17]){const t=((i+.5)/n-.5)*(L2-.2);cr.push([x+(w>d?t:s),z+(w>d?s:t),.7+.6*az(k,i),Math.floor(az(k,3)*3)])}for(const s of[-1,1])if(az(k,s+7)>.35)ar.push([x+(w>d?s*(w/2-.08):.24),z+(w>d?.24:s*(d/2-.08)),.8+.5*az(k,s+3)])};
+ for(let j=0;j<8;j++)for(let i=0;i<9;i++)pon(-13+i*3.05+(j%2?.3:0),13.9+j*1.02,2.65,.68);for(let j=0;j<5;j++)for(let i=0;i<8;i++)pon(14+j*1.05,-10.5+i*3,.68,2.6);for(let j=0;j<4;j++)for(let i=0;i<8;i++)pon(-14-j*1.05,-10.5+i*3,.68,2.6);for(let j=0;j<4;j++)for(let i=0;i<4;i++)pon(3+i*3.05,-14.1-j*1.02,2.65,.68);
+ const I=(g,m,l,f)=>{const q=new THREE.InstancedMesh(g,m,l.length);l.forEach((p,i)=>f(p,i,q));q.castShadow=q.receiveShadow=true;G.add(q);return q};
+ I(Uc,K.tie,B,([x,z,w,d],i,q)=>q.setMatrixAt(i,Mx.makeScale(w,.5,d).setPosition(x,-.32,z)));const co=['#5FA548','#8CBF4B','#3F8C4F'].map(c=>C(c));I(new THREE.ConeGeometry(.085,.3,6).translate(0,.15,0),mm('#fff'),cr,([x,z,e,t],i,q)=>{q.setMatrixAt(i,Mx.makeScale(e*1.1,e,e*1.1).setPosition(x,.17,z));q.setColorAt(i,co[t])});
+ I(new THREE.CylinderGeometry(.03,.045,.5,6).translate(0,.25,0),K.mad,ar,([x,z,e],i,q)=>q.setMatrixAt(i,Mx.makeScale(e,e,e).setPosition(x,.15,z)));I(new THREE.SphereGeometry(.16,10,8).scale(1,3,1).translate(0,.75,0),mm('#4E8A3C'),ar,([x,z,e],i,q)=>q.setMatrixAt(i,Mx.makeScale(e,e,e).setPosition(x,.15,z)))}
+/* Chinampa que se construye */
+const CH=grupo('chinampa',-16.5,18.5,0),CHe=[],cre=(o,a,b,eje='y')=>{CHe.push([o,a,b,eje]);return o};
+{const W=5.4,D=1.7,P=[];for(let i=0;i<=18;i++){const x=-W/2+i*W/18;P.push([x,-D/2],[x,D/2])}for(let i=1;i<6;i++){const z=-D/2+i*D/6;P.push([-W/2,z],[W/2,z])}
+ P.forEach(([x,z],i)=>{const o=malla(new THREE.CylinderGeometry(.04,.03,1.15,7).translate(0,.1,0),K.mad,CH);o.position.set(x,0,z);cre(o,.9*i/P.length*.8,.9*i/P.length*.8+.2)});
+ for(let k=0;k<4;k++){const g=new THREE.Group();g.position.y=.04+k*.11;for(const[w,x,z,r]of[[W,0,-D/2,0],[W,0,D/2,0],[D,-W/2,0,1],[D,W/2,0,1]]){const n=r?6:18,p=[];for(let i=0;i<=n*2;i++)p.push(new THREE.Vector3((i/n/2-.5)*w,0,(i%2?0:(i/2+k)%2?1:-1)*.055));const o=malla(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p),n*5,.04,6),K.paja,g);o.position.set(x,0,z);o.rotation.y=r?Math.PI/2:0}CH.add(g);cre(g,1+k*.22,1.25+k*.22,'v')}
+ ['#5B4028','#7E9A45','#6B4A2D','#8AA64C','#5E4229'].forEach((c,k)=>{const g=new THREE.Group();g.position.y=-.06+k*.1;caja(W-.1,.105,D-.1,mm(c),g);CH.add(g);cre(g,2+k*.19,2.2+k*.19)});
+ const y=.45;for(let j=0;j<4;j++){caja(W-.5,.05,.2,K.tie,CH,0,y-.01,-.57+j*.38);cre(CH.children.at(-1),2.9,3.05);for(let i=0;i<15;i++){const g=new THREE.Group();g.position.set(-2.35+i*.335,y,-.57+j*.38);CH.add(g);const b=3.05+.75*az(i,j);if(j==0||j==2){const s=malla(new THREE.CylinderGeometry(.018,.026,.62,6).translate(0,.31,0),K.verde,g);for(let q=0;q<5;q++){const h=malla(new THREE.ConeGeometry(.035,.36,5).translate(0,.18,0),K.verde,g);h.position.y=.1+q*.1;h.rotation.set(0,q*2.4,.95,'YXZ')}const m=malla(new THREE.CapsuleGeometry(.035,.1,4,8),mm('#FFC93C'),g);m.position.set(.05,.36,.02);m.rotation.z=-.4}else{const h=malla(new THREE.SphereGeometry(.13,9,7).scale(1,.6,1),mm(j==1?'#3F8C4F':'#79B04A'),g);h.position.y=.06;for(let q=0;q<3;q++){const f=malla(new THREE.SphereGeometry(j==1?.045:.06,8,6),mm(j==1?'#E8402A':'#F39A2D'),g);f.position.set(.1*Math.cos(q*2.1+i),.09,.1*Math.sin(q*2.1+i))}}cre(g,b,b+.3)}}
+ for(const s of[-1,1])for(const x of[-2.6,-.9,.9,2.6]){const g=new THREE.Group();g.position.set(x,.38,s*.8);CH.add(g);const t=malla(new THREE.CylinderGeometry(.045,.07,.8,8),K.mad,g);t.position.y=.4;for(let q=0;q<5;q++){const h=malla(new THREE.SphereGeometry(.24-.03*q,12,9).scale(1,1.35,1),mm(q%2?'#4E8A3C':'#5B9A45'),g);h.position.set(.05*Math.sin(q*2+x),.75+q*.3,.05*Math.cos(q*2))}cre(g,4+.08*Math.abs(x),4.6+.08*Math.abs(x),'t')}}
+const FASE=[[.02,'Solo agua','Primero elegían una parte poco profunda del lago.'],[1,'1. Estacas','Clavaban estacas en el fondo para marcar la parcela.'],[2,'2. Cerco tejido','Tejían ramas y cañas entre las estacas para formar un cerco.'],[3,'3. Capas','Rellenaban con capas de barro del lago y plantas, hasta quedar cerca de medio metro sobre el agua.'],[4,'4. Cultivos','Sembraban maíz, porotos, zapallo, tomate y ají. El agua llegaba sola a las raíces.'],[9,'5. Ahuejotes','Plantaban sauces llamados ahuejotes. Sus raíces afirmaban la orilla.']];
+function chinampa(){for(const[o,a,b,j]of CHe){const k=sst(a,b,E.ch);o.visible=k>.001;if(j=='y')o.scale.y=Math.max(k,.001);else if(j=='t')o.scale.setScalar(Math.max(k,.001));else o.scale.set(1,Math.max(k,.001),1)}$('cho').textContent=FASE.find(f=>E.ch<=f[0])[1];$('ch').value=E.ch}
+/* ---------- Canoas ---------- */
+const CAN=[];{const g=new THREE.SphereGeometry(1,20,10,0,Math.PI*2,Math.PI/2,Math.PI/2).scale(.62,.2,.15),m=mm('#8A5A34',{side:THREE.DoubleSide}),pie=mm('#B9764A'),ro=['#FF6B4A','#FFFFFF','#FFB627','#F59CC8'].map(c=>mm(c));[[-1.25,1.2,20.6,5],[2.02,2.75,20.8,3],[3.5,4.45,18.6,3],[-1.1,1.1,22.4,4]].forEach(([a,b,r,n],q)=>{for(let i=0;i<n;i++){const o=grupo('canal',0,0,.16);malla(g,m,o);const f=malla(new THREE.CylinderGeometry(.05,.09,.26,10),ro[(i+q)%4],o);f.position.set(-.3,.05,0);const c=malla(new THREE.SphereGeometry(.065,12,9),pie,o);c.position.set(-.3,.24,0);const v=malla(new THREE.CylinderGeometry(.012,.012,.85,6),K.osc,o);v.position.set(-.2,.15,.12);v.rotation.z=.25;for(let k=0;k<3;k++){const h=malla(new THREE.SphereGeometry(.075,8,6),ro[(k+i)%4],o);h.position.set(.02+k*.15,-.02,0)}CAN.push({o,a,b,r:r+.5*(i%2),f:i/n*2+q*.3})}})}
+let tc=0;function canoas(){for(const c of CAN){const u=(tc*.022*20/c.r/(c.b-c.a)+c.f)%2,s=u<1?1:-1,t=mix(c.a,c.b,u<1?u:2-u),x=c.r*Math.cos(t),z=c.r*Math.sin(t);c.o.position.set(x,.15+.012*Math.sin(tc*1.7+c.f*9),z);c.o.rotation.y=-(t+Math.PI/2)+(s<0?Math.PI:0)}}
+/* ---------- Etiquetas y estado ---------- */
+const CORTO={dique:'Dique',palacio:'Palacio',mercado:'Tlatelolco y su mercado',ehecatl:'Templo de Ehécatl'};
+for(const k of['templo','recinto','mercado','calzada','chinampa','palacio','acueducto','dique','canal','pelota','ehecatl']){const p=L[k];et(CORTO[k]||p[0],()=>[p[3][0],.4+(p[4]||1),p[3][1]],['canal','dique'].includes(k)?'nm':'',()=>!(E.ba&&E.vista=='barrios')&&(!['pelota','ehecatl','recinto'].includes(k)||cam.position.distanceTo(ctl.target)<22)&&!(k=='canal'&&E.vista=='foco'&&E.sel=='chinampa')).k=k}
+BA.forEach(([n,,x,z])=>et(n,()=>[x,1.3,z],'',()=>E.ba));et('Tláloc',()=>[2.6,5.1,-.78],'nm',()=>E.sel=='templo'&&E.vista=='foco');et('Huitzilopochtli',()=>[2.6,5.1,.9],'nm',()=>E.sel=='templo'&&E.vista=='foco');
+function fichas(){}
+const chip=k=>`<button data-k="${k}">${k=='dique'?'Dique':L[k][0]}</button>`;$('c0').innerHTML=['templo','recinto','ehecatl','pelota','palacio','mercado'].map(chip).join('');$('c1').innerHTML=['calzada','canal','chinampa','acueducto','dique'].map(chip).join('');$('bs').innerHTML=BA.map(b=>`<li><i style="background:${b[1]}"></i>${b[0]}</li>`).join('');
+function estado(){const p=L[E.sel];let t=p[0],x=p[1],c=p[2];if(E.sel=='chinampa'&&E.ch<5){const f=FASE.find(f=>E.ch<=f[0]);t=f[1];x=f[2];c='Mueve el control para seguir construyendo.'}$('in').textContent=t;$('if').textContent=x;$('ic').textContent=c;
+ document.querySelectorAll('#est button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==E.sel));ets.forEach(q=>q.k&&q.e.classList.toggle('hi',q.k==E.sel));$('bba').setAttribute('aria-pressed',E.ba);$('aviso').textContent='Toca un lugar de la ciudad para saber qué era.';pintar();chinampa();sucio=true}
+const VISTAS={todo:{n:'Ciudad completa',cam:()=>[[-23,25,35],[0,-2,.5]],al(){E.sel='ciudad';estado();volar('todo')}},centro:{n:'El centro',cam:()=>[[-10,8,11],[.6,.8,.4]]},barrios:{cam:()=>[[-4,29,24],[0,0,0]]},arriba:{n:'Desde arriba',cam:()=>[[0,58,.1],[0,0,0]]},
+ foco:{cam:()=>{const k=E.sel,p=L[k][3];return({templo:[[-6.4,5.2,6.4],[2,2,0]],ehecatl:[[-6.2,3.6,3.6],[-1,1,0]],pelota:[[-6,3.6,1.2],[-2.6,.4,-2.4]],recinto:[[-9,8,10],[.4,.6,.2]],palacio:[[-.6,5.4,13.6],[3,.6,6.6]],mercado:[[-12,6.4,-11],[-6.6,.6,-19.4]],calzada:[[-7.5,5,28],[0,.2,19]],canal:[[-13.5,5.5,13.5],[-7.8,.3,4.6]],chinampa:[[-19.2,4.6,24.8],[-16.3,.5,18.4]],acueducto:[[-24.5,4.6,8],[-19.5,.3,.8]],dique:[[15.5,8.5,16],[23.5,0,1]]})[k]||[[-23,25,35],[0,-2,.5]]}}};
+function ir(k){E.sel=k;if(k!='ciudad')E.ba=false;estado();volar(k=='ciudad'?'todo':'foco')}
+const PASOS=[
+ ['Una ciudad en un lago','Hace unos 700 años, los aztecas fundaron Tenochtitlan en una isla. La ciudad creció hasta ser una de las más grandes de América.',()=>{E.ch=5;E.ba=false;ir('ciudad')}],
+ ['Llegar a la isla','Tres grandes calzadas unían la ciudad con la orilla. Por los canales y el lago se movían las canoas.',()=>{ir('calzada');if(!quieto)jugar(true)}],
+ ['El centro sagrado','Al medio estaba el Templo Mayor, con dos santuarios en lo alto. Uno era para el dios de la lluvia y otro para el dios de la guerra.',()=>ir('templo')],
+ ['Cuatro barrios','Alrededor del centro había cuatro grandes barrios. Cada uno se dividía en barrios más pequeños, donde las familias vivían y trabajaban juntas.',()=>{E.sel='ciudad';E.ba=true;estado();volar('barrios')}],
+ ['Comprar e intercambiar','Al norte estaba Tlatelolco, con su gran mercado. Llegaban productos de muchos lugares, traídos a pie o en canoa.',()=>ir('mercado')],
+ ['Cultivar en el agua','Había poca tierra, así que construyeron chinampas. Mueve el control de abajo desde el principio y arma una, paso a paso.',()=>{E.ch=0;ir('chinampa');if(quieto){E.ch=5;estado()}else{E.ch=0;auto=true}}]];
+let auto=false;
+const CTL={minDistance:4,maxDistance:110,maxPolarAngle:1.5};
+const kDe=o=>{for(;o;o=o.parent)if(o.userData.k)return o.userData.k};
+alTocar(()=>S.children.filter(o=>o.userData.k),h=>{const k=kDe(h.object);k&&k!='ciudad'&&ir(k)});
+$('est').onclick=e=>{const k=e.target.dataset.k;if(k)ir(k)};$('bplay').onclick=()=>jugar(!E.play);$('bba').onclick=()=>{E.ba=!E.ba;E.sel='ciudad';estado();volar(E.ba?'barrios':'todo')};
+$('ch').oninput=e=>{auto=false;E.ch=+e.target.value;const m=E.sel!='chinampa'||E.vista!='foco';E.sel='chinampa';E.ba=false;estado();if(m)volar('foco')};
+function alCuadro(dt){if(E.play){tc+=dt;canoas();sucio=true}if(auto){E.ch=Math.min(5,E.ch+dt*.55);estado();if(E.ch>=5)auto=false}}
+function inicio(){canoas();estado();irPaso(0,false)}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of esc.querySelectorAll('#vis button,.ab div'))puestas.push([b.getBoundingClientRect()].map(r=>{const q=esc.getBoundingClientRect();return[r.left-q.left,r.top-q.top,r.right-q.left,r.bottom-q.top]})[0]);
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+</script>
+</body>
+</html>

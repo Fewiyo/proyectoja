@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vistas de cubos · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de geometría para 4° básico en Chile, ligado al OA 16 de Matemática. Se arman figuras con cubos sobre un tablero de 5 por 5 y al lado aparecen sus vistas desde el frente, desde el lado y desde arriba. Incluye desafíos para armar una figura a partir de sus vistas. Cubos de colores sobre papel crema. También: vistas de figuras 3D, cuerpos con cubos, frente lado arriba.">
+<meta name="description" content="Simulador 3D para la clase: arma figuras con cubos y mira sus vistas desde el frente, el lado y arriba.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Vistas de cubos · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: arma figuras con cubos y mira sus vistas desde el frente, el lado y arriba.">
+<meta property="og:image" content="https://proyectoja.cl/img/vistas-de-cubos.webp"><meta property="og:url" content="https://proyectoja.cl/vistas-de-cubos/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#FFF4DD;--calido:#FFE9B8;--blanco:#fff;--tinta:#1E2A3A;--suave:#4C5A72;--ambar:#FFB627;--coral:#FF6B4A;--menta:#7BD8B0;--lila:#B9A7F2;--azul:#8EC9F5;--rosa:#F59CC8;
+--fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:Figtree,system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;--sh:5px 6px 0 var(--tinta);--sm:2px 3px 0 var(--tinta);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 var(--fb);overflow-x:clip}
+header{display:flex;align-items:center;gap:14px;padding:8px max(16px,2vw);border-bottom:3px solid var(--tinta);background:var(--papel)}
+.brand{display:flex;align-items:center;gap:8px;font:800 20px/1 var(--fd);letter-spacing:-.01em;color:var(--tinta);text-decoration:none}
+.brand svg{width:40px;height:40px;transform:rotate(4deg);flex:none}
+.app{display:flex;align-items:center;gap:10px;border-left:2px solid var(--tinta);padding-left:14px}
+.app svg{width:48px;height:48px;flex:none}
+h1{font:800 21px/1.1 var(--fd);margin:0}
+.app p{margin:0;font-size:14px;color:var(--suave)}
+h2{font:800 clamp(24px,3vw,32px)/1.1 var(--fd);margin:0 0 10px;text-wrap:balance}
+h3{font:800 17px/1.2 var(--fd);margin:0 0 4px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:inherit}
+button{font:700 15px/1.1 var(--fd);color:var(--tinta);background:var(--blanco);border:2px solid var(--tinta);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;box-shadow:var(--sm)}
+button:active{transform:translate(1px,2px);box-shadow:none}
+button[aria-pressed=true],button.on{background:var(--ambar)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--tinta);cursor:pointer}
+main{padding:16px max(16px,2vw) 0;max-width:1560px;margin:auto}
+#lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:stretch}
+.card{background:var(--blanco);border:3px solid var(--tinta);border-radius:18px;box-shadow:var(--sh)}
+#esc{position:relative;height:clamp(420px,64vh,760px);overflow:hidden;background:linear-gradient(#BFE1F7,#EAF6FC 62%,#F7E9CB);touch-action:pan-y}
+#esc canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#esc canvas:active{cursor:grabbing}
+#car{position:absolute;inset:0;display:grid;place-items:center;font:700 18px var(--fd);text-align:center;padding:24px}
+.et{position:absolute;left:0;top:0;pointer-events:none;font:700 13px/1.2 var(--fd);white-space:nowrap;padding:3px 9px;border-radius:9px;background:var(--blanco);border:2px solid var(--tinta);will-change:transform}
+.et.pl{background:none;border:0;font-size:15px;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 6px #fff}
+.et.hi{background:var(--ambar)}
+.et small{display:block;font:500 13px var(--fb)}
+#vis{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;right:12px}
+#vis button{min-height:40px;padding:0 13px;font-size:14px}
+#rep{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px;padding:10px 14px}
+#rep label{flex:1 1 220px;display:flex;align-items:center;gap:12px}#rep label span{flex:none}
+#rep output{font:500 18px var(--fm);min-width:5.5ch;text-align:right;font-variant-numeric:tabular-nums}
+#bplay{background:var(--menta);min-width:116px}
+#pan{display:flex;flex-direction:column;overflow:hidden}
+#pan>div{padding:14px 16px}
+#rec{background:var(--calido);border-bottom:3px solid var(--tinta);flex:1}
+#rec p{min-height:7.4em;font-size:16px}
+.nav{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.nav span{font-size:14px;font-weight:600}
+.seg{display:grid;gap:7px;margin:0 0 12px}
+.seg button{border-radius:12px;text-align:left;padding:7px 12px;box-shadow:none;font-size:15px}
+.seg small{display:block;font:500 13px/1.3 var(--fb)}
+.sl{display:block;margin-top:8px;font-weight:600;font-size:15px}
+.sl b{float:right;font:800 18px/1.2 var(--fd)}
+#dat{font-size:14px;color:var(--suave);margin:8px 0 0}
+#est{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0 0}
+#est article{padding:12px 14px 10px}
+#est .c{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#est canvas{display:block;width:100%;height:92px;margin:6px 0}
+#est p{font-size:14px;margin:0;min-height:3em}
+.sub{font-size:14px;color:var(--suave);margin:0}
+.band{margin-top:44px;border-top:3px solid var(--tinta);padding:36px max(16px,2vw)}
+.band>div{max-width:1240px;margin:auto}
+#preg{margin-top:0;background:var(--papel)}
+details{border-top:2px solid var(--tinta);padding:12px 0}
+summary{font:700 17px/1.35 var(--fd);cursor:pointer;min-height:30px}
+details p{margin:8px 0 0}
+#fue{margin-top:0;background:var(--calido)}
+#fue .g{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#fue li{margin-bottom:7px}ul{padding-left:20px;margin:0}
+
+main{padding-bottom:40px}
+.band{margin-top:0}
+#rec h3{font-size:20px}#rec p{font-size:18px;line-height:1.45}
+#rec{display:flex;flex-direction:column}#rec p{flex:1}
+#lab>section{display:flex;flex-direction:column}
+#esc{flex:1 0 auto}
+.cu{font:500 17px/1.5 var(--fm)}.cu b{font-weight:500;background:var(--ambar);border-radius:6px;padding:0 5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.chips button{min-height:40px;padding:0 12px;font-size:14px;box-shadow:none}
+.ab{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:flex-start;pointer-events:none}
+.ab div{background:var(--blanco);border:2px solid var(--tinta);border-radius:12px;padding:7px 12px;font-size:15px;line-height:1.35;max-width:430px}
+@media(max-width:1020px){#lab{grid-template-columns:minmax(0,1fr)}#rec p{min-height:0}#pan{overflow:visible}#rec{border-radius:15px 15px 0 0}}
+@media(max-width:760px){#rec p{font-size:16px}main{padding-top:10px}#est,#fue .g{grid-template-columns:minmax(0,1fr)}#esc{height:min(56vh,430px);margin:0 -4px}.brand span,.app p,.et.nm{display:none}#est p{min-height:0}#est{gap:14px}#vis{gap:6px;left:8px;top:8px}#vis button{padding:0 10px;font-size:13px;box-shadow:none}.et{font-size:13px;padding:2px 6px}#rep label{order:-1;flex-basis:calc(100% - 130px)}#rep output{order:-1}.ab{left:8px;right:8px;bottom:8px}.ab div{font-size:13px;padding:5px 9px}}
+#esc{background:linear-gradient(#EAF6FC,#FFF4DD)}
+#est canvas{height:210px}
+#est p{min-height:0}
+#est .ok{background:var(--menta);border:2px solid var(--tinta);border-radius:999px;padding:1px 11px;font:700 14px/1.6 var(--fd)}
+#plano{display:grid;grid-template-columns:repeat(5,44px);gap:5px;margin:6px 0 4px}
+#plano button{border-radius:10px;padding:0;width:44px;height:44px;box-shadow:none;font-size:18px}
+#fr{font:700 14px var(--fd);width:240px;text-align:center;margin:0 0 10px}
+#rec p{min-height:6em}
+.mas{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:700 15px/1.1 var(--fd);text-decoration:none;background:var(--blanco);border:2px solid var(--tinta);border-radius:999px;box-shadow:var(--sm)}.mas:active{transform:translate(1px,2px);box-shadow:none}.mas svg{width:20px;height:20px;flex:none}
+@media(max-width:760px){.mas span{display:none}.mas{width:44px;padding:0;justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+<div class="app"><svg viewBox="2 2 56 56" aria-hidden="true"><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" transform="translate(3 3.5)" fill="#1E2A3A"/><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" fill="#F59CC8" stroke="#1E2A3A" stroke-width="3.2" stroke-linejoin="round"/><g fill="none" stroke="#1E2A3A" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><path d="M28 15l11 6v13l-11 6-11-6V21z" fill="#fff"/><path d="M17 21l11 6 11-6M28 27v13"/></g></svg><div><h1>Vistas de cubos</h1><p>Matemática, 4° básico · OA 16</p></div></div>
+<a class="mas" href="../simuladores-educativos/" aria-label="Más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Más simuladores</span></a>
+</header>
+<main>
+<div id="lab">
+ <section>
+  <div class="card" id="esc">
+   <div id="car">Sacando los cubos de la caja…</div>
+   <div id="vis" role="group" aria-label="Vistas"></div>
+   <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+  </div>
+  <div class="card" id="rep">
+   <button id="bpon">Poner cubos</button><button id="bsac">Sacar cubos</button><button id="blim">Vaciar</button>
+   <span style="flex:1"></span><button id="bdes" style="background:var(--menta)">Nuevo desafío</button><button id="blib">Armar libre</button><button id="bplay" hidden></button>
+  </div>
+ </section>
+ <aside class="card" id="pan">
+  <div id="rec"><h3 id="rt"></h3><p id="rx" aria-live="polite"></p><div class="nav"><button id="ra">Anterior</button><span id="rn"></span><button id="rs">Siguiente</button></div></div>
+  <div>
+   <h3>Plano con alturas</h3>
+   <p class="sub">Cada número dice cuántos cubos hay apilados. Toca una casilla para cambiarla.</p>
+   <div id="plano" role="group" aria-label="Plano de alturas"></div>
+   <p id="fr">Frente</p>
+   <p id="cant" style="font:800 20px/1.2 var(--fd);margin:0"></p>
+  </div>
+ </aside>
+</div>
+<section id="est"><article class="card"><div class="c"><h3>Desde el frente</h3><span class="ok" id="o0"></span></div><canvas id="v0" role="img" aria-label="Vista desde el frente"></canvas></article>
+<article class="card"><div class="c"><h3>Desde el lado derecho</h3><span class="ok" id="o1"></span></div><canvas id="v1" role="img" aria-label="Vista desde el lado derecho"></canvas></article>
+<article class="card"><div class="c"><h3>Desde arriba</h3><span class="ok" id="o2"></span></div><canvas id="v2" role="img" aria-label="Vista desde arriba"></canvas></article></section>
+</main>
+<section class="band" id="preg"><div><h2>Preguntas para la clase</h2>
+<details><summary>¿Cuántas vistas necesitas para describir una figura?</summary><p>Una sola no basta, porque muchas figuras comparten una misma vista. Con tres hay mucha más información, pero a veces todavía queda más de una figura posible.</p></details>
+<details><summary>Arma un bloque de 2 por 2 con altura 2 y saca un cubo de dos esquinas opuestas. ¿Cambian las vistas?</summary><p>No cambian. Las tres vistas son iguales con 8 cubos y con 6. Por eso el plano con alturas ayuda a describir la figura sin dudas.</p></details>
+<details><summary>Si miras solo desde arriba, ¿puedes saber cuántos cubos hay?</summary><p>No. Desde arriba se ve qué casillas están ocupadas, pero no la altura de cada torre. Sabes el mínimo: al menos un cubo por casilla.</p></details>
+<details><summary>¿Se ve igual una figura desde el frente y desde atrás?</summary><p>Tiene el mismo contorno, pero invertido, como en un espejo. Gírala para comprobarlo.</p></details>
+<details><summary>Inventa una figura de 6 cubos que se vea igual desde el frente, el lado y arriba.</summary><p>Hay varias. Compartan sus planos con alturas y comprueben las tres vistas en el simulador.</p></details>
+</div></section>
+<section class="band" id="fue"><div class="g"><div><h2>Qué simplifica este modelo</h2><ul>
+<li>Los cubos siempre se apoyan en el tablero o en otro cubo: no hay figuras con cubos colgando.</li>
+<li>Las vistas se dibujan como contornos cuadriculados, sin mostrar qué cubos están más cerca.</li>
+<li>En la pantalla los cubos lejanos se ven un poco más chicos. En una vista plana de verdad todos miden lo mismo.</li>
+<li>La vista del lado es la del lado derecho de la figura.</li>
+</ul></div>
+<div><h2>Objetivo y fuentes</h2><p><a href="https://static.sumaysigue.uchile.cl/Sumo%20Primero/websp/oas/oas_4.pdf">Matemática 4° básico, OA 16</a>: determinar las vistas de figuras 3D desde el frente, desde el lado y desde arriba.</p><ul><li>Texto del objetivo: Sumo Primero, 4° básico</li><li>Figuras y desafíos: elaboración propia</li></ul></div></div></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+/* ---------- Estado: alturas de 5 × 5 casillas. Fila 0 al fondo, fila 4 al frente. ---------- */
+const N=5, TOPE=5, E={H:[],meta:null,sacar:false,muros:true,play:false,vista:'libre',etq:true};
+const F=s=>s.trim().split('/').map(f=>[...f].map(Number));
+const LIBRE='00000/02310/01100/00100/00000';
+const RETOS=['00000/00000/01110/00100/00000','00000/01200/01100/00000/00000','00000/03210/00000/00000/00000','00000/01110/01310/01110/00000','20002/00000/00000/00000/21112','00300/00200/11111/00000/00000','40000/03000/00200/00010/00000'];
+E.H=F(LIBRE);
+const vistas=H=>{const f=[...Array(N)].map((_,x)=>Math.max(...H.map(r=>r[x]))),l=[...Array(N)].map((_,k)=>Math.max(...H[N-1-k])); // lado derecho: a la izquierda queda el frente
+ return[[...Array(N)].map((_,y)=>f.map(h=>h>=N-y?1:0)),[...Array(N)].map((_,y)=>l.map(h=>h>=N-y?1:0)),H.map(r=>r.map(h=>h?1:0))]};
+const igual=(a,b)=>JSON.stringify(a)==JSON.stringify(b);
+/* ---------- Escena ---------- */
+cam.fov=15;cam.near=5;cam.far=300;ren.toneMappingExposure=1.03;
+const pm=new THREE.PMREMGenerator(ren);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.5;
+S.add(new THREE.HemisphereLight('#fff','#F3D9AE',.8));
+const sol=new THREE.DirectionalLight('#FFF3DF',2.4);sol.position.set(9,16,12);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-8,right:8,top:8,bottom:-8,near:1,far:50});sol.shadow.bias=-.0006;sol.shadow.normalBias=.02;S.add(sol);
+const piso=new THREE.Mesh(new THREE.PlaneGeometry(80,80),new THREE.ShadowMaterial({opacity:.18,color:'#6b4a24'}));piso.rotation.x=-Math.PI/2;piso.position.y=-.4;piso.receiveShadow=true;S.add(piso);
+malla(new RoundedBoxGeometry(N+.7,.36,N+.7,4,.14).translate(0,-.2,0),mat('#D9A05F',{roughness:.7}));
+const px=i=>i-(N-1)/2;
+const cas=[];for(let z=0;z<N;z++)for(let x=0;x<N;x++){const o=malla(new RoundedBoxGeometry(.94,.06,.94,2,.02),mat((x+z)%2?'#FFF4DD':'#FFE9B8'),S);o.castShadow=false;o.position.set(px(x),0,px(z));o.userData={x,z};cas.push(o)}
+const COL=['#FFB627','#FF6B4A','#7BD8B0','#B9A7F2','#8EC9F5'].map(c=>mat(c,{roughness:.42})), gC=new RoundedBoxGeometry(.97,.97,.97,4,.07);
+const G=new THREE.Group();S.add(G);
+/* muros con las vistas proyectadas */
+const muro=(rot,pos)=>{const c=document.createElement('canvas');c.width=c.height=512;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const o=new THREE.Mesh(new THREE.PlaneGeometry(N,N),new THREE.MeshBasicMaterial({map:t,transparent:true,side:THREE.FrontSide}));o.rotation.y=rot;o.position.set(...pos);S.add(o);return{o,c,t}};
+const M=[muro(0,[0,N/2+.05,-N/2-.75]),muro(Math.PI/2,[-N/2-.75,N/2+.05,0])];
+const fant=new THREE.Mesh(gC,new THREE.MeshBasicMaterial({color:'#1E2A3A',transparent:true,opacity:.22,depthWrite:false}));fant.visible=false;S.add(fant);
+function dibuja(x,w,h,v,meta,sombra){const k=Math.min(w,h)*.96/N,ox=(w-k*N)/2,oy=(h-k*N)/2;
+ for(let r=0;r<N;r++)for(let c=0;c<N;c++){const X=ox+c*k,Y=oy+r*k;x.fillStyle=v[r][c]?(sombra||'#8EC9F5'):'rgba(255,255,255,.65)';x.fillRect(X,Y,k,k);x.strokeStyle='#cfd6e0';x.lineWidth=k*.02;x.strokeRect(X,Y,k,k)}
+ const borde=(q,col,g,dash)=>{x.strokeStyle=col;x.lineWidth=g;x.setLineDash(dash);x.beginPath();for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(q[r][c]){const X=ox+c*k,Y=oy+r*k;x.moveTo(X,Y);x.lineTo(X+k,Y);x.lineTo(X+k,Y+k);x.lineTo(X,Y+k);x.closePath()}x.stroke();x.setLineDash([])};
+ borde(v,'#1E2A3A',k*.06,[]);if(meta)borde(meta,'#E8452A',k*.1,[k*.2,k*.13])}
+function fichas(){const v=vistas(E.H),m=E.meta&&vistas(E.meta);v.forEach((q,i)=>{const[x,w,h]=lienzo($('v'+i));if(w)dibuja(x,w,h,q,m&&m[i]);const o=$('o'+i);o.hidden=!m||!igual(q,m[i]);o.textContent='Coincide'})}
+function estado(){G.clear();E.H.forEach((r,z)=>r.forEach((h,x)=>{for(let y=0;y<h;y++){const o=malla(gC,COL[y],G);o.position.set(px(x),y+.53,px(z));o.userData={x,z}}}));
+ const v=vistas(E.H);M.forEach((m,i)=>{const x=m.c.getContext('2d');x.clearRect(0,0,512,512);dibuja(x,512,512,v[i],E.meta&&vistas(E.meta)[i]);m.t.needsUpdate=true;m.o.visible=E.muros});
+ const n=E.H.flat().reduce((a,b)=>a+b,0);$('cant').textContent=n==1?'1 cubo':n+' cubos';
+ $('plano').innerHTML=E.H.map((r,z)=>r.map((h,x)=>`<button data-x="${x}" data-z="${z}" aria-label="Fila ${z+1}, columna ${x+1}: ${h} cubos" style="background:${h?['#FFB627','#FF8E72','#7BD8B0','#C9BCF6','#8EC9F5'][h-1]:'#fff'}">${h||''}</button>`).join('')).join('');
+ $('bpon').classList.toggle('on',!E.sacar);$('bsac').classList.toggle('on',E.sacar);$('blib').hidden=!E.meta;$('bmu').setAttribute('aria-pressed',E.muros);
+ const m=E.meta&&vistas(E.meta),listo=m&&v.every((q,i)=>igual(q,m[i]));
+ $('aviso').innerHTML=!m?(E.sacar?'Toca un cubo para sacarlo.':'Toca el tablero o un cubo para poner otro.'):listo?`<b>¡Lo lograste con ${n} cubos!</b> ¿Se puede con más o con menos?`:'<b>Desafío:</b> arma una figura que calce con las líneas rojas de los muros y de las tarjetas.';
+ fichas();sucio=true}
+function cambia(x,z,d){if(x<0||z<0||x>=N||z>=N)return;E.H[z][x]=clamp(E.H[z][x]+d,0,TOPE);estado()}
+/* ---------- Etiquetas ---------- */
+et('Frente',()=>[0,0,N/2+.95],'hi');et('Lado derecho',()=>[N/2+1.1,0,0],'hi');
+et('Vista del frente',()=>[0,N+.45,-N/2-.7],'nm',()=>E.muros&&cam.position.z>4&&cam.position.y<30);et('Vista del lado',()=>[-N/2-.7,N+.45,0],'nm',()=>E.muros&&cam.position.x>4&&cam.position.y<30);
+/* ---------- Interfaz ---------- */
+const VISTAS={libre:{n:'Vista 3D',cam:()=>[[19,17,28],[0,1.7,0]]},frente:{n:'Frente',cam:()=>[[0,2.4,37],[0,2.4,0]]},lado:{n:'Lado',cam:()=>[[37,2.4,0],[0,2.4,0]]},arriba:{n:'Arriba',cam:()=>[[0,38,.04],[0,0,0]]}};
+const pon=(H,meta=null)=>{E.H=F(H);E.meta=meta&&(typeof meta=='string'?F(meta):meta);E.sacar=false;estado()};
+const PASOS=[
+ ['Una figura, muchas miradas','Esta figura está hecha con cubos. Gírala con el dedo o el mouse. ¿Cómo crees que se ve si te paras justo al frente?',()=>{pon(LIBRE);volar('libre')}],
+ ['Desde el frente','Mirando derecho desde el frente no se nota qué cubo está más cerca. Solo se ve un contorno plano de cuadrados.',()=>{pon(LIBRE);volar('frente')}],
+ ['Desde el lado','Ahora nos movemos al lado derecho. La figura es la misma, pero su contorno cambió. Compara con las tarjetas de abajo.',()=>{pon(LIBRE);volar('lado')}],
+ ['Desde arriba','Desde arriba se ven las casillas ocupadas. Las alturas quedan escondidas. ¿Cuántos cubos hay en cada torre?',()=>{pon(LIBRE);volar('arriba')}],
+ ['Cambia la figura','Pon y saca cubos. Mira cómo cambian las tres vistas al mismo tiempo. ¿Puedes agregar un cubo sin que cambie ninguna?',()=>{pon('00000/01200/01100/00000/00000');volar('libre')}],
+ ['Al revés: el desafío','Ahora tienes las vistas y debes armar la figura. Haz calzar tus cubos con las líneas rojas de los muros y de las tarjetas de abajo.',()=>{pon('00000/00000/00000/00000/00000',RETOS[0]);volar('libre')}]];
+const CTL={minDistance:14,maxDistance:90,maxPolarAngle:1.571};
+alTocar(()=>[...G.children,...cas],h=>{const u=h.object.userData,n=h.face.normal;if(E.sacar)cambia(u.x,u.z,-1);else if(G.children.includes(h.object)&&Math.abs(n.y)<.7)cambia(u.x+Math.round(n.x),u.z+Math.round(n.z),1);else cambia(u.x,u.z,1);fant.visible=false},
+ h=>{let v=false;if(h){const u=h.object.userData,n=h.face.normal,lado=G.children.includes(h.object)&&Math.abs(n.y)<.7&&!E.sacar,x=u.x+(lado?Math.round(n.x):0),z=u.z+(lado?Math.round(n.z):0);if(x>=0&&z>=0&&x<N&&z<N){const a=E.H[z][x]-(E.sacar?1:0);if(a>=0&&a<TOPE){fant.position.set(px(x),a+.53,px(z));fant.scale.setScalar(E.sacar?1.06:1);v=true}}}if(v||fant.visible){fant.visible=v;sucio=true}});
+$('plano').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{x,z}=b.dataset;E.H[z][x]=E.sacar?Math.max(0,E.H[z][x]-1):(E.H[z][x]+1)%(TOPE+1);estado();document.querySelector(`#plano [data-x="${x}"][data-z="${z}"]`).focus()};
+$('bpon').onclick=()=>{E.sacar=false;estado()};$('bsac').onclick=()=>{E.sacar=true;estado()};$('blim').onclick=()=>{E.H=E.H.map(r=>r.map(()=>0));estado()};
+let nr=0;$('bdes').onclick=()=>{nr++;const m=nr<RETOS.length?RETOS[nr]:[...Array(N)].map(()=>[...Array(N)].map(()=>Math.random()<.35?1+Math.floor(Math.random()*4):0));pon('00000/00000/00000/00000/00000',m);volar('libre')};
+$('blib').onclick=()=>{E.meta=null;estado()};
+function alCuadro(){}
+function inicio(){$('bet').insertAdjacentHTML('beforebegin','<button id="bmu" aria-pressed="true">Muros</button>');$('bmu').onclick=()=>{E.muros=!E.muros;estado()};estado();irPaso(0,false)}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of esc.querySelectorAll('#vis button,.ab div'))puestas.push([b.getBoundingClientRect()].map(r=>{const q=esc.getBoundingClientRect();return[r.left-q.left,r.top-q.top,r.right-q.left,r.bottom-q.top]})[0]);
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+</script>
+</body>
+</html>

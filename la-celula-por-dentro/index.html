@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La célula por dentro · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de la célula para 8° básico en Chile, ligado al OA 2 de Ciencias Naturales. Muestra una célula animal y una vegetal cortadas por la mitad; al tocar cada organelo se ve su función, y hay un juego para encontrarlos. Estructuras de colores sobre papel crema. También: organelos, partes de la célula, célula eucarionte, mitocondria, núcleo, cloroplasto.">
+<meta name="description" content="Simulador 3D para la clase: abre una célula animal y una vegetal, y descubre qué hace cada una de sus partes.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="La célula por dentro · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: abre una célula animal y una vegetal, y descubre qué hace cada una de sus partes.">
+<meta property="og:image" content="https://proyectoja.cl/img/la-celula-por-dentro.webp"><meta property="og:url" content="https://proyectoja.cl/la-celula-por-dentro/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#FFF4DD;--calido:#FFE9B8;--blanco:#fff;--tinta:#1E2A3A;--suave:#4C5A72;--ambar:#FFB627;--coral:#FF6B4A;--menta:#7BD8B0;--lila:#B9A7F2;--azul:#8EC9F5;--rosa:#F59CC8;
+--fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:Figtree,system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;--sh:5px 6px 0 var(--tinta);--sm:2px 3px 0 var(--tinta);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 var(--fb);overflow-x:clip}
+header{display:flex;align-items:center;gap:14px;padding:8px max(16px,2vw);border-bottom:3px solid var(--tinta);background:var(--papel)}
+.brand{display:flex;align-items:center;gap:8px;font:800 20px/1 var(--fd);letter-spacing:-.01em;color:var(--tinta);text-decoration:none}
+.brand svg{width:40px;height:40px;transform:rotate(4deg);flex:none}
+.app{display:flex;align-items:center;gap:10px;border-left:2px solid var(--tinta);padding-left:14px}
+.app svg{width:48px;height:48px;flex:none}
+h1{font:800 21px/1.1 var(--fd);margin:0}
+.app p{margin:0;font-size:14px;color:var(--suave)}
+h2{font:800 clamp(24px,3vw,32px)/1.1 var(--fd);margin:0 0 10px;text-wrap:balance}
+h3{font:800 17px/1.2 var(--fd);margin:0 0 4px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:inherit}
+button{font:700 15px/1.1 var(--fd);color:var(--tinta);background:var(--blanco);border:2px solid var(--tinta);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;box-shadow:var(--sm)}
+button:active{transform:translate(1px,2px);box-shadow:none}
+button[aria-pressed=true],button.on{background:var(--ambar)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--tinta);cursor:pointer}
+main{padding:16px max(16px,2vw) 0;max-width:1560px;margin:auto}
+#lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:stretch}
+.card{background:var(--blanco);border:3px solid var(--tinta);border-radius:18px;box-shadow:var(--sh)}
+#esc{position:relative;height:clamp(420px,64vh,760px);overflow:hidden;background:linear-gradient(#BFE1F7,#EAF6FC 62%,#F7E9CB);touch-action:pan-y}
+#esc canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#esc canvas:active{cursor:grabbing}
+#car{position:absolute;inset:0;display:grid;place-items:center;font:700 18px var(--fd);text-align:center;padding:24px}
+.et{position:absolute;left:0;top:0;pointer-events:none;font:700 13px/1.2 var(--fd);white-space:nowrap;padding:3px 9px;border-radius:9px;background:var(--blanco);border:2px solid var(--tinta);will-change:transform}
+.et.pl{background:none;border:0;font-size:15px;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 6px #fff}
+.et.hi{background:var(--ambar)}
+.et small{display:block;font:500 13px var(--fb)}
+#vis{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;right:12px}
+#vis button{min-height:40px;padding:0 13px;font-size:14px}
+#rep{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px;padding:10px 14px}
+#rep label{flex:1 1 220px;display:flex;align-items:center;gap:12px}#rep label span{flex:none}
+#rep output{font:500 18px var(--fm);min-width:5.5ch;text-align:right;font-variant-numeric:tabular-nums}
+#bplay{background:var(--menta);min-width:116px}
+#pan{display:flex;flex-direction:column;overflow:hidden}
+#pan>div{padding:14px 16px}
+#rec{background:var(--calido);border-bottom:3px solid var(--tinta);flex:1}
+#rec p{min-height:7.4em;font-size:16px}
+.nav{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.nav span{font-size:14px;font-weight:600}
+.seg{display:grid;gap:7px;margin:0 0 12px}
+.seg button{border-radius:12px;text-align:left;padding:7px 12px;box-shadow:none;font-size:15px}
+.seg small{display:block;font:500 13px/1.3 var(--fb)}
+.sl{display:block;margin-top:8px;font-weight:600;font-size:15px}
+.sl b{float:right;font:800 18px/1.2 var(--fd)}
+#dat{font-size:14px;color:var(--suave);margin:8px 0 0}
+#est{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0 0}
+#est article{padding:12px 14px 10px}
+#est .c{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#est canvas{display:block;width:100%;height:92px;margin:6px 0}
+#est p{font-size:14px;margin:0;min-height:3em}
+.sub{font-size:14px;color:var(--suave);margin:0}
+.band{margin-top:44px;border-top:3px solid var(--tinta);padding:36px max(16px,2vw)}
+.band>div{max-width:1240px;margin:auto}
+#preg{margin-top:0;background:var(--papel)}
+details{border-top:2px solid var(--tinta);padding:12px 0}
+summary{font:700 17px/1.35 var(--fd);cursor:pointer;min-height:30px}
+details p{margin:8px 0 0}
+#fue{margin-top:0;background:var(--calido)}
+#fue .g{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#fue li{margin-bottom:7px}ul{padding-left:20px;margin:0}
+
+main{padding-bottom:40px}
+.band{margin-top:0}
+#rec h3{font-size:20px}#rec p{font-size:18px;line-height:1.45}
+#rec{display:flex;flex-direction:column}#rec p{flex:1}
+#lab>section{display:flex;flex-direction:column}
+#esc{flex:1 0 auto}
+.cu{font:500 17px/1.5 var(--fm)}.cu b{font-weight:500;background:var(--ambar);border-radius:6px;padding:0 5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}
+.chips button{min-height:40px;padding:0 12px;font-size:14px;box-shadow:none}
+.ab{position:absolute;left:12px;bottom:12px;right:12px;display:flex;justify-content:flex-start;pointer-events:none}
+.ab div{background:var(--blanco);border:2px solid var(--tinta);border-radius:12px;padding:7px 12px;font-size:15px;line-height:1.35;max-width:430px}
+@media(max-width:1020px){#lab{grid-template-columns:minmax(0,1fr)}#rec p{min-height:0}#pan{overflow:visible}#rec{border-radius:15px 15px 0 0}}
+@media(max-width:760px){#rec p{font-size:16px}main{padding-top:10px}#est,#fue .g{grid-template-columns:minmax(0,1fr)}#esc{height:min(56vh,430px);margin:0 -4px}.brand span,.app p,.et.nm{display:none}#est p{min-height:0}#est{gap:14px}#vis{gap:6px;left:8px;top:8px}#vis button{padding:0 10px;font-size:13px;box-shadow:none}.et{font-size:13px;padding:2px 6px}#rep label{order:-1;flex-basis:calc(100% - 130px)}#rep output{order:-1}.ab{left:8px;right:8px;bottom:8px}.ab div{font-size:13px;padding:5px 9px}}
+#esc{background:radial-gradient(circle at 50% 35%,#F4FBFF,#D8EAF6)}
+#rec p{min-height:7.4em}
+#inf{border-top:0}#inf h3{font-size:22px}#inf p{font-size:17px;min-height:0;margin:0 0 8px}#inf .como{background:var(--calido);border:2px solid var(--tinta);border-radius:12px;padding:8px 12px;font-size:15px}
+#inf{min-height:250px}
+#est article{padding:14px 16px}#est .chips{margin:8px 0 0}#est p{min-height:0}
+.mas{margin-left:auto;flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;font:700 15px/1.1 var(--fd);text-decoration:none;background:var(--blanco);border:2px solid var(--tinta);border-radius:999px;box-shadow:var(--sm)}.mas:active{transform:translate(1px,2px);box-shadow:none}.mas svg{width:20px;height:20px;flex:none}
+@media(max-width:760px){.mas span{display:none}.mas{width:44px;padding:0;justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+<div class="app"><svg viewBox="2 2 56 56" aria-hidden="true"><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" transform="translate(3 3.5)" fill="#1E2A3A"/><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" fill="#F59CC8" stroke="#1E2A3A" stroke-width="3.2" stroke-linejoin="round"/><g fill="none" stroke="#1E2A3A" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"><ellipse cx="28" cy="28" rx="13" ry="11" fill="#fff"/><circle cx="25" cy="27" r="4.5" fill="#FFB627"/><path d="M34 32l3-3M34 24h1.5"/></g></svg><div><h1>La célula por dentro</h1><p>Ciencias Naturales, 8° básico · OA 2</p></div></div>
+<a class="mas" href="../simuladores-educativos/" aria-label="Más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><span>Más simuladores</span></a>
+</header>
+<main>
+<div id="lab">
+ <section>
+  <div class="card" id="esc">
+   <div id="car">Preparando la muestra…</div>
+   <div id="vis" role="group" aria-label="Vistas"></div>
+   <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+  </div>
+  <div class="card" id="rep">
+   <button id="ba">Célula animal</button><button id="bv">Célula vegetal</button><span style="flex:1"></span><button id="bq" style="background:var(--menta)">Jugar a encontrarlas</button><button id="bplay" hidden></button>
+  </div>
+ </section>
+ <aside class="card" id="pan">
+  <div id="rec"><h3 id="rt"></h3><p id="rx" aria-live="polite"></p><div class="nav"><button id="ra">Anterior</button><span id="rn"></span><button id="rs">Siguiente</button></div></div>
+  <div>
+   <div id="inf" aria-live="polite"><h3 id="in"></h3><p id="if"></p><p class="como" id="ic"></p><p class="sub" id="id" style="font-size:14px"></p></div>
+  </div>
+ </aside>
+</div>
+<section id="est"><article class="card"><h3>En las dos células</h3><p>Toca un nombre para verlo.</p><div class="chips" id="c0"></div></article><article class="card"><h3>Solo en la vegetal</h3><p>Le dan forma firme y le permiten fabricar su alimento.</p><div class="chips" id="c1"></div></article><article class="card"><h3>Propias de la animal</h3><p>No aparecen en la célula vegetal de este modelo.</p><div class="chips" id="c2"></div></article></section>
+</main>
+<section class="band" id="preg"><div><h2>Preguntas para la clase</h2>
+<details><summary>Una célula muscular tiene muchísimas mitocondrias. ¿Por qué?</summary><p>Porque el músculo gasta mucha energía al moverse, y las mitocondrias son las que la obtienen a partir de los nutrientes y el oxígeno.</p></details>
+<details><summary>Las células de la raíz de una planta casi no tienen cloroplastos. ¿Qué ventaja hay en eso?</summary><p>Bajo tierra no llega luz, así que ahí no pueden hacer fotosíntesis. Las partes de una célula dependen de la función que cumple en el organismo.</p></details>
+<details><summary>Si se daña la membrana celular, ¿qué problemas tendría la célula?</summary><p>Perdería el control de lo que entra y sale. Se escaparían sustancias necesarias y entrarían otras dañinas.</p></details>
+<details><summary>¿Una célula vegetal necesita mitocondrias si ya tiene cloroplastos?</summary><p>Sí. El cloroplasto fabrica azúcar con la luz, y la mitocondria obtiene energía de ese azúcar, de día y de noche.</p></details>
+<details><summary>Sigue el camino de una proteína que sale de la célula. ¿Por qué partes pasa?</summary><p>La fabrican los ribosomas del retículo rugoso, viaja en vesículas al aparato de Golgi, ahí se termina y se empaca, y otra vesícula la lleva a la membrana.</p></details>
+<details><summary>¿Con qué compararías cada parte si la célula fuera una ciudad o un colegio?</summary><p>No hay una sola respuesta. Pidan que expliquen en qué se parece y en qué falla cada comparación.</p></details>
+</div></section>
+<section class="band" id="fue"><div class="g"><div><h2>Qué simplifica este modelo</h2><ul>
+<li>Los tamaños no están a escala. Los ribosomas reales son miles de veces más pequeños que la célula.</li>
+<li>Los colores son inventados para distinguir las partes. Muchas estructuras reales son casi transparentes.</li>
+<li>La célula está cortada por la mitad y con pocas estructuras. Una real tiene muchas más, y todo está en movimiento.</li>
+<li>No existe una célula "típica": su forma y sus partes cambian según su función, como en una neurona o un glóbulo rojo.</li>
+<li>No se muestran el citoesqueleto ni otras estructuras. Algunas células vegetales también tienen compartimentos que digieren desechos, parecidos a los lisosomas.</li>
+</ul></div>
+<div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-213361_recurso_pdf.pdf">Ciencias Naturales 8° básico, OA 2</a>: desarrollar modelos que expliquen la relación entre la función de una célula y sus partes.</p><ul><li>Funciones de los organelos y diferencias entre célula animal y vegetal: <a href="https://www.curriculumnacional.cl/614/articles-26583_recurso_pauta_pdf.pdf">pauta de actividad del Ministerio de Educación</a></li><li>Comparaciones y preguntas: elaboración propia</li></ul></div></div></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+const E={t:'animal',sel:'nucleo',quiz:null,ac:0,play:false,vista:'todo',etq:true};
+const O={
+ nucleo:['Núcleo','Guarda la mayor parte del ADN, el material genético, y controla las actividades de la célula. La bolita del interior es el nucléolo, donde se arman los ribosomas.','Como la biblioteca con las instrucciones.'],
+ membrana:['Membrana celular','Rodea la célula y controla lo que entra y lo que sale.','Como el control de acceso de un edificio.'],
+ citoplasma:['Citoplasma','Es el espacio entre la membrana y el núcleo. Tiene un medio con mucha agua donde están los organelos y ocurren muchas reacciones.','Como el interior de un taller, donde está todo.'],
+ mito:['Mitocondria','Hace la respiración celular: usa oxígeno para obtener energía de los nutrientes. Sus pliegues internos se llaman crestas.','Como una central de energía.'],
+ ribo:['Ribosomas','Fabrican las proteínas. Algunos están sueltos en el citoplasma y otros, pegados al retículo rugoso.','Como máquinas que arman piezas según las instrucciones.'],
+ rer:['Retículo endoplásmico rugoso','Es una red de membranas junto al núcleo. Lleva ribosomas pegados y ahí se fabrican y transportan proteínas.','Como una línea de armado con cinta transportadora.'],
+ rel:['Retículo endoplásmico liso','Es una red de tubos sin ribosomas. Fabrica grasas y ayuda a eliminar sustancias tóxicas.','Como una planta de aceites y limpieza.'],
+ golgi:['Aparato de Golgi','Recibe proteínas y grasas, las termina, las empaca en vesículas y las envía a su destino.','Como una oficina de correos.'],
+ liso:['Lisosomas','Digieren desechos, partes gastadas de la célula y material dañino.','Como un centro de reciclaje.'],
+ centr:['Centríolos','Son dos cilindros perpendiculares que ayudan a organizar la división de la célula animal.','Como quienes coordinan una mudanza.'],
+ pared:['Pared celular','Es una capa firme de celulosa por fuera de la membrana. Protege y da forma a la célula vegetal.','Como el muro de una casa.'],
+ cloro:['Cloroplasto','Hace la fotosíntesis: con luz, agua y dióxido de carbono fabrica azúcar y libera oxígeno. Las pilas verdes contienen la clorofila.','Como una cocina con paneles solares.'],
+ vac:['Vacuola central','Guarda agua y otras sustancias. Al llenarse empuja hacia afuera y mantiene firme a la planta.','Como el estanque de agua del edificio.']};
+const AMBAS=['nucleo','membrana','citoplasma','mito','ribo','rer','rel','golgi'],VEG=['pared','cloro','vac'],ANI=['liso','centr'];
+const tiene=(t,k)=>AMBAS.includes(k)||(t=='animal'?ANI:VEG).includes(k);
+/* ---------- Escena ---------- */
+ren.toneMappingExposure=1.03;const pm=new THREE.PMREMGenerator(ren);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.55;
+S.add(new THREE.HemisphereLight('#fff','#CBDDE9',.75));const sol=new THREE.DirectionalLight('#FFF6E8',2.3);sol.position.set(-7,15,7);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:40});sol.shadow.bias=-.0005;sol.shadow.normalBias=.02;S.add(sol);
+const piso=new THREE.Mesh(new THREE.PlaneGeometry(90,90),new THREE.ShadowMaterial({opacity:.16,color:'#24405c'}));piso.rotation.x=-Math.PI/2;piso.position.y=-3.9;piso.receiveShadow=true;S.add(piso);
+const br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.42,clearcoat:.35,clearcoatRoughness:.35,...o});
+const TAU=Math.PI*2, sup=(a,b,n)=>t=>{const c=Math.abs(Math.cos(t)),s=Math.abs(Math.sin(t));return Math.pow(Math.pow(c/a,n)+Math.pow(s/b,n),-1/n)};
+/* Tazón cortado por la mitad: contorno R(θ), fondo D. Entrega cáscara, borde y tapa. */
+function tazon(R,D,e,g,mat1,mat2,G,y=0,yt=-.1){const n=144,m=22,p=[],ix=[];for(let j=0;j<=m;j++){const f=j/m*Math.PI/2,c=Math.pow(Math.cos(f),e),s=Math.pow(Math.sin(f),e<1?.8:1);for(let i=0;i<=n;i++){const t=i/n*TAU,r=R(t)*c;p.push(r*Math.cos(t),y-D*s,r*Math.sin(t));if(i<n&&j<m){const q=j*(n+1)+i,w=q+n+1;ix.push(q,q+1,w,w,q+1,w+1)}}}
+ const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(p,3));q.setIndex(ix);q.computeVertexNormals();const a=malla(q,mat1,G);
+ class K extends THREE.Curve{getPoint(u,v=new THREE.Vector3()){const t=u*TAU,r=R(t)-g/2;return v.set(r*Math.cos(t),y,r*Math.sin(t))}}
+ const b=malla(new THREE.TubeGeometry(new K(),180,g/2,12,true),mat1,G);
+ const tp=[0,yt,0],ti=[],uv=[];for(let k=1;k<=10;k++)for(let i=0;i<=n;i++){const t=i/n*TAU,r=(R(t)-g*.6)*k/10;tp.push(r*Math.cos(t),y+yt,r*Math.sin(t));if(i<n){const q=1+(k-1)*(n+1)+i;if(k==1)ti.push(0,q+1,q);else{const w=q-n-1;ti.push(w,w+1,q,q,w+1,q+1)}}}tp[1]=y+yt;
+ const c=new THREE.BufferGeometry();c.setAttribute('position',new THREE.Float32BufferAttribute(tp,3));c.setIndex(ti);c.computeVertexNormals();const d=mat2&&malla(c,mat2,G);if(d)d.castShadow=false;return[a,b,d]}
+const tubo=(pts,r,m,G,cerr=false,seg=0)=>malla(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)),cerr),seg||pts.length*7,r,9,cerr),m,G);
+const mRibo=br('#8C3B63'),gRibo=new THREE.SphereGeometry(.062,10,8);
+const bolitas=(L,G)=>{const I=new THREE.InstancedMesh(gRibo,mRibo,L.length),M=new THREE.Matrix4();L.forEach((p,i)=>I.setMatrixAt(i,M.makeTranslation(...p)));I.castShadow=true;G.add(I);return I};
+const HACE={
+ nucleo(G){const e=new THREE.SphereGeometry(1.5,64,40,0,TAU*.75,0,Math.PI);malla(e,br('#8D7BE0',{side:THREE.DoubleSide}),G).rotation.y=Math.PI;const c=br('#D3C9FA',{roughness:.7,side:THREE.DoubleSide});for(const a of[0,-Math.PI/2]){const d=malla(new THREE.CircleGeometry(1.46,56,-Math.PI/2,Math.PI),c,G);d.rotation.y=a}
+  malla(new THREE.SphereGeometry(.52,32,24),br('#FF6B4A'),G).position.set(.1,.12,.1);
+  for(let k=0;k<7;k++){const r=.75+.1*(k%3),a=k*.21+.12,w=new THREE.Group();tubo([[0,0,0],[.12,.12,.02],[.02,.26,0],[.16,.36,.02]].map(p=>[p[0]*.8,p[1]*.8,p[2]]),.035,br('#4B3BA8'),w);w.position.set(k%2?.03:r,k%3*.33-.3,k%2?r:.03);w.rotation.y=k%2?Math.PI/2:0;G.add(w)}
+  for(let k=0;k<70;k++){const y=1-2*(k+.5)/70,t=k*2.4,r=Math.sqrt(1-y*y),x=r*Math.cos(t),z=r*Math.sin(t);if(x>-.05&&z>-.05)continue;const o=new THREE.Mesh(new THREE.TorusGeometry(.075,.028,6,14),br('#6552C4'));o.position.set(x*1.5,y*1.5,z*1.5);o.lookAt(x*3,y*3,z*3);G.add(o)}G.rotation.y=-.7},
+ mito(G){tazon(sup(1,.5,2.4),.45,.75,.09,br('#F0813C'),br('#FFD3A6',{roughness:.7}),G,.28,-.12);const p=[];for(let i=0;i<=20;i++){const x=-.8+i*.08,w=.36*Math.sqrt(Math.max(.05,1-(x/1)**2));p.push([x,.2,(i%2?1:-1)*w*.86])}tubo(p,.05,br('#D95A1E'),G,false,190)},
+ cloro(G){tazon(sup(1.12,.62,2.3),.5,.75,.1,br('#3E9B4F'),br('#BDE58F',{roughness:.7}),G,.3,-.14);const m=br('#2C7A3D'),g=new THREE.CylinderGeometry(.15,.15,.055,20);[[-.68,0],[-.33,.22],[-.3,-.24],[.05,.03],[.4,.25],[.42,-.22],[.76,.02]].forEach(([x,z],k)=>{for(let q=0;q<3+k%2;q++)malla(g,m,G).position.set(x,.2+q*.072,z)});malla(new THREE.BoxGeometry(1.4,.03,.05),m,G).position.set(0,.19,.02)},
+ golgi(G){const c=['#F59CC8','#EE86B8','#E570A8','#DB5C99','#CF4A8A'];c.forEach((q,k)=>{const r=.72+k*.24,a=.95-k*.05,p=[];for(let i=0;i<=12;i++){const t=-a+i/12*2*a;p.push([r*Math.sin(t),.2,r*Math.cos(t)-1.1])}const o=tubo(p,.095,br(q),G);o.scale.y=2.3;o.position.y=-.2;for(const s of[0,12])malla(new THREE.SphereGeometry(.135,14,10),br(q),G).position.set(p[s][0],.24,p[s][2])});
+  [[-1.1,.55],[-.7,.95],[.2,1.05],[.95,.8],[1.25,.3],[-.2,-.75],[.3,-.8]].forEach(([x,z],k)=>malla(new THREE.SphereGeometry(.12+.03*(k%2),18,12),br('#F7B3D4'),G).position.set(x,.15,z))},
+ rer(G,o){const L=[],r0=o.r,A=o.a||[-1.25,1.15];for(let k=0;k<4;k++){const r=r0+.28+k*.33,p=[],a0=A[0]+k*.09,a1=A[1]-k*.13;for(let i=0;i<=26;i++){const t=mix(a0,a1,i/26),w=r+.07*Math.sin(i*1.25+k);p.push([w*Math.cos(t),.1,w*Math.sin(t)]);if(i%2==0&&i<26){L.push([(w+.07)*Math.cos(t),.47,(w+.07)*Math.sin(t)]);L.push([(w+.13)*Math.cos(t+.04),.25,(w+.13)*Math.sin(t+.04)])}}const q=tubo(p,.085,br(k%2?'#5AA6DF':'#74B8EA'),G);q.scale.y=4;q.position.y=-.25}bolitas(L,G)},
+ rel(G){const m=br('#5CC7B2'),q=[[-.9,0],[-.45,.35],[0,.05],[.45,.4],[.85,.05],[.5,-.4],[0,-.45],[-.5,-.38]];tubo(q.map(([x,z],i)=>[x,.2+.08*(i%2),z]),.12,m,G,true);tubo([[-.45,.22,.35],[-.1,.36,.0],[-.5,.22,-.38]],.11,m,G);tubo([[.45,.26,.4],[.3,.4,0],[.5,.24,-.4]],.11,m,G);tubo([[.85,.24,.05],[1.25,.22,.2],[1.45,.2,-.1]],.1,m,G);for(const p of[[1.45,.2,-.1]])malla(new THREE.SphereGeometry(.13,14,10),m,G).position.set(...p)},
+ liso(G){malla(new THREE.SphereGeometry(.36,32,22),br('#B0567F'),G).position.y=.12;for(let k=0;k<12;k++){const a=k*2.4,y=.25+.6*(k/12),r=Math.sqrt(1-y*y);malla(new THREE.SphereGeometry(.05,8,6),br('#FFD25E'),G).position.set(.35*r*Math.cos(a),.12+.35*y,.35*r*Math.sin(a))}},
+ centr(G){for(const s of[0,1]){const g=new THREE.Group();for(let k=0;k<9;k++){const a=k/9*TAU;for(let q=0;q<2;q++)malla(new THREE.CylinderGeometry(.05,.05,.75,10),br(q?'#F2C14B':'#E0A21C'),g).position.set((.25-.05*q)*Math.cos(a+q*.28),0,(.25-.05*q)*Math.sin(a+q*.28))}if(s){g.rotation.z=Math.PI/2;g.position.set(.75,.3,0)}else g.position.set(0,.38,0);G.add(g)}},
+ vac(G,o){tazon(sup(o.a,o.b,3),1.5,.6,.12,br('#4FA9DE'),new THREE.MeshPhysicalMaterial({color:'#9ED8F5',roughness:.08,clearcoat:1,envMapIntensity:1.4}),G,.14,-.07)}};
+const CEL={},R0={animal:t=>5.2*(1+.035*Math.sin(3*t+1)+.025*Math.sin(5*t+.4)),vegetal:sup(6.7,4.75,6)};
+const PL={animal:[['nucleo',-.9,-.5],['rer',-.9,-.5,0,1,{r:1.5}],['rel',2.55,-2.3,.5],['golgi',2.55,1.9,-.9],['mito',-3.35,2.05,.7],['mito',-3.3,-2.6,-.6],['mito',.55,3.9,.15],['mito',4.1,-.4,1.4],['mito',.4,-3.95,.1],['liso',-1.5,3.35],['liso',-3.95,-.4],['liso',4.2,1.35,0,.8],['centr',-1.35,2.05,.4]],
+ vegetal:[['vac',1.5,.2,0,1,{a:3.15,b:2.35}],['nucleo',-3.75,-1.35,0,.95],['rer',-3.75,-1.35,1.75,.95,{r:1.5,a:[-.75,.8]}],['golgi',-3.7,3.05,.1,.72],['rel',-1.35,3.55,.1,.62],['cloro',1.05,3.5,.05],['cloro',3.75,3.45,-.1],['cloro',5.45,1.4,1.5],['cloro',5.4,-1.5,1.65],['cloro',2.2,-3.35,.05],['cloro',-.5,-3.45,-.05],['cloro',-5.55,1.95,1.5],['mito',4.35,-3.45,.3,.7],['mito',-2.15,1.5,1.1,.7],['mito',-5.6,-3.4,.5,.6]]};
+for(const t of['animal','vegetal']){const C=new THREE.Group(),L=[];S.add(C);const reg=(o,k)=>{o.forEach?o.forEach(q=>q&&(q.userData.k=k)):o.userData.k=k};
+ const Rm=t=='animal'?R0.animal:a=>R0.vegetal(a)-.42;
+ if(t=='vegetal')reg(tazon(R0.vegetal,3.75,.32,.4,br('#8FC25A',{roughness:.7}),null,C),'pared');
+ const[a,b,c]=tazon(Rm,t=='animal'?3.7:3.4,t=='animal'?.9:.34,.2,br(t=='animal'?'#F2A66B':'#E9C46A',{side:THREE.DoubleSide}),br(t=='animal'?'#FCE3CB':'#EEF6D2',{roughness:.55}),C);reg([a,b],'membrana');reg(c,'citoplasma');
+ PL[t].forEach(([k,x,z,r=0,e=1,o={}])=>{const g=new THREE.Group(),i=new THREE.Group();g.add(i);HACE[k](i,o);g.position.set(x,-.06,z);g.rotation.y=r;g.scale.setScalar(e);g.userData={k,x,z,e};C.add(g);L.push(g)});
+ const rb=[];for(let k=0;rb.length<110&&k<900;k++){const a=az(k,3)*TAU,u=Math.sqrt(az(k,9))*.93,r=Rm(a)*u,x=r*Math.cos(a),z=r*Math.sin(a);if(PL[t].every(([q,X,Z,,e=1,o={}])=>q=='vac'?Math.pow(Math.abs((x-X)/(o.a+.2)),3)+Math.pow(Math.abs((z-Z)/(o.b+.2)),3)>1:Math.hypot(x-X,z-Z)>({nucleo:1.7,rer:2.9,golgi:1.3,rel:1.2,cloro:1.1,mito:1,liso:.45,centr:.8}[q])*e))rb.push([x,-.05,z])}
+ const I=bolitas(rb,C);I.userData={k:'ribo'};C.userData={L,rb};CEL[t]=C}
+/* ---------- Etiquetas y selección ---------- */
+const kDe=o=>{for(;o;o=o.parent)if(o.userData.k)return o.userData.k};
+const sitio=k=>{const C=CEL[E.t],R=E.t=='animal'?R0.animal:R0.vegetal;if(k=='membrana'){const a=2.55;return[(R(a)-(E.t=='animal'?.1:.5))*Math.cos(a),.1,(R(a)-(E.t=='animal'?.1:.5))*Math.sin(a)]}if(k=='pared'){const a=.85;return[(R(a)-.2)*Math.cos(a),.1,(R(a)-.2)*Math.sin(a)]}if(k=='citoplasma')return E.t=='animal'?[1.7,0,3.1]:[-4.9,0,.55];if(k=='ribo'){const o=E.t=='animal'?[-2.6,3.5]:[-2,-3];return C.userData.rb.reduce((a,b)=>Math.hypot(b[0]-o[0],b[2]-o[1])<Math.hypot(a[0]-o[0],a[2]-o[1])?b:a)}
+ const g=C.userData.L.find(q=>q.userData.k==k);if(!g)return[0,0,0];const u=g.userData;if(k=='rer')return E.t=='animal'?[1.35,.2,-.9]:[-3.1,.2,.75];return[u.x,.1,u.z]};
+const ALT={nucleo:1.9,centr:1.1,golgi:.8};
+for(const k of['nucleo','mito','cloro','vac','golgi','rer','centr','liso','rel','pared','membrana','ribo','citoplasma'])et(O[k][0].replace('Retículo endoplásmico','Retículo'),()=>{const s=sitio(k);return[s[0],s[1]+(ALT[k]||.6),s[2]]},['ribo','citoplasma','rel','liso'].includes(k)?'nm':'',()=>tiene(E.t,k)&&!E.quiz).k=k;
+function fichas(){}
+const chip=k=>`<button data-k="${k}">${O[k][0]}</button>`;$('c0').innerHTML=AMBAS.map(chip).join('');$('c1').innerHTML=VEG.map(chip).join('');$('c2').innerHTML=ANI.map(chip).join('');
+function estado(){for(const t in CEL)CEL[t].visible=t==E.t;$('ba').classList.toggle('on',E.t=='animal');$('bv').classList.toggle('on',E.t=='vegetal');
+ const k=E.sel,o=O[k];$('in').textContent=E.quiz&&!E.ok?'¿Dónde está?':o[0];$('if').textContent=E.quiz&&!E.ok?`Busca y toca: ${O[E.quiz][0].toLowerCase()}.`:o[1];$('ic').textContent=o[2];$('ic').hidden=!!E.quiz&&!E.ok;
+ $('id').textContent=E.quiz&&!E.ok?'':AMBAS.includes(k)?'Está en la célula animal y en la vegetal.':VEG.includes(k)?'Está en la célula vegetal.':'Está en la célula animal.';
+ document.querySelectorAll('#est button').forEach(b=>b.setAttribute('aria-pressed',!E.quiz&&b.dataset.k==k));ets.forEach(q=>q.e.classList.toggle('hi',q.k==k));
+ $('bq').textContent=E.quiz?'Salir del juego':'Jugar a encontrarlas';
+ $('aviso').innerHTML=E.quiz?E.msg:'Toca una parte de la célula para saber qué hace.';sucio=true}
+let salto=null;
+function elegir(k,acerca=true){if(!tiene(E.t,k))E.t=E.t=='animal'?'vegetal':'animal';E.sel=k;salto={k,t:0};estado();if(acerca)volar(['membrana','pared','citoplasma','ribo'].includes(k)?'todo':'foco')}
+function pregunta(){const L=Object.keys(O).filter(k=>tiene(E.t,k)&&k!='citoplasma'&&k!=E.quiz);E.quiz=L[Math.floor(Math.random()*L.length)];E.ok=false;E.msg=`<b>¿Dónde está? ${O[E.quiz][0]}.</b> Llevas ${E.ac}.`;estado()}
+const cambia=t=>{E.t=t;if(!tiene(t,E.sel))E.sel='nucleo';if(E.quiz)pregunta();estado();volar('todo')};
+const VISTAS={todo:{n:'Célula completa',cam:()=>[[0,10.8,14.4],[0,-.9,.3]]},arriba:{n:'Desde arriba',cam:()=>[[0,22.5,.05],[0,0,0]]},lado:{n:'De lado',cam:()=>[[0,3,22],[0,-1.2,0]]},foco:{cam:()=>{const s=sitio(E.sel);return[[s[0]+.6,5.2,s[2]+6],[s[0],.1,s[2]]]}}};
+const fin=()=>{E.quiz=null};
+const PASOS=[
+ ['Una célula abierta','Esta es una célula animal cortada por la mitad. Por fuera la rodea la membrana. Dentro hay muchas partes, los organelos, y cada una tiene un trabajo.',()=>{fin();E.t='animal';elegir('membrana')}],
+ ['Las instrucciones','El núcleo guarda el ADN, con las instrucciones para fabricar lo que la célula necesita. Aquí está abierto para que veas su interior.',()=>{fin();E.t='animal';elegir('nucleo')}],
+ ['Fabricar y despachar','Los ribosomas del retículo rugoso fabrican proteínas. Después el aparato de Golgi las termina, las empaca en vesículas y las envía.',()=>{fin();E.t='animal';elegir('golgi')}],
+ ['Obtener energía','La mitocondria usa oxígeno para obtener energía de los nutrientes. Sus pliegues dan más superficie para hacer ese trabajo.',()=>{fin();E.t='animal';elegir('mito')}],
+ ['Ahora, una planta','La célula vegetal tiene una pared firme, una gran vacuola con agua y cloroplastos. ¿Qué partes comparte con la animal?',()=>{fin();E.t='vegetal';elegir('pared')}],
+ ['Atrapar la luz','El cloroplasto usa la luz para fabricar azúcar. Las pilas verdes tienen clorofila, por eso las hojas se ven verdes. Ahora prueba el juego.',()=>{fin();E.t='vegetal';elegir('cloro')}]];
+const CTL={minDistance:4,maxDistance:55,maxPolarAngle:1.6};
+alTocar(()=>[CEL[E.t]],h=>{const k=kDe(h.object);if(!k)return;if(E.quiz){if(E.ok)return pregunta();if(k==E.quiz){E.ac++;E.ok=true;E.sel=k;salto={k,t:0};E.msg=`<b>¡Eso es! ${O[k][0]}.</b> Llevas ${E.ac}. Toca la célula para seguir.`}else E.msg=`Eso es: ${O[k][0].toLowerCase()}. <b>Busca: ${O[E.quiz][0].toLowerCase()}.</b>`;estado()}else elegir(k,false)});
+$('est').onclick=e=>{const k=e.target.dataset.k;if(k){fin();elegir(k)}};$('ba').onclick=()=>cambia('animal');$('bv').onclick=()=>cambia('vegetal');
+$('bq').onclick=()=>{if(E.quiz){fin();estado()}else{E.ac=0;pregunta();volar('todo')}};
+function alCuadro(dt){if(salto){salto.t=Math.min(1,salto.t+dt*1.6);const s=quieto?0:Math.sin(salto.t*Math.PI)*.3;CEL[E.t].userData.L.forEach(g=>g.children[0].position.y=g.userData.k==salto.k?s:0);sucio=true;if(salto.t>=1)salto=null}}
+function inicio(){E.sel='membrana';estado();irPaso(0,false)}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of esc.querySelectorAll('#vis button,.ab div'))puestas.push([b.getBoundingClientRect()].map(r=>{const q=esc.getBoundingClientRect();return[r.left-q.left,r.top-q.top,r.right-q.left,r.bottom-q.top]})[0]);
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+</script>
+</body>
+</html>
