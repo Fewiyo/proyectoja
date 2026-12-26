@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sismos en 3D · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de sismos de subducción para 1° medio en Chile, ligado al OA 13 de Ciencias Naturales. Se elige el tipo de sismo, el lugar y la magnitud, y se ven avanzar las ondas P, S y superficiales por un bloque de la corteza, con sismogramas e intensidad en tres localidades. Estilo sticker sobre papel crema. También: simulador de terremotos, epicentro e hipocentro, ondas sísmicas.">
+<meta name="description" content="Simulador 3D para la clase: elige dónde parte un sismo y mira cómo viajan sus ondas bajo Chile.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Sismos en 3D · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: elige dónde parte un sismo y mira cómo viajan sus ondas bajo Chile.">
+<meta property="og:image" content="https://proyectoja.cl/img/sismos-en-3d.webp"><meta property="og:url" content="https://proyectoja.cl/sismos-en-3d/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#FFF4DD;--calido:#FFE9B8;--blanco:#fff;--tinta:#1E2A3A;--suave:#4C5A72;--ambar:#FFB627;--coral:#FF6B4A;--menta:#7BD8B0;--lila:#B9A7F2;--azul:#8EC9F5;--rosa:#F59CC8;--p:#1E6FE0;--s:#D81E3A;--r:#7440D8;
+--fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:Figtree,system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;--sh:5px 6px 0 var(--tinta);--sm:2px 3px 0 var(--tinta);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 var(--fb);overflow-x:clip}
+header{display:flex;align-items:center;gap:14px;padding:8px max(16px,2vw);border-bottom:3px solid var(--tinta);background:var(--papel)}
+.brand{display:flex;align-items:center;gap:8px;font:800 20px/1 var(--fd);letter-spacing:-.01em;color:var(--tinta);text-decoration:none}
+.brand svg{width:40px;height:40px;transform:rotate(4deg);flex:none}
+.app{display:flex;align-items:center;gap:10px;border-left:2px solid var(--tinta);padding-left:14px}
+.app svg{width:48px;height:48px;flex:none}
+h1{font:800 21px/1.1 var(--fd);margin:0}
+.app p{margin:0;font-size:14px;color:var(--suave)}
+h2{font:800 clamp(24px,3vw,32px)/1.1 var(--fd);margin:0 0 10px;text-wrap:balance}
+h3{font:800 17px/1.2 var(--fd);margin:0 0 4px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:inherit}
+button{font:700 15px/1.1 var(--fd);color:var(--tinta);background:var(--blanco);border:2px solid var(--tinta);border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer;box-shadow:var(--sm)}
+button:active{transform:translate(1px,2px);box-shadow:none}
+button[aria-pressed=true],button.on{background:var(--ambar)}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input[type=range]{width:100%;height:28px;margin:0;accent-color:var(--tinta);cursor:pointer}
+main{padding:16px max(16px,2vw) 0;max-width:1560px;margin:auto}
+#lab{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:stretch}
+.card{background:var(--blanco);border:3px solid var(--tinta);border-radius:18px;box-shadow:var(--sh)}
+#esc{position:relative;height:clamp(420px,64vh,760px);overflow:hidden;background:linear-gradient(#BFE1F7,#EAF6FC 62%,#F7E9CB);touch-action:pan-y}
+#esc canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+#esc canvas:active{cursor:grabbing}
+#car{position:absolute;inset:0;display:grid;place-items:center;font:700 18px var(--fd);text-align:center;padding:24px}
+.et{position:absolute;left:0;top:0;pointer-events:none;font:700 13px/1.2 var(--fd);white-space:nowrap;padding:3px 9px;border-radius:9px;background:var(--blanco);border:2px solid var(--tinta);will-change:transform}
+.et.pl{background:none;border:0;font-size:15px;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 6px #fff}
+.et.hi{background:var(--ambar)}
+.et small{display:block;font:500 13px var(--fb)}
+.et[data-e=P]{background:#CFE1FB}.et[data-e=S]{background:#FFC9CB}
+#vis{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:8px;right:12px}
+#vis button{min-height:40px;padding:0 13px;font-size:14px}
+#tsu{position:absolute;right:12px;bottom:12px;background:var(--azul);border:2px solid var(--tinta);border-radius:12px;padding:7px 11px;font-size:14px;line-height:1.3;max-width:260px}
+#rep{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:16px;padding:10px 14px}
+#rep label{flex:1 1 220px;display:flex;align-items:center;gap:12px}#rep label span{flex:none}
+#rep output{font:500 18px var(--fm);min-width:5.5ch;text-align:right;font-variant-numeric:tabular-nums}
+#bplay{background:var(--menta);min-width:116px}
+.ley{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;font-weight:600}
+.ley i{display:inline-block;width:18px;height:6px;border-radius:3px;vertical-align:3px;margin-right:6px}
+#pan{display:flex;flex-direction:column;overflow:hidden}
+#pan>div{padding:14px 16px}
+#rec{background:var(--calido);border-bottom:3px solid var(--tinta);flex:1}
+#rec p{min-height:7.4em;font-size:16px}
+.nav{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.nav span{font-size:14px;font-weight:600}
+.seg{display:grid;gap:7px;margin:0 0 12px}
+.seg button{border-radius:12px;text-align:left;padding:7px 12px;box-shadow:none;font-size:15px}
+.seg small{display:block;font:500 13px/1.3 var(--fb)}
+.sl{display:block;margin-top:8px;font-weight:600;font-size:15px}
+.sl b{float:right;font:800 18px/1.2 var(--fd)}
+#dat{font-size:14px;color:var(--suave);margin:8px 0 0}
+#est{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:20px 0 0}
+#est article{padding:12px 14px 10px}
+#est .c{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.mer{font:800 26px/1 var(--fd);border:2px solid var(--tinta);border-radius:10px;padding:5px 10px;min-width:52px;text-align:center}
+#est canvas{display:block;width:100%;height:92px;margin:6px 0}
+#est p{font-size:14px;margin:0;min-height:3em}
+.sub{font-size:14px;color:var(--suave);margin:0}
+.band{margin-top:44px;border-top:3px solid var(--tinta);padding:36px max(16px,2vw)}
+.band>div{max-width:1240px;margin:auto}
+#mov{background:var(--azul)}
+#mov .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#mov article{overflow:hidden}
+#mov canvas{display:block;width:100%;height:170px;background:#FFFBF1;border-bottom:3px solid var(--tinta)}
+#mov article div{padding:12px 16px 14px}
+#mov article p{margin:0;font-size:15px}
+#preg{margin-top:0;background:var(--papel)}
+details{border-top:2px solid var(--tinta);padding:12px 0}
+summary{font:700 17px/1.35 var(--fd);cursor:pointer;min-height:30px}
+details p{margin:8px 0 0}
+#fue{margin-top:0;background:var(--calido)}
+#fue .g{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+#fue li{margin-bottom:7px}ul{padding-left:20px;margin:0}
+@media(max-width:1020px){#lab{grid-template-columns:minmax(0,1fr)}#rec p{min-height:0}.seg{grid-template-columns:repeat(3,minmax(0,1fr))}#pan{overflow:visible}#rec{border-radius:15px 15px 0 0}}
+@media(max-width:760px){main{padding-top:10px}#est,#mov .g,#fue .g,.seg{grid-template-columns:minmax(0,1fr)}#esc{height:min(56vh,430px);margin:0 -4px}.brand span,.app p,.et.nm{display:none}#est p{min-height:0}#est{gap:14px}#vis{gap:6px;left:8px;top:8px}#vis button{padding:0 10px;font-size:13px;box-shadow:none}.et{font-size:13px;padding:2px 6px}#rep label{order:-1;flex-basis:calc(100% - 110px)}#rep output{order:-1}#tsu{left:8px;right:8px;bottom:8px;max-width:none;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+<div class="app"><svg viewBox="2 2 56 56" aria-hidden="true"><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" transform="translate(3 3.5)" fill="#1E2A3A"/><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" fill="#F59CC8" stroke="#1E2A3A" stroke-width="3.2" stroke-linejoin="round"/><path d="M13 28h7l3-7 5 15 4-12 3 4h8" fill="none" stroke="#1E2A3A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1>Sismos en 3D</h1><p>Ciencias Naturales, 1° medio · CN1M OA 13</p></div></div>
+</header>
+<main>
+<div id="lab">
+ <section>
+  <div class="card" id="esc" aria-label="Bloque 3D de la zona de subducción chilena">
+   <div id="car">Armando el bloque de corteza…</div>
+   <div id="vis" role="group" aria-label="Vistas"></div>
+   <div id="tsu" hidden></div>
+  </div>
+  <div class="card" id="rep">
+   <button id="bplay">Reproducir</button><button id="bcero">Al inicio</button>
+   <label for="tt"><span>Tiempo</span><input id="tt" type="range" min="0" max="120" step="0.1" value="0"></label><output id="to" for="tt">0,0 s</output>
+   <button id="bvel" aria-label="Velocidad de reproducción">4×</button>
+   <div class="ley"><span><i style="background:var(--p)"></i>Onda P</span><span><i style="background:var(--s)"></i>Onda S</span><span><i style="background:var(--r)"></i>Superficial</span></div>
+  </div>
+ </section>
+ <aside class="card" id="pan">
+  <div id="rec"><h3 id="rt"></h3><p id="rx" aria-live="polite"></p><div class="nav"><button id="ra">Anterior</button><span id="rn"></span><button id="rs">Siguiente</button></div></div>
+  <div>
+   <h3>Tu sismo</h3>
+   <div class="seg" id="tipos" role="group" aria-label="Tipo de sismo"></div>
+   <label class="sl" for="px">Lugar del hipocentro <b id="pxo"></b><input id="px" type="range" min="0" max="100" step="1"></label>
+   <label class="sl" for="mg">Magnitud (Mw) <b id="mgo"></b><input id="mg" type="range" step="0.1"></label>
+   <p id="dat"></p>
+  </div>
+ </aside>
+</div>
+<section id="est" aria-label="Sismogramas"></section>
+</main>
+<section class="band" id="mov"><div><h2>Cada onda mueve el suelo a su manera</h2><p>Sigue el punto oscuro de cada dibujo: la onda avanza hacia la derecha, pero el suelo solo vibra en torno a su lugar.</p>
+<div class="g">
+<article class="card"><canvas id="oP" role="img" aria-label="Partículas que vibran en la dirección de avance"></canvas><div><h3>Onda P, primaria</h3><p>Comprime y estira en la misma dirección en que avanza. Es la más rápida y cruza sólidos, líquidos y gases.</p></div></article>
+<article class="card"><canvas id="oS" role="img" aria-label="Partículas que vibran en perpendicular al avance"></canvas><div><h3>Onda S, secundaria</h3><p>Sacude en perpendicular al avance. Llega después, suele moverse con más fuerza y no cruza líquidos.</p></div></article>
+<article class="card"><canvas id="oR" role="img" aria-label="Partículas de la superficie que giran en elipses"></canvas><div><h3>Onda superficial (Rayleigh)</h3><p>Hace girar el suelo en elipses y se apaga con la profundidad. Es más lenta y dominante en sismos poco profundos.</p></div></article>
+</div></div></section>
+<section class="band" id="preg"><div><h2>Preguntas para la clase</h2>
+<details><summary>Un sismógrafo registra la onda S 10 segundos después de la P. ¿A qué distancia estuvo el hipocentro?</summary><p>A unos 89 km. En este modelo cada segundo entre P y S equivale a cerca de 8,9 km, porque la P viaja a 6,5 km/s y la S a 3,75 km/s. Compruébalo con las tarjetas de las localidades.</p></details>
+<details><summary>¿Basta una sola estación para ubicar el epicentro?</summary><p>No. Una estación entrega una distancia, no una dirección: con ese solo dato el sismo puede estar en cualquier punto a esa distancia. Se combinan tres o más estaciones.</p></details>
+<details><summary>El mismo sismo tiene una sola magnitud, pero tres intensidades distintas. ¿Por qué?</summary><p>La magnitud mide la energía liberada en el origen. La intensidad describe lo que se siente y se daña en cada lugar, y cambia con la distancia, la profundidad, el tipo de suelo y las construcciones.</p></details>
+<details><summary>Pon un sismo de magnitud 7,0 interplaca y después uno cortical bajo la cordillera. ¿Qué pasa con la intensidad en la costa y en la cordillera?</summary><p>Se invierten. Con el interplaca la costa queda cerca del origen y siente más. Con el cortical el origen está bajo la cordillera, así que ahí sube y en la costa baja, aunque la magnitud sea la misma.</p></details>
+</div></section>
+<section class="band" id="fue"><div class="g"><div><h2>Qué simplifica este modelo</h2><ul>
+<li>Las ondas viajan a velocidad constante (P a 6,5 km/s, S a 3,75 km/s, superficial a 3,4 km/s). En la Tierra real cambian con la profundidad y se refractan.</li>
+<li>El relieve está exagerado 2,5 veces en altura. El bloque es un corte típico de Chile central, no un lugar exacto, y sus localidades son ficticias.</li>
+<li>La energía parte de un punto. En un gran terremoto la ruptura demora decenas de segundos en recorrer la falla.</li>
+<li>La intensidad es una estimación sin efecto del tipo de suelo, y los sismogramas son esquemáticos. No sirve para evaluar riesgos reales.</li></ul></div>
+<div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/node/6030">CN1M OA 13</a>: describir el origen y la propagación de la energía de un sismo con el modelo ondulatorio, sus parámetros, tipos de ondas, registro y consecuencias.</p><ul>
+<li>Tipos de sismos en Chile: <a href="https://www.csn.uchile.cl/wp-content/uploads/2016/06/Terremotos_y_sismicidad_chile.pdf">Centro Sismológico Nacional</a></li>
+<li>Intensidad según distancia: <a href="https://docs.openquake.org/oq-engine/3.14/_modules/openquake/hazardlib/gsim/allen_2012_ipe.html">Allen y otros, 2012</a></li>
+<li>Área de ruptura: <a href="https://docs.openquake.org/oq-engine/3.2/_modules/openquake/hazardlib/scalerel/strasser2010.html">Strasser y otros, 2010</a>, y Wells y Coppersmith, 1994, para los corticales</li>
+<li>Qué hacer ante un tsunami: <a href="https://www.curriculumnacional.cl/sites/default/files/adjuntos/recursos/2025-05/06_diptico_tsunami_2023_SENAPRED.pdf">Senapred</a></li></ul></div></div></section>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- Ciencia. Distancias en km, tiempos en s. ---------- */
+const VP=6.5, VS=3.75, VR=3.4, TMAX=120, FOSA=-130;
+const profInterfaz=x=>{const s=Math.max(0,x-FOSA);return 7.5+.15*s+.00075*s*s};
+const TIPOS={
+ inter:{n:'Interplaca',d:'En el contacto entre las dos placas',x:[-95,35],m:[5,9.5],prof:profInterfaz,area:M=>10**(-3.476+.952*M),w:150,r:2},
+ intra:{n:'Intraplaca oceánica',d:'Dentro de la placa de Nazca, ya hundida',x:[70,170],m:[5,8.3],prof:x=>profInterfaz(x)+18,area:M=>10**(-3.225+.89*M),w:40,r:1.5},
+ cort:{n:'Cortical',d:'Superficial, bajo la cordillera',x:[120,235],m:[4.5,7.2],prof:()=>10,area:M=>10**(-3.49+.91*M),w:18,r:1.5}};
+const radioM=M=>-.209+2.042*Math.exp(M-5);
+function intensidad(M,d){const r=Math.hypot(d,radioM(M));return clamp(2.085+1.428*M-1.402*Math.log(r)+(d>50?.078*Math.log(d/50):0),1,12)}
+function ruptura(t,M){const T=TIPOS[t],A=T.area(M),W=Math.min(Math.sqrt(A/T.r),T.w);return{A,W,L:A/W}}
+const ROM=['','I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII'];
+const SIENTE=['','Casi nadie lo nota.','Lo notan pocas personas en reposo.','Se siente en interiores, como un camión que pasa.','Vibran ventanas y loza.','Lo siente casi todo el mundo y despierta a quienes duermen.','Todos lo sienten y se mueven los muebles.','Cuesta mantenerse en pie. Daños en construcciones débiles.','Daños considerables en construcciones comunes.','Daños graves, incluso en edificios firmes.','Destrucción de muchas construcciones.','Destrucción casi total.','Destrucción total.'];
+const LUG=[{n:'Costa',x:14,z:-28},{n:'Valle central',x:82,z:-120},{n:'Cordillera',x:158,z:-60}];
+
+const E={tipo:'inter',x:-42,M:8,t:0,vel:4,play:false,rayos:false,etq:true};
+let sis={};
+function calcular(){
+ const T=TIPOS[E.tipo],h=T.prof(E.x),R=ruptura(E.tipo,E.M);
+ sis={h,...R,lug:LUG.map((l,i)=>{
+  const ep=Math.hypot(l.x-E.x,l.z),d=Math.hypot(ep,h),I=intensidad(E.M,d);
+  return{ep,d,I,tp:d/VP,ts:d/VS,tr:Math.max(ep/VR,d/VS+1),A:clamp(10**((I-9)*.2),.02,1.1),sup:Math.exp(-h/45),dur:clamp(10**(.42*E.M-2.35),3,26),f:i*2.1}})};
+}
+function senal(s,t){ // movimiento esquemático del suelo
+ const on=(dt,k)=>dt<0?0:(1-Math.exp(-dt/.7))*Math.exp(-dt/k), f=s.f;
+ const rui=(a,b)=>.5*Math.sin(t*a+f)+.32*Math.sin(t*b+f*3)+.25*Math.sin(t*a*1.63+f*5);
+ return s.A*(.3*on(t-s.tp,s.dur*.7+3)*rui(5.1,7.3)+on(t-s.ts,s.dur+4)*rui(3.1,4.7)+.8*s.sup*on(t-s.tr,s.dur*1.4+6)*rui(1.15,1.6));
+}
+
+/* ---------- Escena. 1 unidad = 10 km; el relieve va exagerado EX veces. ---------- */
+const EX=2.5, X0=-22, X1=26, ZB=-24, YB=-16;
+const esc=$('esc'), U={h:{value:new THREE.Vector3()},rp:{value:0},rs:{value:0},rr:{value:0},M:{value:8},rm:{value:1},sup:{value:1},tsu:{value:0},tx:{value:0}};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+const g=(x,c,w)=>Math.exp(-(((x-c)/w)**2));
+const VOL=[[205,-45,2.6],[212,-135,2.9],[203,-205,2.3]];
+function altura(xx,z){ // km sobre el mar
+ const x=xx+5*Math.sin(z*.045)*sst(-60,0,xx)*(1-sst(60,120,xx)), n=fbm(xx*.05+9,z*.05+3);
+ if(xx<=FOSA)return mix(-4.4,-7.5,g(xx,FOSA,14))+.5*(n-.5)*(1-g(xx,FOSA,14));
+ if(x<0)return mix(-7.5,0,Math.pow(clamp((xx-FOSA)/(-FOSA+(xx-x)),0,1),.62))+.45*(n-.5)*sst(FOSA,-90,xx)*(1-sst(-25,0,x));
+ let y=.12*sst(0,6,x)+1.7*g(x,34,17)*(.35+1.1*n)+.45*sst(45,70,x);
+ const cr=1-Math.abs(2*fbm(xx*.045,z*.045)-1);
+ y+=sst(105,185,xx)*(1-.62*sst(215,262,xx))*(1.5+3.6*cr*cr*(.45+n));
+ for(const[vx,vz,h]of VOL){const d=Math.hypot(xx-vx,z-vz);y=Math.max(y,mix(y,3.4+h,Math.pow(clamp(1-d/17,0,1),1.25)))-(d<2.2?.35:0)}
+ return y}
+const Y=km=>km*EX/10;
+const topo=(x,z)=>Y(altura(x*10,z*10));
+const interfaz=x=>{const k=x*10;return k<=FOSA?0:-profInterfaz(k)/10-1.125*Math.exp(-(k-FOSA)/30)};
+const placa=(x,z)=>x*10<=FOSA?topo(x,z):Math.min(interfaz(x),topo(x,z));
+const suelo=(x)=>Math.max(YB,x), pend=x=>1/Math.cos(Math.atan(.15+.0015*Math.max(0,x*10-FOSA)*1));
+const cortO=(x,z)=>suelo(placa(x,z)-.75*pend(x)), litO=(x,z)=>suelo(placa(x,z)-5.6*pend(x));
+const moho=(x,z)=>Math.max(-(3.6+2.4*g(x*10,190,70)),suelo(placa(x,z)));
+
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;ren.toneMappingExposure=1.02;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,1,300), ctl=new OrbitControls(cam,ren.domElement);
+const pm=new THREE.PMREMGenerator(ren);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.42;
+S.add(new THREE.HemisphereLight('#EAF5FF','#E8C79A',.75));
+const sol=new THREE.DirectionalLight('#FFF0D6',2.7);sol.position.set(-20,30,26);sol.target.position.set(2,-3,-10);sol.castShadow=true;
+sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-34,right:34,top:30,bottom:-26,near:1,far:110});sol.shadow.bias=-.0006;sol.shadow.normalBias=.05;S.add(sol,sol.target);
+const piso=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.2,color:'#5b4630'}));piso.rotation.x=-Math.PI/2;piso.position.y=YB-.02;piso.receiveShadow=true;S.add(piso);
+
+/* Todo material del bloque pinta los frentes de onda según su distancia al hipocentro. */
+const ONDA=`uniform vec3 uH;uniform float uRp,uRs,uRr,uM,uRm,uSup;varying vec3 vW;
+float banda(float d,float r,float w){float x=(r-d)/w;return x<0.||r<=0.?0.:exp(-x*1.15)*(.62+.38*cos(x*7.))*smoothstep(0.,.05,x);}
+vec3 ondas(vec3 c){vec3 p=vW;if(p.y>0.)p.y*=.4;float d=distance(p,uH),e=distance(p.xz,uH.xz);
+float I=2.085+1.428*uM-1.402*log(sqrt(d*d*100.+uRm*uRm));float k=clamp((I-1.)/5.5,.16,1.);
+c=mix(c,vec3(.012,.16,.75),banda(d,uRp,1.5)*k*.85);
+c=mix(c,vec3(.68,.01,.045),banda(d,uRs,1.9)*k);
+c=mix(c,vec3(.17,.05,.68),banda(e,uRr,1.7)*k*uSup*smoothstep(-3.2,-.2,vW.y));return c;}`;
+function conOndas(m,veta=0){
+ m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uH:U.h,uRp:U.rp,uRs:U.rs,uRr:U.rr,uM:U.M,uRm:U.rm,uSup:U.sup});
+  s.vertexShader='varying vec3 vW;\n'+s.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\nvW=(modelMatrix*vec4(transformed,1.)).xyz;');
+  const v=veta?`{float a=vW.y*${veta.toFixed(2)}+sin(vW.x*.55+vW.z*.3)*.5+sin(vW.x*1.7)*.13;diffuseColor.rgb*=.93+.09*smoothstep(.35,.65,fract(a))+.05*sin(a*17.);}`:'';
+  s.fragmentShader=ONDA+'\n'+s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+v+'\ndiffuseColor.rgb=ondas(diffuseColor.rgb);')};
+ m.customProgramCacheKey=()=>'o'+veta;return m}
+
+const NX=260, xs=[...Array(NX+1)].map((_,i)=>mix(X0,X1,i/NX));{let k=0;xs.forEach((x,i)=>{if(Math.abs(x+13)<Math.abs(xs[k]+13))k=i});xs[k]=-13}
+function geo(p,ix,c){const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(p,3));if(c)q.setAttribute('color',new THREE.Float32BufferAttribute(c,3));q.setIndex(ix);q.computeVertexNormals();return q}
+function muro(top,bot,de,a){ // paredes de una capa: frente, fondo y lados
+ const p=[],ix=[],R=5, lado=(pts,inv)=>{const b=p.length/3;pts.forEach(([x,z])=>{const t=top(x,z),o=Math.min(t,bot(x,z));for(let r=0;r<=R;r++)p.push(x,mix(o,t,r/R),z)});
+  for(let i=0;i<pts.length-1;i++)for(let r=0;r<R;r++){const q=b+i*(R+1)+r,w=q+R+1;inv?ix.push(q,q+1,w,w,q+1,w+1):ix.push(q,w,q+1,w,w+1,q+1)}};
+ const X=xs.filter(x=>x>=de-1e-6&&x<=a+1e-6), Zs=[...Array(61)].map((_,i)=>mix(0,ZB,i/60));
+ lado(X.map(x=>[x,0]));lado(X.map(x=>[x,ZB]),true);
+ if(a>=X1-.01)lado(Zs.map(z=>[X1,z]));if(de<=X0+.01)lado(Zs.map(z=>[X0,z]),true);
+ return geo(p,ix)}
+function manto(f,de,a,nz,col){const X=xs.filter(x=>x>=de-1e-6&&x<=a+1e-6),p=[],c=[],ix=[],n=X.length;
+ for(let j=0;j<=nz;j++)for(const x of X){const z=mix(0,ZB,j/nz),y=f(x,z);p.push(x,y,z);if(col)c.push(...col(x,z,y))}
+ for(let j=0;j<nz;j++)for(let i=0;i<n-1;i++){const q=j*n+i,w=q+n;ix.push(q,q+1,w,w,q+1,w+1)}
+ return geo(p,ix,col&&c)}
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.92,metalness:0,...o});
+const opaco=[], sobre=[]; // sobre: capas que se vuelven transparentes en rayos X
+const pon=(q,m,arr,sh=true)=>{const o=new THREE.Mesh(q,m);o.receiveShadow=true;o.castShadow=sh;S.add(o);arr.push(o);return o};
+pon(muro(placa,cortO,X0,X1),conOndas(mat('#46647F'),1.3),opaco);
+pon(muro(cortO,litO,X0,X1),conOndas(mat('#8FA9BA'),.5),opaco);
+pon(muro(litO,()=>YB,X0,X1),conOndas(mat('#F7C98F'),.35),opaco);
+pon(muro(topo,moho,-13,X1),conOndas(mat('#D9A86C'),.9),sobre);
+pon(muro(moho,(x,z)=>suelo(placa(x,z)),-13,X1),conOndas(mat('#F0A27E'),.35),sobre);
+pon(manto((x,z)=>suelo(placa(x,z)),-13.2,X1,24),conOndas(mat('#5B7D9B',{side:THREE.DoubleSide})),opaco,false);
+const pal={hondo:C('#4F7EA0'),bajo:C('#C9B98C'),pasto:C('#8DB56A'),valle:C('#A9C873'),cerro:C('#A98A5B'),roca:C('#8C6F58'),nieve:C('#FFFFFF')}, cc=new THREE.Color();
+function tinte(x,z,y){const k=y*10/EX,n=fbm(x*1.3,z*1.3),dx=(topo(x+.12,z)-topo(x-.12,z))/.24,dz=(topo(x,z+.12)-topo(x,z-.12))/.24,q=Math.hypot(dx,dz);
+ if(k<.02)cc.copy(pal.hondo).lerp(pal.bajo,sst(-1.6,0,k));
+ else{cc.copy(pal.bajo).lerp(x<6?pal.pasto:pal.valle,sst(.03,.16,k));cc.lerp(pal.cerro,sst(.6,1.3,k+(n-.5)*.7));cc.lerp(pal.roca,sst(1.8,3,k)*.9);cc.lerp(pal.nieve,sst(3.1,3.9,k+(n-.5)*1.3)*(1-.55*sst(.9,1.9,q)))}
+ cc.multiplyScalar(.93+.14*n);return[cc.r,cc.g,cc.b]}
+const cima=pon(manto(topo,X0,X1,150,tinte),conOndas(mat('#fff',{vertexColors:true})),sobre);
+/* Mar, con la sobreelevación que da origen al tsunami (exagerada). */
+const agua=new THREE.MeshPhysicalMaterial({color:'#3FA3DB',roughness:.12,transparent:true,opacity:.62,depthWrite:false,envMapIntensity:1.6});
+agua.onBeforeCompile=s=>{s.uniforms.uT=U.tsu;s.uniforms.uX=U.tx;s.vertexShader='uniform float uT,uX;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nif(position.y>-.001)transformed.y+=uT*(exp(-pow((position.x-uX+1.2)/2.4,2.))-.45*exp(-pow((position.x-uX-3.6)/2.4,2.)))*exp(-pow(position.z/14.,2.));')};
+const cero=()=>0, fondo=(x,z)=>Math.min(0,topo(x,z));
+for(const q of[manto(cero,X0,1.6,24),muro(cero,fondo,X0,1.6)]){const o=new THREE.Mesh(q,agua);o.renderOrder=2;S.add(o)}
+
+/* Casas, árboles y humo */
+const M4=new THREE.Matrix4(),lug3=[];
+const muroC=['#FFF4DD','#FFB627','#F59CC8','#8EC9F5','#7BD8B0'].map(c=>mat(c,{roughness:.8})), techo=mat('#FF6B4A',{roughness:.7});
+const gc=new THREE.BoxGeometry(.42,.34,.42).translate(0,.17,0), gt=new THREE.ConeGeometry(.38,.26,4).rotateY(Math.PI/4).translate(0,.47,0);
+LUG.forEach((l,i)=>{const G=new THREE.Group(),x=l.x/10,z=l.z/10;
+ [[0,0,1.15],[.62,.15,.9],[-.55,.3,.85],[.15,-.6,1],[.2,.65,.8],[-.6,-.4,.9]].forEach(([a,b,e],k)=>{const c=new THREE.Group();c.add(new THREE.Mesh(gc,muroC[(k+i)%5]),new THREE.Mesh(gt,techo));if(k==0){c.children[0].scale.y=1.7;c.children[1].position.y=.24}
+  c.scale.setScalar(e);c.position.set(x+a,topo(x+a,z+b)-.05,z+b);c.rotation.y=az(k,i)*1.2;c.children.forEach(o=>o.castShadow=o.receiveShadow=true);c.userData.k=k;G.add(c)});
+ S.add(G);lug3.push(G)});
+{const tr=[];for(let i=0;tr.length<240&&i<4000;i++){const x=mix(.5,14,az(i,1)),z=mix(-.4,ZB+.4,az(i,2)),k=topo(x,z)*10/EX;if(k>.15&&k<1.7&&LUG.every(l=>Math.hypot(x-l.x/10,z-l.z/10)>1.3))tr.push([x,topo(x,z),z,.7+az(i,3)*.7])}
+ const I=new THREE.InstancedMesh(new THREE.ConeGeometry(.13,.42,6).translate(0,.2,0),mat('#5E8F52'),tr.length);tr.forEach(([x,y,z,e],i)=>{I.setMatrixAt(i,M4.makeScale(e,e,e).setPosition(x,y-.02,z))});I.castShadow=true;S.add(I)}
+const flechas=[];
+{const f=new THREE.Shape([[-1.6,-.28],[.5,-.28],[.5,-.75],[1.7,0],[.5,.75],[.5,.28],[-1.6,.28]].map(p=>new THREE.Vector2(...p)));
+ [[-17,-4,-.06,1],[21.5,-1.6,0,-1]].forEach(([x,y,r,s])=>{const o=new THREE.Mesh(new THREE.ExtrudeGeometry(f,{depth:.14,bevelEnabled:false}),mat('#FFF4DD'));o.position.set(x,y,.02);o.scale.x=s;o.material.side=THREE.DoubleSide;o.rotation.z=r;o.userData.x=x;o.userData.s=s;S.add(o);flechas.push(o)})}
+
+/* Hipocentro, epicentro y área de ruptura */
+const foco=new THREE.Mesh(new THREE.IcosahedronGeometry(.42,3),new THREE.MeshStandardMaterial({color:'#FFB627',emissive:'#FF7A1A',emissiveIntensity:.9,roughness:.4}));S.add(foco);
+const halo=new THREE.Mesh(new THREE.TorusGeometry(.72,.07,10,48),new THREE.MeshBasicMaterial({color:'#1E2A3A'}));S.add(halo);
+const hilo=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,1,8),new THREE.MeshBasicMaterial({color:'#1E2A3A'}));S.add(hilo);
+const pin=new THREE.Group();pin.add(new THREE.Mesh(new THREE.ConeGeometry(.3,.9,20).rotateX(Math.PI).translate(0,.45,0),mat('#FF6B4A',{roughness:.4})),new THREE.Mesh(new THREE.SphereGeometry(.33,20,14).translate(0,1,0),mat('#FF6B4A',{roughness:.4})));S.add(pin);
+const RU=28,RV=30,gr=new THREE.BufferGeometry();gr.setAttribute('position',new THREE.BufferAttribute(new Float32Array((RU+1)*(RV+1)*3),3));
+{const ix=[];for(let j=0;j<RV;j++)for(let i=0;i<RU;i++){const q=j*(RU+1)+i,w=q+RU+1;ix.push(q,q+1,w,w,q+1,w+1)}gr.setIndex(ix)}
+const rup=new THREE.Mesh(gr,new THREE.MeshBasicMaterial({color:'#FFC21F',transparent:true,opacity:.88,side:THREE.DoubleSide}));rup.frustumCulled=false;S.add(rup);
+const gb=new THREE.BufferGeometry();gb.setAttribute('position',new THREE.BufferAttribute(new Float32Array((RU+1)*6),3));{const ix=[];for(let i=0;i<RU;i++)ix.push(i*2,i*2+2,i*2+1,i*2+2,i*2+3,i*2+1);gb.setIndex(ix)}
+const borde=new THREE.Mesh(gb,new THREE.MeshBasicMaterial({color:'#FFD21F',side:THREE.DoubleSide}));borde.frustumCulled=false;S.add(borde);
+function planoRuptura(){const w=sis.W/20,l=Math.min(sis.L/20,-ZB),x0=E.x/10,y0=U.h.value.y,P=gr.attributes.position,B=gb.attributes.position;
+ let c=x0;if(E.tipo=='inter'){const a=-12.4,b=6.2,m=Math.min(w,(b-a)/2);c=clamp(x0,a+m,b-m)}
+ const pt=u=>E.tipo=='inter'?[c+u*w*.95,interfaz(c+u*w*.95)+.07]:[x0+u*w*.57,y0+u*w*.82];
+ for(let j=0,k=0;j<=RV;j++)for(let i=0;i<=RU;i++,k++){const v=j/RV,u=(i/RU*2-1)*Math.sqrt(1-v**4),[x,y]=pt(u);P.setXYZ(k,x,y,-v*l-.01)}
+ for(let i=0;i<=RU;i++){const[x,y]=pt(i/RU*2-1),e=.13;B.setXYZ(i*2,x,y-e,.03);B.setXYZ(i*2+1,x,y+e,.03)}
+ P.needsUpdate=B.needsUpdate=true}
+/* Esferas de onda, visibles en rayos X */
+const esferas=[['#1E6FE0','rp'],['#D81E3A','rs']].map(([c,k])=>{const o=new THREE.Mesh(new THREE.SphereGeometry(1,72,48),new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,uniforms:{c:{value:C(c)}},
+ vertexShader:'varying vec3 w,n;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;n=normalize(mat3(modelMatrix)*position);gl_Position=projectionMatrix*viewMatrix*p;}',
+ fragmentShader:`uniform vec3 c;varying vec3 w,n;void main(){if(w.z>0.||w.z<${ZB}.||w.x<${X0}.||w.x>${X1}.||w.y>.1||w.y<${YB}.)discard;float f=1.-abs(dot(normalize(n),normalize(cameraPosition-w)));gl_FragColor=vec4(c,.14+.6*pow(f,2.2));\n#include <colorspace_fragment>\n}`}));o.renderOrder=3;o.userData.k=k;o.visible=false;S.add(o);return o});
+
+/* ---------- Etiquetas ---------- */
+const ets=[];
+function et(txt,pos,cls='',fr=false){const e=document.createElement('div');e.className='et '+cls;e.textContent=txt;esc.append(e);const o={e,pos,fr,v:new THREE.Vector3()};ets.push(o);return o}
+et('Placa de Nazca',()=>[-17,-2.7,.1],'pl',true);et('Placa Sudamericana',()=>[19.5,-3.1,.1],'pl',true);et('Manto',()=>[9,-14,.1],'pl nm',true);et('Fosa',()=>[-13,-.2,-5],'pl nm');
+const eH=et('',()=>{const h=U.h.value;return[h.x,h.y-2.3,.2]},'hi',true),eE=et('Epicentro',()=>[pin.position.x-2.6,pin.position.y+1.2,pin.position.z],'hi');
+const eL=LUG.map((l,i)=>et(l.n,()=>[l.x/10,topo(l.x/10,l.z/10)+1.7,l.z/10]));
+const angosto=()=>esc.clientWidth<520;
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const o of ets){const hi=o.e.classList.contains('hi'),pl=o.e.classList.contains('pl');o.v.set(...o.pos()).project(cam);
+  const aw=o.e.offsetWidth,ah=o.e.offsetHeight;let ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02&&!(o.fr&&cam.position.z<0)&&(E.etq||hi);
+  if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+   for(const d of pl?[0,24]:[0,-22,22,-44,-66]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+    if(puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+
+{const o=[eH,eE,...eL];ets.sort((a,b)=>(o.includes(a)?o.indexOf(a):9)-(o.includes(b)?o.indexOf(b):9))}
+/* ---------- Interfaz ---------- */
+$('est').innerHTML=LUG.map((l,i)=>`<article class="card"><div class="c"><div><h3>${l.n}</h3><p class="sub" id="ld${i}" style="min-height:0"></p></div><div class="mer" id="lm${i}" title="Intensidad de Mercalli estimada"></div></div><canvas id="lc${i}" role="img" aria-label="Sismograma de ${l.n}"></canvas><p id="lt${i}"></p></article>`).join('');
+$('tipos').innerHTML=Object.entries(TIPOS).map(([k,t])=>`<button id="t-${k}" data-k="${k}">${t.n}<small>${t.d}</small></button>`).join('');
+const VISTAS={tres:['Vista 3D',[-27,19,51],[1.5,-6.6,-6]],perfil:['Perfil',[2,-4,62],[2,-5.5,0]],aerea:['Desde arriba',[2,52,-3],[2,-2,-12]],cerca:['Localidades',[-3,11,20],[8,0,-7]]};
+$('vis').innerHTML=Object.entries(VISTAS).map(([k,v])=>`<button data-v="${k}">${v[0]}</button>`).join('')+'<button id="brx" aria-pressed="false">Rayos X</button><button id="bet" aria-pressed="true">Etiquetas</button>';
+const COL=['#fff','#fff','#EAF3FF','#CDE5FA','#BDEBD6','#D9F0A8','#FFE680','#FFC94D','#FF9F45','#FF7A59','#F0566B','#D8437E','#B03A9A'];
+let sucio=true, anim=null;
+function cambio(){ // cambió el sismo
+ const T=TIPOS[E.tipo];E.x=clamp(E.x,...T.x);E.M=clamp(E.M,...T.m);calcular();
+ const y=E.tipo=='inter'?interfaz(E.x/10):-sis.h/10;U.h.value.set(E.x/10,y,0);U.M.value=E.M;U.rm.value=radioM(E.M);U.sup.value=sis.lug[0].sup;U.tx.value=E.x/10;
+ foco.position.set(E.x/10,y,.1);halo.position.set(E.x/10,y,.15);
+ const ys=Math.max(0,topo(E.x/10,-.05));pin.position.set(E.x/10,ys,0);hilo.position.set(E.x/10,(ys+y)/2,.09);hilo.scale.y=ys-y;
+ planoRuptura();
+ document.querySelectorAll('#tipos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==E.tipo));
+ $('px').value=(E.x-T.x[0])/(T.x[1]-T.x[0])*100;$('mg').min=T.m[0];$('mg').max=T.m[1];$('mg').value=E.M;
+ $('pxo').textContent=num(sis.h)+' km de prof.';$('mgo').textContent=num(E.M,1);
+ $('dat').textContent=`Ruptura estimada: ${num(sis.L<10?sis.L:Math.round(sis.L))} km de largo por ${num(Math.round(sis.W))} km de ancho.${sis.L/2>240?' Es más larga que el bloque.':''}`;
+ eH.e.innerHTML=`Hipocentro<small>${num(sis.h)} km de profundidad</small>`;
+ const ts=E.tipo=='inter'&&E.M>=7.5&&E.x<5;$('tsu').hidden=!ts;
+ if(ts)$('tsu').innerHTML='<b>Este sismo podría generar un tsunami.</b> Levanta el fondo marino, y las olas llegan minutos después que las ondas sísmicas.';
+ sis.lug.forEach((s,i)=>{const I=Math.round(s.I);$('lm'+i).textContent=ROM[I];$('lm'+i).style.background=COL[I];$('ld'+i).textContent=`A ${num(s.d)} km del hipocentro`});
+ sucio=true;tiempo(E.t)}
+function tiempo(t){E.t=clamp(t,0,TMAX);
+ U.rp.value=E.t*VP/10;U.rs.value=E.t*VS/10;U.rr.value=sis.h<80?Math.max(0,E.t-sis.h/VS*.6)*VR/10:0;
+ U.tsu.value=$('tsu').hidden?0:.9*(1-Math.exp(-E.t/5))*clamp((E.M-7)/1.6,.3,1.3);
+ esferas.forEach(o=>{const r=U[o.userData.k].value;o.position.copy(U.h.value);o.scale.setScalar(Math.max(r,.01));o.visible=E.rayos&&r>.05});
+ $('tt').value=E.t;$('to').textContent=num(E.t,1)+' s';
+ lug3.forEach((G,i)=>{const s=sis.lug[i];G.children.forEach(c=>{const k=c.userData.k,m=quieto?0:.2;c.rotation.z=senal(s,E.t+k*.07)*m;c.rotation.x=senal(s,E.t+k*.05+.9)*m*.7})});
+ sis.lug.forEach((s,i)=>{const e=E.t<s.tp?'':E.t<s.ts?'P':'S';if(eL[i].e.dataset.e!=e||!eL[i].e.dataset.ok){eL[i].e.dataset.e=e;eL[i].e.dataset.ok=1;
+   eL[i].e.textContent=LUG[i].n+(e=='P'?(angosto()?': P':': llega la P'):e=='S'?(angosto()?': S':': llegó la S'):'')}
+  const dt=s.ts-s.tp;$('lt'+i).textContent=e==''?`La onda P llega a los ${num(s.tp,1)} s.`:e=='P'?`Llegó la P. La S viene en camino.`:`S llega ${num(dt,1)} s después de la P: ${num(dt,1)} × 8,9 ≈ ${num(dt*8.864)} km. ${SIENTE[Math.round(s.I)]}`;
+  traza(i)});
+ sucio=true}
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+function traza(i){const s=sis.lug[i],[x,w,h]=lienzo($('lc'+i)),m=h/2-6,X=t=>t/TMAX*w;
+ x.strokeStyle='#d9dde4';x.lineWidth=1;x.beginPath();for(let t=0;t<=TMAX;t+=20){x.moveTo(X(t),0);x.lineTo(X(t),h-14)}x.stroke();
+ x.font='13px Figtree,sans-serif';x.fillStyle='#4C5A72';for(let t=20;t<TMAX;t+=40)x.fillText(t+' s',X(t)+3,h-2);
+ x.strokeStyle='#1E2A3A';x.lineWidth=1.5;x.lineJoin='round';x.beginPath();for(let t=0;t<=E.t;t+=.18){const y=m-clamp(senal(s,t)*m*.95,-m,m);t?x.lineTo(X(t),y):x.moveTo(0,y)}x.stroke();
+ for(const[t,c,n]of[[s.tp,'#1E6FE0','P'],[s.ts,'#D81E3A','S']])if(E.t>=t){x.strokeStyle=x.fillStyle=c;x.lineWidth=2;x.beginPath();x.moveTo(X(t),0);x.lineTo(X(t),h-14);x.stroke();x.font='800 14px Bricolage Grotesque,sans-serif';n=='P'?(x.textAlign='right',x.fillText(n,X(t)-4,12)):x.fillText(n,X(t)+4,12);x.textAlign='left'}}
+function volar(k,ya){const[,p,o]=VISTAS[k],a=cam.aspect,f=a<1.25?Math.min(1.9,1.25/a*1.08):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);
+ if(ya||quieto){cam.position.copy(P);ctl.target.copy(O);ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),P,O}}
+function rayos(v){E.rayos=v;$('brx').setAttribute('aria-pressed',v);sobre.forEach(o=>{const m=o.material;m.transparent=v;m.opacity=v?.17:1;m.depthWrite=!v;m.needsUpdate=true;o.castShadow=!v;o.renderOrder=v?1:0});ren.shadowMap.needsUpdate=true;tiempo(E.t)}
+function jugar(v){if(v&&E.t>=TMAX)tiempo(0);E.play=v;$('bplay').textContent=v?'Pausa':'Reproducir'}
+
+const PASOS=[
+ ['Dos placas que chocan','Bajo Chile, la placa de Nazca avanza hacia el continente unos 7 cm al año y se hunde bajo la placa Sudamericana. Donde se traban, la roca acumula energía durante años.',()=>{fija('inter',-42,8);volar('perfil');rayos(false)}],
+ ['Hipocentro y epicentro','La roca cede y se libera la energía. El hipocentro es el punto donde parte la ruptura, bajo tierra. El epicentro es el lugar de la superficie justo encima. La franja amarilla es el área que se rompe. Arrastra el punto naranjo.',()=>{fija('inter',-42,8);volar('tres');rayos(false)}],
+ ['Primero llega la onda P','La energía viaja como ondas en todas direcciones. La P, azul, es la más rápida: avisa con una sacudida corta. Mira qué localidad la recibe primero.',()=>{fija('inter',-42,8);volar('tres');rayos(false);jugar(true)}],
+ ['Después, la onda S','La S, roja, viaja más lento y sacude más fuerte. Con rayos X se ven las dos esferas que crecen desde el hipocentro. Mientras más lejos estás, más se separan la P y la S.',()=>{fija('inter',-42,8);volar('tres');rayos(true);jugar(true)}],
+ ['Magnitud no es intensidad','Este sismo es cortical: libera mucha menos energía que el anterior, pero parte a solo 10 km de profundidad. Compara la intensidad en la cordillera y en la costa.',()=>{fija('cort',165,6.5);volar('cerca');rayos(false);jugar(true)}],
+ ['Cuando el mar se mueve','Un gran sismo interplaca levanta el fondo marino y empuja el agua. Si estás en la costa y un sismo te impide mantenerte en pie, evacúa de inmediato a la zona segura, sin esperar la alarma.',()=>{fija('inter',-60,8.8);volar('tres');rayos(false);jugar(true)}]];
+let paso=0;
+function fija(t,x,M){jugar(false);Object.assign(E,{tipo:t,x,M,t:0});cambio()}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+$('tipos').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k,T=TIPOS[k];E.tipo=k;E.x=(T.x[0]+T.x[1])/2;E.t=0;cambio()};
+$('px').oninput=e=>{const T=TIPOS[E.tipo];E.x=mix(...T.x,e.target.value/100);cambio()};
+$('mg').oninput=e=>{E.M=+e.target.value;cambio()};
+$('tt').oninput=e=>{jugar(false);tiempo(+e.target.value)};
+$('bplay').onclick=()=>jugar(!E.play);$('bcero').onclick=()=>{jugar(false);tiempo(0)};
+$('bvel').onclick=e=>{E.vel={1:4,4:10,10:1}[E.vel];e.target.textContent=E.vel+'×'};
+$('vis').onclick=e=>{const v=e.target.dataset.v;if(v)volar(v)};
+$('brx').onclick=()=>rayos(!E.rayos);$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+/* Arrastrar el hipocentro */
+{const el=ren.domElement,ray=new THREE.Raycaster(),pl=new THREE.Plane(new THREE.Vector3(0,0,1),0),v=new THREE.Vector3(),pos=e=>{const r=el.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top,r.width,r.height]};let ag=false;
+ const cerca=e=>{const[x,y,w,h]=pos(e);v.copy(foco.position).project(cam);return cam.position.z>0&&Math.hypot((v.x*.5+.5)*w-x,(-v.y*.5+.5)*h-y)<26};
+ el.addEventListener('pointerdown',e=>{anim=null;if(cerca(e)){ag=true;ctl.enabled=false;el.setPointerCapture(e.pointerId);jugar(false)}},true);
+ el.addEventListener('pointermove',e=>{if(!ag){el.style.cursor=cerca(e)?'ew-resize':'';return}const[x,y,w,h]=pos(e);ray.setFromCamera(new THREE.Vector2(x/w*2-1,1-y/h*2),cam);if(ray.ray.intersectPlane(pl,v)){E.x=v.x*10;cambio()}});
+ for(const n of['pointerup','pointercancel'])el.addEventListener(n,()=>{ag=false;ctl.enabled=true})}
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,minDistance:12,maxDistance:120,maxPolarAngle:1.72});ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+
+/* ---------- Partículas de cada onda ---------- */
+function particulas(t){for(const[id,q]of[['oP','p'],['oS','s'],['oR','r']]){const[x,w,h]=lienzo($(id)),nx=24,ny=8,L=w*.42,k=2*Math.PI/L;
+  for(let j=0;j<ny;j++)for(let i=-1;i<=nx;i++){const X=(i+.5)*w/nx,Yy=26+j*(h-44)/(ny-1),f=k*X-t*2.2;let a=0,b=0;if(q=='p')a=9*Math.sin(f);if(q=='s')b=-11*Math.sin(f);if(q=='r'){const e=Math.exp(-j*.36);a=9*e*Math.sin(f);b=-13*e*Math.cos(f)}
+   const m=i==11&&j==(q=='r'?0:3);x.fillStyle=m?'#1E2A3A':q=='p'?'#1E6FE0':q=='s'?'#D81E3A':'#7440D8';x.globalAlpha=m?1:.62;x.beginPath();x.arc(X+a,Yy+b,m?6:3,0,7);x.fill()}x.globalAlpha=1}}
+let verMov=false;new IntersectionObserver(e=>verMov=e[0].isIntersecting).observe($('mov'));
+
+/* ---------- Ciclo: dibuja solo si algo cambió ---------- */
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();sucio=true;if(sis.lug)sis.lug.forEach((_,i)=>traza(i))}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar('tres',true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ if(E.play){tiempo(E.t+dt*E.vel);if(E.t>=TMAX)jugar(false)}
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t);cam.position.lerpVectors(anim.p0,anim.P,k);ctl.target.lerpVectors(anim.o0,anim.O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}
+ if(verMov&&!quieto)particulas(ms/1000)}
+ren.shadowMap.autoUpdate=false;ren.shadowMap.needsUpdate=true;
+medir();ultimoAncho=esc.clientWidth;cambio();irPaso(1,false);volar('tres',true);tiempo(20);particulas(.6);$('car').remove();
+window.__sim={marcar(){sucio=true},foco,cam,E,tiempo,volar,rayos,irPaso,cuadro,jugar,sis:()=>sis,ren};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+</script>
+</body>
+</html>
