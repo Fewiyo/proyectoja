@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crea una vasija · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de Artes Visuales para 4° básico en Chile, ligado al OA 1. Observa formas de la cerámica precolombina, levanta una vasija con rodetes de greda, cambia su forma y píntala con bandas geométricas que se repiten, se reflejan o giran. También: diaguita, jarro pato, aríbalo, escudilla, greda, alfarería, artesanía americana, diseño, patrones.">
+<meta name="description" content="Simulador 3D para la clase: levanta una vasija de greda, dale tu forma y decórala con diseños inspirados en la cerámica precolombina.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Crea una vasija · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: levanta una vasija de greda, dale tu forma y decórala con diseños inspirados en la cerámica precolombina.">
+<meta property="og:image" content="https://proyectoja.cl/img/crea-una-vasija.webp"><meta property="og:url" content="https://proyectoja.cl/crea-una-vasija/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<style>
+#esc{background:linear-gradient(#F3DDBE,#FBF1E0 78%)}
+.gr{display:flex;flex-wrap:wrap;gap:7px}#rep .gr button{padding:0 14px}
+#est article{padding:14px 16px}#est .va{font:800 21px/1.2 var(--fd);margin:4px 0 6px}#est p{margin:0}
+.pan h4{font:800 16px/1.3 var(--fd);margin:14px 0 6px}
+.tono{display:inline-flex;align-items:center;gap:7px}.tono i{width:18px;height:18px;border-radius:50%;border:2px solid var(--tinta)}
+#dib{width:200px;height:200px;border:3px solid var(--tinta);border-radius:12px;touch-action:none;cursor:crosshair;display:block;background:#F0E2C8}
+#dc{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}#dc>div{flex:1 1 180px}
+@media(min-width:901px){.pan{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px 34px;align-items:start}}
+#rec .gr{grid-column:1/-1;flex:1 0 100%;flex-wrap:nowrap;gap:5px;margin-top:4px}#rec .gr button{padding:0 8px;font-size:14px;width:auto;height:auto;min-height:44px;border-radius:99px;flex:1}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Amasando la greda…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>Crea una vasija</h1><p>Artes Visuales, 4° básico · OA 1</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div class="gr" id="gm"><button id="b0">Rodetes</button><button id="b1">Alisar</button><button id="b2">Pintar</button></div>
+   <div class="gr" style="margin-top:8px"><button id="bs" style="background:var(--menta)">Otra idea</button><button id="bi">Guardar imagen</button><button id="bplay" hidden></button></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Forma y diseño" data-i="ctl"><h2>Forma y diseño</h2>
+<div class="pan">
+   <div><h3 data-ficha>La forma</h3><div class="chips" id="fo"></div><label class="sl" for="s_alto">Alto <b id="o_alto"></b><input id="s_alto" type="range" min="1.4" max="5" step=".1"></label><label class="sl" for="s_base">Base <b id="o_base"></b><input id="s_base" type="range" min=".3" max="1.6" step=".05"></label><label class="sl" for="s_cuerpo">Cuerpo <b id="o_cuerpo"></b><input id="s_cuerpo" type="range" min=".8" max="2.4" step=".05"></label><label class="sl" for="s_cuello">Cuello <b id="o_cuello"></b><input id="s_cuello" type="range" min=".35" max="2.2" step=".05"></label><label class="sl" for="s_boca">Boca <b id="o_boca"></b><input id="s_boca" type="range" min=".4" max="2.4" step=".05"></label><h4>Agregar</h4><div class="chips" id="as"></div></div>
+   <div><h3>Los diseños</h3><h4 style="margin-top:4px">Banda de arriba</h4><div class="chips" id="m2"></div><h4>Banda del medio</h4><div class="chips" id="m1"></div><h4>Banda de abajo</h4><div class="chips" id="m0"></div><h4>¿Cómo se repite?</h4><div class="chips" id="si"></div><label class="sl" for="s_rep">Repeticiones <b id="o_rep"></b><input id="s_rep" type="range" min="6" max="24" step="2"></label></div>
+   <div><h3>Los colores</h3><h4 style="margin-top:4px">Fondo</h4><div class="chips" id="cf"></div><h4>Diseño</h4><div class="chips" id="c1"></div><h4>Bandas</h4><div class="chips" id="c2"></div><h3 style="margin-top:18px">Tu propio diseño</h3><p class="sub" style="margin-bottom:8px">Observa algo de tu entorno y dibújalo con cuadritos.</p><div id="dc"><canvas id="dib" width="320" height="320" tabindex="0" role="img" aria-label="Cuadrícula de 8 por 8 para dibujar. Muévete con las flechas y pinta con la barra espaciadora."></canvas><div class="chips" id="na"></div></div></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Mi vasija" data-i="datos"><h2>Mi vasija</h2>
+<div id="est"><article class="card"><h3>Forma</h3><p class="va" id="d0"></p><p id="t0"></p></article><article class="card"><h3>Repetición</h3><p class="va" id="d1"></p><p id="t1"></p></article><article class="card"><h3>Colores</h3><p class="va" id="d2"></p><p id="t2"></p></article></div>
+
+</section>
+
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>Observa las tres vasijas del fondo. ¿En qué se parecen y en qué se diferencian?</summary><p>Fíjate en la boca, el cuello, la base y las asas. Mira también dónde están los diseños y cuántos colores usan.</p></details>
+<details><summary>¿Qué forma se repite en tu vasija? ¿Se traslada, se refleja o gira?</summary><p>Prueba las tres opciones con el mismo diseño. Con la escalera se nota mucho el cambio.</p></details>
+<details><summary>¿Qué quieres expresar con tu vasija?</summary><p>No hay una respuesta única. Puede ser un lugar, un recuerdo, un animal o una emoción. Cuenta cómo lo muestran tus formas y colores.</p></details>
+<details><summary>¿Para qué crees que servía cada vasija?</summary><p>Piensa en su forma. Una boca ancha sirve para comer o servir. Un cuello angosto ayuda a guardar y llevar líquidos.</p></details>
+<details><summary>¿Cómo se levanta una vasija sin torno?</summary><p>Con rollos de greda, llamados rodetes, que se ponen uno sobre otro. Luego se unen y se alisan con las manos y una herramienta.</p></details>
+<details><summary>Haz tu vasija con greda de verdad. ¿Qué cambió respecto del simulador?</summary><p>Usa rodetes, une bien cada rollo y deja secar. Compara el peso, la textura y las marcas de tus manos.</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-20749_programa.pdf">Artes Visuales 4° básico, OA 1</a>: crear trabajos de arte con un propósito expresivo personal y basados en la observación del entorno natural, del entorno cultural (América y sus tradiciones: cultura precolombina, tradiciones y artesanía americana) y del entorno artístico.</p><ul><li><a href="https://museo.precolombino.cl/wp-content/uploads/2020/10/El-arte-de-ser-diaguita.pdf">El arte de ser diaguita</a>, Museo Chileno de Arte Precolombino</li><li><a href="https://www.memoriachilena.gob.cl/602/w3-article-93148.html">Cultura Diaguita</a>, Memoria Chilena</li><li>Modelos, diseños y preguntas: elaboración propia</li></ul></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>Las vasijas del fondo son modelos inspirados en formas diaguitas e incas. No copian piezas reales de un museo.</li>
+<li>La cerámica precolombina de América es enorme y diversa. Aquí se muestran solo tres formas y algunos diseños geométricos.</li>
+<li>No se explica qué significaba cada diseño, porque muchas veces no se sabe con certeza.</li>
+<li>El proceso real toma días: preparar la greda, levantar, secar, alisar, pintar y cocer al fuego.</li>
+<li>Inspirarse no es copiar. Si usas el diseño de un pueblo, cuenta de dónde viene.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Taller: luces, materiales y piezas que se repiten. luz() prende la escena; las piezas reciben (padre, medidas…, material, x, y, z). */
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2,...o}),mt=m=>typeof m=='string'?mat(m):m;
+let sol;function luz({cielo=.8,sol:f=2.5,env=.45,tam=12,pos=[-12,22,14],piso='#D9C9A5',color='#FFF1D8',alto=.8}={}){ren.toneMappingExposure=1.05;const p=new THREE.PMREMGenerator(ren);S.environment=p.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=env;S.add(new THREE.HemisphereLight('#fff',piso,cielo));sol=new THREE.DirectionalLight(color,f);sol.position.set(...pos);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-tam,right:tam,top:tam*alto,bottom:-tam*alto,near:1,far:90});sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol)}
+const en_=(g,m,p,x,y,z)=>{const o=malla(g,mt(m),p);o.position.set(x,y,z);return o};
+const bx=(p,w,h,d,m,x=0,y=0,z=0)=>en_(new THREE.BoxGeometry(w,h,d),m,p,x,y,z),ci=(p,a,b,h,m,x=0,y=0,z=0,n=32)=>en_(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z),es=(p,r,m,x=0,y=0,z=0)=>en_(new THREE.SphereGeometry(r,32,24),m,p,x,y,z),co=(p,r,h,m,x=0,y=0,z=0,n=28)=>en_(new THREE.ConeGeometry(r,h,n),m,p,x,y,z),to=(p,r,t,m,x=0,y=0,z=0,a=Math.PI*2)=>en_(new THREE.TorusGeometry(r,t,14,56,a),m,p,x,y,z);
+const palo=(p,a,b,r,m)=>{const o=en_(new THREE.CylinderGeometry(r,r,a.distanceTo(b),12),m,p,0,0,0);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5);return s};
+/* lámina o prisma a partir de una silueta, centrado en z */
+const extr=(p,s,d,m,x=0,y=0,z=0,b=.05)=>en_(new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:20}).translate(0,0,-(d-2*b)/2),m,p,x,y,z);
+/* caja de cantos redondeados y losa acostada */
+const caja=(p,w,h,d,r,m,x=0,y=0,z=0)=>{const b=Math.min(r*.6,d/3);return extr(p,rr(w-2*b,h-2*b,r),d,m,x,y,z,b)},losa=(p,w,d,r,h,m,x=0,y=0,z=0)=>{const o=caja(p,w,d,h,r,m,x,y,z);o.rotation.x=-Math.PI/2;return o};
+const curva=(P,c=false,t=.5)=>new THREE.CatmullRomCurve3(P.map(p=>V(...p)),c,'catmullrom',t),tubo=(p,P,r,m,n=60)=>en_(new THREE.TubeGeometry(P.getPointAt?P:curva(P),n,r,12),m,p,0,0,0),giro=(p,P,m,x=0,y=0,z=0,n=56)=>en_(new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),n),m,p,x,y,z);
+/* silueta suave que pasa por los puntos */
+const sil=P=>{const s=new THREE.Shape(),n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];s.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));return s};
+/* textura con texto; devuelve un material */
+const rotulo=(t,{c='#1E2A3A',f='#FFFDF6',w=256,h=256,k=.62,peso=800,op=1}={})=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}let s=h*k;do{x.font=`${peso} ${s}px "Bricolage Grotesque",system-ui`;s-=2}while(x.measureText(t).width>w*.88&&s>8);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.53);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;return new THREE.MeshStandardMaterial({map:T,roughness:.6,transparent:!f,opacity:op})};
+const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p,x,y,z);o.castShadow=false;return o};
+/* árbol de copa irregular */
+const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
+const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
+/* voz del navegador */
+function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* Esculpido: une formas simples con bordes suaves y entrega una sola malla (surface nets). */
+const seg=(x,y,z,ax,ay,az_,bx,by,bz,r,q=r)=>{const dx=bx-ax,dy=by-ay,dz=bz-az_,t=clamp(((x-ax)*dx+(y-ay)*dy+(z-az_)*dz)/(dx*dx+dy*dy+dz*dz),0,1);return Math.hypot(x-ax-dx*t,y-ay-dy*t,z-az_-dz*t)-r-(q-r)*t};
+const eli=(x,y,z,a,b,c)=>{const k=Math.hypot(x/a,y/b,z/c),g=Math.hypot(x/a/a,y/b/b,z/c/c);return g<1e-6?-Math.min(a,b,c):k*(k-1)/g};
+const une=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25}, quita=(a,b,k)=>-une(-a,b,k);
+function esculpir(f,[x0,y0,z0],[x1,y1,z1],p,col){
+ const nx=Math.ceil((x1-x0)/p)+1,ny=Math.ceil((y1-y0)/p)+1,nz=Math.ceil((z1-z0)/p)+1,V=new Float32Array(nx*ny*nz),id=new Int32Array(nx*ny*nz).fill(-1),P=[],N=[],I=[],K=[],sx=1,sy=nx,sz=nx*ny;
+ for(let k=0,q=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)V[q++]=f(x0+i*p,y0+j*p,z0+k*p);
+ const E8=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],v=new Array(8);
+ for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const q=i+j*sy+k*sz;let m=0;for(let c=0;c<8;c++){v[c]=V[q+(c&1)+(c>>1&1)*sy+(c>>2)*sz];if(v[c]<0)m++}if(!m||m==8)continue;
+  let X=0,Y=0,Z=0,n=0;for(const[a,b]of E8)if(v[a]<0!=v[b]<0){const t=v[a]/(v[a]-v[b]);X+=mix(a&1,b&1,t);Y+=mix(a>>1&1,b>>1&1,t);Z+=mix(a>>2,b>>2,t);n++}
+  X=x0+(i+X/n)*p;Y=y0+(j+Y/n)*p;Z=z0+(k+Z/n)*p;id[q]=P.length/3;P.push(X,Y,Z);const e=p*.4,g=[f(X+e,Y,Z)-f(X-e,Y,Z),f(X,Y+e,Z)-f(X,Y-e,Z),f(X,Y,Z+e)-f(X,Y,Z-e)],l=Math.hypot(...g)||1;N.push(g[0]/l,g[1]/l,g[2]/l);if(col){const c=col(X,Y,Z);K.push(c.r,c.g,c.b)}}
+ const cara=(a,b,c,d,s)=>{if(a<0||b<0||c<0||d<0)return;s?I.push(a,b,c,a,c,d):I.push(a,c,b,a,d,c)};
+ for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const q=i+j*sy+k*sz,s=V[q]<0;
+  if(s!=V[q+sx]<0)cara(id[q-sy-sz],id[q-sz],id[q],id[q-sy],s);if(s!=V[q+sy]<0)cara(id[q-sx-sz],id[q-sx],id[q],id[q-sz],s);if(s!=V[q+sz]<0)cara(id[q-sx-sy],id[q-sy],id[q],id[q-sx],s)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));if(col)g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.setIndex(I);return g}
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+const CO={rojo:['Rojo','#A8402C'],negro:['Negro','#2B2422'],crema:['Crema','#F1E4CB'],ocre:['Ocre','#D69C3C'],cafe:['Café','#70452A'],verde:['Verde','#4F7D5C'],azul:['Azul','#38618C']};
+const FO={escudilla:['Escudilla',{alto:1.9,base:1,cuerpo:1.95,cuello:2.15,boca:2.25,as:'no'},'Un plato hondo de boca ancha. Fue una forma muy común en la cultura Diaguita.'],pato:['Jarro pato',{alto:3,base:1.05,cuerpo:1.6,cuello:.6,boca:.72,as:'pato'},'Un jarro con cuerpo alargado y cabeza. Es propio de la cultura Diaguita.'],aribalo:['Aríbalo',{alto:4.7,base:.4,cuerpo:1.85,cuello:.5,boca:.95,as:'dos'},'Un cántaro inca de cuello largo y base en punta, para guardar y llevar líquidos.'],urna:['Cántaro',{alto:3.7,base:.95,cuerpo:1.9,cuello:1.1,boca:1.35,as:'no'},'Una vasija grande de cuerpo redondo.']};
+const MO={liso:'Liso',zigzag:'Zigzag',escalera:'Escalera',greca:'Greca',triang:'Triángulos',rombo:'Rombos',onda:'Onda',mio:'El mío'};
+const SI={tras:['Se traslada','El diseño avanza igual, siempre en la misma posición.'],refl:['Se refleja','Uno sí y otro no se ven como en un espejo.'],gira:['Gira','Uno sí y otro no están dados vuelta, de cabeza.']},AS={no:'Nada',una:'Un asa',dos:'Dos asas',pato:'Cabeza de pato'};
+const NA={cerro:['Cerro',['00000000','00010000','00111000','00111010','01111111','01101111','11000111','11111111']],pez:['Pez',['00000000','00111001','01111111','11011111','11111111','01111111','00111001','00000000']],hoja:['Hoja',['00001110','00111011','01110111','01101110','11011110','10111100','11111000','10000000']],llama:['Llama',['10100000','11100000','11100000','01100001','01111111','01111110','01000010','01000010']],borra:['Borrar',Array(8).fill('00000000')]};
+const E={P:{...FO.urna[1],b:['escalera','greca','zigzag'],si:'tras',rep:14,f:'rojo',c1:'negro',c2:'crema'},fo:'urna',et:2,cr:1,mio:NA.cerro[1].map(f=>[...f].map(Number)),play:false,tx:'',vista:'todo',etq:true,msg:''};
+luz({tam:12,alto:.9,pos:[-8,15,12],env:.42,cielo:.75,sol:2.5,piso:'#D8B58A'});
+/* ---------- Textura con las bandas ---------- */
+const TW=2048,TH=1024;
+function celda(x,m,w,h,a,b,mio){/* dibuja un diseño en una celda de w × h; a: color del diseño, b: color de la banda */const P=(...p)=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0]*w,q[1]*h):x.moveTo(q[0]*w,q[1]*h));x.closePath();x.fill()},g=h*.13;x.fillStyle=x.strokeStyle=a;x.lineWidth=g;x.lineJoin='miter';x.lineCap='butt';const L=(...p)=>{x.beginPath();p.forEach((q,i)=>i?x.lineTo(q[0]*w,q[1]*h):x.moveTo(q[0]*w,q[1]*h));x.stroke()};
+ if(m=='zigzag'){for(const d of[0,.3])L([-.1,1.02+d-.2],[.5,.12+d],[1.1,1.02+d-.2])}
+ else if(m=='escalera')P([0,1],[0,.76],[.22,.76],[.22,.52],[.44,.52],[.44,.28],[.66,.28],[.66,.06],[.94,.06],[.94,1]);
+ else if(m=='greca')L([-.01,.92],[.86,.92],[.86,.14],[.2,.14],[.2,.64],[.58,.64],[.58,.38]);
+ else if(m=='triang'){P([0,1],[.5,.04],[1,1]);x.fillStyle=b;P([.3,.86],[.5,.46],[.7,.86])}
+ else if(m=='rombo'){P([.5,0],[1,.5],[.5,1],[0,.5]);x.fillStyle=b;P([.5,.2],[.8,.5],[.5,.8],[.2,.5]);x.fillStyle=a;P([.5,.36],[.64,.5],[.5,.64],[.36,.5])}
+ else if(m=='onda'){x.beginPath();x.moveTo(-1,h);x.lineTo(-1,h*.8);x.bezierCurveTo(w*.3,h*.8,w*.2,h*.06,w*.6,h*.06);x.bezierCurveTo(w*.98,h*.06,w*.98,h*.58,w*.66,h*.56);x.bezierCurveTo(w*.5,h*.54,w*.52,h*.34,w*.66,h*.34);x.bezierCurveTo(w*.46,h*.2,w*.36,h*.5,w*.5,h*.68);x.bezierCurveTo(w*.62,h*.82,w*.8,h*.8,w+1,h*.8);x.lineTo(w+1,h);x.fill()}
+ else if(m=='mio')for(let j=0;j<8;j++)for(let i=0;i<8;i++)if(mio[j][i])x.fillRect(i*w/8-.4,j*h/8-.4,w/8+.8,h/8+.8)}
+function pinta(x,P,mio){const c=k=>CO[k][1];x.fillStyle=c(P.f);x.fillRect(0,0,TW,TH);const T0=.2,T1=.93,hb=(T1-T0)/3;
+ for(let k=0;k<3;k++){const m=P.b[k];if(m=='liso')continue;const y1=(1-(T0+k*hb))*TH,y0=y1-hb*TH,mg=hb*TH*.1,h=hb*TH-2*mg,w=TW/P.rep;x.fillStyle=c(P.c2);x.fillRect(0,y0+mg*.4,TW,hb*TH-mg*.8);x.fillStyle=c(P.c1);x.fillRect(0,y0+mg*.4,TW,mg*.38);x.fillRect(0,y1-mg*.78,TW,mg*.38);
+  for(let i=0;i<P.rep;i++){x.save();x.beginPath();x.rect(i*w-1,y0+mg,w+2,h);x.clip();x.translate(i*w,y0+mg);if(i%2&&P.si!='tras'){if(P.si=='refl'){x.translate(w,0);x.scale(-1,1)}else{x.translate(w,h);x.rotate(Math.PI)}}celda(x,m,w,h,c(P.c1),c(P.c2),mio);x.restore()}}
+ x.fillStyle=c(P.c1);x.fillRect(0,0,TW,TH*.035);/* desgaste suave */x.globalAlpha=.06;for(let i=0;i<700;i++){x.fillStyle=i%2?'#fff':'#000';x.beginPath();x.ellipse(az(i,1)*TW,az(i,2)*TH,2+az(i,3)*26,1+az(i,4)*5,0,0,7);x.fill()}x.globalAlpha=1}
+/* ---------- Vasija ---------- */
+const NU=144,NV=132,RD=11;/* rodetes por vasija */
+const perfil=P=>{const{alto:h,base:b,cuerpo:c,cuello:k,boca:o}=P,q=[[b*.99,0],[mix(b,c,.62),.17*h],[c,.42*h],[mix(c,k,.3),.63*h],[mix(c,k,.88),.8*h],[k,.88*h],[o,h]];return new THREE.CatmullRomCurve3(q.map(p=>V(p[0],p[1],0)),false,'centripetal')};
+const greda=(()=>{const c=lienzo?document.createElement('canvas'):0;c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#B7714C';x.fillRect(0,0,512,512);for(let i=0;i<2600;i++){x.fillStyle=i%3?'rgba(80,38,20,.13)':'rgba(255,214,176,.13)';x.beginPath();x.arc(az(i,1)*512,az(i,2)*512,.6+az(i,3)*2.4,0,7);x.fill()}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(4,2);return t})();
+class Vasija{constructor(padre){this.G=new THREE.Group();padre.add(this.G);const c=document.createElement('canvas');c.width=TW;c.height=TH;this.x=c.getContext('2d');this.t=new THREE.CanvasTexture(c);this.t.colorSpace=THREE.SRGBColorSpace;this.t.anisotropy=8;this.t.wrapS=THREE.RepeatWrapping;this.mp=new THREE.MeshPhysicalMaterial({map:this.t,roughness:.42,clearcoat:.35,clearcoatRoughness:.45});this.mg=new THREE.MeshStandardMaterial({map:greda,color:'#E6D3C8',roughness:.95});this.mi=new THREE.MeshStandardMaterial({map:greda,color:'#D9A98C',roughness:.95,side:THREE.DoubleSide});
+  const n=(NU+1)*(NV+1),g=this.g=new THREE.BufferGeometry(),uv=new Float32Array(n*2),I=[];for(let j=0;j<=NV;j++)for(let i=0;i<=NU;i++){const k=j*(NU+1)+i;uv[k*2]=i/NU;uv[k*2+1]=j/NV;if(i<NU&&j<NV)I.push(k,k+1,k+NU+2,k,k+NU+2,k+NU+1)}g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setIndex(I);this.m=malla(g,this.mp,this.G);this.m.frustumCulled=false;
+  const gi=this.gi=new THREE.BufferGeometry();gi.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));gi.setAttribute('uv',new THREE.BufferAttribute(uv,2));gi.setIndex(I);this.i=malla(gi,this.mi,this.G);this.i.frustumCulled=false;this.fon=malla(new THREE.CircleGeometry(1,48).rotateX(-Math.PI/2),this.mi,this.G);this.fon.position.y=.1;this.ex=null}
+ forma(P,k=0){this.P=P;const c=perfil(P),pa=P.as=='pato',Q=[];for(let j=0;j<=NV;j++)Q.push(c.getPointAt(j/NV));this.Q=Q;const d=(y,x,z)=>{if(!pa)return[x,z];const u=y/P.alto,s=1+.42*Math.exp(-(((u-.4)/.3)**2));return[x*.94,z*s-sst(.5,.95,u)*P.cuerpo*.52]};this.d=d;
+  const A=this.g.attributes.position,B=this.gi.attributes.position;for(let j=0;j<=NV;j++){const q=Q[j],t=j/NV,co=k*(.085*Math.abs(Math.sin(Math.PI*RD*t))-.03);for(let i=0;i<=NU;i++){const a=i/NU*Math.PI*2,w=1+.012*(Math.sin(a*3+t*5)+Math.sin(a*2-t*9)),r=(q.x+co)*w,ri=Math.max(.05,q.x-.13+ .06*sst(.94,1,t))*w,e=j*(NU+1)+i;const o=d(q.y,Math.sin(a)*r,Math.cos(a)*r),n=d(q.y,Math.sin(a)*ri,Math.cos(a)*ri);A.setXYZ(e,o[0],q.y,o[1]);B.setXYZ(e,n[0],q.y+(j==NV?.012:0),n[1])}}
+  for(const g of[this.g,this.gi]){g.attributes.position.needsUpdate=true;g.computeVertexNormals();const n=g.attributes.normal;for(let j=0;j<=NV;j++){const a=j*(NU+1),b=a+NU,v=V(n.getX(a)+n.getX(b),n.getY(a)+n.getY(b),n.getZ(a)+n.getZ(b)).normalize();n.setXYZ(a,v.x,v.y,v.z);n.setXYZ(b,v.x,v.y,v.z)}}
+  this.fon.scale.setScalar(P.base*.97);this.fon.position.z=0;this.labio();this.extras()}
+ labio(){this.la&&(this.G.remove(this.la),this.la.geometry.dispose());const q=this.Q[NV],P=[];for(let i=0;i<72;i++){const a=i/72*Math.PI*2,o=this.d(q.y,Math.sin(a)*(q.x-.035),Math.cos(a)*(q.x-.035));P.push(V(o[0],q.y+.01,o[1]))}this.la=malla(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P,true),120,.055,10,true),this.crudo?this.mg:this.ml(),this.G)}
+ ml(){return br(CO[this.P.c1][1],{roughness:.45,clearcoat:.3})}
+ en(u){return this.Q[Math.round(clamp(u,0,1)*NV)]}
+ extras(){if(this.ex){this.G.remove(this.ex);this.ex.traverse(o=>o.geometry?.dispose())}const e=this.ex=new THREE.Group();this.G.add(e);const P=this.P,m=this.crudo?this.mg:br(CO[P.f][1],{roughness:.45,clearcoat:.3}),n=this.crudo?this.mg:this.ml(),cr=this.crudo?this.mg:br(CO[P.c2][1],{roughness:.45,clearcoat:.3});
+  if(P.as=='una'){const a=this.en(.93),b=this.en(.5);tubo(e,[[a.x-.06,a.y,0],[a.x+.5,a.y+.12,0],[Math.max(b.x,a.x)+.62,mix(a.y,b.y,.45),0],[b.x+.35,b.y+.08,0],[b.x-.05,b.y,0]],.13,m,50)}
+  if(P.as=='dos')for(const s of[-1,1]){const a=this.en(.5),b=this.en(.33);tubo(e,[[s*(a.x-.06),a.y,0],[s*(a.x+.32),a.y+.06,0],[s*(Math.max(a.x,b.x)+.42),(a.y+b.y)/2,0],[s*(b.x+.3),b.y-.04,0],[s*(b.x-.05),b.y,0]],.12,m,50)}
+  if(P.as=='pato'){const h=P.alto,b=this.en(.58),z=b.x*1.3,y=h*.9,g=new THREE.Group();g.position.set(0,y,z);e.add(g);const k=.62*Math.min(1.25,P.cuerpo/1.6);g.scale.setScalar(k);
+   malla(esculpir((x,Y,Z)=>{let d=eli(x,Y,Z,.72,.68,.78);d=une(d,seg(x,Y,Z,0,-.3,-.05,0,-1.75,-.5,.55,.85),.35);const pc=Math.max(eli(x,Y+.12,Z-.95,.42,.17,.62));return une(d,pc,.12)},[-1.3,-2.4,-1.5],[1.3,.85,1.75],.07),m,g);for(const s of[-1,1]){const o=es(g,.2,cr,s*.6,.16,.3);o.scale.set(.35,1,1);const p=es(g,.1,n,s*.665,.16,.32);p.scale.set(.4,1,1)}const f=to(g,.6,.05,n,0,-.52,-.12);f.rotation.x=Math.PI/2-.2;
+   /* asa puente entre la cabeza y el cuello */const c=this.en(.96),o=this.d(c.y,0,c.x);tubo(e,[[0,y+.3*k,z-.45*k],[0,y+.95*k,z-.9*k],[0,Math.max(y+.95*k,c.y+.35),mix(z,o[1],.6)],[0,c.y,o[1]-.04]],.13,m,40);const u=this.en(.42),t=this.d(u.y,0,-u.x)[1];const l=co(e,.3,.7,m,0,u.y+.15,t-.12);l.rotation.x=-1.9}
+  this.muestra(this.cr??1)}
+ pintar(P,mio){pinta(this.x,P,mio);this.t.needsUpdate=true}
+ crudeza(c){this.crudo=c;this.m.material=c?this.mg:this.mp;this.labio();this.extras()}
+ muestra(f){this.cr=f;const n=Math.floor(f*NV)*NU*6;this.g.setDrawRange(0,n);this.gi.setDrawRange(0,n);this.ex.visible=this.la.visible=f>=1}}
+/* ---------- Taller ---------- */
+const mad=br('#9C6238',{roughness:.6}),mc=br('#C08552',{roughness:.65});
+losa(S,22,13,1.4,.5,mc,0,-.62,0);{/* estera tejida */const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');x.fillStyle='#E9D3A7';x.fillRect(0,0,1024,512);const fr=[['#A8402C',0,38],['#2B2422',38,14],['#D69C3C',52,26],['#A8402C',434,26],['#2B2422',460,14],['#D69C3C',474,38]];for(const[f,y,h]of fr){x.fillStyle=f;x.fillRect(0,y,1024,h)}x.fillStyle='#A8402C';for(let i=0;i<16;i++)for(let k=0;k<4;k++){const w=64-k*16;x.fillRect(i*64+k*8,104+k*12,w,12);x.fillRect(i*64+k*8,396-k*12,w,12)}for(let i=0;i<256;i++)for(let j=0;j<128;j++){x.fillStyle=(i+j)%2?'rgba(60,30,10,.09)':'rgba(255,255,255,.07)';x.fillRect(i*4,j*4,4,4)}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;const o=plano(S,10.5,6.6,new THREE.MeshStandardMaterial({map:t,roughness:1}),0,.0,.9);o.rotation.x=-Math.PI/2;o.position.y=-.05;for(const s of[-1,1])for(let i=0;i<44;i++)palo(S,V(s*5.25,-.04,-2.35+i*.151),V(s*(5.6+.1*az(i,2)),-.06,-2.35+i*.151+.05*(az(i,1)-.5)),.022,'#E9D3A7')}
+/* repisa con vasijas para observar */const RP=new THREE.Group();RP.position.set(0,0,-4.6);S.add(RP);losa(RP,15,3,.4,.3,mad,0,1.75,0);for(const x of[-6.4,0,6.4])caja(RP,.5,1.75,2.4,.1,mad,x,.72,0);
+const RF=[['escudilla',-4.9,{b:['liso','greca','escalera'],si:'refl',rep:16,f:'rojo',c1:'negro',c2:'crema'},1],['pato',0,{b:['liso','escalera','liso'],si:'gira',rep:18,f:'crema',c1:'negro',c2:'rojo'},.95],['aribalo',4.9,{b:['liso','rombo','triang'],si:'tras',rep:14,f:'rojo',c1:'negro',c2:'crema'},.82]].map(([k,x,p,s])=>{const v=new Vasija(S),P={...FO[k][1],...p};v.forma(P);v.pintar(P,E.mio);v.G.position.set(x,2.05,-4.6);v.G.scale.setScalar(s);v.G.userData.k=k;if(k=='pato')v.G.rotation.y=1.05;if(k=='aribalo'){const a=to(S,.5,.16,'#D8B77C',x,2.14,-4.6);a.rotation.x=Math.PI/2}return{k,v,x,s,P}});
+/* pigmentos, pinceles y piedra de pulir */[['rojo',4.9,2.9],['negro',6.1,1.7],['crema',6.6,3.4]].forEach(([k,x,z],i)=>{giro(S,[[0,0],[.42,0],[.62,.22],[.68,.42],[.6,.42],[.5,.2],[0,.16]],br('#B7714C',{roughness:.9,clearcoat:0}),x,-.1,z);const o=ci(S,.55,.52,.05,br(CO[k][1],{roughness:.25,clearcoat:.8}),x,.22,z)});for(const[a,b,z]of[[-6.4,-4.9,3.4],[-6.7,-5.1,2.8]]){palo(S,V(a-.6,.02,z),V(b,.06,z+.3),.055,'#8A5A34');const c=co(S,.1,.42,'#2B2422',b+.2,.07,z+.34);c.rotation.z=-Math.PI/2}{const p=es(S,.42,br('#6E7680',{roughness:.2,clearcoat:.8}),-6.3,.1,1.5);p.scale.set(1.2,.55,.9)}for(let i=0;i<3;i++){const r=ci(S,.15,.15,2.2,new THREE.MeshStandardMaterial({map:greda,roughness:.95}),-7.6+i*.36,.05,3.3,20);r.rotation.x=Math.PI/2}
+{/* plataforma redonda: se gira para mirar */const b=ci(S,2.2,2.35,.22,mad,0,.05,.9,64);ci(S,2.05,2.05,.03,mc,0,.17,.9,64)}
+const VA=new Vasija(S);VA.G.position.set(0,.19,.9);VA.G.userData.mia=1;
+/* ---------- Estado ---------- */
+let ko=0,crT=1;
+function rehace(){VA.G.rotation.y=E.P.as=='pato'?.9:0;VA.forma(E.P,ko);sucio=true}
+function repinta(){VA.pintar(E.P,E.mio);if(!VA.crudo){VA.labio();VA.extras()}sucio=true}
+function etapa(n,anim=true){E.et=n;VA.crudeza(n<2);if(n==0){ko=1;if(anim&&!quieto){crT=0}}else{crT=1}if(quieto){ko=n==0?1:0;crT=1}rehace();VA.muestra(quieto?1:crT);estado()}
+const chips=(id,L,t)=>$(id).innerHTML=L.map(([k,n,c])=>`<button data-k="${k}">${c?`<span class="tono"><i style="background:${c}"></i>${n}</span>`:n}</button>`).join('');
+chips('fo',Object.entries(FO).map(([k,v])=>[k,v[0]]));chips('as',Object.entries(AS));for(const i of[0,1,2])chips('m'+i,Object.entries(MO));chips('si',Object.entries(SI).map(([k,v])=>[k,v[0]]));for(const i of['cf','c1','c2'])chips(i,Object.entries(CO).map(([k,v])=>[k,v[0],v[1]]));chips('na',Object.entries(NA).map(([k,v])=>[k,v[0]]));
+const SL=['alto','base','cuerpo','cuello','boca'],pren=(id,v)=>document.querySelectorAll(`#${id} button`).forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==v));
+function estado(){const P=E.P;for(const k of SL){$('s_'+k).value=P[k];$('o_'+k).textContent=num(Math.round(P[k]*(k=='alto'?6:12)),0)+' cm'}$('s_rep').value=P.rep;$('o_rep').textContent=P.rep;pren('fo',E.fo);pren('as',P.as);for(const i of[0,1,2])pren('m'+i,P.b[i]);pren('si',P.si);pren('cf',P.f);pren('c1',P.c1);pren('c2',P.c2);
+ ['b0','b1','b2'].forEach((b,i)=>{$(b).setAttribute('aria-pressed',E.et==i);$(b).style.background=E.et==i?'var(--ambar)':''});
+ const f=FO[E.fo];$('d0').textContent=f?f[0]:'Tu forma';$('t0').textContent=f?f[2]:P.boca>=P.cuerpo*.95?'Tiene la boca ancha, buena para servir.':P.cuello<P.cuerpo*.5?'Tiene el cuello angosto, bueno para guardar líquidos.':'Tiene un cuello amplio.';$('d1').textContent=SI[P.si][0];$('t1').textContent=SI[P.si][1]+` Se repite ${P.rep} veces por vuelta.`;const cs=[...new Set([P.f,P.c1,P.c2])];$('d2').textContent=cs.length==1?'Un color':cs.length==2?'Dos colores':'Tres colores';$('t2').textContent=cs.map(k=>CO[k][0]).join(', ')+'. '+(cs.every(k=>['rojo','negro','crema'].includes(k))?'La cerámica diaguita usaba rojo, negro y blanco.':'Es tu propia combinación.');
+ $('aviso').innerHTML=E.msg||[`<b>Rodetes.</b> Rollos de greda, uno sobre otro.`,`<b>Alisada.</b> Los rollos se unen y la superficie queda pareja.`,`<b>Pintada.</b> ${P.b.filter(b=>b!='liso').length?SI[P.si][1]:'Elige diseños para las bandas.'}`][E.et];sucio=true}
+const cam_=(o,nf)=>{Object.assign(E.P,o);if(nf!==undefined)E.fo=nf;E.msg='';rehace();repinta();estado()};
+$('b0').onclick=()=>{E.msg='';etapa(0)};$('b1').onclick=()=>{E.msg='';etapa(1)};$('b2').onclick=()=>{E.msg='';etapa(2);repinta()};
+$('fo').onclick=e=>{const k=e.target.closest('button')?.dataset.k;k&&cam_({...FO[k][1]},k)};$('as').onclick=e=>{const k=e.target.closest('button')?.dataset.k;k&&cam_({as:k},'')};for(const k of SL)$('s_'+k).oninput=e=>cam_({[k]:+e.target.value},'');
+const pin=o=>{Object.assign(E.P,o);E.msg='';if(E.et<2)etapa(2);repinta();estado()};
+for(const i of[0,1,2])$('m'+i).onclick=e=>{const k=e.target.closest('button')?.dataset.k;if(k){const b=[...E.P.b];b[i]=k;pin({b})}};
+for(const[id,c]of[['si','si'],['cf','f'],['c1','c1'],['c2','c2']])$(id).onclick=e=>{const k=e.target.closest('button')?.dataset.k;k&&pin({[c]:k})};$('s_rep').oninput=e=>pin({rep:+e.target.value});
+/* cuadrícula para dibujar */const dx=$('dib').getContext('2d');let cur=[0,0],foco=false,pv=null;
+function dibuja(){dx.fillStyle=CO[E.P.c2][1];dx.fillRect(0,0,320,320);dx.fillStyle=CO[E.P.c1][1];for(let j=0;j<8;j++)for(let i=0;i<8;i++)if(E.mio[j][i])dx.fillRect(i*40,j*40,40,40);dx.strokeStyle='rgba(30,42,58,.35)';dx.lineWidth=1.5;for(let i=1;i<8;i++){dx.beginPath();dx.moveTo(i*40,0);dx.lineTo(i*40,320);dx.moveTo(0,i*40);dx.lineTo(320,i*40);dx.stroke()}if(foco){dx.strokeStyle='#FF6B4A';dx.lineWidth=5;dx.strokeRect(cur[0]*40+3,cur[1]*40+3,34,34)}}
+const usa=()=>{dibuja();if(!E.P.b.includes('mio')){const b=[...E.P.b];b[1]='mio';E.P.b=b}pin({})},cel=e=>{const r=$('dib').getBoundingClientRect();return[clamp(Math.floor((e.clientX-r.left)/r.width*8),0,7),clamp(Math.floor((e.clientY-r.top)/r.height*8),0,7)]};
+$('dib').onpointerdown=e=>{const[i,j]=cel(e);pv=E.mio[j][i]?0:1;E.mio[j][i]=pv;try{$('dib').setPointerCapture(e.pointerId)}catch(_){}usa()};$('dib').onpointermove=e=>{if(pv==null)return;const[i,j]=cel(e);if(E.mio[j][i]!=pv){E.mio[j][i]=pv;usa()}};$('dib').onpointerup=$('dib').onpointercancel=()=>pv=null;
+$('dib').onfocus=()=>{foco=true;dibuja()};$('dib').onblur=()=>{foco=false;dibuja()};$('dib').onkeydown=e=>{const m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(m){cur=[clamp(cur[0]+m[0],0,7),clamp(cur[1]+m[1],0,7)];dibuja()}else if(e.key==' '||e.key=='Enter'){E.mio[cur[1]][cur[0]]^=1;usa()}else return;e.preventDefault();e.stopPropagation()};
+$('na').onclick=e=>{const k=e.target.dataset.k;if(k){E.mio=NA[k][1].map(f=>[...f].map(Number));usa()}};
+const uno=a=>a[Math.floor(Math.random()*a.length)];
+$('bs').onclick=()=>{const k=uno(Object.keys(FO)),m=Object.keys(MO).slice(0,7),c=uno([['rojo','negro','crema'],['crema','negro','rojo'],['crema','rojo','ocre'],['cafe','crema','ocre'],['negro','rojo','crema'],['ocre','negro','crema'],['crema','azul','ocre'],['rojo','crema','verde']]);E.et=2;ko=0;VA.crudeza(false);cam_({...FO[k][1],b:[uno(['liso',...m]),uno(m.slice(1)),uno(m)],si:uno(Object.keys(SI)),rep:10+2*Math.floor(Math.random()*6),f:c[0],c1:c[1],c2:c[2]},k);crT=1;VA.muestra(1);dibuja()};
+$('bi').onclick=()=>{ren.render(S,cam);ren.domElement.toBlob(b=>{if(!b)return;const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mi-vasija.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);E.msg='<b>Imagen guardada.</b> Búscala en tus descargas como mi-vasija.png.';estado()})};
+for(const r of RF)et(FO[r.k][0],()=>[r.x,2.05+r.P.alto*r.s+.75,-4.6]);
+const VISTAS={todo:{n:'El taller',cam:()=>[[0,5.6,15.5],[0,2.1,-.6]]},cerca:{n:'Mi vasija',cam:()=>[[0,.6+E.P.alto*.95,5.6+E.P.alto*1.05],[0,.2+E.P.alto*.5,.9]]},repisa:{n:'Para observar',cam:()=>innerWidth<innerHeight*.8?[[0,12.5,12.5],[0,2.9,-4.6]]:[[0,9.6,5.6],[0,3.3,-4.6]]},arriba:{n:'Desde arriba',cam:()=>[[0,11.5,4.4],[0,1,.7]]}};
+const PASOS=[
+ ['Observa','Mira las tres vasijas de la repisa. Están inspiradas en formas diaguitas e incas. ¿Qué te llama la atención?',()=>{E.msg='<b>Tres formas.</b> Escudilla, jarro pato y aríbalo. Tócalas para saber más.';etapa(2,false);volar('repisa')}],
+ ['Rodetes de greda','Se levantaba a mano, sin torno, con rollos de greda uno sobre otro.',()=>{E.msg='';etapa(0);volar('cerca')}],
+ ['Alisar','Los rollos se unen por dentro y por fuera hasta que la superficie queda pareja.',()=>{E.msg='';etapa(1);volar('cerca')}],
+ ['Bandas que se repiten','Una forma simple se repite alrededor de la vasija. Aquí el diseño se refleja, como en un espejo.',()=>{E.msg='';E.et=2;ko=0;VA.crudeza(false);cam_({...FO.urna[1],b:['escalera','greca','zigzag'],si:'refl',rep:14,f:'rojo',c1:'negro',c2:'crema'},'urna');crT=1;VA.muestra(1);volar('cerca')}],
+ ['Inspírate en tu entorno','Este diseño parte de un cerro dibujado con cuadritos. En «Forma y diseño» puedes hacer el tuyo.',()=>{E.msg='';E.et=2;ko=0;VA.crudeza(false);E.mio=NA.cerro[1].map(f=>[...f].map(Number));cam_({...FO.urna[1],b:['onda','mio','liso'],si:'tras',rep:10,f:'crema',c1:'azul',c2:'ocre'},'urna');crT=1;VA.muestra(1);dibuja();volar('cerca')}],
+ ['Tu vasija','Elige una forma, sus diseños y colores. Piensa qué quieres contar con ella y ponle un nombre.',()=>{E.msg='';if(E.et<2)etapa(2);volar('todo')}]];
+const CTL={minDistance:4,maxDistance:26,maxPolarAngle:1.52};
+alTocar(()=>[VA.G,...RF.map(r=>r.v.G)],h=>{let o=h.object;while(o.parent!=S)o=o.parent;if(o==VA.G)return volar('cerca');const k=o.userData.k;E.msg=`<b>${FO[k][0]}.</b> ${FO[k][2]}`;estado()});
+const angosta=matchMedia('(max-width:760px)'),ubicaB=()=>angosta.matches?$('rec').append($('gm')):$('rep').prepend($('gm'));angosta.addEventListener('change',ubicaB);ubicaB();
+function alCuadro(dt){let v=false;const t=E.et==0?1:0;if(Math.abs(ko-t)>.01){ko=quieto?t:ko+(t-ko)*Math.min(1,dt*3.2);if(Math.abs(ko-t)<=.01)ko=t;VA.forma(E.P,ko);v=true}if(crT<1){crT=Math.min(1,crT+dt/2.6);VA.muestra(crT);v=true}if(v)sucio=true}
+function fichas(){}
+function inicio(){rehace();repinta();dibuja();irPaso(0,false);estado()}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+</script>
+</body>
+</html>
