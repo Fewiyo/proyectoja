@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Construye un acueducto · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D sobre la civilización romana para 7° básico en Chile, ligado al OA 7 de Historia. Construye un arco romano piedra por piedra, saca la cimbra para ver si resiste y lleva agua a una ciudad por un puente como el Pont du Gard. También: Roma, Imperio romano, acueducto, infraestructura, romanización, provincias, pueblos conquistados, esclavitud, ejército, ingeniería romana.">
+<meta name="description" content="Simulador 3D para la clase: construye un arco romano piedra por piedra y lleva el agua por un acueducto hasta una ciudad del imperio.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Construye un acueducto · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: construye un arco romano piedra por piedra y lleva el agua por un acueducto hasta una ciudad del imperio.">
+<meta property="og:image" content="https://proyectoja.cl/img/construye-un-acueducto.webp"><meta property="og:url" content="https://proyectoja.cl/construye-un-acueducto/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<style>
+#esc{background:linear-gradient(#BEE3F7,#FFF3D9 78%)}
+.gr{display:flex;flex-wrap:wrap;gap:7px}#rep .gr button{padding:0 13px}
+#est article{padding:14px 16px}#est .va{font:800 26px/1.1 var(--fd);margin:4px 0 6px}#est p{margin:0}
+#ro{margin:16px 0 0}#ro dt{font:800 18px/1.3 var(--fd);margin-top:12px}#ro dd{margin:2px 0 0;max-width:68ch}
+#pe{width:100%;height:150px;display:block;margin-top:14px}
+@media(max-width:760px){#rep .gr button{padding:0 11px;font-size:14px}}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Tallando las piedras…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>Construye un acueducto</h1><p>Historia, 7° básico · OA 7</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div class="gr" id="gm"><button data-m="arco">El arco</button><button data-m="agua">El agua</button></div>
+   <div class="gr" style="margin-top:8px"><button id="b1" style="background:var(--ambar)"></button><button id="b2"></button><button id="bplay"></button></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Controles" data-i="ctl"><h2>Controles</h2>
+<div class="pan">
+   <div id="pc"><h3 data-ficha id="fi"></h3><p id="fd" style="margin:0 0 10px"></p><div class="chips"><button id="bf">Ver las fuerzas</button><button id="br_">Empezar de nuevo</button></div></div>
+   <div id="pa" hidden><h3 data-ficha>Elige la pendiente</h3><p class="sub">Cuánto baja el canal en cada kilómetro.</p><label class="sl" for="rs_">Pendiente <b id="os"></b><input id="rs_" type="range" min="5" max="300" step="5" value="25"></label><button id="bg">Como en el Pont du Gard</button></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Datos y Roma" data-i="datos"><h2>Datos y Roma</h2>
+<div id="est"><article class="card"><h3 id="k0"></h3><p class="va" id="d0"></p><p id="t0"></p></article><article class="card"><h3 id="k1"></h3><p class="va" id="d1"></p><p id="t1"></p></article><article class="card"><h3 id="k2"></h3><p class="va" id="d2"></p><p id="t2"></p></article></div>
+<canvas id="pe" role="img" aria-label="Perfil del acueducto: altura del canal desde el manantial hasta la ciudad"></canvas><dl id="ro"><dt>Organización</dt><dd>Medir, trazar y construir 50 kilómetros de canal exigía autoridades, dinero de impuestos y personas especializadas. Roma podía coordinar todo eso.</dd><dt>Trabajo</dt><dd>En las obras romanas trabajaban artesanos libres, soldados y personas esclavizadas. La riqueza del imperio dependía en gran parte de la esclavitud.</dd><dt>Pueblos conquistados</dt><dd>La ciudad que recibía esta agua era Nemausus, hoy Nîmes, en Francia. Antes de Roma ya vivía ahí un pueblo galo, los volcos arecómicos.</dd><dt>Romanización</dt><dd>Fuentes, termas, caminos, el latín y el derecho llevaron la forma de vida romana a las provincias. Los pueblos locales la adoptaron en parte, y también mantuvieron costumbres propias.</dd><dt>Cristianismo</dt><dd>Los caminos, las ciudades y un idioma común también ayudaron a que el cristianismo se difundiera por el imperio.</dd></dl>
+</section>
+
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>¿Qué pasa si sacas la cimbra antes de poner la clave?</summary><p>El arco se cae. Sin la piedra central, los dos lados no se apoyan entre sí y nada los sostiene.</p></details>
+<details><summary>¿Por qué el arco terminado se sostiene sin cemento?</summary><p>Cada piedra tiene forma de cuña. El peso las aprieta unas contra otras y baja por los lados hasta los pilares.</p></details>
+<details><summary>¿Por qué construir arcos y no un muro lleno?</summary><p>Usan menos piedra, dejan pasar el río y el viento, y permiten llegar a gran altura.</p></details>
+<details><summary>Si el agua baja sola, ¿por qué no hacer el canal muy inclinado?</summary><p>Con 3 metros por kilómetro, el manantial tendría que estar 150 metros más alto que la ciudad. Además, el agua rápida desgasta el canal.</p></details>
+<details><summary>¿Qué ganaba Roma al llevar agua a una ciudad de una provincia?</summary><p>Mostraba su poder y sus beneficios, atraía a la población a la vida urbana y fortalecía su control. ¿Qué ganaba y qué perdía el pueblo conquistado?</p></details>
+<details><summary>¿Qué obra pública cambió la vida en tu ciudad o región?</summary><p>Investiga quién la decidió, quién la construyó, quién la pagó y a quién benefició. Compárala con el acueducto.</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/605/articles-34940_programa.pdf">Historia, Geografía y Ciencias Sociales 7° básico, OA 7</a>: relacionar las principales características de la civilización romana (organización burocrática y militar, infraestructura, esclavitud, entre otras) con la extensión territorial de su imperio, la relación con los pueblos conquistados, el proceso de romanización y la expansión del cristianismo.</p><ul><li><a href="https://pontdugard.fr/en/discover/monument">Sitio oficial del Pont du Gard</a>: 50 km de recorrido, 25 cm de pendiente por km, 49 m de alto, tres niveles de arcos y entre 30.000 y 40.000 m³ de agua al día</li><li><a href="https://en.wikipedia.org/wiki/Pont_du_Gard">Pont du Gard, Wikipedia</a>: peso de los bloques, viaje del agua en unas 27 horas</li><li>Velocidad y caudal: cálculo propio</li></ul></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>El arco de este modelo tiene 13 piedras. Los del Pont du Gard son mucho más grandes: sus bloques más pesados llegan a unas 6 toneladas.</li>
+<li>El recorrido real tiene unos 50 kilómetros. Aquí están juntos el manantial, el puente y la ciudad.</li>
+<li>La pendiente se ve exagerada. En la realidad son 25 centímetros por kilómetro: a simple vista el canal parece plano.</li>
+<li>La velocidad y el caudal son cálculos propios (fórmula de Manning) para un canal de 1,2 metros de ancho con 75 centímetros de agua.</li>
+<li>La ciudad es una representación simple. No muestra cómo era Nemausus calle por calle.</li>
+<li>No sabemos con exactitud quiénes construyeron el Pont du Gard. El texto habla de las obras romanas en general.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Esculpido: une formas simples con bordes suaves y entrega una sola malla (surface nets). */
+const seg=(x,y,z,ax,ay,az_,bx,by,bz,r,q=r)=>{const dx=bx-ax,dy=by-ay,dz=bz-az_,t=clamp(((x-ax)*dx+(y-ay)*dy+(z-az_)*dz)/(dx*dx+dy*dy+dz*dz),0,1);return Math.hypot(x-ax-dx*t,y-ay-dy*t,z-az_-dz*t)-r-(q-r)*t};
+const eli=(x,y,z,a,b,c)=>{const k=Math.hypot(x/a,y/b,z/c),g=Math.hypot(x/a/a,y/b/b,z/c/c);return g<1e-6?-Math.min(a,b,c):k*(k-1)/g};
+const une=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25}, quita=(a,b,k)=>-une(-a,b,k);
+function esculpir(f,[x0,y0,z0],[x1,y1,z1],p,col){
+ const nx=Math.ceil((x1-x0)/p)+1,ny=Math.ceil((y1-y0)/p)+1,nz=Math.ceil((z1-z0)/p)+1,V=new Float32Array(nx*ny*nz),id=new Int32Array(nx*ny*nz).fill(-1),P=[],N=[],I=[],K=[],sx=1,sy=nx,sz=nx*ny;
+ for(let k=0,q=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)V[q++]=f(x0+i*p,y0+j*p,z0+k*p);
+ const E8=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],v=new Array(8);
+ for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const q=i+j*sy+k*sz;let m=0;for(let c=0;c<8;c++){v[c]=V[q+(c&1)+(c>>1&1)*sy+(c>>2)*sz];if(v[c]<0)m++}if(!m||m==8)continue;
+  let X=0,Y=0,Z=0,n=0;for(const[a,b]of E8)if(v[a]<0!=v[b]<0){const t=v[a]/(v[a]-v[b]);X+=mix(a&1,b&1,t);Y+=mix(a>>1&1,b>>1&1,t);Z+=mix(a>>2,b>>2,t);n++}
+  X=x0+(i+X/n)*p;Y=y0+(j+Y/n)*p;Z=z0+(k+Z/n)*p;id[q]=P.length/3;P.push(X,Y,Z);const e=p*.4,g=[f(X+e,Y,Z)-f(X-e,Y,Z),f(X,Y+e,Z)-f(X,Y-e,Z),f(X,Y,Z+e)-f(X,Y,Z-e)],l=Math.hypot(...g)||1;N.push(g[0]/l,g[1]/l,g[2]/l);if(col){const c=col(X,Y,Z);K.push(c.r,c.g,c.b)}}
+ const cara=(a,b,c,d,s)=>{if(a<0||b<0||c<0||d<0)return;s?I.push(a,b,c,a,c,d):I.push(a,c,b,a,d,c)};
+ for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const q=i+j*sy+k*sz,s=V[q]<0;
+  if(s!=V[q+sx]<0)cara(id[q-sy-sz],id[q-sz],id[q],id[q-sy],s);if(s!=V[q+sy]<0)cara(id[q-sx-sz],id[q-sx],id[q],id[q-sz],s);if(s!=V[q+sz]<0)cara(id[q-sx-sy],id[q-sy],id[q],id[q-sx],s)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));if(col)g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.setIndex(I);return g}
+/* Persona articulada de unos 17 de alto, con los pies en el origen y mirando a +z. Necesita esculpir.js.
+   persona({piel,polera,short,zapato,pelo}) entrega {G, J}; J tiene cadera, tronco, cabeza y, por lado (0 izquierda, 1 derecha), brazo, codo, pierna y rodilla.
+   anda(P, fase, tipo) la pone en un instante del ciclo: 'quieto', 'camina', 'trota', 'corre' o 'salta'. */
+function persona(o={}){const V=(...a)=>new THREE.Vector3(...a),br=(c,q={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.6,clearcoat:.15,clearcoatRoughness:.4,...q}),
+ mp=br(o.piel||'#E3A877'),mt=br(o.polera||'#7BD8B0',{roughness:.8,clearcoat:0}),ms=br(o.short||'#3E6FB8',{roughness:.85,clearcoat:0}),mz=br(o.zapato||'#FF6B4A',{roughness:.5}),mc=br(o.pelo||'#4A3020',{roughness:.7}),q=o.fino||.12;
+ const G=new THREE.Group(),cad=new THREE.Group(),tor=new THREE.Group(),cab=new THREE.Group();G.add(cad);cad.position.y=7;cad.add(tor);tor.add(cab);cab.position.y=6;
+ const tr=(a,y,z)=>{let d=eli(a,y-10.75,z,1.72,1.9,1.08);d=une(d,eli(a,y-8.7,z-.05,1.44,1.7,1.02),.6);return une(d,eli(a,y-7.2,z,1.58,1.05,1.08),.5)};
+ const m=(g,a,p,s=true)=>malla(g,a,p,s);
+ m(esculpir((x,y,z)=>{const a=Math.abs(x);let d=tr(a,y+7,z)-.12;d=une(d,seg(a,y+7,z,0,12.1,0,0,13.4,0,.72,.7),.3);d=une(d,eli(a-1.45,y+7-11.75,z,.72,.7,.72),.35);return Math.max(d,.35-y,y+7-12.62-.22*a+(z>0?z*.3:0))},[-2.6,.1,-1.6],[2.6,6.2,1.6],q),mt,tor);
+ m(esculpir((x,y,z)=>Math.max(tr(Math.abs(x),y+7,z)-.08,y-.75),[-2,-1.4,-1.5],[2,.95,1.5],q),ms,cad);
+ m(new THREE.CylinderGeometry(.62,.66,1.6,28),mp,tor).position.y=5.9;
+ const cf=(a,y,z)=>{let d=eli(a,y-2.05,z,1.66,1.86,1.68);d=une(d,eli(a,y-1.3,z-.12,1.36,1.1,1.36),.4);d=une(d,eli(a-1.66,y-1.8,z,.2,.42,.3),.12);return une(d,eli(a,y-1.65,z-1.66,.2,.17,.2),.14)};
+ m(esculpir((x,y,z)=>cf(Math.abs(x),y,z),[-2,.1,-2],[2,4.1,2],q),mp,cab);
+ const n=br('#22303F',{roughness:.2,clearcoat:1}),w=new THREE.MeshBasicMaterial({color:'#fff'});for(const s of[-1,1]){const e=m(new THREE.SphereGeometry(.2,20,14).scale(.85,1.2,.45),n,cab,false);e.position.set(s*.56,2.02,1.57);e.rotation.y=s*.3;const b=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),w);b.position.set(s*.56+.06,2.12,1.68);cab.add(b);const c=m(new THREE.SphereGeometry(.24,16,12).scale(1,.62,.2),mat('#F08E78',{roughness:1}),cab,false);c.position.set(s*.98,1.42,1.24);c.rotation.y=s*.7;const j=m(new THREE.CapsuleGeometry(.05,.26,4,8),mc,cab,false);j.position.set(s*.58,2.47,1.56);j.rotation.set(0,s*-.3,Math.PI/2+s*.14)}
+ const bo=m(new THREE.TorusGeometry(.4,.05,8,26,Math.PI*.72),mat('#9C3E34'),cab,false);bo.position.set(0,1.4,1.5);bo.rotation.set(-.12,0,Math.PI*1.14);
+ m(esculpir((x,y,z)=>{const a=Math.abs(x);let d=eli(a,y-2.12,z+.06,1.86,2.02,1.88);d=une(d,eli(x-.35,y-3.75,z-.55,1.15,.5,.95),.5)+.05*Math.sin(x*4.2+z*2.1)*Math.sin(z*3.4-x);const f=z>-.15?-(y-2.65-.3*Math.cos(x*2.4+.6)):-(y-.75-.25*a);return Math.max(d,f*.75)},[-2.1,.4,-2.2],[2.1,4.6,2.1],q),mc,cab);
+ const J={cadera:cad,tronco:tor,cabeza:cab,brazo:[],codo:[],pierna:[],rodilla:[]};
+ const gb=esculpir((x,y,z)=>seg(x,y,z,0,0,0,0,-2.55,0,.56,.45),[-.8,-3.1,-.8],[.8,.8,.8],q),gm=esculpir((x,y,z)=>Math.max(seg(x,y,z,0,0,0,0,-2.55,0,.7,.72),-1.55-y),[-1,-1.7,-1],[1,.9,1],q),ga=esculpir((x,y,z)=>{let d=seg(x,y,z,0,0,0,0,-2.2,.05,.45,.33);d=une(d,eli(x,y+2.75,z-.08,.27,.52,.38),.2);return une(d,seg(x,y,z,0,-2.4,.28,0,-2.85,.5,.13,.11),.1)},[-.7,-3.5,-.7],[.7,.7,.9],q),
+  gp=esculpir((x,y,z)=>seg(x,y,z,0,0,0,0,-2.9,0,.8,.57),[-1,-3.7,-1],[1,1,1],q),gc=esculpir((x,y,z)=>Math.max(seg(x,y,z,0,.2,0,0,-2.9,0,.9,.84),-1.95-y),[-1.1,-2.1,-1.1],[1.1,1.3,1.1],q),gt=esculpir((x,y,z)=>une(seg(x,y,z,0,0,0,0,-3.2,0,.57,.36),eli(x,y+1,z+.22,.45,.95,.42),.2),[-.8,-3.8,-.9],[.8,.8,.8],q),gz=esculpir((x,y,z)=>{let d=seg(x,y,z,0,-3.68,-.22,0,-3.72,.98,.52,.46);d=une(d,seg(x,y,z,0,-3.6,-.1,0,-3.05,-.05,.48,.46),.2);return Math.max(d,-4.1-y)},[-.8,-4.25,-1],[.8,-2.5,1.7],q);
+ for(const s of[-1,1]){const a=new THREE.Group(),c=new THREE.Group(),p=new THREE.Group(),r=new THREE.Group();a.position.set(s*1.75,4.75,0);tor.add(a);m(gb,mp,a);m(gm,mt,a);c.position.y=-2.6;a.add(c);m(ga,mp,c);p.position.set(s*.84,0,0);cad.add(p);m(gp,mp,p);m(gc,ms,p);r.position.y=-2.9;p.add(r);m(gt,mp,r);m(gz,mz,r);J.brazo.push(a);J.codo.push(c);J.pierna.push(p);J.rodilla.push(r)}
+ return{G,J}}
+const PASO={quieto:{a:0,k:.02,K:0,b:.06,c:.12,i:0,v:0},camina:{a:.42,k:.06,K:.75,b:.4,c:.25,i:.03,v:0},trota:{a:.58,k:.25,K:1.15,b:.62,c:1.35,i:.09,v:.35},corre:{a:.85,k:.3,K:1.6,b:.95,c:1.55,i:.17,v:.55}};
+function anda(P,f,tipo,t=0){const J=P.J;let alto=0;if(tipo=='salta'){const u=(f/Math.PI/2)%1,v=Math.max(0,Math.sin(u*2*Math.PI)),e=Math.max(0,-Math.sin(u*2*Math.PI));for(const i of[0,1]){J.pierna[i].rotation.x=-.12-.3*e;J.rodilla[i].rotation.x=.24+.6*e;J.brazo[i].rotation.set(.1,0,(i?1:-1)*.42);J.codo[i].rotation.set(-1.15+.18*Math.cos(f),0,(i?1:-1)*.5)}J.tronco.rotation.x=.05+.05*e;J.tronco.rotation.y=0;alto=v*1.1}
+ else{const q=PASO[tipo];for(const i of[0,1]){const h=f+(i?Math.PI:0);J.pierna[i].rotation.x=-q.a*Math.sin(h)-(q.k*.35);J.rodilla[i].rotation.x=q.k+q.K*Math.pow(Math.max(0,Math.cos(h)),1.4);J.brazo[i].rotation.set(q.b*Math.sin(h)*(tipo=='quieto'?0:1),0,(i?1:-1)*(tipo=='quieto'?.13:.16));J.codo[i].rotation.set(-q.c-.18*Math.sin(h)*(q.a?1:0),0,0)}J.tronco.rotation.x=q.i;J.tronco.rotation.y=-.16*Math.sin(f)*(q.a?1:0);J.cabeza.rotation.y=.12*Math.sin(f)*(q.a?1:0);alto=q.v*Math.abs(Math.cos(f))}
+ const y=i=>{const a=J.pierna[i].rotation.x,b=a+J.rodilla[i].rotation.x,p=c=>2.9*Math.cos(a)+4.1*Math.cos(b)+c*Math.sin(b);return Math.max(p(1.3),p(-.6))};J.cadera.position.y=Math.max(y(0),y(1))+alto;J.tronco.scale.y=1+.006*Math.sin(t*2)}
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+const E={m:'arco',n:0,cim:true,cae:false,canal:false,fz:false,auto:false,s:25,play:true,tx:'',vista:'todo',etq:true,msg:''};
+const ND=13,RI=2.5,RE=3.4,RM=2.97,YS=3.5,OR=[];for(let i=0;i<6;i++)OR.push(i,12-i);OR.push(6);
+const agua=()=>{const v=.4807/.015*Math.sqrt(E.s/1e5),q=v*.9;return{v,q,d:q*86400,h:5e4/v/3600,c:E.s*.5}};
+/* ---------- Luz ---------- */
+ren.toneMappingExposure=1.05;const pm=new THREE.PMREMGenerator(ren);S.environment=pm.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=.42;
+S.add(new THREE.HemisphereLight('#fff','#D9C095',.85));const sol=new THREE.DirectionalLight('#FFEBC8',2.7);sol.position.set(-16,24,20);sol.castShadow=true;sol.shadow.mapSize.set(3072,3072);sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol);
+const sombra=t=>{Object.assign(sol.shadow.camera,{left:-t,right:t,top:t*.75,bottom:-t*.75,near:1,far:80});sol.shadow.camera.updateProjectionMatrix()};
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.6,...o}),mt=m=>typeof m=='string'?mat(m):m;
+const bx=(p,w,h,d,m,x,y,z)=>{const o=malla(new THREE.BoxGeometry(w,h,d),mt(m),p);o.position.set(x,y,z);return o},ci=(p,a,b,h,m,x,y,z,n=24)=>{const o=malla(new THREE.CylinderGeometry(a,b,h,n),mt(m),p);o.position.set(x,y,z);return o};
+const palo=(p,a,b,r,m)=>{const o=malla(new THREE.CylinderGeometry(r,r,a.distanceTo(b),10),mt(m),p);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+/* textura de piedra: manchas suaves; con junta = bloques */
+const piedra=(bl,rx=1,ry=1)=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#EAD3A2';x.fillRect(0,0,512,512);if(bl)for(let f=0;f<8;f++)for(let k=0;k<5;k++){const q=az(f,k);x.fillStyle=`hsl(${36+q*8},${48+q*14}%,${72+q*11}%)`;const X=(k+(f%2)*.5)*128;for(const o of[0,-512])x.fillRect(X+o,f*64,128,64)}for(let i=0;i<2600;i++){x.fillStyle=`rgba(${az(i,1)>.5?'255,244,214':'140,98,50'},${.05+.12*az(i,2)})`;const r=1+5*az(i,3)**3;x.beginPath();x.arc(512*az(i,4),512*az(i,5),r,0,7);x.fill()}if(bl){x.strokeStyle='rgba(112,78,40,.6)';x.lineWidth=3;for(let f=0;f<8;f++){x.beginPath();x.moveTo(0,f*64);x.lineTo(512,f*64);x.stroke();for(let k=0;k<5;k++){const X=(k+(f%2)*.5)*128;x.beginPath();x.moveTo(X,f*64);x.lineTo(X,f*64+64);x.stroke()}}}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.anisotropy=8;return t};
+const lisa=piedra(0,.35,.35),mad=br('#B9773E',{roughness:.75}),mad2=br('#9A5F2E',{roughness:.8}),agu=new THREE.MeshPhysicalMaterial({color:'#3FA9DC',roughness:.06,clearcoat:1,transparent:true,opacity:.92});
+const extr=(s,d,m,p,b=.04)=>{const o=malla(new THREE.ExtrudeGeometry(s,{depth:d-2*b,bevelSize:b,bevelThickness:b,bevelSegments:2,curveSegments:24}).translate(0,0,-(d-2*b)/2),m,p);return o};
+/* ================= El arco ================= */
+const GA=new THREE.Group();S.add(GA);const D=1.7,suelo=br('#D8B982',{roughness:1});
+{const g=new THREE.CylinderGeometry(9.6,9,.9,72),o=malla(g,[br('#B98F58'),suelo,suelo],GA);o.position.y=-.45;const q=malla(new THREE.CylinderGeometry(9.65,9.65,.14,72,1,true),mat('#86BE66'),GA);q.position.y=-.05;for(let i=0;i<34;i++){const a=az(i,1)*7,r=6.3+3*az(i,2),e=.08+.2*az(i,3),s=malla(new THREE.DodecahedronGeometry(e),mat(['#E2C592','#CFAE78','#7DB25C'][i%3]),GA);s.position.set(r*Math.cos(a),e*.4,r*Math.sin(a));s.rotation.set(i,i*2,0)}}
+/* pilares */for(const s of[-1,1]){for(let f=0;f<5;f++){const n=f%2?2:1,w=1.5;for(let k=0;k<n;k++){const q=new THREE.Shape(),a=w/n-.03;q.moveTo(-a/2,-.3);q.lineTo(a/2,-.3);q.lineTo(a/2,.3);q.lineTo(-a/2,.3);q.closePath();const o=extr(q,D,br(new THREE.Color().setHSL(.105+.02*az(f,k+s),.5,.74+.07*az(f+3,k+s)),{map:lisa,roughness:.9}),GA,.03);o.position.set(s*3.25+(k-(n-1)/2)*w/n,.32+f*.63,0)}}bx(GA,1.75,.22,D+.2,br('#F4E2B8',{map:lisa}),s*3.2,3.36,0)}
+/* dovelas */
+const DV=[];{const da=Math.PI/ND;const s=new THREE.Shape(),h=da/2-.006;const P=(r,a)=>[r*Math.sin(a),r*Math.cos(a)-RM];s.moveTo(...P(RI,-h));for(let i=1;i<=6;i++)s.lineTo(...P(RI,-h+2*h*i/6));for(let i=0;i<=6;i++)s.lineTo(...P(RE,h-2*h*i/6));s.closePath();for(let k=0;k<ND;k++){const th=da*(k+.5),cl=k==6,o=extr(s,cl?D+.24:D,br(cl?'#FFB627':new THREE.Color().setHSL(.1+.02*az(k,5),.52,.76+.08*az(k,8)),{map:lisa,roughness:.85}),GA,.035);const ord=OR.indexOf(k),fila=Math.floor(ord/7);/* pila de espera: dos filas al frente */const w={p:V(-4.95+(ord%7)*1.62+(fila?.3:0),.46,fila?5.1:3.3),r:0};if(cl)w.p.set(5.3,.46,5.1);DV.push({o,ord,w,h:V(-RM*Math.cos(th),YS+RM*Math.sin(th),0),r:Math.PI/2-th,t:0,vis:V(),gir:V(),v:null})}}
+/* cimbra */const CI=new THREE.Group();GA.add(CI);{for(const z of[-.55,.55]){const s=new THREE.Shape();s.absarc(0,0,RI-.12,0,Math.PI);s.lineTo(-(RI-.42),0);s.absarc(0,0,RI-.42,Math.PI,0,true);s.closePath();const o=extr(s,.2,mad,CI,.02);o.position.set(0,YS,z);bx(CI,4.9,.24,.22,mad,0,YS-.05,z);for(const a of[.5,1.05,1.57,2.09,2.64])palo(CI,V(0,YS,z),V((RI-.3)*Math.cos(a),YS+(RI-.3)*Math.sin(a),z),.07,mad2);for(const s of[-1,1])palo(CI,V(s*2.15,0,z),V(s*2.15,YS-.1,z),.11,mad2);palo(CI,V(0,0,z),V(0,YS-.1,z),.11,mad2);palo(CI,V(-2.1,.3,z),V(-.1,YS-.4,z),.06,mad2);palo(CI,V(2.1,.3,z),V(.1,YS-.4,z),.06,mad2)}for(let i=0;i<=22;i++){const a=.04+(Math.PI-.08)*i/22,o=bx(CI,.24,.07,1.55,i%2?mad:mad2,(RI-.08)*Math.cos(a),YS+(RI-.08)*Math.sin(a),0);o.rotation.z=a-Math.PI/2}}
+/* canal sobre el arco */const CN=new THREE.Group();GA.add(CN);{const s=new THREE.Shape();s.moveTo(-4,YS+.05);s.lineTo(-4,7.25);s.lineTo(4,7.25);s.lineTo(4,YS+.05);s.lineTo(RE+.04,YS+.05);s.absarc(0,YS,RE+.04,0,Math.PI);s.closePath();const b=piedra(1,.42,.42),m=br('#fff',{map:b,roughness:.9});extr(s,D-.14,m,CN,.02);bx(CN,8.3,.2,D+.2,br('#F4E2B8',{map:lisa}),0,7.36,0);for(const z of[-1,1])bx(CN,8.1,.75,.32,br('#EBD3A0',{map:lisa}),0,7.8,z*.66);bx(CN,8.1,.42,1,agu,0,7.66,0)}
+/* grúa con rueda */{const g=new THREE.Group();g.position.set(-6.2,0,-2.6);g.rotation.y=.45;GA.add(g);palo(g,V(-.9,0,.9),V(1.5,7.2,0),.12,mad);palo(g,V(-.9,0,-.9),V(1.5,7.2,0),.12,mad);palo(g,V(-3,0,0),V(1.5,7.2,0),.05,'#6E5637');const r=new THREE.Group();r.position.set(-.55,1.75,0);g.add(r);for(const z of[-.45,.45]){malla(new THREE.TorusGeometry(1.35,.08,8,44),mad2,r).position.z=z;for(let i=0;i<8;i++){const a=i*Math.PI/4;palo(r,V(0,0,z),V(1.35*Math.cos(a),1.35*Math.sin(a),z),.045,mad)}}for(let i=0;i<20;i++){const a=i*Math.PI/10,o=bx(r,.3,.05,.9,mad,1.32*Math.cos(a),1.32*Math.sin(a),0);o.rotation.z=a+Math.PI/2}palo(r,V(0,0,-.95),V(0,0,.95),.1,mad2);palo(g,V(-.55,1.85,.7),V(1.5,7.1,0),.025,'#6E5637');palo(g,V(1.5,7.1,0),V(1.5,4.3,0),.025,'#6E5637');ci(g,.2,.2,.14,'#6E5637',1.5,7.05,0).rotation.x=Math.PI/2;GA.rueda=r}
+const GT=[];for(const[x,z,a,c,p]of[[6.9,2.7,-1.1,'#E8483C','#B9774E'],[-6.9,1.9,.9,'#F4E8CE','#E0A679'],[6.3,-1.6,-1.8,'#5B8DEF','#8A5636']]){const P=persona({piel:p,polera:c,short:c,zapato:'#8A5A2A',pelo:'#3A2A20'});P.G.scale.setScalar(.1);P.G.position.set(x,0,z);P.G.rotation.y=a;GA.add(P.G);GT.push(P)}
+/* flechas de fuerza */const FL=new THREE.Group();GA.add(FL);{const m=new THREE.MeshStandardMaterial({color:'#E8283C',emissive:'#E8283C',emissiveIntensity:.35});const fl=(p,d,l)=>{const g=new THREE.Group();ci(g,.06,.06,l,m,0,l/2,0,10);const c=malla(new THREE.ConeGeometry(.17,.36,16),m,g);c.position.y=l+.1;g.position.copy(p);g.quaternion.setFromUnitVectors(V(0,1,0),d.clone().normalize());FL.add(g)};for(const s of[-1,1]){for(let i=0;i<6;i++){const a=Math.PI/2-(i+.4)*.24;fl(V(s*RM*Math.cos(a),YS+RM*Math.sin(a),D/2+.18),V(s*Math.sin(a),-Math.cos(a),0),.42+.05*i)}fl(V(s*3.2,3.1,D/2+.22),V(0,-1,0),1.3);fl(V(s*3.2,1.5,D/2+.22),V(0,-1,0),.9)}fl(V(0,8.1,D/2-.4),V(0,-1,0),.9);FL.carga=FL.children.at(-1)}
+/* ================= El agua ================= */
+const GW=new THREE.Group();S.add(GW);const PI_=2.28,YT=4.86;/* 1 unidad = 10 m */
+const cx_=x=>Math.abs(x-1.14),alt=(x,z)=>{const r=1.5*Math.sin(z*.28),v=cx_(x-r*sst(1.5,9,Math.abs(z)));let y=-.55+.5*sst(1.6,3,v)+4.6*sst(6.4,13.8,v)**1.15;y+=(fbm(x*.35+7,z*.35)-.45)*1.1*sst(3,9,v);const m=Math.exp(-((x+20)**2)/22-((z+3)**2)/40)*3.4;y+=m;const p=sst(1,3.2,Math.abs(z));/* junto al puente el terreno se acomoda */y=mix(Math.min(y,cx_(x)<6?-.05:cx_(x)<12.6?4.1*sst(6.6,12.4,cx_(x)):x>0?4.55:4.98+(16.6-x)*.006-.12),y,p);const c=sst(13.6,15,x);return mix(y,4.5,c*sst(8.5,6,Math.abs(z)))};
+{const w=46,d=22,nx=184,nz=88,g=new THREE.PlaneGeometry(w,d,nx,nz).rotateX(-Math.PI/2),p=g.attributes.position,c=new Float32Array(p.count*3),q=new THREE.Color(),A=new THREE.Color('#8FBE66'),B_=new THREE.Color('#6FA551'),R_=new THREE.Color('#DCC08C'),AR=new THREE.Color('#E8D3A4');for(let i=0;i<p.count;i++){const x=p.getX(i),z=p.getZ(i),y=alt(x,z);p.setY(i,y);const gx=(alt(x+.12,z)-alt(x-.12,z))/.24,gz=(alt(x,z+.12)-alt(x,z-.12))/.24,s=Math.hypot(gx,gz);q.copy(A).lerp(B_,fbm(x*.8,z*.8+4)).lerp(R_,sst(.75,1.25,s));if(y<.05)q.lerp(AR,.85);if(x>14.6&&Math.abs(z)<7)q.lerp(AR,.6);c.set([q.r,q.g,q.b],i*3)}g.setAttribute('color',new THREE.BufferAttribute(c,3));g.computeVertexNormals();malla(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95}),GW);
+ /* faldón */const f=[],ix=[];const bor=[];for(let i=0;i<=nx;i++)bor.push([-w/2+w*i/nx,d/2]);for(let i=0;i<=nz;i++)bor.push([w/2,d/2-d*i/nz]);for(let i=0;i<=nx;i++)bor.push([w/2-w*i/nx,-d/2]);for(let i=0;i<=nz;i++)bor.push([-w/2,-d/2+d*i/nz]);bor.forEach(([x,z],i)=>{f.push(x,alt(x,z),z,x,-1.7,z);if(i)ix.push(2*i-2,2*i-1,2*i,2*i,2*i-1,2*i+1)});const F=new THREE.BufferGeometry();F.setAttribute('position',new THREE.Float32BufferAttribute(f,3));F.setIndex(ix);F.computeVertexNormals();malla(F,new THREE.MeshStandardMaterial({color:'#C79A5E',roughness:1,side:THREE.DoubleSide}),GW)}
+/* río */{const g=new THREE.PlaneGeometry(7.6,22,1,1).rotateX(-Math.PI/2),o=malla(g,agu,GW);o.position.set(1.14,-.27,0)}
+/* arcadas */const pb=piedra(1,1.15,1.15),mp=br('#fff',{map:pb,roughness:.92});
+function arcada(x0,n,P,yb,ys,r,yt,d){const s=new THREE.Shape(),w=n*P;s.moveTo(x0,yb);for(let k=0;k<n;k++){const c=x0+(k+.5)*P;s.lineTo(c-r,yb);s.lineTo(c-r,ys);s.absarc(c,ys,r,Math.PI,0,true);s.lineTo(c+r,yb)}s.lineTo(x0+w,yb);s.lineTo(x0+w,yt);s.lineTo(x0,yt);s.closePath();return extr(s,d,mp,GW,.015)}
+const cor=(w,y,d,x=0)=>bx(GW,w,.09,d,br('#F1DDAE',{map:lisa}),x,y,0);
+/* nivel 2: 11 arcos centrados en 0; nivel 1: 6 arcos corridos medio paso, para que los pilares calcen */
+arcada(-3*PI_+PI_/2,6,PI_,-.5,1.12,.93,2.2,.64);cor(6*PI_+.15,2.22,.78,PI_/2);arcada(-3*PI_+PI_/2,6,PI_,2.2,3.1,.9,4.18,.45);arcada(-5.5*PI_,3,PI_,-.8,3.1,.9,4.18,.45);arcada(3.5*PI_,2,PI_,-.8,3.1,.9,4.18,.45);cor(11*PI_+.2,4.2,.58);
+{const n=47,p=.6;arcada(-n*p/2,n,p,4.22,4.5,.23,YT,.32)}
+/* tajamares y piedras salientes */for(let k=0;k<7;k++){const o=ci(GW,.32,.36,1.1,mp,-3*PI_+PI_/2+k*PI_,.05,.42,3);o.rotation.y=Math.PI}
+{const g=new THREE.BoxGeometry(.09,.09,.16),L=[];for(let k=0;k<12;k++)for(const y of[2.75,3.05])for(const e of[-.1,.1])L.push([-5.5*PI_+k*PI_+e,y]);const o=new THREE.InstancedMesh(g,mp,L.length),M=new THREE.Matrix4();L.forEach((q,i)=>o.setMatrixAt(i,M.makeTranslation(q[0],q[1],.27)));o.castShadow=true;GW.add(o)}
+/* canal: del manantial a la ciudad */{const s=new THREE.Shape();s.moveTo(-14.1,YT-.02);s.lineTo(14.1,YT-.02);s.lineTo(14.1,YT+.12);s.lineTo(-14.1,YT+.27);s.closePath();extr(s,.36,mp,GW,.01)}const X0=-19.6,X1=16.6,yc=x=>YT+.13+(16.6-x)*.006,incl=Math.atan(.006);
+{const L=X1-X0,m=br('#F1DDAE',{map:lisa});const G=new THREE.Group();G.position.set((X0+X1)/2,yc((X0+X1)/2),0);G.rotation.z=-incl;GW.add(G);bx(G,L,.1,.56,m,0,-.08,0);for(const z of[-1,1])bx(G,L,.2,.08,m,0,.05,z*.24);bx(G,L,.15,.4,agu,0,.04,0)}
+const NG=90,GO=new THREE.InstancedMesh(new THREE.CapsuleGeometry(.035,.22,4,8).rotateZ(Math.PI/2),new THREE.MeshStandardMaterial({color:'#fff',emissive:'#DDF4FF',emissiveIntensity:.6}),NG);GO.frustumCulled=false;GW.add(GO);
+/* manantial */{const g=new THREE.Group();g.position.set(X0-.4,yc(X0)-.05,0);GW.add(g);ci(g,.95,1.05,.35,br('#F1DDAE',{map:lisa}),0,-.02,0,40);ci(g,.78,.78,.05,agu,0,.17,0,40);for(let i=0;i<9;i++){const a=1+i*.52,e=.35+.3*az(i,2),o=malla(new THREE.DodecahedronGeometry(e),mat(['#D8BD8A','#C7A871','#E6D0A0'][i%3],{roughness:1}),g);o.position.set(1.15*Math.cos(a)-.35,.12,1.15*Math.sin(a)*(i<5?1:1));o.rotation.set(i,i,0)}}
+/* ciudad */const techo=(g,w,h,d,m,x,y,z)=>{const s=new THREE.Shape();s.moveTo(-d/2-.06,0);s.lineTo(d/2+.06,0);s.lineTo(0,h);const o=malla(new THREE.ExtrudeGeometry(s,{depth:w+.1,bevelEnabled:false}).rotateY(Math.PI/2).translate(-(w+.1)/2,0,0),m,g);o.position.set(x,y,z);return o};let chor=[],pil;
+{const C=new THREE.Group();C.position.set(0,4.5,0);GW.add(C);const mr=br('#D2603A',{roughness:.8}),mw=['#FFF4DD','#F3DDB0','#F7E8CC'].map(c=>mat(c));/* castellum: el estanque que reparte el agua */ci(C,1,1.05,.5,br('#F1DDAE',{map:lisa}),17.3,.25,0,48);pil=ci(C,.86,.86,.06,agu,17.3,.47,0,48);const co=new THREE.MeshPhysicalMaterial({color:'#BFE9FF',transparent:true,opacity:.75,roughness:.05});for(let i=0;i<8;i++){const o=new THREE.Mesh(new THREE.CylinderGeometry(.03,.06,1,8).translate(0,.5,0),co),a=i*Math.PI/4;o.position.set(17.3+.5*Math.cos(a),.48,.5*Math.sin(a));C.add(o);chor.push(o)}
+ /* anfiteatro */{const g=new THREE.Group();g.position.set(18.7,0,4.7);g.scale.set(1.25,1,1);C.add(g);for(let i=0;i<4;i++){const s=new THREE.Shape();s.absarc(0,0,1.6-.0*i,0,Math.PI*2);const h=new THREE.Path();h.absarc(0,0,1.42-.2*(3-i)*1.0+(i==3?0:0),0,Math.PI*2,true);s.holes.push(h);const o=malla(new THREE.ExtrudeGeometry(s,{depth:.24,bevelEnabled:false,curveSegments:40}).rotateX(-Math.PI/2),br('#EBD3A0',{map:lisa}),g);o.position.y=i*.24}ci(g,.85,.85,.03,'#E8C98A',0,.03,0,40);const q=mat('#8A6A42');for(let f=0;f<2;f++)for(let i=0;i<28;i++){const a=i*Math.PI/14,o=bx(g,.17,.27,.05,q,1.6*Math.cos(a),.26+f*.44,1.6*Math.sin(a));o.rotation.y=Math.PI/2-a}}
+ /* templo */{const g=new THREE.Group();g.position.set(19.6,0,-4.3);C.add(g);bx(g,1.7,.3,2.7,bl_(),0,.15,0);bx(g,1.1,1.1,1.7,mw[0],0,.85,-.35);for(let i=0;i<4;i++)for(const x of[-.62,.62])ci(g,.075,.09,1.1,'#FFFDF6',x,.85,1.05-i*.7,14);for(const x of[-.21,.21])ci(g,.075,.09,1.1,'#FFFDF6',x,.85,1.05,14);bx(g,1.6,.16,2.6,bl_(),0,1.48,0);const t=techo(g,2.6,.5,1.6,mr,0,1.56,0);t.rotation.y=Math.PI/2}
+ function bl_(){return mat('#FFFDF6')}
+ const H=[[15.6,2.4],[15.4,4.2],[16.4,5.9],[17.1,2.6],[21.3,1.9],[21.4,-.3],[19.3,1.4],[19.4,-.9],[15.5,-2.3],[17.2,-2.6],[15.6,-4.3],[17.3,-4.5],[16.4,-6.2],[21.6,-2.3],[21.5,3.2],[18.6,-6.5],[21.5,-5.3]];H.forEach(([x,z],i)=>{const w=.85+.4*az(i,1),d=.75+.25*az(i,2),h=.5+.45*az(i,3),g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=(az(i,4)>.5?0:Math.PI/2)+.1*(az(i,5)-.5);C.add(g);bx(g,w,h,d,mw[i%3],0,h/2,0);techo(g,w,.3,d,mr,0,h,0);bx(g,.16,.3,.03,'#7A5632',0,.15,d/2);bx(g,.12,.12,.03,'#4A6A86',w*.28,h*.65,d/2)})}
+/* árboles */{const T=[];for(let i=0;i<260&&T.length<95;i++){const x=-22+44*az(i,1),z=-10.4+20.8*az(i,2),y=alt(x,z);if(y<.15||Math.abs(z)<1.5||(x>14&&Math.abs(z)<7.6)||x<-18&&Math.abs(z)<2.5)continue;T.push([x,y,z,.55+.5*az(i,3),i])}const A=new THREE.InstancedMesh(new THREE.ConeGeometry(.2,1.25,9).translate(0,.75,0),mat('#3F7A46'),T.length),B_=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.4,2).translate(0,.62,0),mat('#6C9A4A'),T.length),K=new THREE.InstancedMesh(new THREE.CylinderGeometry(.05,.07,.5,6).translate(0,.2,0),mad2,T.length),M=new THREE.Matrix4();T.forEach((t,i)=>{const e=t[3],o=t[4]%3==0;M.makeScale(e,e,e).setPosition(t[0],t[1]-.03,t[2]);K.setMatrixAt(i,M);M.makeScale(o?e:0,o?e*1.2:0,o?e:0).setPosition(t[0],t[1],t[2]);A.setMatrixAt(i,M);M.makeScale(o?0:e,o?0:e*.8,o?0:e).setPosition(t[0],t[1],t[2]);B_.setMatrixAt(i,M)});for(const o of[A,B_,K]){o.castShadow=o.receiveShadow=true;GW.add(o)}}
+/* personas a escala sobre el segundo nivel */for(let i=0;i<5;i++){const g=new THREE.Group();g.position.set(-1.5+i*1.1,2.27,.33);GW.add(g);ci(g,.03,.045,.12,['#E8483C','#FFFDF6','#5B8DEF'][i%3],0,.06,0,8);const o=malla(new THREE.SphereGeometry(.03,10,8),mat('#B9774E'),g);o.position.y=.15}
+/* ---------- Construcción ---------- */
+const nf=(v,d=1)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:v>=1e3?'always':false});
+const coloca=d=>{const e=sst(0,1,d.t);d.o.position.lerpVectors(d.w.p,d.h,e);d.o.position.y+=Math.sin(Math.PI*e)*2.4;d.o.position.z+=Math.sin(Math.PI*e)*.6;d.o.rotation.set(0,0,mix(d.w.r,d.r,e))};
+let cimT=0,caeT=0,aut=0;const lista=()=>E.n==ND&&!E.cim&&!E.cae;
+function cero(){Object.assign(E,{n:0,cim:true,cae:false,canal:false,msg:'',auto:false});DV.forEach(d=>{d.v=null;d.t=0});cimT=0;estado()}
+function pone(){if(E.cae)return cero();if(E.n<ND&&E.cim){E.n++;E.msg=''}estado()}
+function descimbra(){if(E.cae)return cero();if(!E.cim)return;E.cim=false;E.auto=false;if(E.n==ND)E.msg='<b>Resiste.</b> Las piedras se aprietan entre sí y el peso baja por los pilares.';else if(!E.n)E.msg='<b>No hay piedras puestas.</b> Vuelve a poner la cimbra para empezar.';else{E.cae=true;E.fz=false;E.msg='<b>Se cayó.</b> Faltaba la clave, la piedra que cierra el arco.';DV.forEach(d=>{if(d.ord<E.n){const l=d.h.x;d.v=V(-l*.12+(az(d.ord,3)-.5)*1.2,.2,(az(d.ord,4)-.5)*2.6);d.gi=V((az(d.ord,5)-.5)*3,(az(d.ord,6)-.5)*2,(az(d.ord,7)-.5)*5)}})}estado()}
+function pasoSig(){if(E.m=='agua'){E.s=Math.min(300,E.s+25);return estado()}if(E.cae)return cero();if(E.n<ND&&E.cim)return pone();if(E.cim)return descimbra();if(!E.n)return cero();E.canal=!E.canal;E.msg=E.canal?'<b>El canal va encima.</b> El arco sostiene el muro, el canal y el agua.':'';estado();if(E.vista=='todo')volar('todo')}
+/* ---------- Información ---------- */
+const eA=[],ve=(t,f,c='',w=()=>true)=>et(t,f,c,()=>E.m=='arco'&&w());ve('Clave',()=>{const p=DV[6].o.position;return[p.x,p.y+.75,p.z]},'hi',()=>!E.canal&&!E.cae);ve('Cimbra de madera',()=>[0,1.7,.9],'',()=>E.cim&&E.n<13);ve('Pilar',()=>[4.1,1.6,.9]);ve('Dovelas',()=>[-3.4,1.25,4.2],'',()=>E.n<9);ve('Grúa',()=>[-5,7.6,-3]);ve('Canal',()=>[0,8.6,0],'hi',()=>E.canal);
+const wa=(t,f,c='')=>et(t,f,c,()=>E.m=='agua');wa('Manantial',()=>[X0-.4,yc(X0)+1.3,0],'hi');wa('49 metros de alto',()=>[1.14,5.9,0]);wa('Ciudad de Nemausus',()=>[18.3,7.1,0],'hi');wa('Río Gardón',()=>[1.6,.2,5.6]);
+function estado(){const a=E.m=='arco';GA.visible=a;GW.visible=!a;CN.visible=E.canal;FL.visible=E.fz&&lista();FL.carga.visible=E.canal;document.querySelectorAll('#gm button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==E.m));$('pc').hidden=!a;$('pa').hidden=a;$('pe').hidden=a;
+ const t=(i,k,d,x)=>{$('k'+i).textContent=k;$('d'+i).textContent=d;$('t'+i).textContent=x};let av;
+ if(a){$('b1').textContent=E.cae||(!E.cim&&!E.n)?'Empezar de nuevo':E.n<ND?'Poner una piedra':E.cim?'Sacar la cimbra':E.canal?'Quitar el canal':'Poner el canal';$('b2').hidden=!(E.cim&&E.n<ND);$('b2').textContent='Sacar la cimbra';$('bplay').hidden=!(E.cim&&E.n<ND);$('bplay').textContent=E.auto?'Pausa':'Construir solo';
+  const f=E.cae?0:lista()?3:E.n==ND?2:E.n?1:0;$('fi').textContent=E.cae?'El arco se cayó':['Todo listo para empezar','Faltan piedras','La clave está puesta','El arco se sostiene solo'][f];$('fd').textContent=E.cae?'Las piedras de los lados se apoyaban en la cimbra, no entre sí.':['La cimbra es un molde de madera. Sostiene las piedras mientras se arma el arco.','Cada piedra se apoya en la cimbra. Se ponen desde los lados hacia el centro para repartir el peso.','La piedra central cierra el arco. Ahora se puede sacar la cimbra.','El peso aprieta las piedras y baja hasta los pilares. No necesita cemento.'][f];$('bf').setAttribute('aria-pressed',E.fz);$('bf').disabled=!lista();
+  t(0,'Piedras puestas',`${E.cae?0:E.n} de 13`,'Se llaman dovelas y tienen forma de cuña.');t(1,'La cimbra',E.cim?'Puesta':'Afuera',E.cim?'Sostiene el arco mientras se construye.':lista()?'Ya no hace falta. Sirve para el arco siguiente.':'Sin ella, las piedras sueltas se caen.');t(2,'El arco',lista()?'Resiste':E.cae?'Se cayó':'En obra',lista()?'Todas las piedras se empujan entre sí.':'Depende de que esté la clave.');
+  av=E.msg||(E.n==0?'<b>Pon la primera piedra.</b> También puedes tocarlas en el suelo.':E.n<12?`<b>${E.n} de 13 piedras.</b> La cimbra las sostiene.`:E.n==12?'<b>Falta la clave.</b> Es la piedra amarilla.':'<b>Arco cerrado.</b> Saca la cimbra para probarlo.')}
+ else{const q=agua();$('b1').textContent='Más pendiente';$('b2').hidden=false;$('b2').textContent='Menos pendiente';$('bplay').hidden=false;$('bplay').textContent=E.play?'Pausa':'Mover el agua';$('rs_').value=E.s;$('os').textContent=E.s<100?E.s+' cm por km':nf(E.s/100,2)+' m por km';
+  t(0,'Agua al día',nf(Math.round(q.d/100)*100,0)+' m³',`Unas ${nf(q.d/2500,0)} piscinas olímpicas cada día.`);t(1,'Viaje del agua',nf(q.h,0)+' horas',`A ${nf(q.v,2)} metros por segundo durante 50 km.`);t(2,'Altura del manantial',nf(q.c)+' m','Lo que debe estar más arriba que la ciudad.');
+  av=E.s==25?`<b>25 cm por kilómetro.</b> Así se diseñó este acueducto. El agua tarda ${nf(q.h,0)} horas en llegar.`:E.s<20?`<b>Muy lenta.</b> Llega poca agua y el barro se acumula en el canal.`:E.s>100?`<b>Demasiado inclinado.</b> El manantial debería estar ${nf(q.c,0)} m más alto que la ciudad.`:`<b>${nf(q.v,2)} m por segundo.</b> El agua tarda ${nf(q.h,0)} horas en llegar.`;perfil()}
+ $('aviso').innerHTML=av;sucio=true}
+function perfil(){const c=$('pe');if(!c.clientWidth)return;const[x,w,h]=lienzo(c),y0=28,q=E.s*.5,k=(h-62)/150;x.font='600 14px Figtree,system-ui';x.fillStyle='#1E2A3A';const yb=h-26,ya=yb-q*k;x.fillStyle='#F3DDB0';x.beginPath();x.moveTo(4,yb+6);x.lineTo(4,ya);x.lineTo(w-4,yb);x.lineTo(w-4,yb+6);x.fill();x.strokeStyle='#2E8FC4';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(6,ya);x.lineTo(w-6,yb);x.stroke();x.fillStyle='#1E2A3A';x.textAlign='left';x.fillText(`Manantial, ${nf(q)} m más alto`,8,Math.max(15,ya-11));x.textAlign='right';x.fillText('Ciudad, a 50 km',w-8,h-4)}
+addEventListener('resize',()=>E.m=='agua'&&perfil());
+/* ---------- Vistas y pasos ---------- */
+const VISTAS={todo:{n:'Todo',cam:()=>E.m=='arco'?E.canal?[[6.5,10.4,22.5],[-.2,3.7,.8]]:[[6.5,9.6,19.5],[-.2,2.7,1.2]]:[[-2,19,29],[0,2.2,.4]]},cerca:{n:'De cerca',cam:()=>E.m=='arco'?[[3.2,6.6,8.5],[0,5.2,0]]:[[-7.5,6.7,7.5],[-1.5,3.6,0]]},fin:{n:'Otro ángulo',cam:()=>E.m=='arco'?[[0,4.2,15],[0,4,0]]:[[9,9.5,9.5],[17,4.7,.2]]}};
+const modo=(m,o={})=>{const c=m!=E.m;E.m=m;sombra(m=='arco'?12:25);Object.assign(E,{msg:''},o);if(o.n!=null){caeT=0;DV.forEach(d=>{d.v=null;d.t=d.ord<E.n?1:0;coloca(d)});cimT=E.cim?0:1}estado();return c};const B0={cim:true,cae:false,canal:false,fz:false,auto:false};
+const PASOS=[
+ ['Un problema de Roma','Las ciudades del imperio crecían y necesitaban agua limpia. Para cruzar valles había que levantar canales sobre arcos.',()=>{modo('arco',{...B0,n:0});volar('todo')}],
+ ['Primero, la cimbra','Un molde de madera sostiene las piedras mientras se arma el arco. Pon algunas y mira cómo se apoyan.',()=>{modo('arco',{...B0,n:6});volar('todo')}],
+ ['Sácala antes de tiempo','Faltan piedras y sacaste la madera. Los dos lados quedaron sin apoyo.',()=>{modo('arco',{...B0,n:10});volar('todo');descimbra()}],
+ ['La clave cierra el arco','Con la piedra central puesta, cada lado empuja al otro. El peso baja hasta los pilares y la cimbra ya no hace falta.',()=>{modo('arco',{...B0,n:13,cim:false,fz:true,msg:'<b>Las flechas muestran el peso.</b> Va de piedra en piedra hasta el suelo.'});volar('fin')}],
+ ['Un puente de tres pisos','El Pont du Gard repite el arco decenas de veces. Mide 49 metros de alto y se construyó en el siglo I.',()=>{modo('agua',{s:25});volar('cerca')}],
+ ['El agua baja sola','El canal baja apenas 25 centímetros por kilómetro. Cambia la pendiente y mira cuánta agua llega.',()=>{modo('agua',{s:25});volar('todo');Visor.ir('v-ctl')}],
+ ['Agua para una ciudad conquistada','El agua llegaba a fuentes, termas y casas. Estas obras acercaban a los pueblos conquistados a la vida romana.',()=>{Visor.abrir('baja');modo('agua',{s:25});volar('fin')}]];
+const CTL={minDistance:5,maxDistance:60,maxPolarAngle:1.52};
+$('gm').onclick=e=>{const m=e.target.dataset.m;if(m&&modo(m))volar('todo')};$('b1').onclick=()=>{E.auto=false;pasoSig()};$('b2').onclick=()=>{if(E.m=='agua'){E.s=Math.max(5,E.s-(E.s<=25?5:25));estado()}else descimbra()};$('bplay').onclick=()=>{if(E.m=='agua')E.play=!E.play;else E.auto=!E.auto;aut=0;estado()};
+$('bf').onclick=()=>{E.fz=!E.fz;estado()};$('br_').onclick=cero;$('rs_').oninput=e=>{E.s=+e.target.value;estado()};$('bg').onclick=()=>{E.s=25;estado()};
+alTocar(()=>E.m=='arco'?[...DV.map(d=>d.o),...CI.children]:[],h=>{const d=DV.find(d=>d.o==h.object);if(d)d.ord>=E.n||E.cae?pone():0;else if(E.cim)descimbra()});
+/* ---------- Animación ---------- */
+let tm=0,fa=0;const M4=new THREE.Matrix4(),q0=new THREE.Quaternion(),q1=new THREE.Quaternion(),EU=new THREE.Euler(),UX=V(1,1,1);
+function alCuadro(dt){const s=1-Math.exp(-dt*8);let vivo=false;if(!quieto)tm+=dt;
+ if(E.m=='arco'){if(E.auto){aut+=dt;vivo=true;if(aut>.75){aut=0;if(E.n<ND)pone();else{E.auto=false;descimbra()}}}
+  let muev=false;for(const d of DV){if(d.v){/* caída */vivo=true;const o=d.o;let h=Math.min(dt,.05);if(quieto)h=.05;for(let k=0;k<(quieto?60:1);k++){d.v.y-=9.8*h;o.position.addScaledVector(d.v,h);o.rotation.x+=d.gi.x*h;o.rotation.y+=d.gi.y*h;o.rotation.z+=d.gi.z*h;const su=.45+(d.ord%3)*.28;if(o.position.y<su){o.position.y=su;d.v.y*=-.22;d.v.x*=.7;d.v.z*=.7;d.gi.multiplyScalar(.55);if(Math.abs(d.v.y)<.5){d.v.set(0,0,0);d.gi.set(0,0,0);d.quie=1}}}continue}
+   const m=d.ord<E.n&&!E.cae?1:0;if(d.t!=m){vivo=muev=true;d.t=quieto?m:m>d.t?Math.min(1,d.t+dt*1.5):Math.max(0,d.t-dt*3)}coloca(d)}
+  if(E.cae&&DV.every(d=>!d.v||d.v.lengthSq()==0))vivo=vivo&&muev;const c=E.cim?0:1;if(Math.abs(cimT-c)>.002){cimT+=(c-cimT)*(quieto?1:1-Math.exp(-dt*3));vivo=true}else cimT=c;CI.position.set(0,-.35*sst(0,.15,cimT),-6.2*sst(.12,1,cimT)*(E.cae?1:1));CI.visible=cimT<.97;if((muev||E.auto)&&!quieto)GA.rueda.rotation.z-=dt*2;
+  if(!quieto&&(tm%.15<dt||muev)){GT.forEach((P,i)=>anda(P,0,'quieto',tm+i));vivo=true}}
+ else{const q=agua(),mv=E.play&&!quieto;if(mv)fa=(fa+dt*q.v*3.2)%1;const L=X1-X0,p=L/NG;for(let i=0;i<NG;i++){const x=X0+(i+fa)*p;M4.makeTranslation(x,yc(x)+.11,.12*Math.sin(i*2.4));GO.setMatrixAt(i,M4)}GO.instanceMatrix.needsUpdate=true;const h=.35+.75*Math.min(1.6,q.v);chor.forEach((o,i)=>o.scale.y=h*(1+(mv?.07*Math.sin(tm*9+i*2):0)));if(mv)vivo=true}
+ if(vivo)sucio=true}
+function fichas(){}
+function inicio(){modo('arco',{...B0,n:0});GT.forEach(P=>anda(P,0,'quieto',0));irPaso(0,false)}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+</script>
+</body>
+</html>
