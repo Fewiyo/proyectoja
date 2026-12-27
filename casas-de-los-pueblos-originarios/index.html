@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casas de los pueblos originarios · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de las viviendas de pueblos originarios de Chile para 2° básico, ligado al OA 1 de Historia. Construye y mira por dentro la casa aymara, la ruka mapuche, la vivienda kawésqar y la hare paenga rapanui. También: nómade, sedentario, materiales, clima, paisaje, altiplano, canales, Rapa Nui, vivienda.">
+<meta name="description" content="Simulador 3D para la clase: construye cuatro casas de pueblos originarios, mira adentro y descubre por qué son distintas.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Casas de los pueblos originarios · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: construye cuatro casas de pueblos originarios, mira adentro y descubre por qué son distintas.">
+<meta property="og:image" content="https://proyectoja.cl/img/casas-de-los-pueblos-originarios.webp"><meta property="og:url" content="https://proyectoja.cl/casas-de-los-pueblos-originarios/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<link rel="stylesheet" href="../simuladores-educativos/evaluacion.css">
+<style>
+#esc{background:linear-gradient(#BFE3F5,#F4EAD2 78%)}
+#gm{display:flex;flex-wrap:wrap;gap:7px}#rep #gm button{padding:0 13px}
+#est article{padding:14px 16px}#est .va{font:800 22px/1.15 var(--fd);margin:4px 0 6px}#est p{margin:0}
+#rec #gm{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:4px}#rec #gm button{width:auto;height:44px;border-radius:99px;padding:0 4px;font-size:14px}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Preparando los materiales…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>Casas de los pueblos originarios</h1><p>Historia y Geografía, 2° básico · OA 1</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div id="gm"><button data-c="0">Aymara</button><button data-c="1">Mapuche</button><button data-c="2">Kawésqar</button><button data-c="3">Rapanui</button></div>
+   <div class="desl"><label for="co"><span>Construir</span><input id="co" type="range" min="0" max="100" step="1" value="100"></label><output id="oco"></output></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Explorar" data-i="ctl"><h2>Explorar</h2>
+<div class="pan">
+   <h3 data-ficha>Mirar</h3><div class="chips"><button id="bad">Mirar adentro</button><button id="bplay">Construir desde cero</button><button id="bvo">Escuchar</button></div>
+   <h3 style="margin-top:16px">Toca y descubre</h3><div class="chips" id="cs"></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Esta casa" data-i="datos"><h2>Esta casa</h2>
+<div id="est"><article class="card"><h3>Dónde</h3><p class="va" id="d0"></p><p id="t0"></p></article><article class="card"><h3>Con qué</h3><p class="va" id="d1"></p><p id="t1"></p></article><article class="card"><h3>Cómo vivían</h3><p class="va" id="d2"></p><p id="t2"></p></article></div>
+
+</section>
+
+<section class="sec" id="v-eval" data-t="Evaluación" data-i="eval"></section>
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>¿Por qué las casas son tan distintas?</summary><p>Porque cada pueblo usó lo que tenía cerca y se protegió del clima de su lugar.</p></details>
+<details><summary>¿Qué quiere decir nómade?</summary><p>Que se traslada de un lugar a otro para buscar alimento. El pueblo kawésqar recorría los canales en canoa.</p></details>
+<details><summary>¿Y sedentario?</summary><p>Que vive en un mismo lugar durante mucho tiempo. Para eso conviene una casa firme.</p></details>
+<details><summary>¿Qué tienen en común estas casas?</summary><p>Varias tienen el fuego en el centro. Daba calor y luz, y servía para cocinar y conversar.</p></details>
+<details><summary>¿Estos pueblos existen hoy?</summary><p>Sí. Hoy hay personas aymaras, mapuche, kawésqar y rapanui en todo Chile. La mayoría vive en casas como las de cualquier barrio, y cuidan su lengua y sus costumbres.</p></details>
+<details><summary>¿Quién construye una ruka?</summary><p>La comunidad ayuda a la familia. Entre todos es más rápido y también es una fiesta.</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-218510_recurso_pdf.pdf">Historia, Geografía y Ciencias Sociales 2° básico, OA 1</a>: describir los modos de vida de algunos pueblos originarios de Chile en el período precolombino, incluyendo ubicación geográfica, medio natural en que habitaban, vida nómade o sedentaria, roles de hombres y mujeres, herramientas y tecnología, principales actividades, vivienda, costumbres, idioma, creencias, alimentación y fiestas, entre otros.</p><ul><li>Viviendas aymara, mapuche y kawésqar: <a href="https://chileprecolombino.cl/">Chile Precolombino</a>, Museo Chileno de Arte Precolombino</li><li>Hare paenga: <a href="https://easterisland.travel/easter-island-facts-and-info/boat-houses/">Easter Island Travel, «Boat houses»</a> (en inglés)</li><li>Modelo y preguntas: elaboración propia</li></ul>
+<p style="margin-top:12px">La evaluación final sigue el ciclo de planificar, monitorear y evaluar el propio aprendizaje que recomienda la <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition">Education Endowment Foundation</a>, y el uso formativo que plantea el <a href="https://www.curriculumnacional.cl/614/articles-332421_archivo_01.pdf">Ministerio de Educación</a>.</p></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>Cada casa es un ejemplo. En cada pueblo hubo casas de distintos tamaños y formas.</li>
+<li>La hare paenga era la casa de las familias importantes. Las demás familias rapanui vivían en casas más sencillas.</li>
+<li>No mostramos personas ni ceremonias. Pídele a alguien de estos pueblos que te las cuente.</li>
+<li>Los objetos están ordenados para verlos bien y las distancias son más cortas que en la realidad.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script src="../simuladores-educativos/evaluacion.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Taller: luces, materiales y piezas que se repiten. luz() prende la escena; las piezas reciben (padre, medidas…, material, x, y, z). */
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2,...o}),mt=m=>typeof m=='string'?mat(m):m;
+let sol;function luz({cielo=.8,sol:f=2.5,env=.45,tam=12,pos=[-12,22,14],piso='#D9C9A5',color='#FFF1D8',alto=.8}={}){ren.toneMappingExposure=1.05;const p=new THREE.PMREMGenerator(ren);S.environment=p.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=env;S.add(new THREE.HemisphereLight('#fff',piso,cielo));sol=new THREE.DirectionalLight(color,f);sol.position.set(...pos);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-tam,right:tam,top:tam*alto,bottom:-tam*alto,near:1,far:90});sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol)}
+const en_=(g,m,p,x,y,z)=>{const o=malla(g,mt(m),p);o.position.set(x,y,z);return o};
+const bx=(p,w,h,d,m,x=0,y=0,z=0)=>en_(new THREE.BoxGeometry(w,h,d),m,p,x,y,z),ci=(p,a,b,h,m,x=0,y=0,z=0,n=32)=>en_(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z),es=(p,r,m,x=0,y=0,z=0)=>en_(new THREE.SphereGeometry(r,32,24),m,p,x,y,z),co=(p,r,h,m,x=0,y=0,z=0,n=28)=>en_(new THREE.ConeGeometry(r,h,n),m,p,x,y,z),to=(p,r,t,m,x=0,y=0,z=0,a=Math.PI*2)=>en_(new THREE.TorusGeometry(r,t,14,56,a),m,p,x,y,z);
+const palo=(p,a,b,r,m)=>{const o=en_(new THREE.CylinderGeometry(r,r,a.distanceTo(b),12),m,p,0,0,0);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5);return s};
+/* lámina o prisma a partir de una silueta, centrado en z */
+const extr=(p,s,d,m,x=0,y=0,z=0,b=.05)=>en_(new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:20}).translate(0,0,-(d-2*b)/2),m,p,x,y,z);
+/* caja de cantos redondeados y losa acostada */
+const caja=(p,w,h,d,r,m,x=0,y=0,z=0)=>{const b=Math.min(r*.6,d/3);return extr(p,rr(w-2*b,h-2*b,r),d,m,x,y,z,b)},losa=(p,w,d,r,h,m,x=0,y=0,z=0)=>{const o=caja(p,w,d,h,r,m,x,y,z);o.rotation.x=-Math.PI/2;return o};
+const curva=(P,c=false,t=.5)=>new THREE.CatmullRomCurve3(P.map(p=>V(...p)),c,'catmullrom',t),tubo=(p,P,r,m,n=60)=>en_(new THREE.TubeGeometry(P.getPointAt?P:curva(P),n,r,12),m,p,0,0,0),giro=(p,P,m,x=0,y=0,z=0,n=56)=>en_(new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),n),m,p,x,y,z);
+/* silueta suave que pasa por los puntos */
+const sil=P=>{const s=new THREE.Shape(),n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];s.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));return s};
+/* textura con texto; devuelve un material */
+const rotulo=(t,{c='#1E2A3A',f='#FFFDF6',w=256,h=256,k=.62,peso=800,op=1}={})=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}let s=h*k;do{x.font=`${peso} ${s}px "Bricolage Grotesque",system-ui`;s-=2}while(x.measureText(t).width>w*.88&&s>8);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.53);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;return new THREE.MeshStandardMaterial({map:T,roughness:.6,transparent:!f,opacity:op})};
+const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p,x,y,z);o.castShadow=false;return o};
+/* árbol de copa irregular */
+const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
+const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
+/* voz del navegador */
+function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+const CS=[
+ {p:'Aymara',n:'La casa aymara',l:'En el altiplano',lt:'Muy alto, en el norte. Hay sol fuerte de día y mucho frío de noche.',m:'Barro, piedra y paja',mt:'Los ladrillos de barro secados al sol se llaman adobes. Guardan el calor.',v:'Sedentarios y pastores',vt:'Cuidaban llamas y alpacas y cultivaban papa y quinoa.',
+  o:{muro:['Muros de adobe','Son gruesos y guardan el calor del día para la noche.'],techo:['Techo de paja','Tiene dos aguas para que la lluvia escurra. Abajo hay vigas de keñua, un árbol del altiplano.'],puerta:['La puerta','Mira hacia donde sale el sol. Casi no hay ventanas, para que no entre el frío.'],pieza:['Varias piezas','Cada pieza servía para algo: cocinar, dormir o guardar la comida.'],llama:['Las llamas','Daban lana, carne y ayuda para llevar carga.']}},
+ {p:'Mapuche',n:'La ruka',l:'En el sur, entre bosques',lt:'Llueve mucho y hay árboles y pasto por todos lados.',m:'Madera y paja',mt:'Se arma con troncos y se cubre con capas gruesas de paja.',v:'Sedentarios',vt:'Vivían en familia, cultivaban, criaban animales y recolectaban piñones y frutos.',
+  o:{techo:['Techo de paja','Llega casi al suelo. Son tantas capas que la lluvia no pasa.'],arma:['El armazón','Son troncos firmes, amarrados con fibras de plantas.'],puerta:['La puerta','Mira al este, el Puelmapu, por donde sale el sol.'],fuego:['El fogón, kutral','Está al centro. Da calor, seca la casa y reúne a la familia.'],banco:['Los bancos, wanku','Se ponen alrededor del fuego para conversar.'],cama:['Las camas','Van junto a los muros y se cubren con cueros.']}},
+ {p:'Kawésqar',n:'La vivienda kawésqar',l:'En los canales del sur',lt:'Hay islas, bosque, viento, lluvia y mucho frío.',m:'Varas y cueros',mt:'Las varas se doblan para formar una cúpula. Encima van cortezas, ramas y cueros de lobo marino.',v:'Nómades del mar',vt:'Viajaban en canoa buscando mariscos, peces y lobos marinos.',
+  o:{techo:['Cueros de lobo marino','No dejan pasar el viento ni el agua. Al irse, se los llevaban en la canoa.'],arma:['El armazón de varas','Se quedaba en el lugar. Otra familia lo podía usar después.'],puerta:['Dos entradas','Se usaba la que quedaba protegida del viento.'],fuego:['El fuego','Nunca se dejaba apagar. Hasta lo llevaban en la canoa.'],canoa:['La canoa','Era de corteza de árbol cosida. Toda la familia viajaba en ella.']}},
+ {p:'Rapanui',n:'La hare paenga',l:'En Rapa Nui',lt:'Es una isla en medio del océano Pacífico. Casi siempre hay viento.',m:'Piedra, ramas y paja',mt:'La base es de piedras de basalto con hoyos. En ellos se clavan las ramas.',v:'Sedentarios',vt:'Cultivaban camote y ñame, criaban gallinas y pescaban.',
+  o:{techo:['Forma de bote al revés','El viento pasa por encima sin levantar el techo.'],piedra:['Piedras paenga','Son bloques tallados. Muchas de estas bases todavía existen.'],arma:['Los arcos','Las ramas se doblan y se juntan arriba.'],puerta:['La entrada','Es tan baja que había que entrar gateando.'],patio:['El patio de piedras','Delante de la casa se trabajaba y se conversaba. Adentro se dormía.']}}];
+const E={play:false,tx:'',vista:'todo',etq:true,msg:'',c:0,k:100,ad:false,sel:'',vis:new Set()};
+luz({tam:13,alto:.6,pos:[-11,15,12],env:.55,cielo:.85,sol:2.5});
+const GS=CS.map((_,i)=>{const g=new THREE.Group();g.visible=i==0;S.add(g);return g}),TOC=CS.map(()=>[]),ANI=CS.map(()=>[]);
+/* pieza que aparece entre a y b del avance; tipo: 'crece' desde abajo, 'llena' por cantidad */
+const pon=(i,m,a,b,k,t='crece',fr=false)=>{m.userData.a=a;m.userData.b=b;m.userData.t=t;m.userData.fr=fr;m.userData.k=k;if(t=='crece')m.userData.s0=m.scale.clone();if(m.isInstancedMesh)m.userData.n=m.count;ANI[i].push(m);if(k)TOC[i].push(m);return m},toc=(i,m,k)=>{m.userData.k=k;TOC[i].push(m);return m};
+/* ---------- Suelo ---------- */
+const suelo=(g,R,cs,f=()=>0,seg=70)=>{const q=new THREE.CircleGeometry(R,96,0,6.2832);const h=new THREE.PlaneGeometry(2*R,2*R,seg,seg);h.rotateX(-Math.PI/2);const a=h.attributes.position,K=[];for(let i=0;i<a.count;i++){let x=a.getX(i),z=a.getZ(i);const u=x/R,v=z/R;x=R*u*Math.sqrt(1-v*v/2);z=R*v*Math.sqrt(1-u*u/2);const n=fbm(x*.45+9,z*.45),y=f(x,z,n);a.setXYZ(i,x,y,z);const c=C(cs[0]).lerp(C(cs[1]),clamp((n-.3)*2.2,0,1));K.push(c.r,c.g,c.b)}h.setAttribute('color',new THREE.Float32BufferAttribute(K,3));h.computeVertexNormals();const m=en_(h,new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}),g,0,0,0);m.castShadow=false;giro(g,[[0,-1.1],[R*.97,-1.1],[R*1.003,-.95],[R*1.003,-.02]],mat(cs[2]),0,0,0,96);q.dispose();return m};
+const R0=10.2;
+/* paja: hojas cortas puestas sobre una superficie f(u,v)=>[x,y,z], v de abajo hacia arriba */
+const bl=(()=>{const g=new THREE.PlaneGeometry(.13,1,1,2);const a=g.attributes.position;for(let i=0;i<a.count;i++){const y=a.getY(i);a.setX(i,a.getX(i)*(y<-.3?.25:1));a.setZ(i,y<-.3?.08:0)}g.translate(0,-.35,0);g.computeVertexNormals();return g})();
+function paja(g,f,nu,nv,L,cs,s0=1,filtro=()=>true){const M=new THREE.Matrix4(),X=V(),Y=V(),Z=V(),A=[],e=.004;for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const id=j*nu+i+s0*977,u=clamp((i+.5+(az(id,1)-.5)*1.1)/nu,.001,.999),v=clamp((j+.4+(az(id,2)-.5)*.8)/nv,.001,.995);const p=V(...f(u,v));if(!filtro(p,u,v))continue;const pu=V(...f(Math.min(1,u+e),v)).sub(V(...f(Math.max(0,u-e),v))),pv=V(...f(u,Math.min(1,v+e))).sub(V(...f(u,Math.max(0,v-e))));if(pu.lengthSq()<1e-9||pv.lengthSq()<1e-9)continue;Y.copy(pv).normalize();X.copy(pu).addScaledVector(Y,-pu.dot(Y)).normalize();Z.crossVectors(X,Y);const tw=(az(id,3)-.5)*.5;X.applyAxisAngle(Z,tw);Y.applyAxisAngle(Z,tw);const l=L*(.8+az(id,4)*.5);M.makeBasis(X.clone().multiplyScalar(1.1+az(id,5)*.8),Y.clone().multiplyScalar(l),Z.clone().multiplyScalar(l));p.addScaledVector(Z,.03+az(id,6)*.07);M.setPosition(p);A.push([M.clone(),az(id,7),v])}
+ const m=new THREE.InstancedMesh(bl,new THREE.MeshStandardMaterial({color:'#fff',roughness:.95,side:2}),A.length);A.forEach(([q,r,v],i)=>{m.setMatrixAt(i,q);m.setColorAt(i,C(cs[0]).lerp(C(cs[1]),r).multiplyScalar(.82+.18*v))});m.castShadow=m.receiveShadow=true;m.frustumCulled=false;g.add(m);return m}
+/* fondo de la paja para que no se vea a través */
+const piel=(g,f,m,nu=50,nv=16,u0=0,u1=1)=>{const P=[],I=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++)P.push(...f(mix(u0,u1,i/nu),j/nv));for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){const a=j*(nu+1)+i;I.push(a,a+1,a+nu+2,a,a+nu+2,a+nu+1)}const h=new THREE.BufferGeometry();h.setAttribute('position',new THREE.Float32BufferAttribute(P,3));h.setIndex(I);h.computeVertexNormals();const o=en_(h,m,g,0,0,0);return o};
+const rec=o=>{o.userData.n=o.geometry.index.count;return o};
+const tron=mat('#7A5233'),tron2=mat('#9B6B43'),pied=['#8E8A84','#A39C92','#77746F'].map(c=>mat(c));
+const roca=(g,x,y,z,r,m=pied[0],s=1)=>{const h=new THREE.IcosahedronGeometry(r,2),a=h.attributes.position,v=V();for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i);const k=.82+.36*fbm(v.x*1.6/r+x*3,v.y*1.6/r+z*3+v.z/r);v.multiplyScalar(k);a.setXYZ(i,v.x,v.y*s,v.z)}h.computeVertexNormals();return en_(h,m,g,x,y,z)};
+const LLA=[];const fogon=(g,x,z,k=1)=>{const q=new THREE.Group();q.position.set(x,.03,z);q.scale.setScalar(k);g.add(q);for(let i=0;i<9;i++){const a=i/9*6.283;roca(q,Math.cos(a)*.62,.08,Math.sin(a)*.62,.2,pied[i%3])}for(let i=0;i<5;i++){const a=i*1.256;palo(q,V(Math.cos(a)*.5,.06,Math.sin(a)*.5),V(-Math.cos(a)*.06,.36,-Math.sin(a)*.06),.065,tron)}for(const[c,s]of[['#FF7A2E',1],['#FFC53A',.62]]){const m=giro(q,[[0,0],[.3*s,.14],[.26*s,.4],[.1*s,.8*s],[0,1.05*s]],new THREE.MeshBasicMaterial({color:c}),0,.1,0,16);m.castShadow=false;LLA.push(m)}return q};
+const pasto=(g,n,R,cs,no,h=.5)=>{const m=new THREE.InstancedMesh(new THREE.ConeGeometry(.05,1,4).translate(0,.5,0),mat('#fff'),n),d=new THREE.Object3D();let k=0;for(let i=0;k<n&&i<n*6;i++){const a=az(i,1)*6.283,r=R*Math.sqrt(az(i,2)),x=Math.cos(a)*r,z=Math.sin(a)*r;if(no(x,z))continue;d.position.set(x,-.03,z);d.rotation.set((az(i,3)-.5)*.6,az(i,4)*3,(az(i,5)-.5)*.6);d.scale.set(1,h*(.5+az(i,6)),1);d.updateMatrix();m.setMatrixAt(k,d.matrix);m.setColorAt(k++,C(cs[i%cs.length]))}m.count=k;m.receiveShadow=true;g.add(m)};
+/* ================= Aymara ================= */
+{const g=GS[0];suelo(g,R0,['#C9A66B','#B58F55','#8A6A45'],(x,z,n)=>-.05+(n-.5)*.12);pasto(g,420,R0-.5,['#D9B65A','#C9A44B','#B9A45A'],(x,z)=>Math.abs(x+.3)<5.8&&Math.abs(z)<4,.45);
+ /* volcán y cerros */const vol=giro(g,[[3.9,0],[2.9,1.2],[1.9,2.6],[1.15,3.9],[.55,4.5],[.35,4.35],[0,4.3]],new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}),-4.6,-.1,-6.3,60);{const a=vol.geometry.attributes.position,K=[];for(let i=0;i<a.count;i++){const y=a.getY(i),n=fbm(a.getX(i)*1.4+3,a.getZ(i)*1.4);a.setX(i,a.getX(i)*(.9+n*.22));a.setZ(i,a.getZ(i)*(.9+n*.22));const c=y>3+n*1.1?C('#FFFFFF'):C('#A5745A').lerp(C('#8A5E50'),n);K.push(c.r,c.g,c.b)}vol.geometry.setAttribute('color',new THREE.Float32BufferAttribute(K,3));vol.geometry.computeVertexNormals()}const v2=vol.clone();v2.scale.set(.75,.62,.7);v2.position.set(3.1,-.1,-7.1);g.add(v2);
+ const ado=['#B98558','#C49163','#AE7A4E'].map(c=>mat(c)),RT=['#D8B45C','#B98F3E'];
+ const casa=(x,z,w,d,h,ry,a,b,fr,pu)=>{const q=new THREE.Group();q.position.set(x,0,z);q.rotation.y=ry;g.add(q);const base=new THREE.Group();q.add(base);const per=2*(w+d);for(let s=0,i=0;s<per;s+=.42,i++){let X,Z;if(s<w){X=-w/2+s;Z=d/2}else if(s<w+d){X=w/2;Z=d/2-(s-w)}else if(s<2*w+d){X=w/2-(s-w-d);Z=-d/2}else{X=-w/2;Z=-d/2+(s-2*w-d)}roca(base,X,.12,Z,.27,pied[i%3],.8)}pon(0,base,a,a+(b-a)*.2,'muro');
+  /* hileras de adobe */const nF=Math.round(h/.27),H=[];const L=.56,muros=[[0,d/2,w,0,'f'],[0,-d/2,w,0,'a'],[-w/2,0,d,Math.PI/2,'l'],[w/2,0,d,Math.PI/2,'r']];for(const[mx,mz,lg,r,t]of muros){const o=new THREE.Object3D(),A=[];const nT=t=='l'||t=='r'?nF+Math.round(d*.32/.27):nF;for(let j=0;j<nT;j++){const lim=j<nF?lg:lg*(1-(j-nF+.6)/(nT-nF+.3));for(let i=0;i<Math.ceil(lg/L)+1;i++){let s=-lg/2+(i+(j%2?.5:0))*L-L*.1;let s0=Math.max(s,-lim/2),s1=Math.min(s+L-.03,lim/2);if(t=='f'&&j*.27<1.62){if(s0<pu-.5&&s1>pu-.5)s1=pu-.5;else if(s0<pu+.5&&s1>pu+.5)s0=pu+.5}if(s1-s0<.08)continue;const cx=(s0+s1)/2;if(t=='f'&&Math.abs(cx-pu)<.5&&j*.27<1.62)continue;o.position.set(r?mx:cx,.36+j*.27,r?-cx:mz);o.rotation.y=r;o.scale.set(s1-s0,.245,.34);o.updateMatrix();A.push([o.matrix.clone(),az(j*40+i,3)])}}
+   const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),mat('#fff'),A.length);A.forEach(([m,n],i)=>{im.setMatrixAt(i,m);im.setColorAt(i,C('#B98558').lerp(C(n>.5?'#CC9B6C':'#A5724A'),Math.abs(n-.5)*1.6))});im.castShadow=im.receiveShadow=true;im.frustumCulled=false;q.add(im);pon(0,im,a+(b-a)*.2,a+(b-a)*.6,'muro','llena',fr&&t=='f')}
+  const yA=.3+h+.05,ht=d*.42,vg=new THREE.Group();q.add(vg);const n=Math.round(w/.75);for(let i=0;i<=n;i++){const X=-w/2+i*w/n;for(const s of[-1,1])palo(vg,V(X,yA-.05,s*(d/2+.25)),V(X,yA+ht-.02,0),.06,tron)}palo(vg,V(-w/2-.3,yA+ht,0),V(w/2+.3,yA+ht,0),.08,tron);caja(vg,1.35,.14,.42,.04,tron2,pu,1.98,d/2);pon(0,vg,a+(b-a)*.6,a+(b-a)*.75,'techo');
+  for(const s of[1,-1]){const f=(u,v)=>[(u-.5)*(w+.75)*s,yA-.12+v*(ht+.2),s*(d/2+.42)*(1-v)];const m=paja(q,f,Math.round(w*9),9,.62,RT,s+2);pon(0,m,a+(b-a)*.72,b,'techo','llena',fr&&s==1);const pp=rec(piel(q,f,new THREE.MeshStandardMaterial({color:'#A8813C',roughness:1,side:2}),8,8));pon(0,pp,a+(b-a)*.72,b,'techo','llena',fr&&s==1)}
+  const pt=caja(q,.98,1.6,.1,.04,mat('#5B3A24'),pu,1.0,d/2-.04);pon(0,pt,a+(b-a)*.6,a+(b-a)*.75,'puerta','crece',fr);return q};
+ const c1=casa(-.9,.4,5,3.2,1.9,0,0,.7,true,.9);casa(3.9,.2,2.5,2.6,1.6,-Math.PI/2+.0,.3,1,false,0).traverse(o=>{if(o.userData.k&&o.userData.k!='pieza')o.userData.k='pieza'});
+ fogon(c1,-1.1,.2,.85);for(let i=0;i<3;i++){giro(c1,[[0,0],[.2,.02],[.3,.2],[.24,.42],[.14,.5],[.17,.58]],br('#A4552F',{roughness:.7}),1.9,.03,-1+i*.55,20)}caja(c1,1.9,.32,1.05,.1,mat('#B98558'),-.9,.17,-1);['#D9472B','#FFB627','#3E7CB8','#F4EDDD','#D9472B'].forEach((c,i)=>caja(c1,.36,.06,1.07,.03,mat(c),-1.65+i*.375,.36,-1));
+ /* llamas y corral */const lla=(x,z,r,c,k=1)=>{const q=new THREE.Group();q.position.set(x,0,z);q.rotation.y=r;q.scale.setScalar(k);g.add(q);const m=mat(c),b=caja(q,.62,.62,1.15,.3,m,0,1,0);for(const[X,Z]of[[-.18,.4],[.18,.4],[-.18,-.4],[.18,-.4]])palo(q,V(X,.75,Z),V(X,0,Z),.075,m);palo(q,V(0,1.1,.45),V(0,1.95,.68),.15,m);es(q,.19,m,0,2,.74).scale.set(.85,.95,1.2);caja(q,.17,.15,.22,.06,mat('#F4E6D0'),0,1.96,.95);for(const s of[-1,1]){const o=co(q,.05,.26,m,s*.1,2.24,.66,8);es(q,.028,mat('#1E2A3A'),s*.125,2.04,.88)}caja(q,.1,.1,.24,.04,m,0,1.2,-.62);for(const s of[-1,1])caja(q,.03,.16,.03,.01,mat('#FF6B4A'),s*.13,2.18,.6);return toc(0,q,'llama')};lla(-4.7,4.6,.9,'#EFE3CC');lla(-2.6,5.7,2.3,'#9A6B48',.92);lla(-6.1,2.9,.3,'#F7F1E4',.7);
+ for(let i=0;i<26;i++){const a=2.1+i*.085;roca(g,Math.sin(a)*8.3*-1+2.2+i*0,.25,Math.cos(a)*8.3*-1-1.2,.3,pied[i%3])}for(let i=0;i<9;i++)roca(g,(az(i,1)-.5)*16,.05,5+az(i,2)*3.2,.12+az(i,3)*.22,pied[i%3])}
+/* ================= Mapuche ================= */
+{const g=GS[1];suelo(g,R0,['#7DB65A','#5F9C48','#6B4B33'],(x,z,n)=>-.05+(n-.5)*.14*(Math.hypot(x,z)>5?1:0));pasto(g,1500,R0-.4,['#6FAE4C','#8CC25E','#57943F'],(x,z)=>Math.hypot(x/4.9,z/3.9)<1||Math.abs(z-.2)<1&&x>4,.42);const pis=ci(g,1,1,.05,mat('#A07850'),0,.01,0,60);pis.scale.set(4.5,1,3.4);const cam0=bx(g,5,.04,1.5,'#B08A60',7,.0,0);cam0.scale.set(.95,1,1);
+ const RX=4.3,RZ=3.15,HC=4.1,f=(u,v)=>{const a=u*6.2832+Math.PI/2,k=Math.pow(1-v,.82),cu=1.35*Math.min(1,v*1.02),x=Math.cos(a)*(RX*k+.18),z=-Math.sin(a)*(RZ*k+.16);return[x+Math.sign(Math.cos(a))*Math.abs(Math.cos(a))**.35*cu*(1-.0*v),.25+HC*(1-Math.pow(1-v,1.18)),z]};
+ const pta=(p)=>p.x>2.6&&Math.abs(p.z)<.78&&p.y<2.05;
+ /* armazón: horcones, viga, varas */const ar=new THREE.Group();g.add(ar);for(const x of[-1.35,1.35])palo(ar,V(x,0,0),V(x,HC+.1,0),.15,tron);palo(ar,V(-1.8,HC+.14,0),V(1.8,HC+.14,0),.13,tron);for(let i=0;i<16;i++){const a=(i+.5)/16*6.283;palo(ar,V(Math.cos(a)*2.75,0,Math.sin(a)*2),V(Math.cos(a)*2.75,2,Math.sin(a)*2),.09,tron)}pon(1,ar,0,.2,'arma');const va=new THREE.Group();g.add(va);for(let i=0;i<40;i++){const u=(i+.5)/40,P=[];for(let j=0;j<=6;j++)P.push(f(u,j/6*.97));if(pta(V(...P[1])))continue;tubo(va,P,.05,tron2,8)}for(const v of[.18,.4,.62,.82]){const P=[];for(let i=0;i<48;i++)P.push(V(...f(i/48,v)));const t=tubo(va,new THREE.CatmullRomCurve3(P,true),.045,tron2,96);if(v<.45){t.visible=v>.38}}pon(1,va,.2,.42,'arma');
+ for(const fr of[0,1]){const G=(u,v)=>f((fr?.25:.75)+u*.5,v);
+  const m=paja(g,G,190,24,.62,['#C9A24E','#9C7A38'],fr+5,p=>!pta(p));pon(1,m,.42,1,'techo','llena',G(.5,0)[2]>0);const q=piel(g,(u,v)=>{const p=G(u,v);return pta(V(...p))?[p[0]*.72,p[1],p[2]]:p},new THREE.MeshStandardMaterial({color:'#A8823A',roughness:1,side:2}),60,20);pon(1,rec(q),.42,1,'techo','llena',G(.5,0)[2]>0)}
+ const pu=new THREE.Group();g.add(pu);for(const z of[-.8,.8])palo(pu,V(3.95,0,z),V(3.55,2.15,z),.11,tron);palo(pu,V(3.55,2.15,-1),V(3.55,2.15,1),.12,tron);pon(1,pu,.35,.5,'puerta');
+ toc(1,fogon(g,0,.1,1.15),'fuego');for(const[x,z,r]of[[1.35,.9,.6],[-1.3,1,-.5],[-1.5,-.75,.5],[1.4,-.8,-.5]]){const w=new THREE.Group();w.position.set(x,0,z);w.rotation.y=r;g.add(w);caja(w,.85,.16,.46,.07,tron2,0,.46,0);for(const s of[-1,1])caja(w,.14,.4,.4,.04,tron2,s*.28,.2,0);toc(1,w,'banco')}
+ for(const[x,z,r]of[[-2.75,-.35,1.57],[-.2,-2.1,0]]){const w=new THREE.Group();w.position.set(x,0,z);w.rotation.y=r;g.add(w);caja(w,2.1,.36,.95,.1,tron2,0,.2,0);caja(w,2,.16,.95,.08,mat('#F1E7D3'),0,.44,0);caja(w,.42,.18,.72,.08,mat('#7A5233'),-.75,.58,0);for(let i=0;i<4;i++)caja(w,.14,.05,.97,.02,mat(i%2?'#1E2A3A':'#C9352B'),.0+i*.26,.53,0);toc(1,w,'cama')}
+ /* araucarias */for(const[x,z,k]of[[-6.9,-4.4,1.1],[-4.2,-7.2,1.35],[4.7,-6.6,1.2],[7.5,-3.9,.95],[.4,-8.4,1.05]]){const q=new THREE.Group();q.position.set(x,0,z);q.scale.setScalar(k);g.add(q);palo(q,V(0,0,0),V(0,5,0),.16,mat('#6E5442'));const im=new THREE.InstancedMesh(new THREE.ConeGeometry(.13,1,5).translate(0,.5,0),mat('#fff'),130),o=new THREE.Object3D();for(let i=0;i<130;i++){const j=Math.floor(i/22),a=i*2.4,y=5.05-j*.42-az(i,1)*.2,L=.75+j*.17+az(i,2)*.2;o.position.set(0,y,0);o.rotation.set(0,a,0);o.rotateZ(-1.25-(az(i,3)-.5)*.3+(.25-j*.05));o.scale.set(1,L,1);o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,C(i%3?'#3F7D4A':'#579A55'))}im.castShadow=true;q.add(im)}
+ for(let i=0;i<13;i++){const s=es(g,.55+az(i,1)*.35,mat(['#4F8F45','#6DAA4E','#3F7F48'][i%3]),Math.cos(i*.27+3.2)*9,.35,Math.sin(i*.27+3.2)*9);s.scale.y=.8}}
+/* ================= Kawésqar ================= */
+{const g=GS[2];suelo(g,R0,['#7E9A63','#66855A','#5B5348'],(x,z,n)=>z>2.6?-.05-sst(2.6,6.4,z)*.95:-.02+(n-.5)*.18*(Math.hypot(x,z)>4?1:0));const mar=ci(g,R0*1.002,R0*1.002,.02,new THREE.MeshPhysicalMaterial({color:'#4E8FB0',transparent:true,opacity:.82,roughness:.12,clearcoat:1}),0,-.42,0,96);mar.castShadow=false;giro(g,[[R0,-1.1],[R0*1.004,-1.05],[R0*1.004,-.43]],new THREE.MeshPhysicalMaterial({color:'#3E7D9E',transparent:true,opacity:.75,roughness:.2}),0,0,0,96);
+ pasto(g,500,R0-.4,['#6F8F52','#87A462','#5A7A4C'],(x,z)=>z>2.4||Math.hypot(x,z+.6)<2.9,.35);for(let i=0;i<60;i++){roca(g,(az(i,1)-.5)*17,-.12-az(i,4)*.15,3.1+az(i,2)*1.5,.1+az(i,3)*.24,pied[i%3],.6)}
+ const RX=2.75,RZ=2.05,H=2.6,Z0=-.7,f=(u,v)=>{const a=u*6.2832+Math.PI/2,b=v*Math.PI/2*.93,k=Math.pow(Math.cos(b),.62);return[Math.cos(a)*RX*k,.02+H*Math.pow(Math.sin(b),.92),Z0-Math.sin(a)*RZ*k]};const pta=p=>Math.abs(p.x)>RX*.62&&Math.abs(p.z-Z0)<.62&&p.y<1.35;
+ const va=new THREE.Group();g.add(va);for(let i=0;i<9;i++){const a=i/9*Math.PI+.17,P=[];for(let j=0;j<=14;j++){const t=j/14*Math.PI;const k=Math.pow(Math.max(0,Math.sin(t)),.0)*1,c=Math.cos(t),s=Math.sin(t);P.push([Math.cos(a)*RX*Math.sign(c)*Math.pow(Math.abs(c),.62)*.97,.02+H*.97*Math.pow(Math.max(0,s),.92),Z0+Math.sin(a)*RZ*Math.sign(c)*Math.pow(Math.abs(c),.62)*.97])}tubo(va,P,.05,tron2,36)}for(const v of[.3,.58]){const P=[];for(let i=0;i<40;i++)P.push(V(...f(i/40,v)).multiply(V(.97,.97,.97)));tubo(va,new THREE.CatmullRomCurve3(P,true),.04,tron2,80)}pon(2,va,0,.4,'arma');
+ /* ramas y cueros en parches */const ram=paja(g,f,90,8,.7,['#4F7A45','#6C5A3A'],11,p=>!pta(p)&&p.z<Z0);pon(2,ram,.4,.65,'techo','llena',false);const ram2=paja(g,f,90,8,.7,['#4F7A45','#6C5A3A'],12,p=>!pta(p)&&p.z>=Z0);pon(2,ram2,.4,.65,'techo','llena',true);
+ const cue=['#6B5344','#7D6250','#594638','#8A6E58'];let ci_=0;for(const[v0,v1,n]of[[0,.4,9],[.3,.68,7],[.58,.9,5]])for(let i=0;i<n;i++){const uc=(i+.5+(v0>.2&&v0<.5?.5:0))/n,du=.62/n;const pc=V(...f(uc,(v0+v1)/2));if(v0<.1&&Math.abs(pc.x)>RX*.72&&Math.abs(pc.z-Z0)<.75)continue;const nu=14,nv=10,P=[],I=[];for(let b=0;b<=nv;b++)for(let a=0;a<=nu;a++){let s=a/nu*2-1,t=b/nv*2-1;const X=s*Math.sqrt(1-t*t/2.6),Y=t*Math.sqrt(1-s*s/2.6),n0=fbm(X*2+i*5,Y*2+v0*9);const u=uc+X*du*(1+(n0-.5)*.25),v=clamp((v0+v1)/2+Y*(v1-v0)*.6*(1+(n0-.5)*.3),0,.97),p=V(...f(u,v)),c=V(0,.5,Z0),q=p.clone().sub(c).normalize();p.addScaledVector(q,.1+v0*.12+(n0-.5)*.12);P.push(p.x,Math.max(.02,p.y),p.z)}for(let b=0;b<nv;b++)for(let a=0;a<nu;a++){const q=b*(nu+1)+a;I.push(q,q+1,q+nu+2,q,q+nu+2,q+nu+1)}const h=new THREE.BufferGeometry();h.setAttribute('position',new THREE.Float32BufferAttribute(P,3));h.setIndex(I);h.computeVertexNormals();const m=en_(h,new THREE.MeshPhysicalMaterial({color:cue[ci_++%4],roughness:.62,clearcoat:.2,side:2}),g,0,0,0);pon(2,m,.62+ci_*.016,.68+ci_*.016,'techo','aparece',pc.z>Z0-.2)}
+ const pu=new THREE.Group();g.add(pu);for(const s of[-1,1])tubo(pu,[[s*RX*.98,0,Z0-.62],[s*RX*.95,1,Z0-.5],[s*RX*.85,1.4,Z0],[s*RX*.95,1,Z0+.5],[s*RX*.98,0,Z0+.62]],.06,tron,24);pon(2,pu,.3,.42,'puerta');
+ toc(2,fogon(g,0,Z0,.95),'fuego');for(const[x,z]of[[-1.1,-1.6],[1.1,-1.6]]){caja(g,1.3,.14,.7,.07,mat('#8A6E58'),x,.09,z);caja(g,1.25,.1,.62,.05,mat('#C9B79C'),x,.2,z)}for(let i=0;i<12;i++){const m=es(g,.09,br(i%2?'#2F4A6B':'#8E77A8'),.9+az(i,1)*.6,.06,Z0+.6+az(i,2)*.5);m.scale.set(1,.5,1.4)}
+ /* canoa de corteza */const ca=new THREE.Group();ca.position.set(1.2,-.36,6.1);ca.rotation.y=.22;g.add(ca);{const nx=40,ny=12,P=[],I=[];for(let i=0;i<=nx;i++){const t=i/nx*2-1,w=.78*Math.pow(Math.max(0,1-t*t),.55),al=.55+.55*Math.pow(Math.abs(t),2.6);for(let j=0;j<=ny;j++){const a=(j/ny-.5)*Math.PI;P.push(t*3.1,-.32*Math.cos(a)*(1-.6*t*t)+al*Math.pow(Math.abs(Math.sin(a)),1.8),w*Math.sin(a))}}for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const q=i*(ny+1)+j;I.push(q,q+1,q+ny+2,q,q+ny+2,q+ny+1)}const h=new THREE.BufferGeometry();h.setAttribute('position',new THREE.Float32BufferAttribute(P,3));h.setIndex(I);h.computeVertexNormals();en_(h,new THREE.MeshStandardMaterial({color:'#8A5F3D',roughness:.85,side:2}),ca,0,0,0);for(const s of[-1,1]){const Q=[];for(let i=0;i<=20;i++){const t=(i/20*2-1)*.985;Q.push([t*3.1,.57+.55*Math.pow(Math.abs(t),2.6),s*.78*Math.pow(Math.max(0,1-t*t),.55)])}tubo(ca,Q,.055,tron2,40)}for(const x of[-1.6,-.6,.6,1.6])palo(ca,V(x,.55,-.68+Math.abs(x)*.08),V(x,.55,.68-Math.abs(x)*.08),.045,tron2);for(const x of[-1.05,1.05])for(let k=0;k<9;k++){const a=(k/8-.5)*2.7,m=bx(ca,.2,.03,.03,'#E8D9B8',x,-.31*Math.cos(a)+.52*Math.pow(Math.abs(Math.sin(a)),1.8)-.02,.77*Math.sin(a)*1.0);m.castShadow=false}palo(ca,V(-1.9,.75,.2),V(.4,.66,.05),.045,tron);const pl=caja(ca,.7,.05,.24,.03,tron,.7,.64,.03)}toc(2,ca,'canoa');ANI.ca=ca;
+ /* bosque frío y cerros */for(let i=0;i<24;i++){const a=3.45+i*.107+az(i,1)*.06,r=7.3+az(i,2)*2,q=new THREE.Group();q.position.set(Math.cos(a)*r,0,Math.sin(a)*r);q.scale.setScalar(.75+az(i,3)*.55);g.add(q);palo(q,V(0,0,0),V(.15,1.9,0),.12,tron);for(let j=0;j<4;j++){const s=es(q,.75-j*.1,mat(['#3F6F4C','#4F8258','#345E45'][(i+j)%3]),.1+(az(i*4+j,4)-.3)*.7,1.5+j*.42,(az(i*4+j,5)-.5)*.7);s.scale.y=.62}}
+ const cer=giro(g,[[3.2,0],[2.4,1.4],[1.4,2.7],[.6,3.5],[0,3.7]],new THREE.MeshStandardMaterial({vertexColors:true,roughness:1}),-5.4,-.2,-6.6,40);{const a=cer.geometry.attributes.position,K=[];for(let i=0;i<a.count;i++){const n=fbm(a.getX(i)*1.3+7,a.getZ(i)*1.3),y=a.getY(i);a.setX(i,a.getX(i)*(.8+n*.4));a.setZ(i,a.getZ(i)*(.8+n*.4));const c=y>2.1+n?C('#FFFFFF'):C('#6F7F86').lerp(C('#55666E'),n);K.push(c.r,c.g,c.b)}cer.geometry.setAttribute('color',new THREE.Float32BufferAttribute(K,3));cer.geometry.computeVertexNormals()}const c3=cer.clone();c3.position.set(4.9,-.2,-7);c3.scale.set(.9,1.05,.7);g.add(c3)}
+/* ================= Rapanui ================= */
+{const g=GS[3];suelo(g,R0,['#9DBB57','#7FA548','#7A4B35'],(x,z,n)=>z<-5.2?-.05-sst(-5.2,-8,z)*.0-sst(5.2,7.6,-z)*.95:-.03+(n-.5)*.12*(Math.abs(z)>3.4?1:0));const mar=ci(g,R0*1.002,R0*1.002,.02,new THREE.MeshPhysicalMaterial({color:'#2FA3C7',transparent:true,opacity:.82,roughness:.1,clearcoat:1}),0,-.42,0,96);mar.castShadow=false;giro(g,[[R0,-1.1],[R0*1.004,-1.05],[R0*1.004,-.43]],new THREE.MeshPhysicalMaterial({color:'#2589AB',transparent:true,opacity:.75}),0,0,0,96);
+ pasto(g,900,R0-.4,['#8DB24C','#A9C565','#749A42'],(x,z)=>z<-4.9||Math.abs(x)<7&&Math.abs(z)<1.6||Math.hypot(x/4.6,(z-1.8)/2.9)<1,.3);for(let i=0;i<34;i++)roca(g,(az(i,1)-.5)*17,-.15,-5.6-az(i,2)*1.3,.18+az(i,3)*.4,mat(['#4A3B38','#5C4A45','#3F3331'][i%3]),.7);
+ const LX=6.6,LZ=1.25,H=1.95,bas=['#5D5A5C','#6E6A6B','#4F4C4F'].map(c=>mat(c)),f=(u,v)=>{const a=u*6.2832+Math.PI/2,b=v*Math.PI/2,c=Math.cos(a),x=LX*Math.sign(c)*Math.pow(Math.abs(c),.9)*(1-.22*v*v),w=Math.pow(Math.max(0,1-Math.pow(Math.abs(c),2.2)),.75);const e=1-Math.pow(Math.abs(x)/LX,2.4);return[x,.18+H*Math.pow(Math.max(0,e),.55)*Math.sin(b),-Math.sign(Math.sin(a))*LZ*w*Math.cos(b)]};const pta=p=>p.z>0&&Math.abs(p.x)<.52&&p.y<.98;
+ /* base de piedras */const ba=new THREE.Group();g.add(ba);const nP=46;for(let i=0;i<nP;i++){const u=(i+.5)/nP,p=V(...f(u,0)),q=V(...f((i+.95)/nP,0)),r=V(...f((i+.05)/nP,0));if(Math.abs(p.x)<.5&&p.z>0)continue;const L=Math.max(.3,q.distanceTo(r)),m=caja(ba,L*.98,.36,.36,.08,bas[i%3],p.x,.14,p.z);m.rotation.y=-Math.atan2(q.z-r.z,q.x-r.x);const h=ci(ba,.06,.06,.03,mat('#1E1A1C'),p.x,.325,p.z,12);h.castShadow=false}pon(3,ba,0,.25,'piedra');
+ const va=new THREE.Group();g.add(va);for(let i=1;i<22;i++){const x=-LX+i*2*LX/22,ca=Math.min(1,Math.abs(x)/LX),c=Math.pow(ca,1/.9),w=Math.pow(Math.max(0,1-Math.pow(c,2.2)),.75),e=Math.pow(Math.max(0,1-Math.pow(ca,2.4)),.55),P=[];if(Math.abs(x)<.01){continue}for(let j=0;j<=12;j++){const t=j/12*Math.PI;P.push([x*(1-.2*Math.sin(t)*ca*ca),.18+H*e*Math.sin(t)*.97,LZ*w*Math.cos(t)*.97])}tubo(va,P,.045,tron2,22)}{const P=[];for(let j=0;j<=20;j++){const x=(j/10-1)*LX*.77,e=Math.pow(1-Math.pow(Math.abs(x)/LX,2.4),.55);P.push([x,.2+H*e,0])}tubo(va,P,.055,tron,50);for(const s of[-1,1]){const Q=[];for(let j=0;j<=20;j++){const c=(j/10-1)*.9;const x=c*LX,w=Math.pow(Math.max(0,1-Math.pow(Math.abs(c),2.4)),.75),e=Math.pow(1-Math.pow(Math.abs(c),2.4),.55);Q.push([x,.18+H*e*.66,s*LZ*w*.72])}tubo(va,Q,.035,tron2,50)}}pon(3,va,.25,.5,'arma');
+ for(const fr of[0,1]){const m=paja(g,(u,v)=>f((fr?.25:.75)+u*.5,v),230,15,.5,['#C4A052','#8F7238'],fr+21,p=>!pta(p));const zz=f((fr?.25:.75)+.25,0)[2]>0;pon(3,m,.5,1,'techo','llena',zz);pon(3,rec(piel(g,(u,v)=>{const p=f((fr?.25:.75)+u*.5,v);return pta(V(...p))?[p[0],p[1],p[2]*.4]:p},new THREE.MeshStandardMaterial({color:'#735A2A',roughness:1,side:2}),90,14)),.5,1,'techo','llena',zz)}
+ /* entrada en túnel */const tn=new THREE.Group();g.add(tn);{const fT=(u,v)=>{const a=u*Math.PI;return[Math.cos(a)*.66,.05+Math.sin(a)*1.05,.75+(1-v)*1.35]};paja(tn,(u,v)=>fT(1-u,v),26,6,.45,['#C4A052','#8F7238'],31);piel(tn,fT,new THREE.MeshStandardMaterial({color:'#3B2C18',roughness:1,side:2}),16,2);for(const s of[-1,1])caja(tn,.26,.3,1.1,.07,bas[0],s*.72,.14,1.65)}pon(3,tn,.55,.7,'puerta','crece',true);
+ /* patio de cantos rodados */{const n=520,im=new THREE.InstancedMesh(new THREE.SphereGeometry(1,8,6),mat('#fff'),n),o=new THREE.Object3D();let k=0;for(let i=0;i<n*3&&k<n;i++){const x=(az(i,1)-.5)*8.4,z=1.45+az(i,2)*3;if(Math.hypot(x/4.2,(z-1.4)/2.9)>1||Math.abs(x)<.6&&z<2.3)continue;o.position.set(x,.03,z);o.scale.set(.13+az(i,3)*.08,.07,.11+az(i,4)*.07);o.rotation.y=az(i,5)*3;o.updateMatrix();im.setMatrixAt(k,o.matrix);im.setColorAt(k++,C(['#7D7673','#938B85','#655F5E'][i%3]))}im.count=k;im.receiveShadow=true;g.add(im);toc(3,im,'patio')}
+ for(let i=0;i<6;i++)caja(g,.9,.06,.6,.03,mat('#D9C48E'),-4.4+i*1.75,.08,0);for(const[x,z]of[[2.9,3.1],[-2.6,3.4]])giro(g,[[.3,0],[.5,.08],[.55,.2],[.42,.24],[.36,.12],[0,.1]],bas[1],x,.05,z,18);
+ /* palmas y colinas */for(const[x,z,k]of[[-7.6,-2.6,1],[7.7,-1.9,1.15],[-8,3.2,.85]]){const q=new THREE.Group();q.position.set(x,0,z);q.scale.setScalar(k);g.add(q);tubo(q,[[0,0,0],[.1,1.7,0],[.32,3.3,.05]],.17,mat('#A58A66'),16);for(let i=0;i<11;i++){const a=i*.571,h=[];const l=1.7+az(i,2)*.4;tubo(q,[[.32,3.3,.05],[.32+Math.cos(a)*l*.5,3.85,Math.sin(a)*l*.5],[.32+Math.cos(a)*l,3.2,Math.sin(a)*l]],.03,mat('#5E8F45'),8);for(let j=1;j<9;j++){const t=j/8,px=.32+Math.cos(a)*l*t,py=mix(3.3,3.2,t)+Math.sin(t*Math.PI)*.62,pz=Math.sin(a)*l*t;for(const s of[-1,1]){const b=bx(q,.5*(1.15-t*.6),.015,.09,'#6FA64E',px+Math.sin(a)*s*.2,py-.09,pz-Math.cos(a)*s*.2);b.rotation.set(0,Math.PI/2-a,s*-.6);}}}}
+ const col=giro(g,[[3.1,0],[2.7,.7],[1.9,1.5],[1.1,1.95],[.75,1.9],[0,1.75]],mat('#A9B863'),6.1,-.25,-3.6,50);col.scale.z=.62}
+/* ---------- Avance de la construcción ---------- */
+function arma(){const i=E.c,k=E.k/100;for(const m of ANI[i]){const u=m.userData,q=clamp((k-u.a)/(u.b-u.a),0,1),oc=E.ad&&u.fr;m.visible=q>0&&!oc;if(!m.visible)continue;if(u.t=='crece')m.scale.set(u.s0.x,u.s0.y*Math.max(.01,q),u.s0.z);else if(u.t=='llena'){if(m.isInstancedMesh)m.count=Math.floor(u.n*q);else m.geometry.setDrawRange(0,Math.floor(u.n*q/6)*6)}}sucio=true}
+const ETP=[['Los muros crecen','Se ponen adobes, uno sobre otro.'],['Se para el armazón','Los troncos sostienen todo.'],['Se doblan las varas','Se clavan en el suelo y se amarran.'],['Se ponen las piedras','Cada piedra tiene hoyos para las ramas.']];
+const cual=()=>E.k<2?['Solo el terreno','¿Qué material usarías aquí?']:E.k<45?ETP[E.c]:E.k<100?['Se cubre la casa',CS[E.c].mt]:null;
+function cambia(c,o={}){Object.assign(E,{c,k:100,ad:false,sel:'',msg:'',play:false,...o});GS.forEach((g,i)=>g.visible=i==c);$('cs').innerHTML=Object.entries(CS[c].o).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');E.vis.add(c);estado()}
+function sel(k){const d=CS[E.c].o[k];if(!d)return;E.sel=k;const dentro=['fuego','banco','cama'].includes(k);if(dentro&&E.k>40)E.ad=true;if(k=='arma')E.k=E.c==2?41:E.c==3?50:42;else if(['techo','muro','puerta','pieza'].includes(k)&&E.k<100)E.k=100;E.msg=`<b>${d[0]}.</b> ${d[1]}`;estado()}
+function estado(){const c=CS[E.c],e=cual();for(const b of $('gm').children)b.setAttribute('aria-pressed',b.dataset.c==E.c);for(const b of $('cs').children)b.setAttribute('aria-pressed',b.dataset.k==E.sel);$('co').value=E.k;$('oco').textContent=Math.round(E.k)+' %';$('bad').textContent=E.ad?'Cerrar la casa':'Mirar adentro';$('bad').setAttribute('aria-pressed',E.ad);$('bplay').textContent=E.play?'Pausa':'Construir desde cero';
+ $('d0').textContent=c.l;$('t0').textContent=c.lt;$('d1').textContent=c.m;$('t1').textContent=c.mt;$('d2').textContent=c.v;$('t2').textContent=c.vt;$('aviso').innerHTML=E.msg||(e?`<b>${e[0]}.</b> ${e[1]}`:`<b>${c.n}.</b> ${c.l}. ${c.lt}`);arma()}
+const angV=()=>innerWidth<innerHeight*.8;
+const VISTAS={todo:{n:'La casa y su lugar',cam:()=>angV()?[[6,11.5,29],[0,1,0]]:E.c==1?[[12,7.4,13.6],[.3,1.2,.2]]:[[5.4,7.6,17.2],[0,1.2,.2]]},cerca:{n:'De cerca',cam:()=>angV()?[[3,5,17],[0,1.4,0]]:E.c==1&&!E.ad?[[9.5,3.4,6.4],[1,1.5,0]]:[[3.2,4.4,11],[0,1.3,0]]},arriba:{n:'Desde arriba',cam:()=>[[0,angV()?27:18,.1],[0,0,0]]}};
+$('gm').onclick=e=>{const c=e.target.dataset.c;if(c!=null)cambia(+c)};$('co').oninput=e=>{E.k=+e.target.value;E.play=false;E.msg='';E.sel='';estado()};$('bad').onclick=()=>{E.ad=!E.ad;E.k=Math.max(E.k,100);E.msg='';if(E.ad)volar('cerca');estado()};$('bplay').onclick=()=>{if(E.play)E.play=false;else{E.k=0;E.ad=false;E.msg='';E.sel='';E.play=true}estado()};$('bvo').onclick=()=>voz($('aviso').textContent);$('cs').onclick=e=>{const k=e.target.dataset.k;k&&sel(k)};
+alTocar(()=>TOC[E.c].filter(m=>m.visible),h=>{for(let o=h.object;o;o=o.parent)if(o.userData.k)return sel(o.userData.k)});
+et('Llamas',()=>[-4.7,2.7,4.6],'',()=>E.c==0);et('Puerta',()=>[.0,2.5,2.1],'',()=>E.c==0&&!E.ad&&E.k>95);et('Puerta al este',()=>[4.4,2.6,0],'',()=>E.c==1&&E.k>60);et('Fogón',()=>[0,E.c==1?1.7:1.5,E.c==1?.1:-.7],'',()=>(E.c==1||E.c==2)&&(E.ad||E.k<40));et('Canoa',()=>[1.2,.9,6.1],'',()=>E.c==2);et('Entrada',()=>[0,1.7,2.1],'',()=>E.c==3&&E.k>75&&!E.ad);et('Patio de piedras',()=>[2.4,.4,3.5],'',()=>E.c==3);
+const cfg=(c,o,v='todo')=>{cambia(c,o);volar(v)};
+const PASOS=[
+ ['Frío y sol en la altura','Los aymaras hicieron casas de barro y piedra. En el altiplano hay pocos árboles.',()=>cfg(0)],
+ ['La ruka','En el sur hay bosques y llueve mucho. ¿Por qué el techo llega casi al suelo?',()=>cfg(1)],
+ ['Alrededor del fuego','Toca «Mirar adentro» en «Explorar». El fogón está al centro y la familia se sienta alrededor.',()=>cfg(1,{ad:true},'cerca')],
+ ['Una casa para viajar','El pueblo kawésqar era nómade. Al irse, dejaban las varas y se llevaban los cueros.',()=>cfg(2)],
+ ['Contra el viento','La hare paenga parece un bote dado vuelta. El viento le pasa por encima.',()=>cfg(3)],
+ ['Constrúyela tú','Mueve «Construir». ¿Qué se pone primero y qué al final?',()=>{cfg(3,{k:0});E.play=true;estado()}]];
+const CTL={minDistance:5,maxDistance:38,maxPolarAngle:1.5};
+const angosta=matchMedia('(max-width:760px)'),ubicaB=()=>{angosta.matches?$('rec').append($('gm')):$('rep').prepend($('gm'))};angosta.addEventListener('change',ubicaB);ubicaB();
+function alCuadro(dt,T){if(E.play){E.k=Math.min(100,E.k+dt*(quieto?200:15));if(E.k>=100)E.play=false;estado()}if(quieto)return;if(E.c==1||E.c==2||E.c==0){LLA.forEach((m,i)=>m.scale.set(1+.1*Math.sin(T*9+i),1+.18*Math.sin(T*11+i*2),1));if(E.ad||E.k<45)sucio=true}if(E.c==2){ANI.ca.position.y=-.36+Math.sin(T*1.1)*.05;ANI.ca.rotation.z=Math.sin(T*.9)*.025;sucio=true}}
+function fichas(){}
+function inicio(){cambia(0);irPaso(0,false)}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+
+/* ---------- Evaluación final ---------- */
+Evaluacion({meta:'Relacionar la casa de cada pueblo con el lugar donde vivía y los materiales que tenía cerca.',
+antes:{p:'¿por qué las casas de los pueblos originarios son distintas?',op:['Porque usaban lo que tenían cerca','Porque les gustaban más unas que otras','Porque no sabían hacerlas iguales'],ok:0,por:'Cada pueblo conocía muy bien su lugar. Usó sus materiales y se protegió de su clima.'},
+retos:[
+{t:'La casa que viaja',x:'Busca la casa de un pueblo nómade. Muestra solo las varas, como quedaba cuando la familia se iba.',pre:()=>cfg(0),pista:'Este pueblo viajaba en canoa. Baja «Construir» hasta que no se vean los cueros.',ok:()=>E.c!=2?'Ese pueblo vivía mucho tiempo en el mismo lugar.':E.k>40?'Es este pueblo, pero todavía están las ramas o los cueros.':E.k<30?'Faltan varas. Sube un poco «Construir».':true,si:'Es la vivienda kawésqar. Las varas quedaban listas para quien llegara después.'},
+{t:'El centro de la familia',x:'Ve a la ruka y toca el lugar que da calor y reúne a la familia.',pre:()=>cfg(3),pista:'Elige «Mapuche» y mira adentro.',ok:()=>E.c!=1?'Esa no es la ruka.':E.sel!='fuego'?'Estás en la ruka. ¿Qué hay justo al centro?':true,si:'Es el fogón. En mapudungun se llama kutral.'},
+{t:'Pocos árboles, mucho frío',x:'Encuentra la casa hecha para un lugar alto, con noches heladas y pocos árboles. Toca lo que guarda el calor.',pre:()=>cfg(2),pista:'Está en el norte, cerca de los volcanes. ¿De qué son sus muros?',ok:()=>E.c!=0?'En ese lugar hay otro clima. Sigue buscando.':E.sel!='muro'?'Es esta casa. Ahora toca lo que guarda el calor.':true,si:'Es la casa aymara. Los muros de adobe se calientan de día y entibian la noche.'}],
+proyecto:{met:'Aprendizaje basado en proyectos',t:'Una casa para mi lugar',x:'En grupos, construyan la maqueta de una de estas casas con materiales parecidos a los reales.',pasos:['Elijan una casa y anoten qué materiales tenía y por qué.','Busquen materiales parecidos: palitos, barro, pasto seco o género.','Construyan en orden: primero lo que sostiene y después lo que cubre.','Preséntenla y cuenten cómo protegía del clima. Digan también que ese pueblo existe hoy.'],crit:[['Materiales','No se parecen','Algunos se parecen','Se parecen y explicamos por qué'],['El lugar','No lo nombramos','Dijimos dónde está','Unimos la casa con su clima'],['Respeto','Hablamos sin saber','Buscamos información','Buscamos información y contamos que el pueblo vive hoy']]},
+prof:['Tiempo sugerido: 25 minutos con el simulador y dos o tres clases para la maqueta.','Habla en presente cuando corresponda. Son pueblos vivos y puede haber estudiantes que pertenezcan a ellos.','Si pueden, inviten a una educadora o educador tradicional a revisar la maqueta con el curso.']});
+</script>
+</body>
+</html>

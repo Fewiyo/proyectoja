@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La balanza misteriosa · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de ecuaciones de un paso para 3° básico en Chile, ligado al OA 13 de Matemática. Descubre cuánto esconde la caja equilibrando una balanza con sumas y restas hasta 100. También: ecuación, igualdad, incógnita, número desconocido, símbolo, equilibrio, álgebra, patrones.">
+<meta name="description" content="Simulador 3D para la clase: descubre qué número esconde la caja sin romper el equilibrio de la balanza.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="La balanza misteriosa · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: descubre qué número esconde la caja sin romper el equilibrio de la balanza.">
+<meta property="og:image" content="https://proyectoja.cl/img/la-balanza-misteriosa.webp"><meta property="og:url" content="https://proyectoja.cl/la-balanza-misteriosa/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<link rel="stylesheet" href="../simuladores-educativos/evaluacion.css">
+<style>
+#esc{background:linear-gradient(#FFE9B8,#FFD9C2 70%,#F6C6A6)}
+#gm{display:flex;flex-wrap:wrap;gap:7px}#rep #gm button{padding:0 14px}
+#ec{flex:1 1 100%;font:800 26px/1.1 var(--fd);margin:0;letter-spacing:.02em}#ec i{display:inline-block;width:.92em;height:.92em;background:var(--lila);border:2.5px solid var(--tinta);border-radius:.16em;vertical-align:-.1em}
+.cj{display:inline-block;width:.85em;height:.85em;background:var(--lila);border:2px solid var(--tinta);border-radius:.16em;vertical-align:-.08em}
+#est article{padding:14px 16px}#est .va{font:800 26px/1.15 var(--fd);margin:4px 0 6px}#est p{margin:0}
+#ac{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}#ac h3{margin:0 0 6px}#ac .chips{margin:0}@media(max-width:560px){#ac{grid-template-columns:minmax(0,1fr)}}
+#rec #gm{grid-column:1/-1;gap:5px;margin-top:2px}#rec #ec{font-size:23px;text-align:center}#rec #gm button{width:auto;height:44px;border-radius:99px;padding:0 3px;font-size:14px;flex:1}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Buscando las pesas…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>La balanza misteriosa</h1><p>Matemática, 3° básico · OA 13</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div id="gm"><p id="ec"></p><button id="m10">Quitar 10</button><button id="m1">Quitar 1</button><button id="bab">Abrir caja</button><button id="bplay" hidden></button></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Jugar" data-i="ctl"><h2>Jugar</h2>
+<div class="pan">
+   <div id="ac"><div><h3 data-ficha>Platillo izquierdo</h3><div class="chips"><button data-l="0" data-n="10">+10</button><button data-l="0" data-n="1">+1</button><button data-l="0" data-n="-1">−1</button><button data-l="0" data-n="-10">−10</button></div></div><div><h3>Platillo derecho</h3><div class="chips"><button data-l="1" data-n="10">+10</button><button data-l="1" data-n="1">+1</button><button data-l="1" data-n="-1">−1</button><button data-l="1" data-n="-10">−10</button></div></div></div>
+   <h3 style="margin-top:16px">Elige una balanza</h3><div class="chips" id="cas"></div>
+   <label class="sub" style="display:block;margin-top:14px" for="res">Mi respuesta: en la caja hay</label><input id="res" type="number" min="0" max="100" inputmode="numeric" style="width:110px;min-height:46px;border:2px solid var(--tinta);border-radius:12px;padding:0 12px;font:800 20px var(--fd);background:var(--blanco);color:inherit">
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="¿Qué hay?" data-i="datos"><h2>¿Qué hay?</h2>
+<div id="est"><article class="card"><h3>Izquierda</h3><p class="va" id="d0"></p><p id="t0"></p></article><article class="card"><h3>Derecha</h3><p class="va" id="d1"></p><p id="t1"></p></article><article class="card"><h3>La balanza</h3><p class="va" id="d2"></p><p id="t2"></p></article></div>
+<p id="hi" style="margin:14px 0 0;line-height:1.6"></p>
+</section>
+
+<section class="sec" id="v-eval" data-t="Evaluación" data-i="eval"></section>
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>¿Qué significa el signo igual?</summary><p>Que los dos lados valen lo mismo. No quiere decir «aquí va el resultado».</p></details>
+<details><summary>¿Por qué hay que quitar lo mismo a los dos lados?</summary><p>Porque si quitas solo de un lado, ese lado queda más liviano y la balanza se inclina.</p></details>
+<details><summary>¿Cómo sé cuánto hay en la caja sin abrirla?</summary><p>Deja la caja sola en su platillo, sin perder el equilibrio. Lo que queda en el otro lado es lo que vale la caja.</p></details>
+<details><summary>¿Cómo compruebo mi respuesta?</summary><p>Pon tu número en el lugar de la caja y mira si la igualdad se cumple.</p></details>
+<details><summary>Si □ − 5 = 12, ¿por qué se suma 5?</summary><p>Porque a la caja le quitaron 5. Al devolvérselos, y sumar lo mismo al otro lado, la caja vuelve a estar completa.</p></details>
+<details><summary>¿Puedes inventar una balanza para otra persona?</summary><p>Piensa un número, escóndelo y dale una pista verdadera.</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/sites/default/files/adjuntos/recursos/2026-02/MAT_3B_OAC.pdf">Matemática 3° básico, OA 13</a>: resolver ecuaciones de un paso que involucren adiciones y sustracciones y un símbolo geométrico que represente un número desconocido, en forma pictórica y simbólica, del 0 al 100.</p><ul><li>Modelo y preguntas: elaboración propia</li></ul>
+<p style="margin-top:12px">La evaluación final sigue el ciclo de planificar, monitorear y evaluar el propio aprendizaje que recomienda la <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition">Education Endowment Foundation</a>, y el uso formativo que plantea el <a href="https://www.curriculumnacional.cl/614/articles-332421_archivo_01.pdf">Ministerio de Educación</a>.</p></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>La caja vacía no pesa nada. En una balanza real habría que descontarla.</li>
+<li>Cuando a la caja le falta algo, se ve un globo que tira hacia arriba. Es una forma de mostrar la resta.</li>
+<li>Cada pesa chica vale 1 y cada pesa grande vale 10.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script src="../simuladores-educativos/evaluacion.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Taller: luces, materiales y piezas que se repiten. luz() prende la escena; las piezas reciben (padre, medidas…, material, x, y, z). */
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2,...o}),mt=m=>typeof m=='string'?mat(m):m;
+let sol;function luz({cielo=.8,sol:f=2.5,env=.45,tam=12,pos=[-12,22,14],piso='#D9C9A5',color='#FFF1D8',alto=.8}={}){ren.toneMappingExposure=1.05;const p=new THREE.PMREMGenerator(ren);S.environment=p.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=env;S.add(new THREE.HemisphereLight('#fff',piso,cielo));sol=new THREE.DirectionalLight(color,f);sol.position.set(...pos);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-tam,right:tam,top:tam*alto,bottom:-tam*alto,near:1,far:90});sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol)}
+const en_=(g,m,p,x,y,z)=>{const o=malla(g,mt(m),p);o.position.set(x,y,z);return o};
+const bx=(p,w,h,d,m,x=0,y=0,z=0)=>en_(new THREE.BoxGeometry(w,h,d),m,p,x,y,z),ci=(p,a,b,h,m,x=0,y=0,z=0,n=32)=>en_(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z),es=(p,r,m,x=0,y=0,z=0)=>en_(new THREE.SphereGeometry(r,32,24),m,p,x,y,z),co=(p,r,h,m,x=0,y=0,z=0,n=28)=>en_(new THREE.ConeGeometry(r,h,n),m,p,x,y,z),to=(p,r,t,m,x=0,y=0,z=0,a=Math.PI*2)=>en_(new THREE.TorusGeometry(r,t,14,56,a),m,p,x,y,z);
+const palo=(p,a,b,r,m)=>{const o=en_(new THREE.CylinderGeometry(r,r,a.distanceTo(b),12),m,p,0,0,0);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5);return s};
+/* lámina o prisma a partir de una silueta, centrado en z */
+const extr=(p,s,d,m,x=0,y=0,z=0,b=.05)=>en_(new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:20}).translate(0,0,-(d-2*b)/2),m,p,x,y,z);
+/* caja de cantos redondeados y losa acostada */
+const caja=(p,w,h,d,r,m,x=0,y=0,z=0)=>{const b=Math.min(r*.6,d/3);return extr(p,rr(w-2*b,h-2*b,r),d,m,x,y,z,b)},losa=(p,w,d,r,h,m,x=0,y=0,z=0)=>{const o=caja(p,w,d,h,r,m,x,y,z);o.rotation.x=-Math.PI/2;return o};
+const curva=(P,c=false,t=.5)=>new THREE.CatmullRomCurve3(P.map(p=>V(...p)),c,'catmullrom',t),tubo=(p,P,r,m,n=60)=>en_(new THREE.TubeGeometry(P.getPointAt?P:curva(P),n,r,12),m,p,0,0,0),giro=(p,P,m,x=0,y=0,z=0,n=56)=>en_(new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),n),m,p,x,y,z);
+/* silueta suave que pasa por los puntos */
+const sil=P=>{const s=new THREE.Shape(),n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];s.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));return s};
+/* textura con texto; devuelve un material */
+const rotulo=(t,{c='#1E2A3A',f='#FFFDF6',w=256,h=256,k=.62,peso=800,op=1}={})=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}let s=h*k;do{x.font=`${peso} ${s}px "Bricolage Grotesque",system-ui`;s-=2}while(x.measureText(t).width>w*.88&&s>8);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.53);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;return new THREE.MeshStandardMaterial({map:T,roughness:.6,transparent:!f,opacity:op})};
+const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p,x,y,z);o.castShadow=false;return o};
+/* árbol de copa irregular */
+const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
+const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
+/* voz del navegador */
+function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+/* caso: [nombre, valor de la caja, lo que se suma (o resta) en la izquierda, lo que hay a la derecha] */
+const CA=[['□ + 5 = 12',7,5,12],['□ + 13 = 20',7,13,20],['□ + 24 = 58',34,24,58],['□ − 5 = 12',17,-5,12],['□ − 12 = 30',42,-12,30],['□ + 37 = 90',53,37,90]];
+const E={play:false,tx:'',vista:'todo',etq:true,msg:'',c:0,x:7,a:5,b:12,ab:false,an:0,va:0,mov:0,tapa:0,his:[],orig:[5,12],cerr:false};
+luz({tam:11,alto:.9,pos:[-9,17,12],env:.5,cielo:.75,sol:2.4});
+/* ---------- Mesa y fondo ---------- */
+losa(S,19,9,.8,.7,br('#E3A56B',{roughness:.6}),0,-.4,0);for(let i=0;i<6;i++)losa(S,18.4,.03,.01,.02,mat('#C98A4B'),0,-.03,-3.7+i*1.5);for(const x of[-8.4,8.4])for(const z of[-3.6,3.6])caja(S,.7,5,.7,.1,mat('#B87945'),x,-3.2,z);
+/* ---------- La balanza ---------- */
+const oro=br('#FFB627',{metalness:.35,roughness:.28,clearcoat:.7}),osc=br('#2F4A6B',{roughness:.35}),BA=new THREE.Group();S.add(BA);
+giro(BA,[[0,0],[2,0],[2.05,.12],[1.9,.32],[1.1,.46],[.55,.75],[.36,1.3],[.3,2.4],[.4,2.7],[.28,3],[.25,5.3],[.42,5.55],[0,5.6]],osc,0,0,0);to(BA,.4,.09,oro,0,2.7,0).rotation.x=Math.PI/2;
+const BR=new THREE.Group();BR.position.y=5.7;BA.add(BR);{const s=new THREE.Shape();s.moveTo(-4.7,-.02);s.quadraticCurveTo(-2.4,.12,0,.46);s.quadraticCurveTo(2.4,.12,4.7,-.02);s.quadraticCurveTo(4.85,-.16,4.65,-.24);s.quadraticCurveTo(2.2,-.2,0,-.34);s.quadraticCurveTo(-2.2,-.2,-4.65,-.24);s.quadraticCurveTo(-4.85,-.16,-4.7,-.02);extr(BR,s,.34,oro,0,0,0,.07);ci(BR,.36,.36,.6,osc,0,0,0).rotation.x=Math.PI/2;es(BR,.2,oro,0,0,.32)}
+const AG=new THREE.Group();BR.add(AG);{const a=co(AG,.13,1.5,br('#FF6B4A'),0,-1.05,.36,20);a.rotation.x=Math.PI}
+/* cuadrante */{const a=en_(new THREE.RingGeometry(1.55,1.95,48,1,Math.PI*1.27,Math.PI*.46),new THREE.MeshStandardMaterial({color:'#FFFDF6',side:2}),BA,0,5.7,.3);for(let i=-4;i<=4;i++){const g=i*.17,m=bx(BA,i?.04:.09,i?.2:.34,.03,i?'#1E2A3A':'#2E9E6B',Math.sin(g)*1.76,5.7-Math.cos(g)*1.76,.33);m.rotation.z=g}}
+const PLA=[-1,1].map(s=>{const g=new THREE.Group();BA.add(g);giro(g,[[0,-.06],[1.75,-.02],[2.05,.2],[2.12,.3],[2,.28],[1.7,.08],[0,.05]],oro,0,0,0);for(let i=0;i<3;i++){const a=i/3*6.283+.5;palo(g,V(Math.cos(a)*2,.25,Math.sin(a)*2),V(0,3.15,0),.028,osc)}es(g,.13,osc,0,3.18,0);const t=ci(g,2.1,2.1,2.6,new THREE.MeshBasicMaterial({visible:false}),0,1.2,0);t.castShadow=false;t.userData.l=s>0?1:0;return{g,s,t,ps:[]}});
+/* ---------- Pesas: diez grandes y nueve chicas por lado, más las que hagan falta ---------- */
+const mD=br('#4C94E0',{roughness:.35}),mU=br('#7BD8B0',{roughness:.35}),mN=br('#FF8A6B',{roughness:.35}),r10=rotulo('10',{f:'#DCEBFA',k:.6,w:128,h:128}),r1=rotulo('1',{f:'#E3F7EE',k:.7,w:128,h:128});
+const pesa=(d)=>{const g=new THREE.Group(),k=d?1:.62;giro(g,[[0,0],[.33,0],[.36,.05],[.36,.5],[.3,.6],[.12,.64],[.1,.74],[.16,.82],[.14,.92],[0,.95]].map(p=>[p[0]*k,p[1]*k]),d?mD:mU,0,0,0,28);const f=en_(new THREE.CircleGeometry(.23*k,24),d?r10:r1,g,0,.28*k,.365*k);f.castShadow=false;return g};
+const PE=PLA.map(p=>[1,0].map(d=>[...Array(d?10:19)].map(()=>{const g=pesa(d);g.visible=false;p.g.add(g);g.userData={y:3,v:0};return g})));
+/* caja misteriosa */const CJ=new THREE.Group();PLA[0].g.add(CJ);const mC=br('#B9A7F2',{roughness:.4});{const c=(w,h,d,x,y,z)=>caja(CJ,w,h,d,.06,mC,x,y,z);c(1.5,.12,1.5,0,.1,0);c(1.5,1.3,.12,0,.72,.7);c(1.5,1.3,.12,0,.72,-.7);for(const s of[-1,1])c(.12,1.3,1.3,s*.7,.72,0);plano(CJ,.95,.95,rotulo('?',{f:'#B9A7F2',k:.95}),0,.72,.775)}
+const TP=new THREE.Group();TP.position.set(0,1.38,-.75);CJ.add(TP);caja(TP,1.68,.2,1.68,.07,br('#8E77E6',{roughness:.4}),0,.08,.75);caja(TP,.26,.06,1.7,.02,br('#FFB627'),0,.2,.75);
+const nC=plano(CJ,1.3,.9,new THREE.MeshStandardMaterial({color:'#fff',transparent:true}),0,2.15,0);nC.visible=false;
+/* globos: lo que le falta a la caja */const GL=[...Array(3)].map((_,i)=>{const g=new THREE.Group();CJ.add(g);const m=es(g,.42,br(['#FF6B4A','#F59CC8','#FFB627'][i],{roughness:.15,clearcoat:1}),0,0,0);m.scale.y=1.18;co(g,.07,.12,br('#FF6B4A'),0,-.53,0);return g});const hiG=GL.map(()=>{const l=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:'#1E2A3A'}));CJ.add(l);return l});
+/* ---------- Lógica ---------- */
+const izq=()=>E.x+E.a,der=()=>E.b,sg=n=>n<0?' − '+(-n):n?' + '+n:'',ecu=(c='<i></i>',a=E.a,b=E.b)=>`${c}${sg(a)} ${izq()==der()?'=':'≠'} ${b}`,txt=s=>s.replace(/□/g,'<span class="cj"></span>');
+function mueve(l,n){if(l){if(E.b+n<0||E.b+n>100){E.msg='<b>No se puede.</b> Ese platillo va de 0 a 100.';return estado()}E.b+=n}else{if(E.x+E.a+n<0||E.a+n>99||E.a+n<-60){E.msg='<b>No se puede.</b> No queda tanto que quitar de ese lado.';return estado()}E.a+=n}E.msg='';E.his.push(`${n>0?'+':'−'}${Math.abs(n)} ${l?'a la derecha':'a la izquierda'}`);if(E.his.length>14)E.his.shift();estado()}
+function ambos(n){const s=E.a<0?1:-1;if(E.a==0){E.msg='<b>La caja ya está sola.</b> Mira el otro platillo.';return estado()}if(Math.abs(E.a)<n){E.msg=`<b>Es mucho.</b> Al lado de la caja ${E.a<0?'faltan':'hay'} solo ${Math.abs(E.a)}.`;return estado()}if(E.b+s*n<0){E.msg='<b>No se puede.</b> En el otro lado no hay tanto.';return estado()}E.a+=s*n;E.b+=s*n;E.his.push(`${s>0?'+':'−'}${n} a los dos lados`);E.msg=E.a==0?'<b>La caja quedó sola.</b> ¿Cuánto vale?':`<b>${s>0?'Sumaste':'Quitaste'} ${n} a cada lado.</b> La balanza sigue igual.`;estado()}
+function abre(){if(E.cerr){E.msg='<b>Está cerrada con llave.</b> En el desafío hay que descubrirlo sin mirar.';return estado()}E.ab=!E.ab;E.msg=E.ab?`<b>En la caja había ${E.x}.</b> ${E.orig[0]<0?`${E.x} − ${-E.orig[0]}`:`${E.x} + ${E.orig[0]}`} = ${E.x+E.orig[0]}.`:'';estado()}
+function acomoda(){const n=[Math.max(0,E.a),E.b];PE.forEach((L,l)=>{const d=Math.floor(n[l]/10),u=n[l]%10;let D=d,U=u;[D,U].forEach((q,t)=>L[t].forEach((g,i)=>{const o=g.visible;g.visible=i<q;if(!o&&g.visible){g.userData.y=quieto?0:2.6+i*.12}const cx=l?0:.55;if(!t){const c=l?5:3;const px=(i%c-(c-1)/2)*.74+(l?0:.72),pz=l?-.35-Math.floor(i/c)*.75+.2:.95-Math.floor(i/c)*.75;g.userData.p=[l?px*.86:px*.8+.35,pz]}else{const c=l?5:3;g.userData.p=l?[(i%c-2)*.52,.72+Math.floor(i/c)*.5]:[1.35+(i%2)*.0-Math.floor(i/5)*.0,0]}}));
+  if(!l)L[1].forEach((g,i)=>{const a=-.95+i*.27;g.userData.p=[Math.cos(a)*1.72-.02,Math.sin(a)*1.6]});if(!l)L[0].forEach((g,i)=>{const P=[[1.05,-.45],[1.05,.3],[.95,1.05],[.2,1.25],[-.55,1.3],[-1.2,1],[.7,-1.2],[-.1,-1.4],[-.85,-1.3]];g.userData.p=P[i%9]})});}
+function estado(){acomoda();const i=izq(),d=der(),eq=i==d;$('ec').innerHTML=ecu();$('m10').textContent=E.a<0?'Sumar 10':'Quitar 10';$('m1').textContent=E.a<0?'Sumar 1':'Quitar 1';$('bab').textContent=E.ab?'Cerrar caja':'Abrir caja';for(const b of $('cas').children)b.setAttribute('aria-pressed',b.dataset.c==E.c);
+ const s=E.a?E.a<0?`La caja, y le faltan ${-E.a}.`:`La caja y ${E.a} más.`:'La caja sola.';$('d0').innerHTML='<span class="cj"></span>'+sg(E.a);$('t0').textContent=s;$('d1').textContent=d;$('t1').textContent=`${Math.floor(d/10)} de diez y ${d%10} de uno.`;$('d2').textContent=eq?'En equilibrio':i>d?'Pesa más la izquierda':'Pesa más la derecha';$('t2').textContent=eq?E.a?'Los dos lados valen lo mismo.':`La caja vale lo mismo que ${d}.`:'Los lados ya no son iguales. Ajústalos.';
+ $('hi').innerHTML=E.his.length?`<b>Lo que has hecho:</b> ${E.his.join(', ')}.`:'';$('aviso').innerHTML=E.msg||(eq?E.a?`<b>Los dos lados valen lo mismo.</b> ¿Cuánto hay en la caja?`:`<b>La caja vale ${d}.</b> Quedó sola y la balanza está en equilibrio.`:`<b>La balanza se inclinó.</b> ${i>d?'La izquierda':'La derecha'} pesa más.`);
+ GL.forEach((g,k)=>g.visible=hiG[k].visible=E.a<0&&k<Math.ceil(-E.a/10));if(E.ab){nC.material.map?.dispose();nC.material=rotulo(String(E.x),{f:'#FFFDF6',w:256,h:176,k:.8})}sucio=true}
+$('cas').innerHTML=CA.map((c,i)=>`<button data-c="${i}">${txt(c[0])}</button>`).join('');
+const pon=(x,a,b,c=-1,o={})=>{Object.assign(E,{x,a,b,c,ab:false,msg:'',his:[],orig:[a,b],cerr:false,...o});$('res').value='';estado()};
+$('cas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const c=CA[b.dataset.c];pon(c[1],c[2],c[3],+b.dataset.c)};
+$('ac').onclick=e=>{const b=e.target.closest('button');b&&mueve(+b.dataset.l,+b.dataset.n)};$('m10').onclick=()=>ambos(10);$('m1').onclick=()=>ambos(1);$('bab').onclick=abre;
+$('res').onchange=()=>{if($('res').value==='')return;const v=+$('res').value;E.msg=v==E.x?`<b>¡Eso es!</b> Con ${v} la igualdad se cumple.`:`<b>Prueba otra vez.</b> Con ${v} los dos lados no valen lo mismo.`;estado()};
+et('Caja',()=>{const v=CJ.localToWorld(V(-.2,E.ab?2.8:1.85,0));return[v.x-.3,v.y,v.z]},'',()=>E.a>=0);et('En equilibrio',()=>[0,6.75,0],'hi',()=>Math.abs(E.an)<.004&&izq()==der());
+const angV=()=>innerWidth<innerHeight*.8;
+const VISTAS={todo:{n:'La balanza',cam:()=>angV()?[[0,6.2,29],[0,2.9,0]]:[[0,6,18.2],[0,2.6,0]]},izq:{n:'Platillo de la caja',cam:()=>[[-4,5,angV()?12:8],[-4.5,2.8,0]]},der:{n:'El otro platillo',cam:()=>[[4,5,angV()?12:8],[4.5,2.8,0]]}};
+const cfg=(i,v='todo')=>{const c=CA[i];pon(c[1],c[2],c[3],i);volar(v)};
+const PASOS=[
+ ['¿Qué esconde la caja?','La balanza está en equilibrio: los dos lados valen lo mismo. En la caja hay un número escondido.',()=>cfg(0)],
+ ['Quitar de un solo lado','Toca una pesa del platillo derecho para sacarla. ¿Qué le pasa a la balanza?',()=>cfg(0,'todo')],
+ ['Quitar de los dos lados','Toca «Quitar 1» hasta que la caja quede sola. Lo que queda al otro lado es su valor.',()=>cfg(1)],
+ ['Números más grandes','Ahora hay pesas de 10. Primero quita de 10 en 10 y después de 1 en 1.',()=>cfg(2)],
+ ['A la caja le falta algo','Los globos tiran hacia arriba: a la caja le quitaron 5. ¿Qué hay que hacer para devolvérselos?',()=>cfg(3)],
+ ['Abre y comprueba','Decide cuánto vale la caja, escríbelo en «Jugar» y ábrela. ¿Se cumple la igualdad?',()=>cfg(5)]];
+const CTL={minDistance:7,maxDistance:40,maxPolarAngle:1.55};
+alTocar(()=>[TP,...PE.flat(2)],h=>{for(let o=h.object;o;o=o.parent){if(o==TP)return abre();for(const l of[0,1])for(const t of[0,1])if(PE[l][t].includes(o))return mueve(l,t?-1:-10)}});
+const angosta=matchMedia('(max-width:760px)'),ubicaB=()=>{angosta.matches?$('rec').append($('gm')):$('rep').prepend($('gm'))};angosta.addEventListener('change',ubicaB);ubicaB();
+function alCuadro(dt,T){let v=false;const df=izq()-der(),me=clamp(Math.sign(df)*(.05+Math.abs(df)*.012),-.24,.24);if(quieto){E.an=me;E.va=0}else{const h=Math.min(dt,.03);for(let k=0;k<Math.ceil(dt/h);k++){E.va+=((me-E.an)*26-E.va*3.6)*h;E.an+=E.va*h}}if(Math.abs(me-E.an)>.0005||Math.abs(E.va)>.0005)v=true;else E.an=me;
+ BR.rotation.z=E.an;PLA.forEach(p=>{const x=p.s*4.62,c=Math.cos(E.an),s=Math.sin(E.an);p.g.position.set(x*c+.12*s,5.7+x*s-.12*c-3.18,0);p.g.rotation.z=-E.va*.12*0+Math.sin(E.va*.6)*.08});
+ for(const L of PE)for(const g of L.flat())if(g.visible){const u=g.userData;if(u.y>0){u.v+=dt*14;u.y=Math.max(0,u.y-u.v*dt);if(!u.y)u.v=0;v=true}g.position.set(u.p[0],.07+u.y,u.p[1])}
+ const tp=E.ab?1:0;if(Math.abs(tp-E.tapa)>.003){E.tapa+=(tp-E.tapa)*Math.min(1,dt*(quieto?99:6));v=true}else E.tapa=tp;TP.rotation.x=-E.tapa*1.9;nC.visible=E.tapa>.25;nC.position.y=1.1+E.tapa*1.15;nC.quaternion.copy(cam.quaternion);
+ if(E.a<0){GL.forEach((g,i)=>{const t=quieto?0:T;g.position.set((i-1)*.85+(GL[1].visible?0:.85),3.6+(i%2)*.45+Math.sin(t*1.3+i)*.07,-.1);if(g.visible)hiG[i].geometry.setFromPoints([g.position.clone().add(V(0,-.55,0)),V((i-1)*.15,1.6,0)])});if(!quieto)v=true}if(v)sucio=true}
+function fichas(){}
+function inicio(){irPaso(0,false);estado()}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+
+/* ---------- Evaluación final ---------- */
+Evaluacion({meta:'Descubrir un número escondido en una igualdad, manteniendo el equilibrio y comprobando la respuesta.',
+antes:{p:'la balanza está en equilibrio. Si quitas 3 de un lado, ¿qué tienes que hacer en el otro?',op:['Nada','Quitar 3 también','Agregar 3'],ok:1,por:'Los dos lados valen lo mismo. Para que siga siendo así, hay que hacer lo mismo en los dos.'},
+retos:[
+{t:'Deja la caja sola',x:'Deja la caja sola en su platillo sin que la balanza se incline.',pre:()=>{pon(26,14,40,-1,{cerr:true});volar('todo')},pista:'Al lado de la caja hay 14. ¿Cuánto hay que quitar de cada lado?',ok:()=>E.a?`Al lado de la caja todavía ${E.a<0?'faltan':'hay'} ${Math.abs(E.a)}.`:izq()!=der()?'La caja está sola, pero la balanza se inclinó. ¿Hiciste lo mismo en los dos lados?':true,si:'Quitaste 14 de cada lado. La caja vale 26, porque 26 + 14 = 40.'},
+{t:'Devuelve lo que falta',x:'A la caja le quitaron algo. Descubre cuánto tenía completa y escribe tu respuesta en «Jugar».',pre:()=>{pon(43,-18,25,-1,{cerr:true});volar('todo')},pista:'Los globos muestran que le faltan 18. Devuélveselos a la caja y suma lo mismo al otro lado.',ok:()=>{const v=$('res').value;return v===''?'Todavía no escribes tu respuesta en «Jugar».':+v==43?true:+v==25?'25 es lo que queda después de quitarle 18. ¿Cuánto tenía antes?':+v==7?'Restaste otra vez. A la caja hay que devolverle lo que le falta.':'Ese número no cumple la igualdad. Reemplázalo y mira.'},si:'La caja tenía 43, porque 43 − 18 = 25.'},
+{t:'Inventa una balanza',x:'La caja tiene 20. Agrega pesas a los dos lados para que la derecha tenga 65 y la balanza quede en equilibrio.',pre:()=>{pon(20,0,0,-1,{cerr:true});volar('todo');E.msg='<b>Esta vez sabes el secreto:</b> la caja tiene 20.';estado()},pista:'Pon 65 a la derecha. Si la caja vale 20, ¿cuánto le falta al lado izquierdo para llegar a 65?',ok:()=>E.b!=65?`A la derecha hay ${E.b}. Tiene que haber 65.`:izq()!=der()?`La balanza no está en equilibrio. A la izquierda hay ${izq()}.`:true,si:'Tu ecuación es □ + 45 = 65. Ya puedes desafiar a alguien.'}],
+proyecto:{met:'Aprendizaje entre pares',t:'La feria de las balanzas',x:'En parejas, inventen ecuaciones con una caja misteriosa para que las resuelva otra pareja.',pasos:['Construyan una balanza con un colgador y dos vasos. Usen clips o botones iguales como pesas.','Escondan un número en una cajita y escriban la ecuación con un símbolo.','Intercambien con otra pareja. Resuelvan y expliquen qué hicieron en cada lado.','Abran la caja, comprueben y corrijan juntos si algo no calza.'],crit:[['La ecuación','No se cumple','Se cumple, con números chicos','Se cumple, con números hasta 100'],['La estrategia','Adivinamos','Hicimos lo mismo en los dos lados','Explicamos por qué funciona'],['Ayuda','Dimos la respuesta','Dimos una pista','Hicimos preguntas para que lo descubrieran']]},
+prof:['Tiempo sugerido: 25 minutos para los desafíos y una o dos clases para la feria.','Error común: creer que el signo igual anuncia un resultado. Pide leerlo como «vale lo mismo que».','Que cada paso quede escrito como ecuación, al lado de lo que se ve en la balanza.']});
+</script>
+</body>
+</html>
