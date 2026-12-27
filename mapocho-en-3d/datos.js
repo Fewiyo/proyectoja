@@ -66,7 +66,8 @@ const HITOS=[
 [h('12-23',14),'Sernageomin clausura Los Bronces','La empresa no completó las cuatro exigencias que vencían el 22. La producción queda cerrada hasta que cumpla. La hora es aproximada.','clau','Ordenado por Sernageomin','mina'],
 [h('12-24',13),'Autorizan abrir la primera compuerta','Es la del canal Mallarauco. Las otras 18 siguen cerradas. Salud pide no vender lechugas regadas por surcos con agua del Mapocho. La hora es aproximada.','aper','Informado por el Gobierno','riego','riego'],
 [h('12-24',17),'El Tribunal Ambiental ordena medidas','La empresa debe asegurar bombas, cal y avisos rápidos, y medir agua, suelos y campos. La hora es aproximada.','trib','Publicado en prensa','mina'],
-[h('12-25',21),'Autorizan abrir todas las compuertas','Salud ordena abrir las 18 que seguían cerradas. Dice que el agua es segura para regar. Si hay otro derrame, revisarán la medida. La hora es aproximada.','tod','Informado por el Gobierno','riego','riego']
+[h('12-25',21),'Autorizan abrir todas las compuertas','Salud ordena abrir las 18 que seguían cerradas. Dice que el agua es segura para regar. Si hay otro derrame, revisarán la medida. La hora es aproximada.','tod','Informado por el Gobierno','riego','riego'],
+[h('12-26',12),'Levantan la restricción a las lechugas','Se pueden vender de nuevo, salvo las de un predio de María Pinto. La hora es aproximada.','lev','Informado por el Gobierno','riego','riego']
 ];
 // Mediciones de manganeso disuelto o total, mg/L: lugar, [lon,lat], hora, valor, quién, fuente, nota
 const MED=[
