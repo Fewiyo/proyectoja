@@ -29,14 +29,15 @@ function reencuadrar(){const s=sim(),B=meta();if(!s||!zona){zona=B;return}
 window.Visor={encuadre,abrir,ir};
 
 /* ---------- Botones que abren información ---------- */
+const unid=document.createElement('section');unid.className='sec';unid.id='v-unid';unid.hidden=true;rollo.append(unid);
 const secs=[...rollo.querySelectorAll('[data-t]')],IC={
  rec:'M5 19c5 0 3-7 7-7s2-7 7-7M5 19h.01M19 5h.01',ctl:'M4 7h9M18 7h2M4 17h2M11 17h9M15.500 4.500v5M8.500 14.500v5',datos:'M5 20V11M12 20V4M19 20v-6',extra:'M2 12c3-9 5-9 8 0s5 9 8 0l2-5',preg:'M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .6-1.500 1.300-1.500 2.300M12 18.500h.01',eval:'M6 21V4M6 5h12l-3.500 4L18 13H6',fue:'M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13'};
 bot.innerHTML=secs.map(s=>`<button data-s="${s.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[s.dataset.i]}"/></svg>${s.dataset.t}</button>`).join('');
 const activa=()=>{if(fijada)return fijada;const y=rollo.scrollTop+rollo.clientHeight*.25;let a=secs[0];for(const s of secs)if(lugar(s)<=y)a=s;return a.id};
 const lugar=s=>s.getBoundingClientRect().top-rollo.getBoundingClientRect().top+rollo.scrollTop;
-function marca(){const a=estado=='baja'?null:activa();for(const b of bot.children){const si=b.dataset.s==a;if(si&&b.getAttribute('aria-pressed')=='false'){const x=b.offsetLeft-bot.offsetLeft;if(x<bot.scrollLeft||x+b.offsetWidth>bot.scrollLeft+bot.clientWidth)bot.scrollTo({left:x-12,behavior:quieto?'auto':'smooth'})}b.setAttribute('aria-pressed',si)}}
+function marca(){const a=estado=='baja'?null:activa();for(const b of bot.querySelectorAll('[data-s]')){const si=b.dataset.s==a;if(si&&b.getAttribute('aria-pressed')=='false'){const x=b.offsetLeft-bot.offsetLeft;if(x<bot.scrollLeft||x+b.offsetWidth>bot.scrollLeft+bot.clientWidth)bot.scrollTo({left:x-12,behavior:quieto?'auto':'smooth'})}b.setAttribute('aria-pressed',si)}}
 function ir(id,e){fijada=id;abrir(e||(estado=='alta'?'alta':'media'));rollo.scrollTop=id==secs[0].id?0:lugar($(id));marca()}
-bot.onclick=e=>{const b=e.target.closest('button');if(!b)return;b.getAttribute('aria-pressed')=='true'?abrir('baja'):ir(b.dataset.s)};
+bot.onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;b.getAttribute('aria-pressed')=='true'?abrir('baja'):ir(b.dataset.s)};
 rollo.addEventListener('scroll',marca,{passive:true});
 for(const t of['wheel','touchmove','keydown'])rollo.addEventListener(t,()=>{fijada=null},{passive:true});
 rollo.addEventListener('wheel',e=>{if(estado=='baja'&&e.deltaY>0)abrir('media')},{passive:true});
@@ -79,6 +80,35 @@ $('esc').addEventListener('pointerdown',e=>desde=[e.clientX,e.clientY],true);
 $('esc').addEventListener('pointerup',e=>{if(desde&&Math.hypot(e.clientX-desde[0],e.clientY-desde[1])<7)toque=performance.now()},true);
 const ficha=rollo.querySelector('[data-ficha]');
 if(ficha)new MutationObserver(()=>{if(performance.now()-toque<400&&!sim()?.E.quiz){toque=0;ir('v-ctl')}}).observe(ficha,{childList:true});
+
+/* ---------- Pasar de una unidad a otra sin volver al buscador ----------
+   El orden sale de catalogo.js: curso, luego asignatura y luego OA. Un simulador nuevo se suma solo.
+   3° y 4° medio van juntos, porque comparten la formación general. */
+const cat=document.createElement('script');cat.src='../simuladores-educativos/catalogo.js';
+cat.onload=()=>{
+ const ASIG=['Lenguaje y Comunicación','Matemática','Historia, Geografía y Ciencias Sociales','Ciencias Naturales','Inglés','Artes Visuales','Música','Tecnología','Educación Física y Salud','Orientación','Filosofía','Educación Ciudadana','Ciencias para la Ciudadanía'];
+ const curso=s=>/^[34]° .*medio/.test(s.curso)?'3° y 4° medio':s.curso,nc=s=>parseInt(s.curso)+(/medio/.test(s.curso)?8:0),
+  na=s=>(ASIG.indexOf(s.asig)+1)||99,todos=(window.SIMULADORES||[]).map((s,i)=>({...s,c:curso(s),i})).sort((a,b)=>Math.min(nc(a),11)-Math.min(nc(b),11)||na(a)-na(b)||a.oa-b.oa||a.i-b.i);
+ const id=decodeURIComponent(location.pathname).replace(/index\.html$/,'').split('/').filter(Boolean).pop(),n=todos.findIndex(s=>s.id==id);if(n<0)return;
+ const yo=todos[n],mios=todos.filter(s=>s.c==yo.c),k=mios.indexOf(yo),ant=todos[n-1],sig=todos[n+1],url=s=>`../${s.id}/`,
+  F={a:'M15 5l-7 7 7 7',s:'M9 5l7 7-7 7'},svg=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`,
+  rot=(s,a)=>`${a?'Unidad anterior':'Siguiente unidad'}${s.c==yo.c?'':` (${s.c})`}`,
+  fl=(s,a)=>s?`<a href="${url(s)}" rel="${a?'prev':'next'}" aria-label="${rot(s,a)}: ${s.t}" title="${rot(s,a)}: ${s.t}">${svg(F[a?'a':'s'])}</a>`:`<span class="no" aria-hidden="true">${svg(F[a?'a':'s'])}</span>`;
+ /* Botón doble junto a los de información */
+ const g=document.createElement('div');g.id='v-uni';g.setAttribute('role','group');g.setAttribute('aria-label','Unidades de '+yo.c);
+ g.innerHTML=fl(ant,1)+`<button data-s="v-unid" aria-pressed="false" aria-label="${yo.c}, unidad ${k+1} de ${mios.length}. Ver todas">${yo.c} · ${k+1} de ${mios.length}</button>`+fl(sig,0);bot.prepend(g);bot.scrollLeft=0;
+ /* Todas las unidades del curso */
+ const pas=(s,a)=>s?`<a class="v-pas ${a?'a':'s'}" href="${url(s)}">${a?svg(F.a):''}<span><small>${rot(s,a)}</small>${s.t}</span>${a?'':svg(F.s)}</a>`:'';
+ unid.innerHTML=`<h2>Unidades de ${yo.c}</h2><div class="v-dos">${pas(ant,1)}${pas(sig,0)}</div><ol class="v-lis">${mios.map(s=>`<li><a href="${url(s)}"${s==yo?' aria-current="page"':''}><img src="../img/${s.id}.webp" alt="" width="96" height="72" loading="lazy"><span><small>${s.asig} · OA ${s.oa}</small>${s.t}${s==yo?'<em>Estás aquí</em>':''}</span></a></li>`).join('')}</ol>`;
+ unid.hidden=false;secs.push(unid);
+ if(!sig)return;
+ /* La que sigue también aparece al terminar el recorrido y al terminar la evaluación */
+ $('v-eval')?.insertAdjacentHTML('beforeend',`<div class="v-dos v-fin">${pas(sig,0)}</div>`);
+ rec.insertAdjacentHTML('beforeend',`<a id="v-sig" href="${url(sig)}" hidden><span>${rot(sig,0)}: <b>${sig.t}</b></span>${svg(F.s)}</a>`);
+ const fin=()=>{const m=$('rn').textContent.match(/(\d+) de (\d+)/);$('v-sig').hidden=!m||m[1]!=m[2]};
+ new MutationObserver(fin).observe($('rn'),{childList:true,characterData:true,subtree:true});fin();
+};
+document.head.append(cat);
 
 new ResizeObserver(()=>{if(estado=='baja'&&!a&&Math.abs(topes().baja-alto)>1)abrir('baja')}).observe(rec);
 let w0=innerWidth,h0=innerHeight;
