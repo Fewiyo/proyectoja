@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Un canon a tres voces · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de canto en canon para 4° básico en Chile, ligado al OA 4 de Música. Haz entrar a tres voces en distintos momentos de la canción «Martinillo» y descubre cuándo calzan. También: canon, unísono, a más voces, melodía, frase musical, pulso, tempo, entrada, coro.">
+<meta name="description" content="Simulador 3D para la clase: haz entrar a tres pájaros en la misma canción y descubre cómo funciona un canon.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Un canon a tres voces · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: haz entrar a tres pájaros en la misma canción y descubre cómo funciona un canon.">
+<meta property="og:image" content="https://proyectoja.cl/img/un-canon-a-tres-voces.webp"><meta property="og:url" content="https://proyectoja.cl/un-canon-a-tres-voces/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<link rel="stylesheet" href="../simuladores-educativos/evaluacion.css">
+<style>
+#esc{background:linear-gradient(#CDE9FA,#E9F5E6 65%,#CFE6B4)}
+#gm{display:flex;flex-wrap:wrap;gap:7px;align-items:center}#vo{display:flex;gap:6px}#vo button{padding:0 13px}
+#li{width:100%;height:190px;display:block}.lt{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:0 0 14px}.lt p{margin:0;padding:8px 12px;border:2px solid var(--tinta);border-radius:12px;font:700 16px/1.25 var(--fd)}.lt small{display:block;font:500 13px var(--fb)}
+@media(min-width:761px){#rec{min-height:118px}#rep .desl{flex-basis:100%}#rep input{height:24px;min-height:0}#rep #gm{flex:1 1 100%}}
+#rec #gm{grid-column:1/-1;margin-top:8px;gap:6px;flex-wrap:nowrap;justify-content:center}#rec #gm button{width:auto;height:46px;border-radius:99px;padding:0 12px;font-size:14px;min-width:0}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Afinando las voces…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>Un canon a tres voces</h1><p>Música, 4° básico · OA 4</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div class="desl"><div class="desl"><label><span>Esperar</span><input id="esp" type="range" min="0" max="16" step="1" value="8"></label><output id="oesp"></output></div></div>
+   <div id="gm"><button id="bplay"></button><div id="vo" role="group" aria-label="Cuántas voces cantan"><button data-v="1">1 voz</button><button data-v="2">2 voces</button><button data-v="3">3 voces</button></div></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Canción" data-i="ctl"><h2>Canción</h2>
+<div class="pan">
+   <div><h3 data-ficha>La canción</h3><div class="lt" id="lt"></div></div>
+   <div><h3>Velocidad</h3><label class="sl">Pulsos por minuto <b id="otp"></b><input id="tp" type="range" min="60" max="150" step="5" value="100"></label><h3 style="margin-top:14px">Sonido de cada pájaro</h3><div class="chips" id="so"></div></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Voces" data-i="datos"><h2>Voces</h2>
+<div id="est"><article class="card"><h3>Voces</h3><p class="va" id="d0"></p><p id="t0"></p></article><article class="card"><h3>Espera</h3><p class="va" id="d1"></p><p id="t1"></p></article><article class="card"><h3>¿Calzan?</h3><p class="va" id="d2"></p><p id="t2"></p></article></div>
+<h3 style="margin-top:18px">Qué canta cada voz</h3><canvas id="li" role="img" aria-label="Líneas de tiempo: cada voz canta las mismas cuatro frases, pero empieza más tarde"></canvas>
+</section>
+
+<section class="sec" id="v-eval" data-t="Evaluación" data-i="eval"></section>
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>¿Qué es un canon?</summary><p>Es una canción en que todas las voces cantan la misma melodía, pero empiezan en momentos distintos.</p></details>
+<details><summary>¿Qué es cantar al unísono?</summary><p>Es cantar todas las voces lo mismo y al mismo tiempo.</p></details>
+<details><summary>¿Por qué esta canción sirve para hacer un canon?</summary><p>Porque sus frases duran lo mismo y suenan bien cuando se cantan una encima de la otra.</p></details>
+<details><summary>¿Qué pasa si una voz entra en cualquier momento?</summary><p>Las notas chocan y las frases quedan corridas. Prueba esperar 3 pulsos y escucha.</p></details>
+<details><summary>¿Cómo hago para no perderme si canto en un canon?</summary><p>Sigue el pulso con el pie, escucha tu propia voz y mira a quien dirige tu entrada.</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-20709_programa.pdf">Música 4° básico, OA 4</a>: cantar al unísono y a más voces, con cánones simples entre otros, y tocar instrumentos de percusión, melódicos y armónicos.</p><ul><li>Melodía y letra: «Martinillo», canción tradicional de origen francés</li><li>Modelo y preguntas: elaboración propia</li></ul>
+<p style="margin-top:12px">La evaluación final sigue el ciclo de planificar, monitorear y evaluar el propio aprendizaje que recomienda la <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition">Education Endowment Foundation</a>, y el uso formativo que plantea el <a href="https://www.curriculumnacional.cl/614/articles-332421_archivo_01.pdf">Ministerio de Educación</a>.</p></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>Los pájaros cantan con sonidos hechos por el computador. No reemplazan escuchar un coro de verdad.</li>
+<li>Todas las voces suenan con el mismo volumen y nunca se equivocan.</li>
+<li>El dato «¿Calzan?» cuenta los momentos en que dos notas quedan muy juntas. En otras músicas esos choques se buscan a propósito.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script src="../simuladores-educativos/evaluacion.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Taller: luces, materiales y piezas que se repiten. luz() prende la escena; las piezas reciben (padre, medidas…, material, x, y, z). */
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2,...o}),mt=m=>typeof m=='string'?mat(m):m;
+let sol;function luz({cielo=.8,sol:f=2.5,env=.45,tam=12,pos=[-12,22,14],piso='#D9C9A5',color='#FFF1D8',alto=.8}={}){ren.toneMappingExposure=1.05;const p=new THREE.PMREMGenerator(ren);S.environment=p.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=env;S.add(new THREE.HemisphereLight('#fff',piso,cielo));sol=new THREE.DirectionalLight(color,f);sol.position.set(...pos);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-tam,right:tam,top:tam*alto,bottom:-tam*alto,near:1,far:90});sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol)}
+const en_=(g,m,p,x,y,z)=>{const o=malla(g,mt(m),p);o.position.set(x,y,z);return o};
+const bx=(p,w,h,d,m,x=0,y=0,z=0)=>en_(new THREE.BoxGeometry(w,h,d),m,p,x,y,z),ci=(p,a,b,h,m,x=0,y=0,z=0,n=32)=>en_(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z),es=(p,r,m,x=0,y=0,z=0)=>en_(new THREE.SphereGeometry(r,32,24),m,p,x,y,z),co=(p,r,h,m,x=0,y=0,z=0,n=28)=>en_(new THREE.ConeGeometry(r,h,n),m,p,x,y,z),to=(p,r,t,m,x=0,y=0,z=0,a=Math.PI*2)=>en_(new THREE.TorusGeometry(r,t,14,56,a),m,p,x,y,z);
+const palo=(p,a,b,r,m)=>{const o=en_(new THREE.CylinderGeometry(r,r,a.distanceTo(b),12),m,p,0,0,0);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5);return s};
+/* lámina o prisma a partir de una silueta, centrado en z */
+const extr=(p,s,d,m,x=0,y=0,z=0,b=.05,cs=20)=>en_(new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelSize:b,bevelThickness:b,bevelSegments:cs<9?2:3,curveSegments:cs}).translate(0,0,-(d-2*b)/2),m,p,x,y,z);
+/* caja de cantos redondeados y losa acostada */
+const caja=(p,w,h,d,r,m,x=0,y=0,z=0)=>{const b=Math.min(r*.6,d/3);return extr(p,rr(w-2*b,h-2*b,r),d,m,x,y,z,b,r>.35?14:r>.12?8:5)},losa=(p,w,d,r,h,m,x=0,y=0,z=0)=>{const o=caja(p,w,d,h,r,m,x,y,z);o.rotation.x=-Math.PI/2;return o};
+const curva=(P,c=false,t=.5)=>new THREE.CatmullRomCurve3(P.map(p=>V(...p)),c,'catmullrom',t),tubo=(p,P,r,m,n=60)=>en_(new THREE.TubeGeometry(P.getPointAt?P:curva(P),n,r,12),m,p,0,0,0),giro=(p,P,m,x=0,y=0,z=0,n=56)=>en_(new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),n),m,p,x,y,z);
+/* silueta suave que pasa por los puntos */
+const sil=P=>{const s=new THREE.Shape(),n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];s.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));return s};
+/* textura con texto; devuelve un material */
+const rotulo=(t,{c='#1E2A3A',f='#FFFDF6',w=256,h=256,k=.62,peso=800,op=1}={})=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}let s=h*k;do{x.font=`${peso} ${s}px "Bricolage Grotesque",system-ui`;s-=2}while(x.measureText(t).width>w*.88&&s>8);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.53);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;return new THREE.MeshStandardMaterial({map:T,roughness:.6,transparent:!f,opacity:op})};
+const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p,x,y,z);o.castShadow=false;return o};
+/* árbol de copa irregular */
+const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
+const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
+/* voz del navegador */
+function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+/* nota: [semitonos desde do, altura en la escala, pulsos, sílaba, frase] */
+const N=[];{const F=[[[0,0,1,'Mar'],[2,1,1,'ti'],[4,2,1,'ni'],[0,0,1,'llo']],[[4,2,1,'¿dón'],[5,3,1,'de es'],[7,4,2,'tá?']],[[7,4,.5,'To'],[9,5,.5,'ca'],[7,4,.5,'la'],[5,3,.5,'cam'],[4,2,1,'pa'],[0,0,1,'na']],[[0,0,1,'Din'],[-5,-3,1,'don'],[0,0,2,'dan']]];let t=0;F.forEach((f,i)=>{for(let r=0;r<2;r++)for(const n of f){N.push({s:n[0],a:n[1],d:n[2],x:n[3],f:i,t});t+=n[2]}})}
+const FR=[['Martinillo','#FFB627'],['¿Dónde está?','#7BD8B0'],['Toca la campana','#8EC9F5'],['Din don dan','#F59CC8']],VO=[['Roja','#FF6B4A'],['Azul','#4C94E0'],['Lila','#9B84EC']],SO=['Flauta','Metalófono','Silbido'],TOT=32,VU=2;
+const E={play:false,tx:'Cantar',vista:'todo',etq:true,msg:'',v:3,d:8,tp:100,t:-1,so:[0,1,2],ult:[-1,-1,-1],oyo:0,maxt:0};
+luz({tam:12,alto:.9,pos:[-10,18,11],env:.5,cielo:.8,sol:2.4});
+/* ---------- Isla ---------- */
+losa(S,22,19,8,1,br('#8CCB6A',{roughness:.8}),0,-.5,0);losa(S,22.4,19.4,8.1,.8,br('#B98152'),0,-1.15,0);
+const R=6.1,an=t=>-t/TOT*6.2832-Math.PI*.5+Math.PI,PX=(t,r=R)=>[Math.sin(an(t))*r,Math.cos(an(t))*r];
+/* ---------- Escalones: el ancho es la duración y la altura es la nota ---------- */
+const al=n=>1.55+n.a*.42,ESC=N.map(n=>{const a0=an(n.t)-.012,a1=an(n.t+n.d)+.012,s=new THREE.Shape(),k=Math.max(3,Math.ceil(n.d*5));for(let i=0;i<=k;i++){const a=mix(a0,a1,i/k),m=i?'lineTo':'moveTo';s[m](Math.sin(a)*7.15,-Math.cos(a)*7.15)}for(let i=k;i>=0;i--){const a=mix(a0,a1,i/k);s.lineTo(Math.sin(a)*5.05,-Math.cos(a)*5.05)}s.closePath();const h=al(n),g=new THREE.ExtrudeGeometry(s,{depth:h-.1,bevelSize:.05,bevelThickness:.05,bevelSegments:2});g.rotateX(-Math.PI/2);g.translate(0,.05,0);const m=br(FR[n.f][1],{roughness:.45,clearcoat:.4});m.emissive.set(FR[n.f][1]);m.emissiveIntensity=0;const o=malla(g,m);o.userData.f=n.f;return o});
+/* carteles de cada frase */const PT=FR.map((f,i)=>{const[x,z]=PX(i*8+4,8.35),g=new THREE.Group();g.position.set(x,0,z);S.add(g);palo(g,V(0,0,0),V(0,1.1,0),.07,'#8A5A34');return g});
+/* ---------- Campana ---------- */
+const CP=new THREE.Group();S.add(CP);{ci(CP,2.6,2.8,.35,br('#D9C7A2'),0,.17,0,48);for(const s of[-1,1]){palo(CP,V(s*1.7,.3,.5),V(s*1.3,5.2,0),.13,'#A8703F');palo(CP,V(s*1.7,.3,-.5),V(s*1.3,5.2,0),.13,'#A8703F')}palo(CP,V(-1.75,5.2,0),V(1.75,5.2,0),.15,'#8A5A34');const t=new THREE.Shape();t.moveTo(-1.3,0);t.lineTo(0,1);t.lineTo(1.3,0);t.closePath();for(const s of[-1,1]){const o=bx(CP,4.4,.12,1.5,'#D9644A',0,5.75,s*.58);o.rotation.x=s*.7}}
+const BE=new THREE.Group();BE.position.y=5.1;CP.add(BE);{const o=br('#F2B63C',{metalness:.55,roughness:.25,clearcoat:.8});giro(BE,[[0,-.25],[.35,-.3],[.62,-.6],[.75,-1.2],[.9,-1.75],[1.25,-2.15],[1.28,-2.3],[1.12,-2.3],[.8,-1.85],[.62,-1.2],[.5,-.7],[0,-.5]],o);to(BE,.2,.06,o,0,-.12,0);palo(BE,V(0,-.6,0),V(0,-2.1,0),.05,'#6B4A2A');es(BE,.24,br('#8A5A34'),0,-2.25,0);const a=to(BE,.86,.035,br('#D98E1F'),0,-1.55,0);a.rotation.x=Math.PI/2}
+/* flores y árboles */for(let i=0;i<34;i++){const a=az(i,1)*6.283,r=az(i,2)>.4?mix(8.3,9.1,az(i,3)):mix(3.1,4.6,az(i,3)),x=Math.sin(a)*r*1.12,z=Math.cos(a)*r;ci(S,.02,.03,.4,'#4E9A45',x,.2,z,6);const c=es(S,.13,['#FF6B4A','#FFFDF6','#FFB627','#B9A7F2'][i%4],x,.42,z);c.scale.y=.6}arbol(S,-9.2,0,-6.6,3.2);arbol(S,9.3,0,-6.2,3.7,'#79B957');arbol(S,9.4,0,6.4,2.5);arbol(S,-9.4,0,6.2,2.2,'#79B957');
+/* ---------- Pájaros ---------- */
+const PJ=VO.map(([n,c],i)=>{const G=new THREE.Group(),g=new THREE.Group();S.add(G);G.add(g);const m=br(c,{roughness:.55}),k=es(g,.42,m,0,.47,0);k.scale.set(.95,1,1.08);const b=es(g,.31,br('#FFF4DD'),0,.4,.17);b.scale.set(1,1.05,1);for(const s of[-1,1]){es(g,.085,br('#1E2A3A',{roughness:.1,clearcoat:1}),s*.17,.66,.33);es(g,.028,'#fff',s*.17+.03,.7,.4);palo(g,V(s*.13,0,.02),V(s*.13,.12,.02),.03,'#E8793A');bx(g,.13,.03,.2,'#E8793A',s*.13,.015,.07)}
+ const al=[-1,1].map(s=>{const a=new THREE.Group();a.position.set(s*.38,.55,-.02);g.add(a);const o=es(a,.27,m,s*.03,-.13,-.05);o.scale.set(.32,.85,1);return a}),p=[1,-1].map(s=>{const a=new THREE.Group();a.position.set(0,.55,.42);g.add(a);const o=co(a,.1,.28,br('#FFB627'),0,s*.02,.1,4);o.rotation.x=Math.PI/2;o.scale.set(1,1,.45);return a});const t=es(g,.2,m,0,.42,-.48);t.scale.set(.7,.3,1.3);t.rotation.x=.4;for(let j=0;j<3;j++){const h=es(g,.07,m,0,.93-j*.02,-.02-j*.09);h.scale.set(.5,1.5,.6)}G.scale.setScalar(1.55);return{G,g,al,p,r:[6.75,6.1,5.45][i]}});
+const nota=[...Array(12)].map((_,i)=>{const g=new THREE.Group();S.add(g);const m=br(VO[i%3][1]);const o=es(g,.13,m,0,0,0);o.scale.set(1.25,.85,.8);palo(g,V(.14,0,0),V(.14,.6,0),.03,m);bx(g,.2,.05,.05,m,.23,.57,0);g.visible=false;g.userData={t:9};return g});let nn=0;
+/* ---------- Sonido ---------- */
+let AC,MS;const son=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();AC.resume();if(!MS){MS=AC.createDynamicsCompressor();const g=AC.createGain();g.gain.value=.5;MS.connect(g);g.connect(AC.destination)}}catch(e){}};
+function suena(n,v){if(!AC||window.__quieto)return;const t=AC.currentTime+.01,q=E.so[v],f=523.25*2**(n.s/12)*(q==2?2:1),d=n.d*60/E.tp,g=AC.createGain();g.connect(MS);const P=q==1?[[1,.5],[4,.12],[10,.03]]:q==0?[[1,.42],[2,.12],[3,.05]]:[[1,.28]];g.gain.setValueAtTime(0,t);if(q==1){g.gain.linearRampToValueAtTime(.7,t+.005);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(.7,d*1.3))}else{g.gain.linearRampToValueAtTime(.55,t+.05);g.gain.setValueAtTime(.55,t+d*.75);g.gain.linearRampToValueAtTime(.0001,t+d*.97)}for(const[k,a]of P){const o=AC.createOscillator(),h=AC.createGain();h.gain.value=a;o.frequency.value=f*k;o.connect(h);h.connect(g);o.start(t);o.stop(t+Math.max(1.2,d*1.4))}}
+/* ---------- Lógica ---------- */
+const en=t=>{t=((t%TOT)+TOT)%TOT;return N.findIndex(n=>t>=n.t&&t<n.t+n.d)},loc=v=>E.t-v*E.d,canta=v=>v<E.v&&E.t>=0&&loc(v)>=0&&loc(v)<TOT*VU,pul=n=>n+(n==1?' pulso':' pulsos');
+const choques=()=>{let c=0,n=0;const F=(E.v-1)*E.d;for(let t=F;t<F+TOT;t+=.5){const L=[];for(let v=0;v<E.v;v++)L.push(N[en(t-v*E.d)].s);n++;let m=false;for(let a=0;a<L.length;a++)for(let b=a+1;b<L.length;b++)if([1,2,6,10,11].includes(((L[a]-L[b])%12+12)%12))m=true;c+=m}return[c,n]};
+function fin(){E.t=-1;E.ult=[-1,-1,-1];jugar(false)}
+function estado(){$('oesp').textContent=E.d?pul(E.d):'Juntas';$('otp').textContent=E.tp;for(const b of $('vo').children)b.setAttribute('aria-pressed',b.dataset.v==E.v);$('so').innerHTML=VO.map((v,i)=>`<button data-i="${i}"><i style="display:inline-block;width:12px;height:12px;border-radius:9px;margin-right:7px;border:1.5px solid;background:${v[1]}"></i>${SO[E.so[i]]}</button>`).join('');
+ const u=E.v==1||!E.d;$('d0').textContent=E.v==1?'Una voz':E.d?`Canon a ${E.v} voces`:'Al unísono';$('t0').textContent=E.v==1?'Se escucha solo la melodía.':E.d?'Cantan lo mismo, pero empiezan en momentos distintos.':'Cantan lo mismo y al mismo tiempo.';
+ $('d1').textContent=E.v==1?'No hay':E.d?pul(E.d):'Nada';$('t1').textContent=u?'Agrega voces y mueve «Esperar».':E.d%8==0?`La voz siguiente entra cuando la primera empieza «${FR[(E.d/8)%4][0]}».`:E.d==4?'La voz siguiente entra en la repetición de «Martinillo».':'La voz siguiente entra en medio de una frase.';
+ const[c,n]=choques(),p=c/n;$('d2').textContent=u?'Sí':p<.15?'Sí, muy bien':p<.35?'A medias':'No, chocan';$('t2').textContent=u?'Todas las notas son iguales.':`Hay notas que chocan en ${Math.round(p*100)} de cada 100 momentos.`;
+ $('aviso').innerHTML=E.msg||(E.t<0?u?`<b>${$('d0').textContent}.</b> Toca «Cantar».`:`<b>Cada voz espera ${pul(E.d)}.</b> Toca «Cantar».`:`<b>${[0,1,2].filter(canta).length==1?'Canta una voz':`Cantan ${[0,1,2].filter(canta).length} voces`}.</b> ${[0,1,2].filter(canta).map(v=>`${VO[v][0]}: ${FR[N[en(loc(v))].f][0]}`).join(' · ')}`);fichas();sucio=true}
+const pon=(v,d,o={})=>{fin();Object.assign(E,{v,d,msg:'',oyo:0,maxt:0},o);$('esp').value=d;$('tp').value=E.tp;estado()};
+$('esp').oninput=()=>{fin();E.d=+$('esp').value;E.maxt=0;E.msg='';estado()};$('tp').oninput=()=>{E.tp=+$('tp').value;estado()};$('vo').onclick=e=>{const b=e.target.closest('button');if(b){fin();E.v=+b.dataset.v;E.maxt=0;E.msg='';estado()}};
+$('so').onclick=e=>{const b=e.target.closest('button');if(b){const i=b.dataset.i;E.so[i]=(E.so[i]+1)%3;son();estado();suena(N[0],+i)}};
+$('bplay').onclick=()=>{son();if(!E.play&&E.t<0){E.t=0;E.ult=[-1,-1,-1]}E.msg='';jugar(!E.play);estado()};
+$('lt').innerHTML=FR.map((f,i)=>`<p style="background:${f[1]}">${f[0]}<small>${i==3?'Suena como la campana':'8 pulsos: se canta dos veces'}</small></p>`).join('');
+FR.forEach((f,i)=>et(f[0],()=>[PT[i].position.x,1.45,PT[i].position.z],'nm'));
+const eP=PJ.map((p,i)=>et('',()=>[p.G.position.x,p.G.position.y+2.1,p.G.position.z],'hi',()=>canta(i)));ets.unshift(...ets.splice(-3));
+const angV=()=>innerWidth<innerHeight*.8;
+const VISTAS={todo:{n:'El camino',cam:()=>angV()?[[0,18.5,25.5],[0,1.2,.4]]:[[0,14.5,23],[0,1.3,.3]]},arriba:{n:'Desde arriba',cam:()=>[[0,29,.5],[0,0,0]]},ras:{n:'Subidas y bajadas',cam:()=>[[-14,6,17],[-1,1.8,0]]},pajaro:{n:'Junto a un pájaro',cam:()=>{const p=PJ[0].G.position;return[[p.x*2.1,p.y+3.6,p.z*2.1+1],[p.x*.8,p.y+.6,p.z*.8]]}}};
+const PASOS=[
+ ['Una melodía es un camino','Cada escalón es una nota. Si sube, la nota es más aguda. Toca «Cantar» y sigue al pájaro.',()=>{pon(1,8);volar('todo')}],
+ ['Notas cortas y largas','Mira los escalones celestes: unos son angostos y otros anchos. ¿Cuáles duran más?',()=>{pon(1,8);volar('arriba')}],
+ ['Al unísono','Los tres pájaros cantan lo mismo y al mismo tiempo. ¿Cómo suena?',()=>{pon(3,0);volar('todo')}],
+ ['Un canon a dos voces','La voz azul espera 8 pulsos y empieza. Escucha: cantan frases distintas y calzan.',()=>{pon(2,8);volar('todo')}],
+ ['Tres voces','Ahora entran una tras otra. ¿Puedes seguir solo la voz lila?',()=>{pon(3,8);volar('todo')}],
+ ['¿Y si entran mal?','Las voces esperan 3 pulsos. Escucha y mueve «Esperar» hasta que calcen.',()=>{pon(3,3);volar('todo')}]];
+const CTL={minDistance:7,maxDistance:78,maxPolarAngle:1.5};
+alTocar(()=>ESC,h=>{const f=h.object.userData.f;E.msg=`<b>«${FR[f][0]}».</b> Esta frase dura 8 pulsos contando su repetición.`;estado();if(!E.play){son();suena(N[ESC.indexOf(h.object)],0)}});
+const angosta=matchMedia('(max-width:760px)'),ubicaB=()=>{angosta.matches?$('rec').append($('gm')):$('rep').append($('gm'))};angosta.addEventListener('change',ubicaB);ubicaB();
+let be=0;
+function alCuadro(dt,T){let v=false;if(E.play){E.t+=dt*E.tp/60;E.maxt=Math.max(E.maxt,E.t);if(E.t>=(E.v-1)*E.d+TOT*VU){fin();E.msg='<b>Terminaron.</b> En un canon las voces también terminan de a una.';if(E.v==1||!E.d)E.msg='<b>Terminó la canción.</b>';estado()}v=true}
+ const act=new Set();let cam_=false;PJ.forEach((p,i)=>{const on=canta(i),l=on?loc(i):0,k=on?en(l):0,n=N[k];if(on&&E.play){const u=Math.floor(l/TOT)*100+k;if(u!=E.ult[i]){E.ult[i]=u;suena(n,i);if(n.f==3)be=.5;cam_=true;const o=nota[nn++%12];if(o){o.userData={t:0,x:p.G.position.x,y:p.G.position.y+1.6,z:p.G.position.z};o.children.forEach(c=>c.material=PJ[i].g.children[0].material)}}}
+  const viv=i<E.v;p.G.visible=viv;if(!viv)return;const q=on?(l%TOT-n.t)/n.d:0,te=on?n.t+n.d*.5:-1.2-(E.d?i*1.1:0),[x,z]=PX(te,E.d||!on?on?R:R:R);const m=N[(k+N.length-1)%N.length],tr=on?sst(0,.32/n.d,q*1)*1:1;const t0=on?m.t+m.d*.5-(k?0:TOT):te,tt=on?mix(t0,te,tr):te,rr_=E.d&&on?R:p.r,[X,Z]=PX(tt,rr_),ya=on?mix(al(m),al(n),tr):al(N[31>N.length-1?N.length-1:0]);const y0=on?ya:al(N.at(-1));
+  p.G.position.set(X,(on?y0+Math.sin(tr*Math.PI)*.55:y0)+.08,Z);p.G.rotation.y=an(tt)-Math.PI/2+(on?0:.9);const c=on&&E.play&&q<.8?1:0;p.p[0].rotation.x=-.35*c;p.p[1].rotation.x=.35*c;p.al.forEach((a,s)=>a.rotation.z=(s?1:-1)*(on?Math.sin(tr*Math.PI)*1.2:.0));p.g.scale.y=on?1+.05*Math.sin(q*Math.PI):1+(quieto?0:Math.sin(T*2+i)*.015);if(on){act.add(k);const s=n.x;if(eP[i].e.textContent!=s)eP[i].e.textContent=s}});
+ ESC.forEach((o,i)=>{const w=act.has(i)?.45:0;o.material.emissiveIntensity=quieto?w:mix(o.material.emissiveIntensity,w,Math.min(1,dt*14))});if(cam_)estado();
+ be=Math.max(0,be-dt*.35);BE.rotation.x=0;BE.rotation.z=Math.sin(T*7)*be;if(be>0)v=true;
+ nota.forEach((o,i)=>{const u=o.userData;u.t+=dt;o.visible=u.t<1.3;if(o.visible){o.position.set(u.x+Math.sin(u.t*5+i)*.2,u.y+u.t*1.5,u.z);o.scale.setScalar(1.5*Math.min(1,(1.3-u.t)*2));o.quaternion.copy(cam.quaternion);v=true}});if(!quieto)v=true;if(v)sucio=true}
+function fichas(){const c=$('li');if(!c.clientWidth)return;const[x,w,h]=lienzo(c),F=(E.v-1)*E.d+TOT*VU,X=t=>56+t/F*(w-62),H=(h-26)/3;x.font='600 13px Figtree,system-ui';x.textBaseline='middle';for(let v=0;v<3;v++){const y=v*H+4;x.fillStyle='#1E2A3A';x.globalAlpha=v<E.v?1:.35;x.fillText(VO[v][0],2,y+H/2-4);if(v<E.v)for(let r=0;r<VU;r++)for(let f=0;f<4;f++){const a=v*E.d+r*TOT+f*8;x.fillStyle=FR[f][1];x.strokeStyle='#1E2A3A';x.lineWidth=1.5;x.beginPath();x.roundRect(X(a)+1,y,X(a+8)-X(a)-2,H-10,6);x.fill();x.stroke()}x.globalAlpha=1}x.fillStyle='#4C5A72';for(let t=0;t<=F;t+=16)x.fillText(t,X(t)-(t?8:0),h-9);if(E.t>=0){x.fillStyle='#FF6B4A';x.fillRect(X(E.t)-1.5,0,3,h-20)}}
+function inicio(){irPaso(0,false);pon(1,8)}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+
+/* ---------- Evaluación final ---------- */
+Evaluacion({meta:'Reconocer cómo entran las voces en un canon y elegir el momento en que calzan.',
+antes:{p:'¿qué canta cada voz en un canon?',op:['Una canción distinta','La misma canción, todas juntas','La misma canción, pero empieza después'],ok:2,por:'En un canon todas cantan la misma melodía y entran una tras otra.'},
+retos:[
+{t:'Al unísono',x:'Haz que los tres pájaros canten lo mismo al mismo tiempo. Escúchalos al menos 8 pulsos.',pre:()=>{pon(2,5);volar('todo')},pista:'¿Cuántos pulsos tiene que esperar cada voz para empezar todas juntas?',ok:()=>E.v<3?`Cantan ${E.v}. Tienen que ser tres voces.`:E.d?`Cada voz está esperando ${pul(E.d)}. Todavía no empiezan juntas.`:E.maxt<8?'Está bien preparado. Ahora escúchalo al menos 8 pulsos.':true,si:'Tres voces, la misma melodía y al mismo tiempo: eso es cantar al unísono.'},
+{t:'La entrada justa',x:'Haz un canon a tres voces. Cada voz entra cuando la anterior empieza a cantar «¿Dónde está?». Escucha hasta que canten las tres.',pre:()=>{pon(3,3);volar('todo')},pista:'Cuenta los escalones amarillos. ¿Cuántos pulsos dura «Martinillo, Martinillo»?',ok:()=>E.v<3?'Tienen que cantar tres voces.':E.d!=8?`Con una espera de ${pul(E.d)} la voz no entra en «¿Dónde está?». Cuenta de nuevo.`:E.maxt<17?'La espera está bien. Ahora escucha hasta que entre la tercera voz.':true,si:'Ocho pulsos: justo lo que dura la primera frase con su repetición.'},
+{t:'Entra en la campana',x:'Haz un canon a dos voces. La segunda entra cuando la primera empieza «Toca la campana». Escucha hasta que entre.',pre:()=>{pon(3,8);volar('todo')},pista:'Antes de «Toca la campana» hay dos frases de 8 pulsos cada una.',ok:()=>E.v!=2?`Cantan ${E.v==1?'una voz':'tres voces'}. Tienen que ser dos.`:E.d!=16?`Espera ${pul(E.d)}. ¿Cuántos pulsos pasan hasta «Toca la campana»?`:E.maxt<17?'La espera está bien. Ahora escucha hasta que entre la segunda voz.':true,si:'Dos frases de 8 pulsos son 16. Usaste la duración de las frases para decidir la entrada.'}],
+proyecto:{met:'Aprendizaje cooperativo',t:'El canon del curso',x:'Preparen un canon con todo el curso y preséntenlo a otro nivel.',pasos:['Canten «Martinillo» al unísono, marcando el pulso con el pie.','Divídanse en dos grupos. Una persona dirige las entradas.','Cuando salga bien, prueben con tres grupos.','Grábense, escuchen la grabación y decidan qué mejorar.'],crit:[['Entrada','Entramos en cualquier momento','Entramos con ayuda','Entramos solos en el pulso justo'],['Pulso','Cada grupo va a su velocidad','Nos juntamos a ratos','Mantenemos el mismo pulso'],['Escucha','Gritamos para no perdernos','Escuchamos a nuestro grupo','Escuchamos a nuestro grupo y a los otros']]},
+prof:['Tiempo sugerido: 20 minutos para los desafíos y una o dos clases para el canon del curso.','Primero asegura el unísono. Si el curso no canta firme la melodía, el canon se desarma.','También se puede tocar con metalófonos: cada grupo repite una sola frase como acompañamiento.']});
+</script>
+</body>
+</html>

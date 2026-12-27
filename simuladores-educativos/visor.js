@@ -75,11 +75,11 @@ const zum=k=>{if(!sim())return;let n=quieto?1:10;const q=Math.pow(k,1/n),f=()=>{
 $('v-mas').onclick=()=>zum(.75);$('v-men').onclick=()=>zum(1/.75);
 
 /* ---------- Tocar una parte del modelo abre su ficha ---------- */
-let toque=0,desde=null;
+let toque=-1e9,desde=null;
 $('esc').addEventListener('pointerdown',e=>desde=[e.clientX,e.clientY],true);
 $('esc').addEventListener('pointerup',e=>{if(desde&&Math.hypot(e.clientX-desde[0],e.clientY-desde[1])<7)toque=performance.now()},true);
 const ficha=rollo.querySelector('[data-ficha]');
-if(ficha)new MutationObserver(()=>{if(performance.now()-toque<400&&!sim()?.E.quiz){toque=0;ir('v-ctl')}}).observe(ficha,{childList:true});
+if(ficha)new MutationObserver(()=>{if(performance.now()-toque<400&&!sim()?.E.quiz){toque=-1e9;ir('v-ctl')}}).observe(ficha,{childList:true});
 
 /* ---------- Pasar de una unidad a otra sin volver al buscador ----------
    El orden sale de catalogo.js: curso, luego asignatura y luego OA. Un simulador nuevo se suma solo.

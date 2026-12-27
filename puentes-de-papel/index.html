@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puentes de papel · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de prueba de prototipos para 3° básico en Chile, ligado al OA 4 de Tecnología. Dobla una hoja de papel, haz un puente, cárgalo con monedas y evalúa cuál diseño aguanta más. También: puente, estructura, resistencia, pliegues, forma, probar, evaluar, criterios, mejorar, prototipo.">
+<meta name="description" content="Simulador 3D para la clase: dobla una hoja, haz un puente y prueba con monedas cuál diseño aguanta más.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Puentes de papel · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: dobla una hoja, haz un puente y prueba con monedas cuál diseño aguanta más.">
+<meta property="og:image" content="https://proyectoja.cl/img/puentes-de-papel.webp"><meta property="og:url" content="https://proyectoja.cl/puentes-de-papel/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<link rel="stylesheet" href="../simuladores-educativos/evaluacion.css">
+<style>
+#esc{background:linear-gradient(#CFEAF7,#F3F1DF 70%,#F2D8AE)}
+#gm{display:flex;flex-wrap:wrap;gap:7px;align-items:center}#rep #gm{flex:1 1 100%}
+#tb{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}#tb th,#tb td{text-align:left;padding:7px 8px;border-bottom:1.5px solid var(--tinta)}#tb td:last-child{font:700 16px var(--fd)}
+#cr{display:grid;gap:8px}#cr div{display:flex;flex-wrap:wrap;align-items:center;gap:7px}#cr span{flex:1 1 210px}#cr button{min-height:42px;padding:0 14px;box-shadow:none}
+@media(min-width:761px){#rec{min-height:112px}}
+#rec #gm{grid-column:1/-1;margin-top:8px;gap:5px;flex-wrap:nowrap}#rec #gm button{width:auto;flex:1;height:46px;border-radius:99px;padding:0 4px;font-size:14px;min-width:0}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Cortando el papel…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>Puentes de papel</h1><p>Tecnología, 3° básico · OA 4</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div class="desl"><div class="desl"><label><span>Separación</span><input id="sep" type="range" min="12" max="24" step="1" value="18"></label><output id="osep"></output></div></div>
+   <div id="gm"><button id="m1">+1 moneda</button><button id="m5">+5 monedas</button><button id="sac">Vaciar</button><button id="bplay"></button></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Diseñar" data-i="ctl"><h2>Diseñar</h2>
+<div class="pan">
+   <div><h3 data-ficha>Forma del puente</h3><div class="seg" id="fo"></div></div>
+   <div><h3>Hojas</h3><div class="chips" id="ho"><button data-h="1">Una hoja</button><button data-h="2">Dos hojas</button></div><p class="sub" id="hp"></p></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Pruebas" data-i="datos"><h2>Pruebas</h2>
+<div id="est"><article class="card"><h3>Monedas</h3><p class="va" id="d0"></p><p id="t0"></p></article><article class="card"><h3>Cuánto se dobla</h3><p class="va" id="d1"></p><p id="t1"></p></article><article class="card"><h3>Papel usado</h3><p class="va" id="d2"></p><p id="t2"></p></article></div>
+<h3 style="margin-top:18px">Mis pruebas</h3><table id="tb"><thead><tr><th>Forma</th><th>Hojas</th><th>Separación</th><th>Aguantó</th></tr></thead><tbody id="tc"></tbody></table>
+<h3 style="margin-top:18px">Evalúo este puente</h3><div id="cr"></div>
+</section>
+
+<section class="sec" id="v-eval" data-t="Evaluación" data-i="eval"></section>
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>¿Por qué un papel doblado aguanta más que uno plano?</summary><p>Los pliegues hacen paredes de pie. A una pared parada le cuesta mucho más doblarse que a una hoja acostada.</p></details>
+<details><summary>¿Cómo sé que una prueba es justa?</summary><p>Cambia una sola cosa cada vez. Si cambias la forma y también la separación, no sabrás cuál de las dos hizo la diferencia.</p></details>
+<details><summary>¿El que aguanta más es siempre el mejor?</summary><p>Depende de lo que necesites. También importan cuánto material gasta, si es seguro y si es fácil de hacer.</p></details>
+<details><summary>¿Qué pasa si separo más los libros?</summary><p>El puente queda más largo, se dobla más y aguanta menos.</p></details>
+<details><summary>¿Dónde has visto pliegues que dan firmeza?</summary><p>Mira el cartón corrugado de una caja o el zinc de un techo. ¿Qué forma tienen?</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-20732_programa.pdf">Tecnología 3° básico, OA 4</a>: probar y evaluar la calidad de los trabajos propios o de otros, de forma individual o en equipos, aplicando criterios técnicos, medioambientales y de seguridad, y dialogando sobre sus resultados e ideas de mejoramiento.</p><ul><li>Modelo, datos de resistencia y preguntas: elaboración propia. Los valores son de ejemplo y conviene compararlos con una prueba real en clase</li></ul>
+<p style="margin-top:12px">La evaluación final sigue el ciclo de planificar, monitorear y evaluar el propio aprendizaje que recomienda la <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition">Education Endowment Foundation</a>, y el uso formativo que plantea el <a href="https://www.curriculumnacional.cl/614/articles-332421_archivo_01.pdf">Ministerio de Educación</a>.</p></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>Los números muestran qué forma es más firme. En tu mesa saldrán otros, según el papel y el cuidado al doblar.</li>
+<li>Todas las monedas pesan lo mismo y se ponen al centro.</li>
+<li>Un puente real también debe resistir viento, temblores y años de uso.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script src="../simuladores-educativos/evaluacion.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Taller: luces, materiales y piezas que se repiten. luz() prende la escena; las piezas reciben (padre, medidas…, material, x, y, z). */
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2,...o}),mt=m=>typeof m=='string'?mat(m):m;
+let sol;function luz({cielo=.8,sol:f=2.5,env=.45,tam=12,pos=[-12,22,14],piso='#D9C9A5',color='#FFF1D8',alto=.8}={}){ren.toneMappingExposure=1.05;const p=new THREE.PMREMGenerator(ren);S.environment=p.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=env;S.add(new THREE.HemisphereLight('#fff',piso,cielo));sol=new THREE.DirectionalLight(color,f);sol.position.set(...pos);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-tam,right:tam,top:tam*alto,bottom:-tam*alto,near:1,far:90});sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol)}
+const en_=(g,m,p,x,y,z)=>{const o=malla(g,mt(m),p);o.position.set(x,y,z);return o};
+const bx=(p,w,h,d,m,x=0,y=0,z=0)=>en_(new THREE.BoxGeometry(w,h,d),m,p,x,y,z),ci=(p,a,b,h,m,x=0,y=0,z=0,n=32)=>en_(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z),es=(p,r,m,x=0,y=0,z=0)=>en_(new THREE.SphereGeometry(r,32,24),m,p,x,y,z),co=(p,r,h,m,x=0,y=0,z=0,n=28)=>en_(new THREE.ConeGeometry(r,h,n),m,p,x,y,z),to=(p,r,t,m,x=0,y=0,z=0,a=Math.PI*2)=>en_(new THREE.TorusGeometry(r,t,14,56,a),m,p,x,y,z);
+const palo=(p,a,b,r,m)=>{const o=en_(new THREE.CylinderGeometry(r,r,a.distanceTo(b),12),m,p,0,0,0);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5);return s};
+/* lámina o prisma a partir de una silueta, centrado en z */
+const extr=(p,s,d,m,x=0,y=0,z=0,b=.05,cs=20)=>en_(new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelSize:b,bevelThickness:b,bevelSegments:cs<9?2:3,curveSegments:cs}).translate(0,0,-(d-2*b)/2),m,p,x,y,z);
+/* caja de cantos redondeados y losa acostada */
+const caja=(p,w,h,d,r,m,x=0,y=0,z=0)=>{const b=Math.min(r*.6,d/3);return extr(p,rr(w-2*b,h-2*b,r),d,m,x,y,z,b,r>.35?14:r>.12?8:5)},losa=(p,w,d,r,h,m,x=0,y=0,z=0)=>{const o=caja(p,w,d,h,r,m,x,y,z);o.rotation.x=-Math.PI/2;return o};
+const curva=(P,c=false,t=.5)=>new THREE.CatmullRomCurve3(P.map(p=>V(...p)),c,'catmullrom',t),tubo=(p,P,r,m,n=60)=>en_(new THREE.TubeGeometry(P.getPointAt?P:curva(P),n,r,12),m,p,0,0,0),giro=(p,P,m,x=0,y=0,z=0,n=56)=>en_(new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),n),m,p,x,y,z);
+/* silueta suave que pasa por los puntos */
+const sil=P=>{const s=new THREE.Shape(),n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];s.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));return s};
+/* textura con texto; devuelve un material */
+const rotulo=(t,{c='#1E2A3A',f='#FFFDF6',w=256,h=256,k=.62,peso=800,op=1}={})=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}let s=h*k;do{x.font=`${peso} ${s}px "Bricolage Grotesque",system-ui`;s-=2}while(x.measureText(t).width>w*.88&&s>8);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.53);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;return new THREE.MeshStandardMaterial({map:T,roughness:.6,transparent:!f,opacity:op})};
+const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p,x,y,z);o.castShadow=false;return o};
+/* árbol de copa irregular */
+const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
+const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
+/* voz del navegador */
+function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+/* forma: [nombre, texto, firmeza relativa, carga base con una hoja y separación 18] */
+const FO=[['Plano','La hoja tal como viene.',1,2],['Bordes levantados','Un doblez a cada lado, como una bandeja.',5,11],['Arco','La hoja curva por debajo sostiene otra tira.',7,16],['Acordeón','Muchos pliegues, como un abanico.',12,30]];
+const CR=['¿Aguanta al menos 20 monedas?','¿Usa solo una hoja?','¿Queda bien apoyado, sin riesgo de caerse?'];
+const E={play:false,tx:'Probar hasta caer',vista:'todo',etq:true,msg:'',f:0,h:1,sep:18,n:0,cae:0,roto:false,fl:0,reg:[],cr:[null,null,null],t:0,fv:0,sv:18};
+luz({tam:13,alto:.8,pos:[-9,16,12],env:.5,cielo:.75,sol:2.4});
+/* ---------- Mesa y libros (1 unidad = 2 cm) ---------- */
+losa(S,30,15,.8,.8,br('#E0A063',{roughness:.6}),0,-.4,0);for(let i=0;i<8;i++)losa(S,29.4,.03,.01,.02,mat('#C98A4B'),0,.0,-6.4+i*1.8);
+const LB=[-1,1].map(s=>{const g=new THREE.Group();S.add(g);[['#E8574A',.95],['#4C94E0',1.05],['#FFB627',.8],['#5FB58A',1.1]].reduce((y,[c,h],i)=>{const o=new THREE.Group();o.position.set(s*(3.3+az(i,s)*.12),y+h/2,0);o.rotation.y=(az(i,s+3)-.5)*.06*(i<3?1:0);g.add(o);const m=br(c,{roughness:.45});caja(o,6.4,.11,7.4,.05,m,0,h/2-.055,0);caja(o,6.4,.11,7.4,.05,m,0,-h/2+.055,0);bx(o,.16,h-.1,7.35,m,s*3.12,0,0);bx(o,6.1,h-.2,7.1,'#FBF4E2',-s*.02,0,0);for(let k=1;k<4;k++)bx(o,6.12,.012,7.12,'#D8CDB2',-s*.02,-h/2+h*k/4,0);return y+h},0);return g}),AL=3.9;
+/* ---------- El papel: malla de 60 x 48 que se deforma ---------- */
+const NX=60,NZ=48,pG=new THREE.PlaneGeometry(1,1,NX,NZ),pM=new THREE.MeshStandardMaterial({color:'#FFFFFF',roughness:.9,side:2,flatShading:false}),PA=[0,1].map(i=>{const m=malla(pG.clone(),i?new THREE.MeshStandardMaterial({color:'#CFE7F7',roughness:.9,side:2}):pM);return m}),AR=malla(new THREE.PlaneGeometry(1,1,NX,8),new THREE.MeshStandardMaterial({color:'#FFE3A3',roughness:.9,side:2}));
+{const q=document.createElement('canvas');q.width=q.height=512;const x=q.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,512,512);x.fillStyle='#C5DCEC';for(let i=0;i<32;i++){x.fillRect(0,i*16,512,1);x.fillRect(i*16,0,1,512)}const t=new THREE.CanvasTexture(q);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;PA.forEach(p=>p.material.map=t)}
+const LX=14.85,cue=()=>E.sv/2; /* hoja de 29,7 cm de largo */
+/* perfil: ancho y altura del papel en cada z normalizado */
+const perf=(f,u)=>{if(f==1){const b=.13;if(u<b)return[-2.4,(b-u)/b*1.3];if(u>1-b)return[2.4,(u-1+b)/b*1.3];return[mix(-2.4,2.4,(u-b)/(1-2*b)),0]}if(f==3){const n=8,k=u*n*2,i=Math.floor(k),r=k-i;return[mix(-2.7,2.7,u),(i%2?1-r:r)*.8]}return[mix(-3.2,3.2,u),0]};
+function papel(){const L=cue(),D=E.fl;PA.forEach((m,q)=>{m.visible=q<E.h;const p=m.geometry.attributes.position;for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const k=j*(NX+1)+i,u=j/NZ,x=(i/NX-.5)*LX,[z,h]=perf(E.f,u);let y,X=x;const a=Math.abs(x)*2/L/1,s=Math.min(1,a),b=(1-s*s)*(1-s*s*.18);y=AL+.03+q*.05+h-D*b;if(E.roto){const c=Math.max(0,1-Math.abs(x)/(L/2));y=AL+h*(1-.7*c)-c*(AL-.12);X=x*(1-.32*sst(0,1,1))}p.setXYZ(k,X,y+(E.f==1&&h>0?b*.0:0),z)}p.needsUpdate=true;m.geometry.computeVertexNormals()});
+ AR.visible=E.f==2;if(E.f==2){const p=AR.geometry.attributes.position,W=E.roto?.3:1;for(let j=0;j<=8;j++)for(let i=0;i<=NX;i++){const t=i/NX*2-1,x=t*(L/2-.05),H=(AL-.35)*W;p.setXYZ(j*(NX+1)+i,x,.05+H*(1-Math.pow(Math.abs(t),2.2))-(D*.8)*(1-t*t)+(E.roto?.0:0),(j/8-.5)*5.2)}p.needsUpdate=true;AR.geometry.computeVertexNormals()}}
+/* ---------- Vaso y monedas ---------- */
+const VA=new THREE.Group();S.add(VA);giro(VA,[[0,0],[1.25,0],[1.38,.06],[1.62,1.75],[1.7,1.8],[1.6,1.86],[1.52,1.8],[1.28,.12],[0,.12]],new THREE.MeshPhysicalMaterial({color:'#CDEBFA',transparent:true,opacity:.42,roughness:.08,side:2,depthWrite:false}),0,0,0,44);
+const mo=[br('#E9B949',{metalness:.55,roughness:.3}),br('#D7DCE2',{metalness:.6,roughness:.3})],gMo=new THREE.CylinderGeometry(.42,.42,.09,26),MO=[...Array(80)].map((_,i)=>{const g=new THREE.Group();VA.add(g);const a=malla(gMo,mo[i%3?0:1],g);const c=Math.floor(i/6),r=i%6;const an=r*1.257+c*.5,R=r==5?0:.68;g.userData={x:Math.cos(an)*R*(1+c*.012),z:Math.sin(an)*R*(1+c*.012),y:.2+c*.115+az(i,2)*.03,v:0,y0:0};a.rotation.set((az(i,1)-.5)*.22,0,(az(i,5)-.5)*.22);g.visible=false;return g});
+/* regla */{const g=new THREE.Group();g.position.set(0,.05,5.2);S.add(g);caja(g,15,.08,1,.03,br('#FFD98A'),0,0,0);for(let i=0;i<=30;i++)bx(g,.03,.02,i%5?.22:.42,'#1E2A3A',-7.5+i*.5+.0,.05,-.36+(i%5?0:.1));for(let i=0;i<=6;i++){const m=plano(g,.7,.45,rotulo(String(i*5),{f:'#FFD98A',w:128,h:80,k:.8}),-7.5+i*2.5+(i?i==6?-.3:0:.3),.055,.22);m.rotation.x=-Math.PI/2}}
+/* montoncito de monedas, tijeras de papel no: lápiz */{const g=new THREE.Group();g.position.set(9.4,0,5.4);S.add(g);for(let i=0;i<9;i++){const m=malla(gMo,mo[i%2],g);m.scale.set(1.2,1.2,1.2);m.position.set(i<5?0:1.15,.08+(i<5?i:i-5)*.115,i<5?0:.3)}const l=new THREE.Group();l.position.set(-19.6,.16,.2);l.rotation.y=.35;g.add(l);ci(l,.16,.16,3.6,br('#FF6B4A'),0,0,0,6).rotation.z=Math.PI/2;const p=co(l,.16,.5,'#F3D7A6',2.05,0,0,6);p.rotation.z=-Math.PI/2}
+/* ---------- Lógica ---------- */
+const maxi=(f=E.f,h=E.h,s=E.sep)=>Math.max(1,Math.round(FO[f][3]*(h==2?1.9:1)*Math.pow(18/s,2))),nM=n=>n+(n==1?' moneda':' monedas'),nH=h=>h+(h==1?' hoja':' hojas');
+const anota=()=>{const r=[E.f,E.h,E.sep,maxi()],i=E.reg.findIndex(q=>q[0]==r[0]&&q[1]==r[1]&&q[2]==r[2]);if(i>=0)E.reg.splice(i,1);E.reg.unshift(r);if(E.reg.length>8)E.reg.pop()};
+function carga(n){if(E.roto){E.msg='<b>El puente se cayó.</b> Vacía el vaso para probar otra vez.';jugar(false);return estado()}for(let i=0;i<n;i++){E.n++;const g=MO[E.n-1];if(g){g.userData.y0=quieto?0:2.4+i*.35;g.userData.v=0}if(E.n>maxi()){E.roto=true;jugar(false);anota();E.msg=`<b>Se cayó con ${nM(E.n)}.</b> Aguantó ${maxi()}.`;break}}if(!E.roto)E.msg='';estado()}
+function limpia(m=''){E.n=0;E.roto=false;E.fl=E.fv=0;E.cr=[null,null,null];E.msg=m;jugar(false);estado()}
+function tabla(){$('tc').innerHTML=E.reg.length?E.reg.map(r=>`<tr><td>${FO[r[0]][0]}</td><td>${r[1]}</td><td>${r[2]} cm</td><td>${r[3]}</td></tr>`).join(''):'<tr><td colspan="4">Prueba un puente hasta que se caiga y aquí quedará anotado.</td></tr>';$('cr').innerHTML=CR.map((c,i)=>`<div><span>${c}</span><button data-c="${i}" data-v="1" aria-pressed="${E.cr[i]===1}">Sí</button><button data-c="${i}" data-v="0" aria-pressed="${E.cr[i]===0}">No</button></div>`).join('')}
+function estado(){const m=maxi();$('osep').textContent=E.sep+' cm';$('fo').innerHTML=FO.map((f,i)=>`<button data-f="${i}" aria-pressed="${E.f==i}">${f[0]}<small>${f[1]}</small></button>`).join('');for(const b of $('ho').children)b.setAttribute('aria-pressed',b.dataset.h==E.h);$('hp').textContent=E.f==2?'El arco usa además una tira corta del mismo papel.':'';
+ const q=E.roto?1:E.n/m;$('d0').textContent=E.n;$('t0').textContent=E.roto?`El puente aguantó ${m} y se cayó con la siguiente.`:E.n?'El puente sigue en pie.':'Agrega monedas de a poco.';$('d1').textContent=E.roto?'Se cayó':q<.05?'Nada':q<.45?'Un poco':q<.8?'Bastante':'Está por caerse';$('t1').textContent=E.roto?'Mira dónde se dobló el papel.':'Míralo de lado para notarlo mejor.';$('d2').textContent=nH(E.h);$('t2').textContent=E.h==1?'Gasta menos material.':'Es más firme, pero gasta el doble.';
+ $('aviso').innerHTML=E.msg||(E.n?`<b>${nM(E.n)}.</b> ${q>.8?'¡Está por caerse!':'El puente aguanta.'}`:`<b>${FO[E.f][0]}.</b> ${FO[E.f][1]}`);tabla();MO.forEach((g,i)=>g.visible=i<E.n);sucio=true}
+const pon=(f,h=1,sep=18,o={})=>{Object.assign(E,{f,h,sep},o);$('sep').value=sep;if(quieto)E.sv=sep;limpia()};
+$('sep').oninput=()=>{E.sep=+$('sep').value;limpia()};$('fo').onclick=e=>{const b=e.target.closest('button');if(b){E.f=+b.dataset.f;limpia()}};$('ho').onclick=e=>{const b=e.target.closest('button');if(b){E.h=+b.dataset.h;limpia()}};$('m1').onclick=()=>carga(1);$('m5').onclick=()=>carga(5);$('sac').onclick=()=>limpia();
+$('cr').onclick=e=>{const b=e.target.closest('button');if(b){E.cr[b.dataset.c]=+b.dataset.v;tabla()}};
+$('bplay').onclick=()=>{if(!E.play&&E.roto)limpia();E.t=.4;jugar(!E.play)};
+et('Vaso con monedas',()=>[0,VA.position.y+2.5,0],'',()=>!E.roto);et('Puente',()=>[-3.2,AL+.4-E.fl*.6,3],'hi',()=>!E.roto);const eS=et('18 cm',()=>[0,.5,6],'nm');
+const angV=()=>innerWidth<innerHeight*.8;
+const VISTAS={todo:{n:'El puente',cam:()=>angV()?[[6,11,28],[0,2.8,0]]:[[6,9,22],[0,2.8,0]]},lado:{n:'De lado',cam:()=>[[0,4.6,angV()?20:19],[0,3.1,0]]},punta:{n:'La forma',cam:()=>[[13,8.5,9],[1.5,3.8,0]]},abajo:{n:'Por debajo',cam:()=>[[4,1.4,14],[0,3,0]]}};
+const PASOS=[
+ ['Un puente con una hoja','Dos torres de libros y una hoja de papel. ¿Cuántas monedas crees que aguanta?',()=>{pon(0);volar('todo')}],
+ ['Prueba la hoja plana','Agrega monedas de a una y mira el papel. ¿Qué pasa en el centro?',()=>{pon(0);carga(1);volar('lado')}],
+ ['Cambia la forma','Es la misma hoja, con los bordes levantados. ¿Por qué aguanta más?',()=>{pon(1);volar('punta')}],
+ ['Pliegues como acordeón','Cada pliegue es una pared pequeña. Toca «Probar hasta caer» y compara.',()=>{pon(3);volar('punta')}],
+ ['Separa los libros','Con la misma forma, aumenta la separación. ¿Aguanta igual?',()=>{pon(3,1,24);volar('lado')}],
+ ['Evalúa y mejora','En «Pruebas» mira tu tabla. ¿Cuál puente elegirías? ¿Qué le mejorarías?',()=>{pon(2);volar('todo')}]];
+const CTL={minDistance:8,maxDistance:70,maxPolarAngle:1.56};
+alTocar(()=>[VA],()=>carga(1));
+const angosta=matchMedia('(max-width:760px)'),ubicaB=()=>{angosta.matches?$('rec').append($('gm')):$('rep').append($('gm'))};angosta.addEventListener('change',ubicaB);ubicaB();
+let ps='';
+function alCuadro(dt,T){let v=false;if(E.play){E.t-=dt;if(E.t<=0){E.t=E.f>1?.22:.4;carga(1);if(!E.roto)jugar(true)}v=true}
+ if(Math.abs(E.sep-E.sv)>.01){E.sv+=(E.sep-E.sv)*Math.min(1,dt*(quieto?99:10));v=true}else E.sv=E.sep;LB.forEach((g,i)=>g.position.x=(i?1:-1)*E.sv/4);
+ const me=E.roto?3.4:clamp(E.n/maxi(),0,1)*([1.5,.7,.35,.55][E.f])*(E.sv/18)+(E.f==0?.22:0);if(quieto)E.fl=me;else if(Math.abs(me-E.fl)>.002||Math.abs(E.fv)>.01){const h=Math.min(dt,.03);E.fv+=((me-E.fl)*160-E.fv*11)*h;E.fl+=E.fv*h;v=true}
+ const k=[E.f,E.h,E.sv.toFixed(3),E.fl.toFixed(4),E.roto].join();if(k!=ps){ps=k;papel();v=true}
+ const b=E.f==3?.8:0;VA.position.y=E.roto?.02:AL+.05+b-E.fl+(E.h-1)*.05;const gi=E.roto?.42:0;VA.rotation.z=quieto?gi:mix(VA.rotation.z,gi,Math.min(1,dt*9));VA.position.x=E.roto?.2:0;if(E.roto)VA.position.y=.55;
+ for(const g of MO)if(g.visible){const u=g.userData;if(u.y0>0){u.v+=dt*22;u.y0=Math.max(0,u.y0-u.v*dt);v=true}g.position.set(u.x,u.y+u.y0,u.z)}
+ const t=E.sep+' cm';if(eS.e.textContent!=t){eS.e.textContent=t;v=true}if(v)sucio=true}
+function fichas(){}
+function inicio(){irPaso(0,false);pon(0)}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+
+/* ---------- Evaluación final ---------- */
+Evaluacion({meta:'Probar un objeto de forma justa, evaluarlo con criterios y proponer una mejora.',
+antes:{p:'¿qué puente de papel aguanta más?',op:['La hoja plana','La hoja con los bordes levantados','La hoja doblada como acordeón'],ok:2,por:'Es la misma hoja. Los pliegues son paredes de pie, y a una pared le cuesta doblarse.'},
+retos:[
+{t:'Una prueba justa',x:'Compara la hoja plana con el acordeón. Prueba los dos hasta que se caigan, sin cambiar nada más.',pre:()=>{E.reg=[];pon(0);volar('todo')},pista:'Deja iguales la separación y las hojas. Cambia solo la forma.',ok:()=>{const a=E.reg.filter(r=>r[0]==0),b=E.reg.filter(r=>r[0]==3);return !a.length?'Falta probar la hoja plana hasta que se caiga.':!b.length?'Falta probar el acordeón hasta que se caiga.':a.some(x=>b.some(y=>x[1]==y[1]&&x[2]==y[2]))?true:'Cambiaste más de una cosa. Repite una prueba con la misma separación y las mismas hojas.'},si:'Solo cambió la forma. Por eso sabes que ella hizo la diferencia.'},
+{t:'Aguanta 20 monedas',x:'Haz un puente de una sola hoja, con 18 cm o más de separación, que sostenga 20 monedas.',pre:()=>{pon(1);volar('todo')},pista:'Mira tu tabla o prueba otra forma. No hace falta gastar más papel.',ok:()=>E.h>1?'Usaste dos hojas. Tiene que ser una sola.':E.sep<18?`La separación es ${E.sep} cm. Tiene que ser de 18 o más.`:E.roto?'El puente se cayó. Vacía el vaso y prueba otra forma.':E.n<20?`Va en ${nM(E.n)}. Tienen que ser 20.`:true,si:'Lo lograste con una hoja: cambiaste la forma, no la cantidad de papel.'},
+{t:'Evalúa con criterios',x:'Prueba este puente hasta que se caiga y responde las tres preguntas de «Evalúo este puente», en «Pruebas».',pre:()=>{pon(2,2,20);volar('todo')},pista:'Fíjate cuántas monedas aguantó, cuántas hojas usa y qué le pasó al vaso cuando se cayó.',ok:()=>E.f!=2||E.h!=2||E.sep!=20?'Cambiaste el puente. Vuelve a empezar el desafío.':!E.roto?'Primero prueba el puente hasta que se caiga.':E.cr.includes(null)?'Falta responder alguna pregunta.':E.cr[0]!=1?`Mira la tabla: aguantó ${maxi()} monedas.`:E.cr[1]!=0?'Cuenta las hojas que usa.':E.cr[2]!=0?'Con mucha carga el vaso se cae. ¿Eso es seguro?':true,si:'Aguanta mucho, pero gasta el doble y se cae sin aviso. Un buen trabajo se mira con varios criterios.'}],
+proyecto:{met:'Aprender haciendo',t:'El puente de mi equipo',x:'En equipos, construyan un puente con una hoja, pruébenlo y mejórenlo.',pasos:['Elijan una forma y anoten cuántas monedas creen que aguantará.','Pongan los libros a 18 cm y prueben tres veces.','Conversen: ¿aguantó?, ¿gastó poco papel?, ¿es seguro?','Hagan una segunda versión y comparen los resultados.'],crit:[['La prueba','Cambiamos varias cosas','Cambiamos una sola cosa','Cambiamos una sola cosa y repetimos'],['Los criterios','Miramos si es bonito','Miramos cuánto aguanta','Miramos carga, papel y seguridad'],['La mejora','Quedó igual','Lo cambiamos','Lo cambiamos y explicamos por qué']]},
+prof:['Tiempo sugerido: 25 minutos para los desafíos y una clase para construir y probar.','Los números del modelo son de ejemplo. Aprovecha las diferencias con la prueba real para conversar sobre por qué cambian.','Reutiliza hojas ya impresas por un lado. Es parte del criterio medioambiental.']});
+</script>
+</body>
+</html>
