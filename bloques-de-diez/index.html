@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bloques de diez · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de valor posicional para 2° básico en Chile, ligado al OA 7 de Matemática. Arma números del 0 al 100 con cubos y barras de diez, junta diez unidades en una decena y desarma decenas. También: unidades, decenas, bloques multibase, base diez, sistema decimal, canje, descomponer números, contar.">
+<meta name="description" content="Simulador 3D para la clase: arma números con unidades y decenas, junta diez cubos en una barra y vuelve a desarmarla.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Bloques de diez · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: arma números con unidades y decenas, junta diez cubos en una barra y vuelve a desarmarla.">
+<meta property="og:image" content="https://proyectoja.cl/img/bloques-de-diez.webp"><meta property="og:url" content="https://proyectoja.cl/bloques-de-diez/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<style>
+#esc{background:linear-gradient(#CFE8FB,#FFF9EA 78%)}
+.gr{display:flex;flex-wrap:wrap;gap:7px}#rep .gr button{padding:0 14px}
+#est article{padding:14px 16px}#est .va{font:800 30px/1.1 var(--fd);margin:4px 0 6px}#est p{margin:0}
+#fo{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#rec .gr{grid-column:1/-1;flex:1 0 100%;flex-wrap:nowrap;justify-content:space-between;gap:5px;margin-top:4px}#rec .gr button{padding:0 8px;font-size:14px;width:auto;height:auto;min-height:44px;border-radius:99px;flex:1}#rec #bj:disabled,#rec .gr:has(#bj:enabled) #b_1,#rec .gr:has(#bj:enabled) #b_10{display:none}#rec .gr:has(#bj:enabled) #bj{flex:1.8;padding:0 6px}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Contando los cubos…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>Bloques de diez</h1><p>Matemática, 2° básico · OA 7</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div class="gr" id="gm"><button id="b_1">Quitar 1</button><button id="b1" style="background:var(--ambar)">Poner 1</button><button id="b_10">Quitar 10</button><button id="b10" style="background:#8EC9F5">Poner 10</button></div>
+   <div class="gr" style="margin-top:8px"><button id="bj"></button><button id="bd">Desarmar una decena</button><button id="bg">Arma el número</button><button id="bplay" hidden></button></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Armar números" data-i="ctl"><h2>Armar números</h2>
+<div class="pan">
+   <div><h3 data-ficha>Elige un número</h3><label class="sl" for="rn_">Número <b id="on_"></b><input id="rn_" type="range" min="0" max="99" step="1" value="23"></label><p class="sub" style="margin-top:10px">Formas de armarlo:</p><div id="fo" class="chips"></div></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Decenas y unidades" data-i="datos"><h2>Decenas y unidades</h2>
+<div id="est"><article class="card"><h3>Decenas</h3><p class="va" id="d0"></p><p id="t0"></p></article><article class="card"><h3>Unidades</h3><p class="va" id="d1"></p><p id="t1"></p></article><article class="card"><h3>En total</h3><p class="va" id="d2"></p><p id="t2"></p></article></div>
+
+</section>
+
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>En el 35 y en el 53 están los mismos dígitos. ¿Valen lo mismo?</summary><p>No. En 35 el 3 son tres decenas, o sea 30. En 53 el 3 son tres unidades. El lugar cambia el valor.</p></details>
+<details><summary>Tienes 1 decena y 14 unidades. ¿Qué número es?</summary><p>Es 24. Diez de las unidades forman otra decena, y quedan 2 decenas y 4 unidades.</p></details>
+<details><summary>¿Qué muestra el 0 en el número 40?</summary><p>Muestra que no hay unidades sueltas. Si no lo escribes, quedaría 4, que es otro número.</p></details>
+<details><summary>¿De cuántas formas puedes armar 32 con barras y cubos?</summary><p>De cuatro: 3 barras y 2 cubos, 2 barras y 12 cubos, 1 barra y 22 cubos, o 32 cubos.</p></details>
+<details><summary>¿Qué cambia al poner una barra? ¿Y al poner un cubo?</summary><p>Con una barra cambia el dígito de las decenas. Con un cubo cambia el de las unidades, y a veces también el de las decenas.</p></details>
+<details><summary>Busca algo que venga de a diez en tu casa o en tu sala.</summary><p>Cuenta cuántos grupos de diez hay y cuántos quedan sueltos. ¿Qué número formaste?</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-212684_recurso_pdf.pdf">Matemática 2° básico, OA 7</a>: identificar las unidades y decenas en números del 0 al 100, representando las cantidades de acuerdo a su valor posicional, con material concreto, pictórico y simbólico.</p><ul><li>Modelo y preguntas: elaboración propia</li></ul></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>Aquí se trabaja hasta el 100. Con diez barras se forma una centena, que se estudia más adelante.</li>
+<li>Los cubos se cuentan solos. En la sala conviene contar en voz alta y mover material de verdad antes de escribir el número.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Taller: luces, materiales y piezas que se repiten. luz() prende la escena; las piezas reciben (padre, medidas…, material, x, y, z). */
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2,...o}),mt=m=>typeof m=='string'?mat(m):m;
+let sol;function luz({cielo=.8,sol:f=2.5,env=.45,tam=12,pos=[-12,22,14],piso='#D9C9A5',color='#FFF1D8',alto=.8}={}){ren.toneMappingExposure=1.05;const p=new THREE.PMREMGenerator(ren);S.environment=p.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=env;S.add(new THREE.HemisphereLight('#fff',piso,cielo));sol=new THREE.DirectionalLight(color,f);sol.position.set(...pos);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-tam,right:tam,top:tam*alto,bottom:-tam*alto,near:1,far:90});sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol)}
+const en_=(g,m,p,x,y,z)=>{const o=malla(g,mt(m),p);o.position.set(x,y,z);return o};
+const bx=(p,w,h,d,m,x=0,y=0,z=0)=>en_(new THREE.BoxGeometry(w,h,d),m,p,x,y,z),ci=(p,a,b,h,m,x=0,y=0,z=0,n=32)=>en_(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z),es=(p,r,m,x=0,y=0,z=0)=>en_(new THREE.SphereGeometry(r,32,24),m,p,x,y,z),co=(p,r,h,m,x=0,y=0,z=0,n=28)=>en_(new THREE.ConeGeometry(r,h,n),m,p,x,y,z),to=(p,r,t,m,x=0,y=0,z=0,a=Math.PI*2)=>en_(new THREE.TorusGeometry(r,t,14,56,a),m,p,x,y,z);
+const palo=(p,a,b,r,m)=>{const o=en_(new THREE.CylinderGeometry(r,r,a.distanceTo(b),12),m,p,0,0,0);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5);return s};
+/* lámina o prisma a partir de una silueta, centrado en z */
+const extr=(p,s,d,m,x=0,y=0,z=0,b=.05)=>en_(new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:20}).translate(0,0,-(d-2*b)/2),m,p,x,y,z);
+/* caja de cantos redondeados y losa acostada */
+const caja=(p,w,h,d,r,m,x=0,y=0,z=0)=>{const b=Math.min(r*.6,d/3);return extr(p,rr(w-2*b,h-2*b,r),d,m,x,y,z,b)},losa=(p,w,d,r,h,m,x=0,y=0,z=0)=>{const o=caja(p,w,d,h,r,m,x,y,z);o.rotation.x=-Math.PI/2;return o};
+const curva=(P,c=false,t=.5)=>new THREE.CatmullRomCurve3(P.map(p=>V(...p)),c,'catmullrom',t),tubo=(p,P,r,m,n=60)=>en_(new THREE.TubeGeometry(P.getPointAt?P:curva(P),n,r,12),m,p,0,0,0),giro=(p,P,m,x=0,y=0,z=0,n=56)=>en_(new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),n),m,p,x,y,z);
+/* silueta suave que pasa por los puntos */
+const sil=P=>{const s=new THREE.Shape(),n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];s.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));return s};
+/* textura con texto; devuelve un material */
+const rotulo=(t,{c='#1E2A3A',f='#FFFDF6',w=256,h=256,k=.62,peso=800,op=1}={})=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}let s=h*k;do{x.font=`${peso} ${s}px "Bricolage Grotesque",system-ui`;s-=2}while(x.measureText(t).width>w*.88&&s>8);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.53);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;return new THREE.MeshStandardMaterial({map:T,roughness:.6,transparent:!f,opacity:op})};
+const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p,x,y,z);o.castShadow=false;return o};
+/* árbol de copa irregular */
+const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
+const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
+/* voz del navegador */
+function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+const E={meta:null,play:false,tx:'',vista:'todo',etq:true,msg:'',ac:0};
+const U=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'],DE=['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'],pal=n=>n==100?'cien':n<30?U[n]:DE[n/10|0]+(n%10?' y '+U[n%10]:'');
+luz({tam:13,alto:.8,pos:[-9,22,12],env:.55,cielo:.85});
+/* ---------- Mesa y tablero ---------- */
+const AZ='#4C94E0',AM='#FFB627';losa(S,24,15.5,2,.5,br('#D9A163',{roughness:.6}),0,-.55,.2);losa(S,21.6,10.4,1,.3,br('#FFFDF6',{roughness:.7}),0,-.22,1.1);
+losa(S,10.6,9.4,.7,.12,br('#CFE4FA',{roughness:.85,clearcoat:0}),-5.05,-.03,1.1);losa(S,10,9.4,.7,.12,br('#FFEBC2',{roughness:.85,clearcoat:0}),5.4,-.03,1.1);
+/* tarjetas con los dígitos */const tar=[[-5.05,AZ],[5.4,AM]].map(([x,c])=>{const g=new THREE.Group();g.position.set(x,0,-4.9);g.rotation.x=-.1;S.add(g);caja(g,3.5,3.9,.35,.35,br(c,{clearcoat:.7}),0,2,0);caja(g,3,3.4,.2,.25,br('#FFFDF6'),0,2,.17);const p=plano(g,2.8,3.2,rotulo('0',{f:null,k:.95,w:256,h:300}),0,2,.31);return{g,p,v:null}});
+const RO={};const dig=n=>RO[n]??=rotulo(String(n),{f:null,k:.95,w:256,h:300});
+/* ---------- Cubos ---------- */
+const L=.78,NM=210,gc=caja(new THREE.Group(),L-.05,L-.05,L-.05,.09,'#fff').geometry,CU=new THREE.InstancedMesh(gc,br('#fff',{roughness:.35,clearcoat:.5}),NM);CU.castShadow=CU.receiveShadow=true;CU.frustumCulled=false;S.add(CU);
+const cu=[...Array(NM)].map(()=>({p:V(0,3,-9),q:V(),c:C(AM),k:C(AM),e:0,on:0,w:0}));let bar=[],uni=[];const libre=()=>cu.findIndex(c=>!c.on&&c.e<.02);
+const nuevo=(x,z)=>{let i=libre();if(i<0)i=cu.findIndex(c=>!c.on);const c=cu[i];c.on=1;c.p.set(x,5+az(i,3)*2,z);c.e=.01;return i};
+const lugD=(b,j)=>V(-9.6+b*.98+.12,L/2+.1,1.1+(j-4.5)*L),lugU=(i,n)=>{const cols=n>50?10:5,pas=n>50?.93:1.28,f=Math.floor(i/cols),k=i%cols,cap=Math.floor(f/(n>50?9:7));return V(5.4+(k-(cols-1)/2)*(n>50?.95:1.45),L/2+.1+cap*L,(n>25?-2.6:-1.7)+(f%(n>50?9:7))*(n>50?.93:1.22))};
+function ubica(){bar.forEach((b,i)=>b.forEach((k,j)=>{cu[k].q.copy(lugD(i,j));cu[k].k.set(AZ)}));uni.forEach((k,i)=>{cu[k].q.copy(lugU(i,uni.length));cu[k].k.set(AM)})}
+const N=()=>bar.length*10+uni.length;
+const quitaC=i=>{cu[i].on=0};
+function cambia(f){f();if(E.meta!=null&&N()==E.meta&&uni.length<10){E.ac++;E.msg=`<b>¡Sí, es ${E.meta}!</b> ${bar.length} decenas y ${uni.length} unidades.`;voz(pal(E.meta));E.meta=null;fies=1.4}ubica();estado()}
+const mas1=()=>N()<100&&cambia(()=>{E.msg='';uni.push(nuevo(9,-3))}),men1=()=>{if(!N())return;cambia(()=>{E.msg='';if(!uni.length){desarma();E.msg='<b>No había unidades sueltas.</b> Se desarmó una decena para poder quitar 1.'}quitaC(uni.pop())})};
+const mas10=()=>N()<=90&&cambia(()=>{E.msg='';bar.push([...Array(10)].map((_,j)=>nuevo(-9,-3+j*.4)))}),men10=()=>{if(N()<10)return;cambia(()=>{E.msg='';if(!bar.length)junta();bar.pop().forEach(quitaC)})};
+function junta(){bar.push(uni.splice(0,10))}function desarma(){uni.unshift(...bar.pop())}
+function arma(d,u){cambia(()=>{while(bar.length>d)bar.pop().forEach(quitaC);while(uni.length>u)quitaC(uni.pop());while(bar.length<d)bar.push([...Array(10)].map((_,j)=>nuevo(-9,-3+j*.4)));while(uni.length<u)uni.push(nuevo(9,-3));E.msg=''})}
+let fies=0;function reto(){let n;do n=11+Math.floor(Math.random()*88);while(n==N());E.meta=n;arma(0,0);E.msg=`<b>Arma el ${n}.</b> ¿Cuántas barras y cuántos cubos necesitas?`;voz('Arma el '+pal(n));estado()}
+/* ---------- Información ---------- */
+$('fo').innerHTML='<button></button>'.repeat(11);const pl=(n,a,b)=>`${n} ${n==1?a:b}`;
+function estado(){const d=bar.length,u=uni.length,n=N();$('d0').textContent=d;$('t0').textContent=d?`${pl(d,'barra vale','barras valen')} ${d*10}.`:'No hay barras.';$('d1').textContent=u;$('t1').textContent=u>=10?'Ya alcanza para otra barra.':u?`${pl(u,'cubo suelto','cubos sueltos')}.`:'No hay cubos sueltos.';$('d2').textContent=n;$('t2').textContent=`${pal(n)[0].toUpperCase()+pal(n).slice(1)}. ${d*10} + ${u} = ${n}`;$('rn_').value=n;$('on_').textContent=n;
+ $('bj').textContent='Juntar 10 cubos';$('bj').disabled=u<10;$('bj').style.background=u>=10?'var(--menta)':'';$('bd').disabled=!d;$('b1').disabled=n>=100;$('b10').disabled=n>90;$('b_1').disabled=!n;$('b_10').disabled=n<10;$('bg').textContent=E.meta!=null?'Dejar el juego':'Arma el número';
+ const T=Math.floor(n/10);[...$('fo').children].forEach((b,i)=>{const D=T-i;b.hidden=D<0;if(D>=0){b.dataset.d=D;b.textContent=`${D} D y ${n-D*10} U`;b.setAttribute('aria-pressed',D==d)}});
+ tar.forEach((t,i)=>{const v=i?u:d;if(t.v!==v){t.v=v;t.p.material=dig(v);t.s=1}});
+ $('aviso').innerHTML=E.msg||(u>=10?`<b>Hay ${u} unidades.</b> Junta 10 para formar una barra.`:n==100?'<b>Cien.</b> Diez decenas forman una centena.':`<b>${n}.</b> ${pl(d,'decena','decenas')} y ${pl(u,'unidad','unidades')}.`);sucio=true}
+et('Decenas',()=>[-5.05,4.5,-4.9]);et('Unidades',()=>[5.4,4.5,-4.9]);
+const VISTAS={todo:{n:'Todo',cam:()=>innerWidth<innerHeight*.8?[[0,25,24],[0,0,.6]]:innerWidth<innerHeight*1.5?[[0,21.5,25],[0,.6,.6]]:[[0,14.5,19],[0,.9,-.3]]},alto:{n:'Desde arriba',cam:()=>[[0,25,.6],[0,0,.4]]},dec:{n:'Una decena',cam:()=>[[-14,5.5,10],[-7.5,.6,1]]}};
+const PASOS=[
+ ['Cubos sueltos','Cada cubo vale 1. Son las unidades. Aquí hay 8. Toca «Poner 1» y cuenta en voz alta.',()=>{E.meta=null;arma(0,8);volar('todo')}],
+ ['Diez cubos, una barra','Hay 12 cubos. Toca «Juntar 10 cubos» y mira cómo se forma una decena.',()=>{E.meta=null;arma(0,12);volar('todo')}],
+ ['El 23','Dos barras valen 20 y tres cubos valen 3. Las tarjetas muestran cuántas decenas y cuántas unidades hay.',()=>{E.meta=null;arma(2,3);volar('todo')}],
+ ['El lugar importa','Este es el 53. Usa los mismos dígitos que el 35, pero no vale lo mismo. ¿Qué cambia?',()=>{E.meta=null;arma(5,3);volar('todo')}],
+ ['Desarmar para quitar','Aquí hay 30 y no hay cubos sueltos. Para quitar 1, primero hay que desarmar una barra.',()=>{E.meta=null;arma(3,0);volar('todo')}],
+ ['Arma el número','Escucha o lee el número y ármalo con barras y cubos.',()=>{volar('todo');reto()}]];
+const CTL={minDistance:8,maxDistance:60,maxPolarAngle:1.45};
+$('b1').onclick=mas1;$('b_1').onclick=men1;$('b10').onclick=mas10;$('b_10').onclick=men10;$('bj').onclick=()=>uni.length>9&&cambia(()=>{junta();E.msg='<b>10 unidades son 1 decena.</b> La cantidad no cambió.'});$('bd').onclick=()=>bar.length&&cambia(()=>{desarma();E.msg='<b>1 decena son 10 unidades.</b> La cantidad no cambió.'});$('bg').onclick=()=>{if(E.meta!=null){E.meta=null;E.msg='';estado()}else reto()};
+$('rn_').oninput=e=>{const n=+e.target.value;E.meta=null;arma(Math.floor(n/10),n%10)};$('fo').onclick=e=>{const d=e.target.dataset.d;if(d!=null){const n=N();while(bar.length>+d)desarma();while(bar.length<+d)junta();ubica();E.msg=`<b>Sigue siendo ${n}.</b> ${pl(+d,'decena','decenas')} y ${pl(n-d*10,'unidad','unidades')}.`;estado()}};
+alTocar(()=>[CU,...tar.map(t=>t.g)],h=>{if(h.object!=CU){let o=h.object;while(o.parent!=S)o=o.parent;return o==tar[0].g?mas10():mas1()}const i=h.instanceId;const b=bar.findIndex(b=>b.includes(i));if(b>=0){bar.push(...bar.splice(b,1));$('bd').click()}else if(uni.length>9)$('bj').click();else voz(String(uni.indexOf(i)+1))});
+const angosta=matchMedia('(max-width:760px)'),ubicaB=()=>{if(angosta.matches){$('gm').append($('bj'));$('rec').append($('gm'))}else{$('rep').prepend($('gm'));$('bd').before($('bj'))}};angosta.addEventListener('change',ubicaB);ubicaB();
+const M=new THREE.Matrix4(),Q0=new THREE.Quaternion(),Ev=V();let tm=0;
+function alCuadro(dt){let vivo=false;tm+=dt;if(fies>0){fies-=dt;vivo=true}const s=quieto?1:1-Math.exp(-dt*7);let mv=false;cu.forEach((c,i)=>{const t=c.on?1:0;if(Math.abs(c.e-t)>.004){c.e=quieto?t:c.e+(t-c.e)*Math.min(1,dt*11);mv=true}else c.e=t;if(c.on){const d=c.p.distanceTo(c.q);if(d>.004){c.p.lerp(c.q,s);mv=true}c.c.lerp(c.k,s)}Ev.setScalar(Math.max(.0001,c.e));M.compose(fies>0?V(c.p.x,c.p.y+.45*Math.abs(Math.sin(tm*8+c.p.x*.6)),c.p.z):c.p,Q0,Ev);CU.setMatrixAt(i,M);CU.setColorAt(i,c.c)});if(mv||vivo||!CU.listo){CU.listo=1;vivo=true;CU.instanceMatrix.needsUpdate=true;CU.instanceColor.needsUpdate=true;CU.computeBoundingSphere()}
+ for(const t of tar)if(t.s>0){t.s=Math.max(0,t.s-dt*3);t.g.scale.setScalar(1+.1*Math.sin(Math.PI*t.s));vivo=true}if(vivo)sucio=true}
+function fichas(){}
+function inicio(){arma(0,8);irPaso(0,false);document.fonts?.ready.then(()=>{for(const k in RO)delete RO[k];tar.forEach(t=>t.v=null);estado()})}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+</script>
+</body>
+</html>
