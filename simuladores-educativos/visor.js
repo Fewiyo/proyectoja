@@ -103,7 +103,7 @@ cat.onload=()=>{
  unid.hidden=false;secs.push(unid);
  if(!sig)return;
  /* La que sigue también aparece al terminar el recorrido y al terminar la evaluación */
- $('v-eval')?.insertAdjacentHTML('beforeend',`<div class="v-dos v-fin">${pas(sig,0)}</div>`);
+ $('v-eval')?.insertAdjacentHTML('afterend',`<div class="v-dos v-fin">${pas(sig,0)}</div>`);
  rec.insertAdjacentHTML('beforeend',`<a id="v-sig" href="${url(sig)}" hidden><span>${rot(sig,0)}: <b>${sig.t}</b></span>${svg(F.s)}</a>`);
  const fin=()=>{const m=$('rn').textContent.match(/(\d+) de (\d+)/);$('v-sig').hidden=!m||m[1]!=m[2]};
  new MutationObserver(fin).observe($('rn'),{childList:true,characterData:true,subtree:true});fin();

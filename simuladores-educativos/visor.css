@@ -125,7 +125,7 @@ details p{margin:8px 0 0}
 .v-pas:hover,#v-sig:hover{background:var(--ambar)}
 .v-pas svg,#v-sig svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .v-pas small,.v-lis small{display:block;font:500 13px/1.35 var(--fb);color:var(--suave)}.v-pas small{color:inherit}
-.v-fin{margin:22px 0 0}
+.v-fin{margin:0;background:var(--calido);padding:0 20px 24px}
 .v-lis{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
 .v-lis a{display:flex;align-items:center;gap:12px;height:100%;padding:8px;background:var(--blanco);border:2px solid var(--tinta);border-radius:14px;font:700 16px/1.2 var(--fd);text-decoration:none}
 .v-lis a:hover{background:var(--calido)}.v-lis a[aria-current]{background:var(--ambar)}.v-lis a[aria-current] small{color:inherit}
