@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El puente de los argumentos · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de argumentación y lógica para 3° medio en Chile, ligado al OA 6 de Filosofía. Un argumento es un puente: las premisas son pilares y la conclusión está al otro lado. Diagnostica, repara y construye argumentos. También: validez, premisas verdaderas, falacias, ad hominem, falso dilema, generalización apresurada, afirmar el consecuente, pensamiento crítico.">
+<meta name="description" content="Simulador 3D para la clase: prueba si un argumento resiste, encuentra la falla y repáralo.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="El puente de los argumentos · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: prueba si un argumento resiste, encuentra la falla y repáralo.">
+<meta property="og:image" content="https://proyectoja.cl/img/el-puente-de-los-argumentos.webp"><meta property="og:url" content="https://proyectoja.cl/el-puente-de-los-argumentos/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<link rel="stylesheet" href="../simuladores-educativos/evaluacion.css">
+<style>
+#esc{background:linear-gradient(#A9D9F5,#FFF4DD 85%)}
+#gm{display:flex;flex-wrap:wrap;gap:7px;align-items:center}#gm select{min-height:44px;border:2px solid var(--tinta);border-radius:99px;background:var(--blanco);font:700 15px var(--fd);color:inherit;padding:0 12px;max-width:215px}
+#est article{padding:14px 16px}#est .va{font:800 24px/1.15 var(--fd);margin:4px 0 6px}#est p{margin:0}
+.jz{border:2px solid var(--tinta);border-radius:14px;padding:10px 12px;margin:0 0 10px}.jz p{margin:0 0 8px;line-height:1.35}.jz .chips{margin:0}
+#rec #gm{grid-column:1/-1;flex-wrap:nowrap;gap:5px;margin-top:4px}#rec #gm button{width:auto;height:44px;border-radius:99px;padding:0 14px;font-size:14px;flex:none}#rec #gm select{flex:1;min-width:0;font-size:16px}
+#fal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:9px}#fal li{border:2px solid var(--tinta);border-radius:14px;padding:9px 12px;font-size:15px;line-height:1.4}#fal b{display:block;font:700 16px/1.2 var(--fd)}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Tallando los pilares…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>El puente de los argumentos</h1><p>Filosofía, 3° medio · OA 6</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div id="gm"><select id="sa" aria-label="Argumento"></select><button id="bplay">Cruzar</button></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Taller" data-i="ctl"><h2>Taller</h2>
+<div class="pan">
+   <h3 data-ficha>Diagnostica</h3><div id="ju"></div>
+   <h3 style="margin-top:16px">Cambia las piezas</h3><div id="pz"></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Diagnóstico" data-i="datos"><h2>Diagnóstico</h2>
+<div id="est"><article class="card"><h3>Premisas</h3><p class="va" id="d0"></p><p id="t0"></p></article><article class="card"><h3>Paso a la conclusión</h3><p class="va" id="d1"></p><p id="t1"></p></article><article class="card"><h3>El argumento</h3><p class="va" id="d2"></p><p id="t2"></p></article></div>
+<h3 style="margin:16px 0 8px">Fallas que conviene reconocer</h3><ul id="fal"><li><b>Afirmar el consecuente</b>Si llueve, el patio se moja. Está mojado, así que llovió. Olvida otras causas.</li><li><b>Generalización apresurada</b>Pasa de unos pocos casos a «todos» o «siempre».</li><li><b>Ad hominem</b>Ataca a la persona en vez de responder a lo que dice.</li><li><b>Falso dilema</b>Presenta dos opciones como si fueran las únicas.</li></ul>
+</section>
+
+<section class="sec" id="v-eval" data-t="Evaluación" data-i="eval"></section>
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>¿Puede un argumento ser válido y tener una conclusión falsa?</summary><p>Sí, si alguna premisa es falsa. Válido solo quiere decir que, si las premisas fueran verdaderas, la conclusión también tendría que serlo.</p></details>
+<details><summary>¿Puede una conclusión ser verdadera aunque el argumento sea malo?</summary><p>Sí. Que el puente se caiga no demuestra que el otro lado no exista. Solo muestra que ese camino no sirve para llegar.</p></details>
+<details><summary>¿Por qué atacar a la persona no responde a su argumento?</summary><p>Porque lo que dice puede ser correcto sin importar cómo sea ella. Hay que revisar sus premisas y el paso a la conclusión.</p></details>
+<details><summary>¿Basta con que un argumento sea válido para aceptarlo?</summary><p>No. También hay que tener buenas razones para aceptar cada premisa.</p></details>
+<details><summary>A veces se arregla un argumento bajando la conclusión. ¿Es hacer trampa?</summary><p>No. Decir «tal vez» o «algunos» cuando eso es lo que las razones permiten es ser riguroso.</p></details>
+<details><summary>¿Qué premisa tuya, de una discusión reciente, no habías revisado?</summary><p>Piensa en algo que diste por hecho.</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/curriculum/3o-4o-medio/filosofia-3-medio/3-medio-fg">Filosofía 3° medio, OA 6</a>: aplicar principios y herramientas elementales de argumentación en el diálogo, la escritura y diferentes contextos, considerando la consistencia y rigurosidad lógica, la identificación de razonamientos válidos e inválidos y métodos de razonamiento filosófico.</p><ul><li>Falacias: <a href="https://plato.stanford.edu/entries/fallacies/">Stanford Encyclopedia of Philosophy, «Fallacies»</a> (en inglés)</li><li>Validez y solidez: <a href="https://iep.utm.edu/val-snd/">Internet Encyclopedia of Philosophy, «Validity and Soundness»</a> (en inglés)</li><li>Argumentos, metáfora del puente y preguntas: elaboración propia</li></ul>
+<p style="margin-top:12px">La evaluación final sigue el ciclo de planificar, monitorear y evaluar el propio aprendizaje que recomienda la <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition">Education Endowment Foundation</a>, y el uso formativo que plantea el <a href="https://www.curriculumnacional.cl/614/articles-332421_archivo_01.pdf">Ministerio de Educación</a>.</p></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>Aquí un argumento resiste o no resiste. En la vida real muchos argumentos no son deductivos: sus premisas hacen más o menos probable la conclusión.</li>
+<li>Que una premisa sea aceptable a veces se discute, sobre todo cuando habla de valores. El simulador propone una respuesta que el curso puede poner en duda.</li>
+<li>Un argumento real suele tener más de dos premisas, y algunas quedan sin decir.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script src="../simuladores-educativos/evaluacion.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Taller: luces, materiales y piezas que se repiten. luz() prende la escena; las piezas reciben (padre, medidas…, material, x, y, z). */
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2,...o}),mt=m=>typeof m=='string'?mat(m):m;
+let sol;function luz({cielo=.8,sol:f=2.5,env=.45,tam=12,pos=[-12,22,14],piso='#D9C9A5',color='#FFF1D8',alto=.8}={}){ren.toneMappingExposure=1.05;const p=new THREE.PMREMGenerator(ren);S.environment=p.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=env;S.add(new THREE.HemisphereLight('#fff',piso,cielo));sol=new THREE.DirectionalLight(color,f);sol.position.set(...pos);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-tam,right:tam,top:tam*alto,bottom:-tam*alto,near:1,far:90});sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol)}
+const en_=(g,m,p,x,y,z)=>{const o=malla(g,mt(m),p);o.position.set(x,y,z);return o};
+const bx=(p,w,h,d,m,x=0,y=0,z=0)=>en_(new THREE.BoxGeometry(w,h,d),m,p,x,y,z),ci=(p,a,b,h,m,x=0,y=0,z=0,n=32)=>en_(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z),es=(p,r,m,x=0,y=0,z=0)=>en_(new THREE.SphereGeometry(r,32,24),m,p,x,y,z),co=(p,r,h,m,x=0,y=0,z=0,n=28)=>en_(new THREE.ConeGeometry(r,h,n),m,p,x,y,z),to=(p,r,t,m,x=0,y=0,z=0,a=Math.PI*2)=>en_(new THREE.TorusGeometry(r,t,14,56,a),m,p,x,y,z);
+const palo=(p,a,b,r,m)=>{const o=en_(new THREE.CylinderGeometry(r,r,a.distanceTo(b),12),m,p,0,0,0);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5);return s};
+/* lámina o prisma a partir de una silueta, centrado en z */
+const extr=(p,s,d,m,x=0,y=0,z=0,b=.05)=>en_(new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:20}).translate(0,0,-(d-2*b)/2),m,p,x,y,z);
+/* caja de cantos redondeados y losa acostada */
+const caja=(p,w,h,d,r,m,x=0,y=0,z=0)=>{const b=Math.min(r*.6,d/3);return extr(p,rr(w-2*b,h-2*b,r),d,m,x,y,z,b)},losa=(p,w,d,r,h,m,x=0,y=0,z=0)=>{const o=caja(p,w,d,h,r,m,x,y,z);o.rotation.x=-Math.PI/2;return o};
+const curva=(P,c=false,t=.5)=>new THREE.CatmullRomCurve3(P.map(p=>V(...p)),c,'catmullrom',t),tubo=(p,P,r,m,n=60)=>en_(new THREE.TubeGeometry(P.getPointAt?P:curva(P),n,r,12),m,p,0,0,0),giro=(p,P,m,x=0,y=0,z=0,n=56)=>en_(new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),n),m,p,x,y,z);
+/* silueta suave que pasa por los puntos */
+const sil=P=>{const s=new THREE.Shape(),n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];s.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));return s};
+/* textura con texto; devuelve un material */
+const rotulo=(t,{c='#1E2A3A',f='#FFFDF6',w=256,h=256,k=.62,peso=800,op=1}={})=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}let s=h*k;do{x.font=`${peso} ${s}px "Bricolage Grotesque",system-ui`;s-=2}while(x.measureText(t).width>w*.88&&s>8);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.53);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;return new THREE.MeshStandardMaterial({map:T,roughness:.6,transparent:!f,opacity:op})};
+const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p,x,y,z);o.castShadow=false;return o};
+/* árbol de copa irregular */
+const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
+const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
+/* voz del navegador */
+function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* Esculpido: une formas simples con bordes suaves y entrega una sola malla (surface nets). */
+const seg=(x,y,z,ax,ay,az_,bx,by,bz,r,q=r)=>{const dx=bx-ax,dy=by-ay,dz=bz-az_,t=clamp(((x-ax)*dx+(y-ay)*dy+(z-az_)*dz)/(dx*dx+dy*dy+dz*dz),0,1);return Math.hypot(x-ax-dx*t,y-ay-dy*t,z-az_-dz*t)-r-(q-r)*t};
+const eli=(x,y,z,a,b,c)=>{const k=Math.hypot(x/a,y/b,z/c),g=Math.hypot(x/a/a,y/b/b,z/c/c);return g<1e-6?-Math.min(a,b,c):k*(k-1)/g};
+const une=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25}, quita=(a,b,k)=>-une(-a,b,k);
+function esculpir(f,[x0,y0,z0],[x1,y1,z1],p,col){
+ const nx=Math.ceil((x1-x0)/p)+1,ny=Math.ceil((y1-y0)/p)+1,nz=Math.ceil((z1-z0)/p)+1,V=new Float32Array(nx*ny*nz),id=new Int32Array(nx*ny*nz).fill(-1),P=[],N=[],I=[],K=[],sx=1,sy=nx,sz=nx*ny;
+ for(let k=0,q=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)V[q++]=f(x0+i*p,y0+j*p,z0+k*p);
+ const E8=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],v=new Array(8);
+ for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const q=i+j*sy+k*sz;let m=0;for(let c=0;c<8;c++){v[c]=V[q+(c&1)+(c>>1&1)*sy+(c>>2)*sz];if(v[c]<0)m++}if(!m||m==8)continue;
+  let X=0,Y=0,Z=0,n=0;for(const[a,b]of E8)if(v[a]<0!=v[b]<0){const t=v[a]/(v[a]-v[b]);X+=mix(a&1,b&1,t);Y+=mix(a>>1&1,b>>1&1,t);Z+=mix(a>>2,b>>2,t);n++}
+  X=x0+(i+X/n)*p;Y=y0+(j+Y/n)*p;Z=z0+(k+Z/n)*p;id[q]=P.length/3;P.push(X,Y,Z);const e=p*.4,g=[f(X+e,Y,Z)-f(X-e,Y,Z),f(X,Y+e,Z)-f(X,Y-e,Z),f(X,Y,Z+e)-f(X,Y,Z-e)],l=Math.hypot(...g)||1;N.push(g[0]/l,g[1]/l,g[2]/l);if(col){const c=col(X,Y,Z);K.push(c.r,c.g,c.b)}}
+ const cara=(a,b,c,d,s)=>{if(a<0||b<0||c<0||d<0)return;s?I.push(a,b,c,a,c,d):I.push(a,c,b,a,d,c)};
+ for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const q=i+j*sy+k*sz,s=V[q]<0;
+  if(s!=V[q+sx]<0)cara(id[q-sy-sz],id[q-sz],id[q],id[q-sy],s);if(s!=V[q+sy]<0)cara(id[q-sx-sz],id[q-sx],id[q],id[q-sz],s);if(s!=V[q+sz]<0)cara(id[q-sx-sy],id[q-sy],id[q],id[q-sx],s)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));if(col)g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.setIndex(I);return g}
+/* Persona articulada de unos 17 de alto, con los pies en el origen y mirando a +z. Necesita esculpir.js.
+   persona({piel,polera,short,zapato,pelo}) entrega {G, J}; J tiene cadera, tronco, cabeza y, por lado (0 izquierda, 1 derecha), brazo, codo, pierna y rodilla.
+   anda(P, fase, tipo) la pone en un instante del ciclo: 'quieto', 'camina', 'trota', 'corre' o 'salta'. */
+function persona(o={}){const V=(...a)=>new THREE.Vector3(...a),br=(c,q={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.6,clearcoat:.15,clearcoatRoughness:.4,...q}),
+ mp=br(o.piel||'#E3A877'),mt=br(o.polera||'#7BD8B0',{roughness:.8,clearcoat:0}),ms=br(o.short||'#3E6FB8',{roughness:.85,clearcoat:0}),mz=br(o.zapato||'#FF6B4A',{roughness:.5}),mc=br(o.pelo||'#4A3020',{roughness:.7}),q=o.fino||.12;
+ const G=new THREE.Group(),cad=new THREE.Group(),tor=new THREE.Group(),cab=new THREE.Group();G.add(cad);cad.position.y=7;cad.add(tor);tor.add(cab);cab.position.y=6;
+ const tr=(a,y,z)=>{let d=eli(a,y-10.75,z,1.72,1.9,1.08);d=une(d,eli(a,y-8.7,z-.05,1.44,1.7,1.02),.6);return une(d,eli(a,y-7.2,z,1.58,1.05,1.08),.5)};
+ const m=(g,a,p,s=true)=>malla(g,a,p,s);
+ m(esculpir((x,y,z)=>{const a=Math.abs(x);let d=tr(a,y+7,z)-.12;d=une(d,seg(a,y+7,z,0,12.1,0,0,13.4,0,.72,.7),.3);d=une(d,eli(a-1.45,y+7-11.75,z,.72,.7,.72),.35);return Math.max(d,.35-y,y+7-12.62-.22*a+(z>0?z*.3:0))},[-2.6,.1,-1.6],[2.6,6.2,1.6],q),mt,tor);
+ m(esculpir((x,y,z)=>Math.max(tr(Math.abs(x),y+7,z)-.08,y-.75),[-2,-1.4,-1.5],[2,.95,1.5],q),ms,cad);
+ m(new THREE.CylinderGeometry(.62,.66,1.6,28),mp,tor).position.y=5.9;
+ const cf=(a,y,z)=>{let d=eli(a,y-2.05,z,1.66,1.86,1.68);d=une(d,eli(a,y-1.3,z-.12,1.36,1.1,1.36),.4);d=une(d,eli(a-1.66,y-1.8,z,.2,.42,.3),.12);return une(d,eli(a,y-1.65,z-1.66,.2,.17,.2),.14)};
+ m(esculpir((x,y,z)=>cf(Math.abs(x),y,z),[-2,.1,-2],[2,4.1,2],q),mp,cab);
+ const n=br('#22303F',{roughness:.2,clearcoat:1}),w=new THREE.MeshBasicMaterial({color:'#fff'});for(const s of[-1,1]){const e=m(new THREE.SphereGeometry(.2,20,14).scale(.85,1.2,.45),n,cab,false);e.position.set(s*.56,2.02,1.57);e.rotation.y=s*.3;const b=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),w);b.position.set(s*.56+.06,2.12,1.68);cab.add(b);const c=m(new THREE.SphereGeometry(.24,16,12).scale(1,.62,.2),mat('#F08E78',{roughness:1}),cab,false);c.position.set(s*.98,1.42,1.24);c.rotation.y=s*.7;const j=m(new THREE.CapsuleGeometry(.05,.26,4,8),mc,cab,false);j.position.set(s*.58,2.47,1.56);j.rotation.set(0,s*-.3,Math.PI/2+s*.14)}
+ const bo=m(new THREE.TorusGeometry(.4,.05,8,26,Math.PI*.72),mat('#9C3E34'),cab,false);bo.position.set(0,1.4,1.5);bo.rotation.set(-.12,0,Math.PI*1.14);
+ m(esculpir((x,y,z)=>{const a=Math.abs(x);let d=eli(a,y-2.12,z+.06,1.86,2.02,1.88);d=une(d,eli(x-.35,y-3.75,z-.55,1.15,.5,.95),.5)+.05*Math.sin(x*4.2+z*2.1)*Math.sin(z*3.4-x);const f=z>-.15?-(y-2.65-.3*Math.cos(x*2.4+.6)):-(y-.75-.25*a);return Math.max(d,f*.75)},[-2.1,.4,-2.2],[2.1,4.6,2.1],q),mc,cab);
+ const J={cadera:cad,tronco:tor,cabeza:cab,brazo:[],codo:[],pierna:[],rodilla:[]};
+ const gb=esculpir((x,y,z)=>seg(x,y,z,0,0,0,0,-2.55,0,.56,.45),[-.8,-3.1,-.8],[.8,.8,.8],q),gm=esculpir((x,y,z)=>Math.max(seg(x,y,z,0,0,0,0,-2.55,0,.7,.72),-1.55-y),[-1,-1.7,-1],[1,.9,1],q),ga=esculpir((x,y,z)=>{let d=seg(x,y,z,0,0,0,0,-2.2,.05,.45,.33);d=une(d,eli(x,y+2.75,z-.08,.27,.52,.38),.2);return une(d,seg(x,y,z,0,-2.4,.28,0,-2.85,.5,.13,.11),.1)},[-.7,-3.5,-.7],[.7,.7,.9],q),
+  gp=esculpir((x,y,z)=>seg(x,y,z,0,0,0,0,-2.9,0,.8,.57),[-1,-3.7,-1],[1,1,1],q),gc=esculpir((x,y,z)=>Math.max(seg(x,y,z,0,.2,0,0,-2.9,0,.9,.84),-1.95-y),[-1.1,-2.1,-1.1],[1.1,1.3,1.1],q),gt=esculpir((x,y,z)=>une(seg(x,y,z,0,0,0,0,-3.2,0,.57,.36),eli(x,y+1,z+.22,.45,.95,.42),.2),[-.8,-3.8,-.9],[.8,.8,.8],q),gz=esculpir((x,y,z)=>{let d=seg(x,y,z,0,-3.68,-.22,0,-3.72,.98,.52,.46);d=une(d,seg(x,y,z,0,-3.6,-.1,0,-3.05,-.05,.48,.46),.2);return Math.max(d,-4.1-y)},[-.8,-4.25,-1],[.8,-2.5,1.7],q);
+ for(const s of[-1,1]){const a=new THREE.Group(),c=new THREE.Group(),p=new THREE.Group(),r=new THREE.Group();a.position.set(s*1.75,4.75,0);tor.add(a);m(gb,mp,a);m(gm,mt,a);c.position.y=-2.6;a.add(c);m(ga,mp,c);p.position.set(s*.84,0,0);cad.add(p);m(gp,mp,p);m(gc,ms,p);r.position.y=-2.9;p.add(r);m(gt,mp,r);m(gz,mz,r);J.brazo.push(a);J.codo.push(c);J.pierna.push(p);J.rodilla.push(r)}
+ return{G,J}}
+const PASO={quieto:{a:0,k:.02,K:0,b:.06,c:.12,i:0,v:0},camina:{a:.42,k:.06,K:.75,b:.4,c:.25,i:.03,v:0},trota:{a:.58,k:.25,K:1.15,b:.62,c:1.35,i:.09,v:.35},corre:{a:.85,k:.3,K:1.6,b:.95,c:1.55,i:.17,v:.55}};
+function anda(P,f,tipo,t=0){const J=P.J;let alto=0;if(tipo=='salta'){const u=(f/Math.PI/2)%1,v=Math.max(0,Math.sin(u*2*Math.PI)),e=Math.max(0,-Math.sin(u*2*Math.PI));for(const i of[0,1]){J.pierna[i].rotation.x=-.12-.3*e;J.rodilla[i].rotation.x=.24+.6*e;J.brazo[i].rotation.set(.1,0,(i?1:-1)*.42);J.codo[i].rotation.set(-1.15+.18*Math.cos(f),0,(i?1:-1)*.5)}J.tronco.rotation.x=.05+.05*e;J.tronco.rotation.y=0;alto=v*1.1}
+ else{const q=PASO[tipo];for(const i of[0,1]){const h=f+(i?Math.PI:0);J.pierna[i].rotation.x=-q.a*Math.sin(h)-(q.k*.35);J.rodilla[i].rotation.x=q.k+q.K*Math.pow(Math.max(0,Math.cos(h)),1.4);J.brazo[i].rotation.set(q.b*Math.sin(h)*(tipo=='quieto'?0:1),0,(i?1:-1)*(tipo=='quieto'?.13:.16));J.codo[i].rotation.set(-q.c-.18*Math.sin(h)*(q.a?1:0),0,0)}J.tronco.rotation.x=q.i;J.tronco.rotation.y=-.16*Math.sin(f)*(q.a?1:0);J.cabeza.rotation.y=.12*Math.sin(f)*(q.a?1:0);alto=q.v*Math.abs(Math.cos(f))}
+ const y=i=>{const a=J.pierna[i].rotation.x,b=a+J.rodilla[i].rotation.x,p=c=>2.9*Math.cos(a)+4.1*Math.cos(b)+c*Math.sin(b);return Math.max(p(1.3),p(-.6))};J.cadera.position.y=Math.max(y(0),y(1))+alto;J.tronco.scale.y=1+.006*Math.sin(t*2)}
+/* Cada argumento: opciones por pieza [texto, ¿aceptable?]; v = combinaciones (P1 P2 C) en que la conclusión se sigue */
+const AR=[
+{n:'Quien migra',a:[['Todas las personas tienen derechos humanos.',1],['Algunas personas tienen derechos humanos.',1]],b:[['Quien migra es una persona.',1],['Quien migra viene de otro lugar.',1]],c:['Quien migra tiene derechos humanos.','Quien migra debe trabajar.'],v:['000'],m:'Se aplica a un caso lo que vale para todos.'},
+{n:'Sócrates',a:[['Si Sócrates fuera inmortal, seguiría vivo.',1],['Sócrates fue un filósofo.',1]],b:[['Sócrates no sigue vivo.',1],['Sócrates vivió en Atenas.',1]],c:['Sócrates no era inmortal.','Sócrates tenía razón en todo.'],v:['000'],m:'Si la consecuencia no se cumple, la condición tampoco.'},
+{n:'La ballena',a:[['Todos los mamíferos vuelan.',0],['Todos los mamíferos tienen pulmones.',1]],b:[['La ballena es un mamífero.',1],['La ballena es un pez.',0]],c:['La ballena vuela.','La ballena tiene pulmones.'],v:['000','101'],m:'La forma es correcta: si las premisas fueran verdaderas, la conclusión también.'},
+{n:'El patio mojado',a:[['Si llueve, el patio se moja.',1],['El patio solo se moja si llueve.',0]],b:[['El patio está mojado.',1],['El patio está seco.',0]],c:['Llovió.','Tal vez llovió, pero pudo ser otra cosa.'],v:['001','100'],m:'Pudo mojarse por otra causa, como una manguera. Es la falacia de afirmar el consecuente.'},
+{n:'Los atrasos',a:[['Hoy llegaron tarde dos estudiantes.',1],['Siempre llegan tarde, todo el mundo lo sabe.',0]],b:[['Esos dos estudiantes son de 3° medio.',1],['En 3° medio hay buenos deportistas.',1]],c:['Todo 3° medio es impuntual.','Hoy, al menos dos de 3° medio llegaron tarde.'],v:['001'],m:'Dos casos no bastan para hablar de todo un curso. Es una generalización apresurada.'},
+{n:'La idea de Javiera',a:[['Javiera propone reciclar en el colegio.',1],['Para reciclar hay que tener dónde dejar los residuos.',1]],b:[['Javiera llegó atrasada ayer.',1],['Su propuesta no dice dónde dejarlos.',1]],c:['Su propuesta es mala.','A su propuesta le falta resolver algo.'],v:['111'],m:'El atraso no dice nada sobre la propuesta. Es una falacia ad hominem: ataca a la persona.'},
+{n:'El celular',a:[['O usamos el celular siempre, o lo prohibimos.',0],['Se puede usar siempre, nunca o solo a veces.',1]],b:[['Usarlo siempre distrae.',1],['A todos les gusta igual.',0]],c:['Hay que prohibirlo.','Conviene evaluar las opciones que no son «siempre».'],v:['000','001','101'],m:'El paso funciona, pero parte de un falso dilema: hay más de dos opciones.'},
+{n:'Las normas del curso',a:[['Todas las normas son injustas.',0],['Quien debe cumplir una norma puede opinar sobre ella.',1],['Nuestro curso es el mejor.',0]],b:[['Al curso le gusta la música.',1],['El curso no cumple ninguna norma.',0],['El curso debe cumplir las normas de la sala.',1]],c:['El curso puede opinar sobre las normas de la sala.','Hay que eliminar las normas de la sala.','El curso siempre tiene la razón.'],v:['120','021'],m:'Quien se ve afectado por la norma puede opinar, y el curso se ve afectado.'}];
+const E={play:false,tx:'',vista:'todo',etq:true,msg:'',k:0,s:[0,0,0],j:[null,null,null],prob:false,fase:0,t:0,x:-7.9,falla:'',examen:false,ok:false};
+luz({tam:17,alto:.95,pos:[-9,18,17],env:.5,cielo:.8,sol:2.3});
+/* ---------- Cañón ---------- */
+const mm=c=>mat(c,{roughness:.95}),CAP=['#E9A86B','#DE8F58','#EDB97F','#D07C4C','#E5A062','#C46F45','#D98A55'];
+for(const s of[-1,1]){let y=0;CAP.forEach((c,i)=>{const h=1.05+az(i,s)*.5,bo=6.4+(az(i,s+3)-.5)*.8+i*.12,w=12;const o=losa(S,w,10.5-i*.1,.9,h,mm(c),s*(bo+w/2),y-h-.02,-.6);y-=h});losa(S,12.2,10.6,1,.35,mm('#8CC26B'),s*(6.35+6.1),-.3,-.6);
+ for(let i=0;i<9;i++){const x=s*(7.2+az(i,s+7)*4),z=-4.6+az(i,s+9)*7.6;if(Math.abs(z)<1.8)continue;const p=es(S,.22+az(i,2)*.25,mm('#B9A08A'),x,.05,z);p.scale.y=.7}}
+arbol(S,-10.6,0,-3.4,3.8,'#5FA34B');arbol(S,-13.2,0,-2.2,3,'#7CB656');arbol(S,11,0,-4,3.7,'#5FA34B');arbol(S,14.2,0,-2.4,3.2,'#4F9A54');
+{const g=new THREE.PlaneGeometry(16,14,60,50);g.rotateX(-Math.PI/2);const a=g.attributes.position;for(let i=0;i<a.count;i++)a.setY(i,.35*fbm(a.getX(i)*.7,a.getZ(i)*.35));g.computeVertexNormals();const m=en_(g,br('#4FB3E8',{roughness:.12}),S,0,-8.1,0);m.castShadow=false}
+for(let i=0;i<7;i++){const x=-22+i*7.4,h=6+az(i,5)*6,c=co(S,5.5+az(i,6)*2,h,mm(['#B9CFE8','#A7C2E0','#C7D9EC'][i%3]),x,-8+h/2+2,-22-az(i,8)*5,7);c.castShadow=false}
+/* ---------- Carteles tallados con texto ---------- */
+const cart=(p,w,h,x,y,z)=>{const q=document.createElement('canvas');q.width=640;q.height=Math.round(640*h/w);const tx=new THREE.CanvasTexture(q);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;caja(p,w+.3,h+.3,.22,.14,mm('#7A4F33'),x,y,z-.13);const m=en_(new THREE.PlaneGeometry(w,h),new THREE.MeshStandardMaterial({map:tx,roughness:.8}),p,x,y,z+.02);m.castShadow=false;return(cab,t,f)=>{const c=q.getContext('2d'),W=q.width,H=q.height;c.fillStyle=f;c.fillRect(0,0,W,H);c.fillStyle='#1E2A3A';c.textAlign='center';c.textBaseline='middle';c.font='700 40px "Figtree",system-ui';c.globalAlpha=.75;c.fillText(cab,W/2,44);c.globalAlpha=1;let s=84,L;do{s-=3;c.font=`800 ${s}px "Bricolage Grotesque",system-ui`;L=[''];for(const w of t.split(' ')){const u=(L.at(-1)+' '+w).trim();if(c.measureText(u).width>W*.9&&L.at(-1))L.push(w);else L[L.length-1]=u}}while((L.length*s*1.1>H-92||L.some(l=>c.measureText(l).width>W*.93))&&s>22);L.forEach((l,i)=>c.fillText(l,W/2,76+(H-92)/2+(i-(L.length-1)/2)*s*1.1));tx.needsUpdate=true;sucio=true}};
+/* ---------- Pilares: sanos y rotos ---------- */
+const PX=[-2.45,2.45],pie=PX.map((x,i)=>{const g=new THREE.Group();g.position.x=x;S.add(g);const s=new THREE.Group(),r=new THREE.Group();g.add(s,r);const pc=mm('#CFC7BC');for(let k=0;k<8;k++){const w=2.5+(7-k)*.06+(az(k,i)-.5)*.14;caja(s,w,.88,2,.12,mm(['#D8D0C4','#CBC2B5','#D2C9BD'][k%3]),0,-7.75+k*.95,0)}caja(s,3,.42,2.5,.1,pc,0,-.62,0);
+ for(let k=0;k<4;k++){const w=2.5+(7-k)*.06;const b=caja(r,w,.88,2,.12,mm(['#D8D0C4','#CBC2B5'][k%2]),(az(k,4)-.5)*.2,-7.75+k*.95,0);b.rotation.y=(az(k,3)-.5)*.2}for(let k=0;k<9;k++){const b=caja(r,.6+az(k,i+2)*.7,.5,.7,.1,mm('#CBC2B5'),(az(k,1)-.5)*3.4,k<4?-3.9+az(k,2)*.5:-7.5,k<4?(az(k,8)-.5)*1.4:1.5+az(k,8)*1.6);b.rotation.set(az(k,3)*2,az(k,4)*3,az(k,5)*2)}
+ return{g,s,r,c:0,cv:cart(g,3.9,2.45,0,-2.4,1.35)}});
+/* ---------- Tablero en tres tramos ---------- */
+const tramo=(x0,x1,c)=>{const g=new THREE.Group(),L=x1-x0;g.position.set(x0,0,0);S.add(g);const n=Math.round(L/.42);for(let i=0;i<n;i++)caja(g,L/n-.04,.2,2.2,.04,mm(i%2?c:'#C98A4B'),(i+.5)*L/n,-.12,0);for(const z of[-1,1]){caja(g,L,.26,.18,.05,mm('#7A4F33'),L/2,-.32,z*.8);for(let i=0;i<=3;i++)palo(g,V(.15+i*(L-.3)/3,-.1,z*1.05),V(.15+i*(L-.3)/3,.95,z*1.05),.055,mm('#7A4F33'));palo(g,V(.1,.9,z*1.05),V(L-.1,.9,z*1.05),.05,mm('#E9C46A'))}return g};
+const TR=[tramo(-6.5,-2.45,'#D9A163'),tramo(-2.45,2.45,'#D9A163'),tramo(2.45,6.5,'#FFB627')];
+const inf=new THREE.Group();TR[2].add(inf);caja(inf,2.9,.62,.14,.1,mm('#7A4F33'),2.03,-.75,1.22);const pt=plano(inf,2.7,.46,rotulo('Por lo tanto',{w:512,h:88,k:.8,f:'#FFB627'}),2.03,-.75,1.32);
+/* Conclusión, en la otra orilla */
+const CO=new THREE.Group();CO.position.set(9,0,-1.6);CO.rotation.y=-.12;S.add(CO);for(const x of[-1.7,1.7])palo(CO,V(x,0,-.2),V(x,4.4,-.2),.12,mm('#7A4F33'));const cvC=cart(CO,4.5,2.6,0,3,0);
+/* Persona */
+const P=persona({fino:.1});P.G.scale.setScalar(.1);S.add(P.G);
+/* ---------- Lógica ---------- */
+const A=()=>AR[E.k],acep=i=>i?!!A().b[E.s[1]][1]:!!A().a[E.s[0]][1],vale=()=>A().v.includes(E.s.join('')),solido=()=>acep(0)&&acep(1)&&vale(),real=()=>[acep(0),acep(1),vale()];
+const JZ=['Premisa 1: ¿es aceptable?','Premisa 2: ¿es aceptable?','Paso: si las premisas fueran verdaderas, ¿la conclusión tendría que serlo?'];
+$('sa').innerHTML=AR.map((a,i)=>`<option value="${i}">${i+1}. ${a.n}</option>`).join('');
+$('ju').innerHTML=JZ.map((t,i)=>`<div class="jz"><p>${t}</p><div class="chips"><button data-j="${i}" data-v="1">Sí</button><button data-j="${i}" data-v="0">No</button></div></div>`).join('');
+function piezas(){$('pz').innerHTML=['a','b','c'].map((q,i)=>`<div class="jz"><p><b>${['Premisa 1','Premisa 2','Conclusión'][i]}</b></p><div class="chips">${A()[q].map((o,k)=>`<button data-p="${i}" data-o="${k}" style="text-align:left">${i<2?o[0]:o}</button>`).join('')}</div></div>`).join('')}
+function limpia(){Object.assign(E,{prob:false,fase:0,t:0,x:-7.9,falla:'',ok:false,play:false,msg:''})}
+function pon(k,s=[0,0,0]){limpia();E.k=k;E.s=[...s];E.j=[null,null,null];$('sa').value=k;piezas();estado()}
+function cruza(){if(E.examen&&E.j.includes(null)){E.msg='<b>Primero diagnostica.</b> Responde las tres preguntas en «Taller» y después cruza.';estado();return}limpia();E.fase=1;E.falla=!acep(0)?'p0':!acep(1)?'p1':!vale()?'inf':'';if(quieto){E.prob=true;E.x=E.falla?-7.9:9;E.fase=E.falla?0:3;E.ok=!E.falla;res()}estado()}
+function res(){E.msg=E.ok?`<b>El puente resiste.</b> ${E.s.join('')=='000'&&E.k<2||E.k==7?A().m:'Las premisas son aceptables y la conclusión se sigue de ellas.'}`:E.falla=='inf'?`<b>Falta el último tramo.</b> Las premisas son aceptables, pero la conclusión no se sigue de ellas. ${E.s.join('')=='000'?A().m:''}`:`<b>Se rompió la premisa ${E.falla=='p0'?1:2}.</b> ${vale()?'El paso es válido, pero parte de algo que no es aceptable.':'Además, la conclusión no se sigue.'}`}
+function estado(){const s=E.s,a=A(),T=[a.a[s[0]][0],a.b[s[1]][0],a.c[s[2]]],r=real(),v=E.prob;
+ const f=T.join('|')+v;if(E._f!=f){E._f=f;pie.forEach((p,i)=>p.cv(`Premisa ${i+1}`,T[i],v?(r[i]?'#CDEFDF':'#FFC9BC'):'#FFFDF6'));cvC('Conclusión',T[2],v?(solido()?'#CDEFDF':'#F1E3C8'):'#FFFDF6')}
+ for(const b of $('ju').querySelectorAll('button'))b.setAttribute('aria-pressed',E.j[b.dataset.j]===!!+b.dataset.v);for(const b of $('pz').querySelectorAll('button'))b.setAttribute('aria-pressed',s[b.dataset.p]==b.dataset.o);
+ $('bplay').textContent=E.fase&&E.fase<3?'Cruzando…':v?'Otra vez':'Cruzar';
+ const n=+r[0]+ +r[1];$('d0').textContent=v?(n==2?'Aceptables':n?'Una falla':'Fallan las dos'):'Sin probar';$('t0').textContent=v?(n==2?'Los dos pilares sostienen.':`No se sostiene: «${T[r[0]?1:0]}»`):'¿Hay buenas razones para aceptarlas?';
+ $('d1').textContent=v?(r[2]?'Se sigue':'No se sigue'):'Sin probar';$('t1').textContent=v?(s.join('')=='000'||r[2]&&E.k==7?a.m:r[2]?'Si las premisas son verdaderas, la conclusión también.':'Las premisas podrían ser verdaderas y la conclusión, falsa.'):'¿Podrían ser verdaderas las premisas y falsa la conclusión?';
+ $('d2').textContent=v?(solido()?'Resiste':'No resiste'):'Sin probar';const j=E.j.filter((x,i)=>x===r[i]).length;$('t2').textContent=v?(E.j.includes(null)?'Prueba a diagnosticar antes de cruzar.':`Acertaste ${j} de 3 en tu diagnóstico.`):'Diagnostícalo y luego haz cruzar a alguien.';
+ $('aviso').innerHTML=E.msg||`${T[0]} ${T[1]} <b>Por lo tanto:</b> ${T[2]}`;sucio=true}
+const angV=()=>innerWidth<innerHeight*.8;
+const VISTAS={todo:{n:'El puente',cam:()=>angV()?[[1.7,3.5,43],[1.9,-1.3,0]]:[[1,2.2,19.5],[.8,-1.1,0]]},pre:{n:'Las premisas',cam:()=>[[0,-1.4,angV()?19:10.5],[0,-2,0]]},con:{n:'La conclusión',cam:()=>[[6.2,2.6,angV()?16:9.5],[7.4,1.4,-.5]]}};
+const lleva=(k,s,v='todo')=>{E.examen=false;volar(v);pon(k,s)};
+const PASOS=[
+ ['Un argumento es un puente','Las premisas son los pilares. La conclusión está en la otra orilla. Haz cruzar a la persona y mira si llega.',()=>lleva(0)],
+ ['Dos preguntas distintas','¿Son aceptables las premisas? ¿La conclusión se sigue de ellas? Un argumento necesita las dos cosas.',()=>lleva(1)],
+ ['Pilar roto','El paso está bien hecho, pero ¿vuelan todos los mamíferos? Predice qué va a pasar y cruza.',()=>lleva(2)],
+ ['Tramo que falta','Las dos premisas son verdaderas. Aun así, ¿tuvo que llover? Busca otra explicación antes de cruzar.',()=>lleva(3)],
+ ['Atacar a la persona','El atraso de Javiera es cierto. ¿Qué dice sobre su propuesta?',()=>lleva(5)],
+ ['Repara y construye','Abre «Taller» y cambia una pieza. A veces basta con que la conclusión diga solo lo que las razones permiten.',()=>lleva(4)]];
+const CTL={minDistance:6,maxDistance:46,maxPolarAngle:1.75};
+$('bplay').onclick=cruza;$('sa').onchange=e=>{pon(+e.target.value)};
+$('ju').onclick=e=>{const b=e.target.closest('button');if(!b)return;E.j[b.dataset.j]=!!+b.dataset.v;if(!E.msg.includes('Primero'))0;else E.msg='';estado()};
+$('pz').onclick=e=>{const b=e.target.closest('button');if(!b)return;limpia();E.s[b.dataset.p]=+b.dataset.o;E.j=[null,null,null];estado()};
+const angosta=matchMedia('(max-width:760px)'),ubicaB=()=>{angosta.matches?$('rec').append($('gm')):$('rep').prepend($('gm'))};angosta.addEventListener('change',ubicaB);ubicaB();
+const LIM={p0:-4.4,p1:.3,inf:1.7};let vuelta=0;
+function alCuadro(dt,T){let v=false;/* fases: 1 avanza, 2 vuelve, 3 llegó */
+ if(E.fase==1){v=true;E.x+=dt*2.7;const l=E.falla?LIM[E.falla]:9;if(E.x>=l){E.x=l;E.prob=true;if(E.falla){E.fase=2;vuelta=-1.1}else{E.fase=3;E.ok=true}res();estado()}}
+ else if(E.fase==2){v=true;vuelta+=dt;if(vuelta>0){E.x-=dt*3.6;if(E.x<=-7.9){E.x=-7.9;E.fase=0;estado()}}}
+ if(E.fase==1||E.fase==2&&vuelta>0){anda(P,E.x*3.1,'camina',T);P.G.rotation.y=(E.fase==1?1:-1)*Math.PI/2}else{anda(P,0,'quieto',T);P.G.rotation.y+=((E.fase==2?Math.PI/2:.35)-P.G.rotation.y)*Math.min(1,dt*6);if(E.fase==3){P.J.brazo[0].rotation.set(0,0,-2.6);P.J.brazo[1].rotation.set(0,0,2.6)}}
+ const r=real(),mal=[E.prob&&!r[0],E.prob&&!r[1],E.prob&&!r[2]];pie.forEach((p,i)=>{const d=(mal[i]?1:0)-p.c;if(Math.abs(d)>.002){p.c+=d*Math.min(1,dt*(quieto?99:5));v=true}else p.c=mal[i]?1:0;p.s.visible=p.c<.5;p.r.visible=p.c>=.5;p.g.children[2].parent&&(p.g.rotation.z=Math.sin(p.c*Math.PI)*.05)});
+ const h0=-pie[0].c*1.7,h1=-pie[1].c*1.7;TR[0].rotation.z=Math.atan2(h0,4.05);TR[1].position.y=h0;TR[1].rotation.z=Math.atan2(h1-h0,4.9);const q=TR[2],d=(mal[2]?1:0)-(q.c||0);if(Math.abs(d)>.002){q.c=(q.c||0)+d*Math.min(1,dt*(quieto?99:3.2));v=true}else q.c=mal[2]?1:0;q.position.y=h1;q.rotation.z=mix(Math.atan2(-h1,4.05),-1.35,q.c||0);
+ const x=E.x;P.G.position.set(x,x<-6.5||x>6.5?.05:x<-2.45?h0*(x+6.5)/4.05:x<2.45?h0+(h1-h0)*(x+2.45)/4.9:0,.15);if(v||E.fase)sucio=true}
+
+function fichas(){}
+function inicio(){irPaso(0,false);pon(0)}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+
+/* ---------- Evaluación final ---------- */
+Evaluacion({meta:'Evaluar si un argumento resiste, separando dos cosas: si sus premisas son aceptables y si la conclusión se sigue de ellas.',
+antes:{p:'si las dos premisas de un argumento son verdaderas, ¿la conclusión también lo es?',op:['Sí, siempre','Solo si la conclusión se sigue de las premisas','No, nunca se puede saber'],ok:1,por:'«Si llueve, el patio se moja» y «el patio está mojado» pueden ser verdaderas, y aun así no haber llovido. Las premisas verdaderas no bastan: importa el paso.'},
+retos:[
+{t:'Diagnostica sin cruzar',x:'Argumento «El celular». En «Taller», responde las tres preguntas. Después cruza para comprobar tu diagnóstico.',pre:()=>{lleva(6);E.examen=true;estado()},pista:'Pregúntate primero si hay más de dos opciones. Luego imagina que las premisas son verdaderas: ¿la conclusión tendría que serlo?',ok:()=>E.k!=6||E.s.join('')!='000'?'Vuelve al argumento «El celular» con sus piezas originales.':E.j.includes(null)?'Te falta responder alguna de las tres preguntas en «Taller».':E.j.every((x,i)=>x===real()[i])?true:`Tienes ${E.j.filter((x,i)=>x===real()[i]).length} de 3. Revisa por separado las premisas y el paso.`,si:'Un argumento puede tener una forma correcta y aun así partir de una premisa inaceptable. Aquí es un falso dilema.'},
+{t:'Repara el argumento',x:'El argumento sobre la idea de Javiera ataca a la persona. Cambia las piezas para que critique la propuesta y el puente resista.',pre:()=>lleva(5),pista:'Las dos premisas tienen que hablar de la propuesta. Después revisa cuánto permiten concluir.',ok:()=>E.k!=5?'Vuelve a «La idea de Javiera».':solido()?true:E.s[1]==0?'Todavía se usa el atraso de Javiera como razón.':'La conclusión no se sigue de esas premisas. ¿Dice más de lo que las razones permiten?',si:'Ahora se critica la propuesta y no a quien la hizo. Y la conclusión dice justo lo que las razones sostienen.'},
+{t:'Construye uno que resista',x:'Argumento «Las normas del curso»: hay nueve piezas y solo una combinación tiene premisas aceptables y un buen paso.',pre:()=>lleva(7,[2,0,2]),pista:'Descarta primero las premisas que nadie podría aceptar. Luego busca la conclusión que nombre lo mismo que ellas.',ok:()=>E.k!=7?'Vuelve a «Las normas del curso».':solido()?true:!acep(0)?'La premisa 1 no es aceptable. ¿Qué respondería alguien que no está de acuerdo?':!acep(1)?'La premisa 2 no es aceptable tal como está.':'Las premisas son aceptables, pero la conclusión no se sigue de ellas.',si:'Partiste de razones aceptables y llegaste solo hasta donde ellas permiten.'}],
+proyecto:{met:'Discusión socrática',t:'Un puente entre todos',x:'El curso elige una pregunta que de verdad le importe y construye en conjunto el mejor argumento posible para dos posturas.',pasos:['Elijan una pregunta sin respuesta obvia, por ejemplo: ¿es justo que todos reciban la misma nota en un trabajo grupal?','En parejas, escriban un argumento con dos premisas y una conclusión para una postura.','Intercambien con otra pareja, que marca pilares débiles y tramos que faltan. No critiquen a las personas.','Reparen su argumento y preséntenlo. Cierren diciendo qué razón de la otra postura los hizo pensar.'],crit:[['Premisas','Son opiniones sin apoyo','Una se puede defender','Todas tienen razones o ejemplos'],['Paso a la conclusión','La conclusión dice más que las razones','Se sigue en parte','Se sigue y no exagera'],['Diálogo','Respondimos a la persona','Respondimos a algunas razones','Respondimos a la mejor razón contraria']]},
+prof:['Tiempo sugerido: 25 minutos para los desafíos y dos clases para la discusión.','Buen cierre: cada pareja lleva una frase de publicidad o de redes y la convierte en un puente de dos pilares.','Que una premisa de valor sea «aceptable» es discutible. Si alguien no acepta la que propone el simulador, pídele que muestre por qué: eso también es filosofía.']});
+</script>
+</body>
+</html>

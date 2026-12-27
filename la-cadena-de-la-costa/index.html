@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La cadena de la costa · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de cadenas alimentarias para 4° básico en Chile, ligado al OA 3 de Ciencias Naturales. Arma cadenas en la costa chilena con huiro, choritos, lapas, locos, jaibas y chungungo, y mira qué cambia cuando falta una especie. También: productores, consumidores, descomponedores, ecosistema marino, reserva marina, energía, nutrientes.">
+<meta name="description" content="Simulador 3D para la clase: arma cadenas alimentarias bajo el mar chileno y descubre qué pasa si falta una especie.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="La cadena de la costa · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: arma cadenas alimentarias bajo el mar chileno y descubre qué pasa si falta una especie.">
+<meta property="og:image" content="https://proyectoja.cl/img/la-cadena-de-la-costa.webp"><meta property="og:url" content="https://proyectoja.cl/la-cadena-de-la-costa/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<link rel="stylesheet" href="../simuladores-educativos/evaluacion.css">
+<style>
+#esc{background:linear-gradient(#BFE9F7 0,#5CC0E0 26%,#2F8DBD 62%,#1F6D9C)}
+#gm{display:flex;flex-wrap:wrap;gap:7px}#rep #gm button{padding:0 14px}
+#est article{padding:14px 16px}#est .va{font:800 24px/1.15 var(--fd);margin:4px 0 6px}#est p{margin:0}
+#cad{list-style:none;padding:0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:6px 22px}#cad li{border:2px solid var(--tinta);border-radius:12px;padding:6px 11px;font:700 15px/1.2 var(--fd);position:relative}#cad li+li:before{content:"";position:absolute;left:-19px;top:50%;width:10px;height:10px;margin-top:-6px;border:solid var(--tinta);border-width:2.5px 2.5px 0 0;transform:rotate(45deg)}#cad .p{background:#CDEFDF}#cad .c{background:#FFDDB0}#cad .d{background:#E2DAFB}
+#ba{display:grid;gap:7px;margin-top:14px}#ba div{display:grid;grid-template-columns:minmax(0,150px) 1fr 74px;gap:9px;align-items:center;font-size:15px}#ba i{display:block;height:15px;border:2px solid var(--tinta);border-radius:99px;background:var(--blanco);overflow:hidden}#ba i u{display:block;height:100%;background:var(--menta)}#ba small{font:500 13px var(--fb)}@media(max-width:480px){#ba div{grid-template-columns:104px 1fr 66px}}
+#rec #gm{grid-column:1/-1;flex-wrap:nowrap;gap:5px;margin-top:4px}#rec #gm button{width:auto;height:44px;border-radius:99px;padding:0 8px;font-size:14px;flex:1}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Bajando al fondo del mar…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>La cadena de la costa</h1><p>Ciencias Naturales, 4° básico · OA 3</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div id="gm"><button id="bplay">Ver energía</button><button id="bat">Quitar último</button><button id="bno">Empezar otra</button></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Cambios" data-i="ctl"><h2>Cambios</h2>
+<div class="pan">
+   <h3 data-ficha>¿Qué pasa si…?</h3><div class="chips" id="ca"></div><p class="sub" id="tca" style="margin:8px 0 14px"></p>
+   <h3>Arma la cadena</h3><div class="chips" id="sp"></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="¿Cuántos hay?" data-i="datos"><h2>¿Cuántos hay?</h2>
+<div id="est"><article class="card"><h3>Tu cadena</h3><ul id="cad"></ul><p id="t0"></p></article><article class="card"><h3>Última elección</h3><p class="va" id="d1"></p><p id="t1"></p></article><article class="card"><h3>El ecosistema</h3><p class="va" id="d2"></p><p id="t2"></p></article></div>
+<h3 style="margin:16px 0 0">¿Cuántos hay de cada uno?</h3><div id="ba"></div>
+</section>
+
+<section class="sec" id="v-eval" data-t="Evaluación" data-i="eval"></section>
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>¿Por qué todas las cadenas parten en un productor?</summary><p>Porque el huiro y el fitoplancton fabrican su propio alimento con la luz del sol. Los demás seres vivos obtienen la energía comiendo.</p></details>
+<details><summary>¿Qué significa la flecha en una cadena alimentaria?</summary><p>Hacia dónde va la energía. Va desde el que es comido hacia el que come.</p></details>
+<details><summary>¿Qué harían los choritos si no hubiera locos?</summary><p>Habría más, porque nadie controla su número. Pueden cubrir la roca y dejar sin espacio a otras especies.</p></details>
+<details><summary>¿Qué pasaría sin descomponedores?</summary><p>Los restos se acumularían y sus nutrientes no volverían al mar. A los productores les costaría crecer.</p></details>
+<details><summary>¿Por qué hay menos chungungos que choritos?</summary><p>En cada paso de la cadena se usa mucha energía para vivir. Queda menos para el siguiente, así que alcanza para pocos animales al final.</p></details>
+<details><summary>¿Las personas somos parte de esta cadena?</summary><p>Sí. Comemos locos, choritos, jaibas y algas. Por eso se fijan épocas y lugares donde no se pueden extraer.</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-211695_recurso_pdf.pdf">Ciencias Naturales 4° básico, OA 3</a>: dar ejemplos de cadenas alimentarias, identificando la función de los organismos productores, consumidores y descomponedores, en diferentes ecosistemas de Chile.</p><ul id="fte"><li>Locos, choritos y lapas en la reserva de Las Cruces: <a href="http://www7.uc.cl/sw_educ/biologia/bio100/html/portadaMIval10.2.html">Universidad Católica, Biología</a></li><li>Qué come el chungungo (jaibas, locos y lapas): <a href="https://www.redalyc.org/pdf/479/47949206013.pdf">Córdova y Rau, Revista de Biología Marina y Oceanografía, 2016</a></li><li>Jaibas que comen choritos: <a href="https://eprints.soton.ac.uk/50589/1/Fischer_Thatje_JEMBE_08.pdf">Fischer y Thatje, 2008</a> (en inglés)</li><li>Estado de conservación del chungungo: <a href="https://clasificacionespecies.mma.gob.cl/wp-content/uploads/2020/03/Lontra_felina_17RCE_INICIO.pdf">Ministerio del Medio Ambiente</a></li><li>Modelo y preguntas: elaboración propia</li></ul>
+<p style="margin-top:12px">La evaluación final sigue el ciclo de planificar, monitorear y evaluar el propio aprendizaje que recomienda la <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition">Education Endowment Foundation</a>, y el uso formativo que plantea el <a href="https://www.curriculumnacional.cl/614/articles-332421_archivo_01.pdf">Ministerio de Educación</a>.</p></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>Muestra solo siete seres vivos y las bacterias. En la costa chilena hay cientos de especies, y casi todas comen más de una cosa: es una trama.</li>
+<li>Las cantidades son de ejemplo. Muestran si una especie aumenta o disminuye, no cuánto.</li>
+<li>El fitoplancton y las bacterias aparecen aumentados miles de veces. Los tamaños de los animales tampoco están a escala entre sí.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script src="../simuladores-educativos/evaluacion.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Taller: luces, materiales y piezas que se repiten. luz() prende la escena; las piezas reciben (padre, medidas…, material, x, y, z). */
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2,...o}),mt=m=>typeof m=='string'?mat(m):m;
+let sol;function luz({cielo=.8,sol:f=2.5,env=.45,tam=12,pos=[-12,22,14],piso='#D9C9A5',color='#FFF1D8',alto=.8}={}){ren.toneMappingExposure=1.05;const p=new THREE.PMREMGenerator(ren);S.environment=p.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=env;S.add(new THREE.HemisphereLight('#fff',piso,cielo));sol=new THREE.DirectionalLight(color,f);sol.position.set(...pos);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-tam,right:tam,top:tam*alto,bottom:-tam*alto,near:1,far:90});sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol)}
+const en_=(g,m,p,x,y,z)=>{const o=malla(g,mt(m),p);o.position.set(x,y,z);return o};
+const bx=(p,w,h,d,m,x=0,y=0,z=0)=>en_(new THREE.BoxGeometry(w,h,d),m,p,x,y,z),ci=(p,a,b,h,m,x=0,y=0,z=0,n=32)=>en_(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z),es=(p,r,m,x=0,y=0,z=0)=>en_(new THREE.SphereGeometry(r,32,24),m,p,x,y,z),co=(p,r,h,m,x=0,y=0,z=0,n=28)=>en_(new THREE.ConeGeometry(r,h,n),m,p,x,y,z),to=(p,r,t,m,x=0,y=0,z=0,a=Math.PI*2)=>en_(new THREE.TorusGeometry(r,t,14,56,a),m,p,x,y,z);
+const palo=(p,a,b,r,m)=>{const o=en_(new THREE.CylinderGeometry(r,r,a.distanceTo(b),12),m,p,0,0,0);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5);return s};
+/* lámina o prisma a partir de una silueta, centrado en z */
+const extr=(p,s,d,m,x=0,y=0,z=0,b=.05)=>en_(new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:20}).translate(0,0,-(d-2*b)/2),m,p,x,y,z);
+/* caja de cantos redondeados y losa acostada */
+const caja=(p,w,h,d,r,m,x=0,y=0,z=0)=>{const b=Math.min(r*.6,d/3);return extr(p,rr(w-2*b,h-2*b,r),d,m,x,y,z,b)},losa=(p,w,d,r,h,m,x=0,y=0,z=0)=>{const o=caja(p,w,d,h,r,m,x,y,z);o.rotation.x=-Math.PI/2;return o};
+const curva=(P,c=false,t=.5)=>new THREE.CatmullRomCurve3(P.map(p=>V(...p)),c,'catmullrom',t),tubo=(p,P,r,m,n=60)=>en_(new THREE.TubeGeometry(P.getPointAt?P:curva(P),n,r,12),m,p,0,0,0),giro=(p,P,m,x=0,y=0,z=0,n=56)=>en_(new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),n),m,p,x,y,z);
+/* silueta suave que pasa por los puntos */
+const sil=P=>{const s=new THREE.Shape(),n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];s.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));return s};
+/* textura con texto; devuelve un material */
+const rotulo=(t,{c='#1E2A3A',f='#FFFDF6',w=256,h=256,k=.62,peso=800,op=1}={})=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}let s=h*k;do{x.font=`${peso} ${s}px "Bricolage Grotesque",system-ui`;s-=2}while(x.measureText(t).width>w*.88&&s>8);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.53);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;return new THREE.MeshStandardMaterial({map:T,roughness:.6,transparent:!f,opacity:op})};
+const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p,x,y,z);o.castShadow=false;return o};
+/* árbol de copa irregular */
+const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
+const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
+/* voz del navegador */
+function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+/* Esculpido: une formas simples con bordes suaves y entrega una sola malla (surface nets). */
+const seg=(x,y,z,ax,ay,az_,bx,by,bz,r,q=r)=>{const dx=bx-ax,dy=by-ay,dz=bz-az_,t=clamp(((x-ax)*dx+(y-ay)*dy+(z-az_)*dz)/(dx*dx+dy*dy+dz*dz),0,1);return Math.hypot(x-ax-dx*t,y-ay-dy*t,z-az_-dz*t)-r-(q-r)*t};
+const eli=(x,y,z,a,b,c)=>{const k=Math.hypot(x/a,y/b,z/c),g=Math.hypot(x/a/a,y/b/b,z/c/c);return g<1e-6?-Math.min(a,b,c):k*(k-1)/g};
+const une=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25}, quita=(a,b,k)=>-une(-a,b,k);
+function esculpir(f,[x0,y0,z0],[x1,y1,z1],p,col){
+ const nx=Math.ceil((x1-x0)/p)+1,ny=Math.ceil((y1-y0)/p)+1,nz=Math.ceil((z1-z0)/p)+1,V=new Float32Array(nx*ny*nz),id=new Int32Array(nx*ny*nz).fill(-1),P=[],N=[],I=[],K=[],sx=1,sy=nx,sz=nx*ny;
+ for(let k=0,q=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)V[q++]=f(x0+i*p,y0+j*p,z0+k*p);
+ const E8=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],v=new Array(8);
+ for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const q=i+j*sy+k*sz;let m=0;for(let c=0;c<8;c++){v[c]=V[q+(c&1)+(c>>1&1)*sy+(c>>2)*sz];if(v[c]<0)m++}if(!m||m==8)continue;
+  let X=0,Y=0,Z=0,n=0;for(const[a,b]of E8)if(v[a]<0!=v[b]<0){const t=v[a]/(v[a]-v[b]);X+=mix(a&1,b&1,t);Y+=mix(a>>1&1,b>>1&1,t);Z+=mix(a>>2,b>>2,t);n++}
+  X=x0+(i+X/n)*p;Y=y0+(j+Y/n)*p;Z=z0+(k+Z/n)*p;id[q]=P.length/3;P.push(X,Y,Z);const e=p*.4,g=[f(X+e,Y,Z)-f(X-e,Y,Z),f(X,Y+e,Z)-f(X,Y-e,Z),f(X,Y,Z+e)-f(X,Y,Z-e)],l=Math.hypot(...g)||1;N.push(g[0]/l,g[1]/l,g[2]/l);if(col){const c=col(X,Y,Z);K.push(c.r,c.g,c.b)}}
+ const cara=(a,b,c,d,s)=>{if(a<0||b<0||c<0||d<0)return;s?I.push(a,b,c,a,c,d):I.push(a,c,b,a,d,c)};
+ for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const q=i+j*sy+k*sz,s=V[q]<0;
+  if(s!=V[q+sx]<0)cara(id[q-sy-sz],id[q-sz],id[q],id[q-sy],s);if(s!=V[q+sy]<0)cara(id[q-sx-sz],id[q-sx],id[q],id[q-sz],s);if(s!=V[q+sz]<0)cara(id[q-sx-sy],id[q-sy],id[q],id[q-sx],s)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));if(col)g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.setIndex(I);return g}
+/* clave: [nombre, función, de qué se alimenta, dato] */
+const SP={fito:['Fitoplancton','p',[],'Algas microscópicas que flotan. Fabrican su alimento con la luz del sol.'],huiro:['Huiro','p',[],'Alga grande que forma bosques bajo el mar. Fabrica su alimento con la luz del sol.'],chorito:['Choritos','c',['fito'],'Filtran el agua y se comen el fitoplancton.'],lapa:['Lapas','c',['huiro'],'Raspan algas de la roca con una lengua muy áspera.'],loco:['Locos','c',['chorito'],'Caracol carnívoro. Come choritos y otros animales pegados a la roca.'],jaiba:['Jaibas','c',['chorito'],'Rompen conchas con sus pinzas y comen choritos.'],chun:['Chungungo','c',['loco','jaiba','lapa'],'Nutria de mar. Come jaibas, moluscos y peces. Está en peligro: su estado es vulnerable.'],desc:['Bacterias','d',['huiro','chorito','lapa','loco','jaiba','chun','fito'],'Descomponen los restos y devuelven los nutrientes al mar.']};
+const FU={p:'productor',c:'consumidor',d:'descomponedor'},OR=Object.keys(SP);
+/* caso: [nombre, cantidades respecto de lo normal, qué ocurre] */
+const CASO={normal:['Todo en su lugar',{},'Cada especie tiene alimento y también quien la controla.'],loco:['Se llevan todos los locos',{loco:0,chorito:2,jaiba:1.5,lapa:.6,chun:1},'Sin locos hay muchos más choritos. Cubren la roca y dejan menos espacio a las lapas.'],huiro:['Cortan todo el huiro',{huiro:0,lapa:.2,jaiba:.5,chun:.6},'Las lapas pierden su alimento y muchos animales pierden su refugio.'],fito:['Falta el fitoplancton',{fito:0,chorito:.2,loco:.35,jaiba:.5,chun:.5},'Los choritos no tienen qué comer. El efecto sube por toda la cadena.'],desc:['No hay bacterias',{desc:0,huiro:.45,fito:.4,chorito:.5,lapa:.5,loco:.6,jaiba:.6,chun:.6},'Los restos se acumulan y faltan nutrientes. Primero sufren los productores, y después el resto.'],reserva:['Se protege la zona',{loco:2,chorito:.5,lapa:1.6,huiro:1.3},'Cuando no se extrae, vuelven los locos. Comen más choritos y dejan espacio en la roca.']};
+const E={play:false,tx:'',vista:'todo',etq:true,msg:'',c:[],caso:'normal',ult:null,no:'',t:0};
+luz({tam:13,alto:1,pos:[-6,20,11],env:.5,cielo:1,sol:2.4,color:'#EAFBFF',piso:'#5FA3B8'});S.fog=new THREE.Fog('#3E9CC8',24,62);
+/* ---------- Fondo y roquerío ---------- */
+{const g=new THREE.PlaneGeometry(70,44,110,70);g.rotateX(-Math.PI/2);const a=g.attributes.position;for(let i=0;i<a.count;i++){const x=a.getX(i),z=a.getZ(i);a.setY(i,.35*fbm(x*.35,z*.35)+.05*Math.sin(x*3.2+fbm(x*.4,z*.4)*8)-.2+Math.max(0,-z-7)*.12)}g.computeVertexNormals();en_(g,mat('#E9D8A6',{roughness:1}),S,0,0,-6).castShadow=false}
+const CR=['#7D6F86','#8D7D8E','#6F6A83'].map(C),roc=(x,y,z,a,b,c,s,p=.2)=>{const f=(X,Y,Z)=>eli(X,Y,Z,a,b,c)+.42*(fbm(X*.9+s,Y*.9+Z*.9)-.5)+.1*Math.sin(X*3+s)*Math.sin(Z*3+Y*2);const g=esculpir(f,[-a-.7,-b-.6,-c-.7],[a+.7,b+.6,c+.7],p,(X,Y,Z)=>{const t=fbm(X*1.6+s,Z*1.6+Y);return CR[t>.55?1:t<.4?2:0].clone().lerp(C('#C98BB0'),clamp((fbm(X*2.3,Z*2.3+s)-.58)*4,0,.7))});return en_(g,new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95}),S,x,y,z)};
+const RO=[roc(-3.3,.1,-.6,3,1.9,2.2,1),roc(1.4,.1,-.2,3.1,2.3,2.2,5),roc(6.6,.2,-2.8,2.7,3.2,2.1,9),roc(-8.8,.1,-3,2.8,2.1,2.2,13),roc(-13,0,-6,3.4,4,3,17,.3),roc(12.4,0,-6,3.8,5,3,21,.3),roc(-5.6,-.1,3.7,.9,.7,.8,25),roc(7.6,-.1,2.8,1,.8,.8,29)];
+const ry=new THREE.Raycaster();S.updateMatrixWorld();const sobre=(x,z)=>{ry.set(V(x,14,z),V(0,-1,0));const h=ry.intersectObjects(RO)[0];return h?{p:h.point,n:h.face.normal}:{p:V(x,.05,z),n:V(0,1,0)}};
+const pega=(g,x,z,gi=0,e=1)=>{const{p,n}=sobre(x,z);g.position.copy(p);g.quaternion.setFromUnitVectors(V(0,1,0),n).multiply(new THREE.Quaternion().setFromAxisAngle(V(0,1,0),gi));g.userData.e=e;return g};
+/* superficie y rayos */const sup=en_(new THREE.PlaneGeometry(80,50,60,36).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#DFF8FF',transparent:true,opacity:.5,roughness:.1,side:2,emissive:'#9FE4F7',emissiveIntensity:.35}),S,0,9.6,-8);sup.castShadow=sup.receiveShadow=false;const RAY=[];for(let i=0;i<6;i++){const m=en_(new THREE.CylinderGeometry(.35,1.5,13,20,1,true),new THREE.MeshBasicMaterial({color:'#fff',transparent:true,opacity:.07,depthWrite:false,side:2,fog:false}),S,-10+i*4.2,4.5,-5-az(i,1)*4);m.rotation.z=.28;m.castShadow=m.receiveShadow=false;RAY.push(m)}
+/* ---------- Especies: cada una es una lista de individuos ---------- */
+const IN={},gr=(k,g,e=1)=>{g.userData.k=k;g.userData.e=e;(IN[k]??=[]).push(g);return g},nu=()=>{const g=new THREE.Group();S.add(g);return g};
+/* huiro: tallos con hojas onduladas */const bolG=new THREE.SphereGeometry(.1,10,8);
+const hojaG=(()=>{const g=new THREE.PlaneGeometry(.42,1.9,4,16);g.translate(0,.95,0);const a=g.attributes.position;for(let i=0;i<a.count;i++){const y=a.getY(i)/1.9,x=a.getX(i),w=Math.sin(Math.PI*Math.pow(y,.75))*.95+.08;a.setX(i,x*w);a.setZ(i,Math.abs(x)*.3+.09*Math.sin(y*17)*(Math.abs(x)*5)+y*y*.45)}g.computeVertexNormals();return g})(),mH=[ '#8A9A3B','#A2A83F','#74893A'].map(c=>new THREE.MeshPhysicalMaterial({color:c,roughness:.45,side:2,clearcoat:.4})),HU=[];
+[[-7.4,-1.2,6.6],[-8.6,-2.6,7.4],[-6.3,-2.8,6],[-9.7,-1.4,5.6],[-5.2,-3.2,6.8],[-10.6,-3.4,7]].forEach(([x,z,h],k)=>{const g=gr('huiro',nu());pega(g,x,z,0);g.quaternion.identity();for(let r=0;r<7;r++){const a=r/7*6.28;tubo(g,[[0,.3,0],[Math.sin(a)*.25,.1,Math.cos(a)*.25],[Math.sin(a)*.5,-.12,Math.cos(a)*.5]],.06,mat('#7A6A2C'),8)}const n=Math.round(h/.42),se=[];let pa=g;for(let i=0;i<n;i++){const s=new THREE.Group();s.position.y=i?.42:0;pa.add(s);pa=s;ci(s,.055,.06,.46,mH[2],0,.22,0,8);if(i>1){const o=en_(hojaG,mH[(i+k)%3],s,0,.3,0);o.rotation.set(.75+az(i,k)*.4,i*2.4,0,'YXZ');o.scale.setScalar(.8+az(i,k+5)*.45);const b=en_(bolG,mH[1],s,Math.sin(i*2.4)*.13,.36,Math.cos(i*2.4)*.13);b.scale.y=1.4;b.castShadow=false}se.push(s)}HU.push({se,k})});
+/* lapas: cono bajo con estrías y orificio */
+const lapG=(()=>{const g=new THREE.SphereGeometry(1,60,22,0,6.284,0,Math.PI/2),a=g.attributes.position,K=[];for(let i=0;i<a.count;i++){const x=a.getX(i),y=a.getY(i),z=a.getZ(i),r=Math.hypot(x,z),t=Math.atan2(z,x),q=1+.035*Math.sin(t*22)*r;const h=r<.13?.5:.62*Math.pow(Math.max(0,1-r),.8);a.setXYZ(i,x*q*.36,h*.5,z*q*.47);const c=C(r<.14?'#3A2A3A':'#B58A8F').lerp(C('#F1DCCB'),r<.14?0:clamp(.5+.6*Math.sin(t*11),0,1)*.75);K.push(c.r,c.g,c.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.computeVertexNormals();return g})(),mL=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.55,clearcoat:.3,side:2});
+[[-3.9,.7],[-2.9,1],[-3.4,-.2],[-4.8,.3],[-2.1,.4],[-3.2,.3],[-4.3,-.4],[-2.4,-.4],[-5.2,-.4]].forEach(([x,z],i)=>{const g=gr('lapa',nu());en_(lapG,mL,g,0,-.02,0);pega(g,x,z,i*1.7,1.15+az(i,3)*.35)});
+/* choritos: dos valvas, en racimo */
+const chG=esculpir((x,y,z)=>{const t=clamp((y+.05)/1.05,0,1),w=.05+.33*Math.sin(Math.PI*Math.pow(t,1.25)*.62+.05),e=Math.hypot(x/(w*.62),(z-.12*t)/w)-1;return Math.max(e*w*.62,y-1+.9*z*z,-.02-y)+.018*Math.exp(-x*x*900)},[-.35,-.1,-.45],[.35,1.1,.55],.065,(x,y,z)=>C('#2B2747').lerp(C('#6A62A8'),clamp(.5+.5*Math.sin(Math.hypot(x,y,z)*34),0,1)*.5).lerp(C('#C9BFE6'),y<.12?.5:0)),mCh=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.3,clearcoat:.9});
+for(let i=0;i<34;i++){const a=i*2.4,r=.2+.33*Math.sqrt(i)*.95,x=1+Math.cos(a)*r*1.25,z=.75+Math.sin(a)*r*.72,g=gr('chorito',nu());pega(g,x,z,a*1.7,.62+az(i,2)*.22);for(let j=0;j<2;j++){const m=en_(chG,mCh,g,j*.34-.17,-.12,j*.15);m.rotation.set(.35-j*.5,j*1.9,.35-j*.8)}}
+/* locos: concha ancha con costillas y espira corrida */
+const loG=(()=>{const g=new THREE.SphereGeometry(1,84,40,0,6.284,0,Math.PI/2),a=g.attributes.position,K=[];for(let i=0;i<a.count;i++){let x=a.getX(i),y=a.getY(i),z=a.getZ(i);const r=Math.hypot(x,z),t=Math.atan2(z,x),co=Math.pow(Math.abs(Math.sin(t*9+r*1.1)),.6),q=1+.07*co*r;const esp=.3*(1-r)*(1-r);x=x*q*.62-esp*.9;z=z*q*.5;y=y*.5+.035*co*Math.min(1,r*2)+.05*Math.sin(r*22)*.35*r;a.setXYZ(i,x,y,z);const c=C('#8E8073').lerp(C('#D9CBB8'),co*.6).lerp(C('#5E5148'),clamp(Math.sin(r*22)*.5,0,.45));K.push(c.r,c.g,c.b)}g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.computeVertexNormals();return g})(),mLo=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8,side:2});
+[[2.9,.75],[3.6,-.1],[2.2,1.3],[-.6,.9],[3.3,-.9],[1.9,-.9]].forEach(([x,z],i)=>{const g=gr('loco',nu());en_(loG,mLo,g,0,.1,0);const p=es(g,.5,br('#D7B48A',{roughness:.35}),.05,.05,0);p.scale.set(1.25,.2,.95);const c=es(g,.2,br('#D7B48A',{roughness:.35}),.62,.09,0);c.scale.set(1.2,.6,.9);for(const s of[-1,1])palo(g,V(.76,.12,s*.08),V(.98,.24,s*.17),.025,'#5E4632');pega(g,x,z,[.5,2.4,-.7,3.4,1.2,4.4][i],1.02)});
+/* jaibas */
+const caG=esculpir((x,y,z)=>{const a=Math.abs(x);let d=eli(a,y,z,.86,.3,.6);d=une(d,eli(a-.7,y-.02,z-.12,.25,.11,.16),.12);return d+.02*Math.sin(x*16)*Math.sin(z*16)},[-1.1,-.4,-.8],[1.1,.45,.8],.06,(x,y,z)=>C('#C8452F').lerp(C('#F0885A'),clamp(fbm(x*3,z*3),0,1)*.75).lerp(C('#FFE0C2'),y<-.08?.75:0)),PZ=[];
+[[5.3,3.2],[2.7,3.6],[-1.6,3.9],[8.8,1.5]].forEach(([x,z],k)=>{const g=gr('jaiba',nu()),m=br('#D9573A',{roughness:.45}),pz=[];en_(caG,new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.45,clearcoat:.5}),g,0,.52,0);for(const s of[-1,1]){for(let i=0;i<4;i++){const a=.5-i*.42;tubo(g,[[s*.6,.5,a*.75],[s*1.15,.78,a*1.15],[s*1.55,.02,a*1.5]],.06,m,14)}const q=new THREE.Group();q.position.set(s*.62,.52,.42);g.add(q);tubo(q,[[0,0,0],[s*.45,.12,.35],[s*.28,.1,.78]],.095,m,12);const p=es(q,.24,m,s*.18,.12,.95);p.scale.set(.8,.8,1.25);const d1=co(q,.1,.42,m,s*.26,.17,1.34);d1.rotation.x=1.45;const d2=co(q,.08,.36,m,s*.06,.05,1.3);d2.rotation.set(1.7,0,s*.3);pz.push(q);palo(g,V(s*.17,.62,.5),V(s*.2,.84,.6),.03,m);es(g,.07,br('#1E1A22',{roughness:.1,clearcoat:1}),s*.2,.87,.61)}g.position.set(x,sobre(x,z).p.y-.02,z);g.rotation.y=[-.45,.3,.6,-.9][k];g.userData.e=.92;PZ.push({g,pz,y:g.rotation.y,x,k})});
+/* chungungo: cuerpo esculpido de una pieza */
+const cuG=esculpir((x,y,z)=>{const a=Math.abs(x);let d=eli(a,y,z,.44,.4,1.15);d=une(d,eli(a,y+.02,z+.75,.4,.36,.7),.3);d=une(d,seg(a,y,z,0,.06,.95,0,.2,1.5,.31,.3),.25);d=une(d,eli(a,y-.27,z-1.72,.33,.29,.37),.16);d=une(d,eli(a,y-.17,z-2.02,.2,.145,.18),.13);d=une(d,eli(a-.27,y-.47,z-1.58,.075,.075,.05),.05);d=une(d,seg(a,y,z,0,0,-1.2,0,.12,-2.1,.25,.17),.25);return une(d,seg(a,y,z,0,.12,-2.1,0,.35,-3.15,.17,.05),.15)+.012*Math.sin(z*22+x*9)*Math.sin(x*20+y*14)},[-.75,-.65,-3.4],[.75,.8,2.4],.062,(x,y,z)=>C('#4A2A17').lerp(C('#6E4325'),clamp(fbm(x*3,z*2.4+y*3),0,1)*.6).lerp(C('#C79C6E'),clamp((-(y-(z>1.2?.16:-.16)))*5,0,.85))),mCu=new THREE.MeshPhysicalMaterial({vertexColors:true,roughness:.6,sheen:.6,sheenColor:C('#FFD9A8')}),CU=[];
+[[5.2,6,.4],[.2,7.6,-3.6]].forEach(([x,y,z],k)=>{const g=gr('chun',nu(),1.12),m=mat('#5E3A22');en_(cuG,mCu,g,0,0,0);ojos(g,.165,.38,1.99,.055);const n=es(g,.075,br('#2A1A18',{roughness:.2}),0,.27,2.2);n.scale.set(1.3,.9,.7);for(const s of[-1,1])for(let i=0;i<4;i++)palo(g,V(s*.12,.15,2.12),V(s*(.48+i*.03),.26-i*.1,2.2-i*.05),.008,'#FFF3DC');const pt=[];for(const[s,z0,q]of[[-1,.8,.9],[1,.8,.9],[-1,-.95,1.1],[1,-.95,1.1]]){const p=new THREE.Group();p.position.set(s*.32,-.2,z0);g.add(p);tubo(p,[[0,0,0],[s*.16,-.22,-.05],[s*.24,-.44,-.2]],.12*q,m,10);const h=es(p,.17*q,m,s*.27,-.52,-.3);h.scale.set(1.05,.35,1.5);pt.push({p,s,q:z0<0?1:0})}g.position.set(x,y,z);CU.push({g,pt,x,y,z,k})});
+/* burbujas con aumento: fitoplancton y bacterias */
+const lupa=(k,x,y,z,r,borde)=>{const g=gr(k,nu());g.position.set(x,y,z);const v=es(g,r,new THREE.MeshPhysicalMaterial({color:'#EAFBFF',transparent:true,opacity:.24,roughness:.05,clearcoat:1,depthWrite:false}),0,0,0);v.castShadow=false;v.renderOrder=3;const a=to(g,r,.075,br(borde),0,0,0);a.castShadow=false;const d=new THREE.Group();g.add(d);return{g,d,a}};
+const FI=lupa('fito',-1.6,6.3,.6,1.45,'#2E9E6B'),DE=lupa('desc',-4,1.55,4.3,1.2,'#7D67D8');
+{const v=br('#6FC04F',{roughness:.25}),w=new THREE.MeshPhysicalMaterial({color:'#CFF08A',transparent:true,opacity:.6,roughness:.1,clearcoat:1});for(let i=0;i<5;i++){const a=i*1.26+.2,x=Math.cos(a)*.78,y=Math.sin(a)*.78;if(i%2){const c=ci(FI.d,.3,.3,.16,w,x,y,.1,36);c.rotation.x=1.2;for(let j=0;j<8;j++){const t=j*.785;const e=es(FI.d,.05,v,x+Math.cos(t)*.19,y+Math.sin(t)*.19*.95,.16)}}else{const c=es(FI.d,.3,w,x,y,.1);c.scale.set(1.35,.42,.42);c.rotation.z=a;for(const j of[-.2,0,.2])es(FI.d,.075,v,x+Math.cos(a)*j,y+Math.sin(a)*j,.13)}}for(let i=0;i<4;i++){const e=es(FI.d,.14,v,(i-1.5)*.24,(i%2-.5)*.14,.2);co(FI.d,.03,.2,v,(i-1.5)*.24,(i%2-.5)*.14+(i%2?.2:-.2),.2).rotation.z=i%2?0:Math.PI}}
+{const cs=['#B9A7F2','#F59CC8','#8E77E6'];for(let i=0;i<13;i++){const x=(az(i,1)-.5)*1.5,y=(az(i,2)-.5)*1.45;const c=new THREE.Mesh(new THREE.CapsuleGeometry(.09,.24,6,14),br(cs[i%3],{roughness:.3}));c.position.set(x,y,(az(i,4)-.5)*.7);c.rotation.z=az(i,3)*3;DE.d.add(c);if(i%3==0)tubo(DE.d,[[x,y,0],[x+.12,y+.16,.05],[x+.2,y+.12,0],[x+.32,y+.28,0]],.013,mat('#6E5AC8'),12)}}
+for(const l of[FI,DE])l.d.traverse(o=>o.castShadow=false);/* restos en el fondo: conchas vacías */const RE=[];for(let i=0;i<11;i++){const g=nu();if(i%3){const m=en_(chG,mCh,g,0,0,0);m.rotation.set(1.4,0,az(i,1)*6)}else en_(lapG,mL,g,0,0,0).rotation.x=2.9;const x=-5.4+az(i,2)*4.4,z=4+az(i,3)*2.2;g.position.set(x,sobre(x,z).p.y+.06,z);RE.push(g)}
+/* plancton suelto */const nP=420,pg=new THREE.BufferGeometry(),pp=new Float32Array(nP*3);for(let i=0;i<nP;i++){pp[i*3]=(az(i,1)-.5)*30;pp[i*3+1]=1+az(i,2)*8;pp[i*3+2]=-9+az(i,3)*15}pg.setAttribute('position',new THREE.BufferAttribute(pp,3));const PU=new THREE.Points(pg,new THREE.PointsMaterial({color:'#D8F59A',size:.075,transparent:true,opacity:.75}));S.add(PU);
+/* ---------- Anclas y flechas ---------- */
+const AN={fito:V(-1.6,6.3,.9),huiro:V(-7.4,4,-.6),chorito:V(1,2.85,1.1),lapa:V(-3.4,2.25,.7),loco:V(3.1,2.4,1),jaiba:V(5.3,1.1,3.2),chun:V(5.2,6,.6),desc:V(-4,1.55,4.4)},BASE={huiro:4,lapa:5,chorito:15,loco:3,jaiba:2,chun:1,fito:1,desc:1};
+const FL=new THREE.Group();S.add(FL);const BO=[...Array(24)].map(()=>{const m=es(S,.17,new THREE.MeshStandardMaterial({color:'#FFD23F',emissive:'#FFB627',emissiveIntensity:.8}),0,0,0);m.visible=false;m.castShadow=false;return m});let TR=[];
+const flechas=()=>{FL.traverse(o=>o.geometry?.dispose());FL.clear();TR=[];for(let i=1;i<E.c.length;i++){const a=AN[E.c[i-1]],b=AN[E.c[i]],d=b.clone().sub(a),L=d.length(),u=d.clone().normalize(),re=Math.min(1.25,L*.24),p=a.clone().addScaledVector(u,re*.85),q=b.clone().addScaledVector(u,-re),m=p.clone().lerp(q,.5).add(V(0,.35+L*.06,1.25+L*.07)),c=new THREE.QuadraticBezierCurve3(p,m,q),n=E.c[i-1]=='desc'?br('#B9A7F2'):br('#FFB627');n.fog=false;const t=en_(new THREE.TubeGeometry(c,30,.085,10),n,FL,0,0,0),e=co(FL,.27,.6,n,q.x,q.y,q.z,20);e.quaternion.setFromUnitVectors(V(0,1,0),c.getTangent(1));t.castShadow=e.castShadow=false;TR.push(c)}};
+/* ---------- Lógica ---------- */
+const come=(a,b)=>a=='desc'?SP[b][1]=='p':SP[b][2].includes(a);
+$('sp').innerHTML=OR.map(k=>`<button data-k="${k}">${SP[k][0]}</button>`).join('');$('ca').innerHTML=Object.entries(CASO).map(([k,v])=>`<button data-c="${k}">${v[0]}</button>`).join('');$('ba').innerHTML=OR.map(k=>`<div><span>${SP[k][0]}</span><i><u></u></i><small></small></div>`).join('');
+function toca(k){const c=E.c,u=c.at(-1),s=SP[k];E.ult=k;E.msg='';if(!c.length){if(s[1]=='p'){c.push(k);E.msg=`<b>${s[0]}: es un productor.</b> ${s[3]} ¿Quién se lo come?`}else E.msg=`<b>${s[0]}: ${FU[s[1]]}.</b> ${s[3]} Para partir la cadena falta un productor.`}
+ else if(k==u)E.msg=`<b>${s[0]}.</b> ${s[3]}`;else if(c.length>1&&c.at(-2)=='desc')E.msg='<b>El ciclo está cerrado.</b> Toca «Empezar otra» para armar una cadena nueva.';
+ else if(come(u,k)&&(!c.includes(k)||u=='desc')){c.push(k);E.msg=u=='desc'?`<b>Los nutrientes vuelven al ${SP[k][0].toLowerCase()}.</b> Nada se pierde: el ciclo se cierra.`:`<b>${s[0]}: ${FU[s[1]]}.</b> ${s[3]}`}
+ else E.msg=`<b>${s[0]} no sigue después de ${SP[u][0].toLowerCase()}.</b> ${s[1]=='p'?'Los productores no comen: usan la luz del sol.':s[3]}`;estado()}
+function caso(k){E.caso=k;E.msg=`<b>${CASO[k][0]}.</b> ${CASO[k][2]}`;estado()}
+let cl_='';
+function estado(){const c=E.c,q=CASO[E.caso];if(cl_!=c.join()){cl_=c.join();flechas()}for(const b of $('sp').children)b.setAttribute('aria-pressed',c.includes(b.dataset.k));for(const b of $('ca').children)b.setAttribute('aria-pressed',b.dataset.c==E.caso);$('tca').textContent=q[2];
+ $('cad').innerHTML=c.map(k=>`<li class="${SP[k][1]}">${SP[k][0]}</li>`).join('');$('t0').textContent=c.length?`${c.length} ${c.length==1?'eslabón':'eslabones'}. Verde: productor. Naranja: consumidor. Lila: descomponedor.`:'Toca un productor para empezar.';
+ const u=E.ult;$('d1').textContent=u?SP[u][0]:'Ninguna';$('t1').textContent=u?`Es un ${FU[SP[u][1]]}. ${SP[u][3]}`:'Toca un ser vivo en el modelo.';$('d2').textContent=q[0];$('t2').textContent=q[2];
+ OR.forEach((k,i)=>{const v=q[1][k]??1,d=$('ba').children[i];d.children[1].firstChild.style.width=v*45+'%';d.children[2].textContent=v==0?'no hay':v>1?'más':v<1?'menos':'igual'});
+ $('bplay').textContent=E.play?'Pausa':'Ver energía';$('bplay').disabled=c.length<2;$('bat').disabled=$('bno').disabled=!c.length;for(const k of OR)EQ[k].e.classList.toggle('hi',c.includes(k));
+ $('aviso').innerHTML=E.msg||'<b>¿Quién alimenta a quién?</b> Toca un productor, el huiro o el fitoplancton, y sigue con quien se lo come.';sucio=true}
+const EQ={};{const dy={fito:1.75,huiro:3.4,chorito:.55,lapa:.6,loco:.75,jaiba:.95,chun:1.15,desc:1.45};for(const k of OR)EQ[k]=et(SP[k][0],()=>{const p=k=='chun'?CU[0].g.position:AN[k];return[p.x,p.y+dy[k],p.z]},'',()=>IN[k].some(g=>g.scale.x>.05))}
+const angV=()=>innerWidth<innerHeight*.8;
+const VISTAS={todo:{n:'Bajo el mar',cam:()=>angV()?[[-.9,6.8,33],[-.9,2.4,0]]:[[-.6,5.8,18.5],[-.6,3.1,0]]},roca:{n:'La roca',cam:()=>[[.3,4.8,angV()?13:8.6],[.4,2,.4]]},chun:{n:'El chungungo',cam:()=>[[2.6,6.4,8.6],[5.2,5.8,.4]]},fondo:{n:'El fondo',cam:()=>[[-2.2,2.6,11.5],[-2,1.1,3]]}};
+const cfg=(c,k='normal',v='todo',pl=false)=>{Object.assign(E,{c:[...c],caso:k,msg:'',ult:null,play:pl,t:0});volar(v);estado()};
+const PASOS=[
+ ['¿Quién parte la cadena?','Bajo el mar de Chile todos necesitan energía. Toca primero a quien fabrica su propio alimento con la luz del sol.',()=>cfg([])],
+ ['Productor y consumidores','El huiro alimenta a la lapa, y la lapa al chungungo. La flecha muestra hacia dónde va la energía.',()=>cfg(['huiro','lapa','chun'],'normal','todo',true)],
+ ['Una cadena más larga','El fitoplancton es diminuto, pero sostiene a los choritos. ¿Quién come choritos? Sigue la cadena.',()=>cfg(['fito','chorito'])],
+ ['Nada se pierde','Las bacterias descomponen los restos. Sus nutrientes vuelven al mar y los usa el productor.',()=>cfg(['huiro','lapa','chun','desc','huiro'],'normal','todo',true)],
+ ['¿Y si faltan los locos?','Se llevaron todos los locos. Mira la roca: ¿qué especie aumentó? ¿A quién perjudica?',()=>cfg([],'loco','roca')],
+ ['Una zona protegida','Donde se deja de extraer, vuelven los locos. Compara la roca con la del paso anterior.',()=>cfg([],'reserva','roca')]];
+const CTL={minDistance:4,maxDistance:36,maxPolarAngle:1.62};
+$('bplay').onclick=()=>{E.play=!E.play;E.t=0;estado()};$('bat').onclick=()=>{E.c.pop();E.msg='';if(E.c.length<2)E.play=false;estado()};$('bno').onclick=()=>{E.c=[];E.play=false;E.msg='';estado()};
+$('sp').onclick=e=>{const k=e.target.dataset.k;k&&toca(k)};$('ca').onclick=e=>{const k=e.target.dataset.c;k&&caso(k)};
+alTocar(()=>Object.values(IN).flat(),h=>{for(let o=h.object;o;o=o.parent)if(o.userData.k)return toca(o.userData.k)});
+const angosta=matchMedia('(max-width:760px)'),ubicaB=()=>{angosta.matches?$('rec').append($('gm')):$('rep').prepend($('gm'))};angosta.addEventListener('change',ubicaB);ubicaB();
+function alCuadro(dt,T){const t=quieto?0:T,q=CASO[E.caso][1];for(const k in IN)IN[k].forEach((g,i)=>{const n=Math.round(BASE[k]*(q[k]??1)),m=k=='fito'||k=='desc'||k=='chun'&&!i?((q[k]??1)==0?0:k=='chun'?1:.75+.25*(q[k]??1)):i<n?1:0,z=m*(g.userData.e||1);g.scale.setScalar(quieto?Math.max(z,.0001):Math.max(.0001,mix(g.scale.x,z,Math.min(1,dt*3.5))));g.visible=g.scale.x>.01});
+ PU.material.opacity=mix(PU.material.opacity,.75*(q.fito??1),.1);RE.forEach((g,i)=>g.visible=i<4||E.caso=='desc');
+ HU.forEach(h=>h.se.forEach((s,i)=>{s.rotation.z=.028*Math.sin(t*.9-i*.33+h.k)*(i>0);s.rotation.x=.02*Math.sin(t*.7-i*.28+h.k*2)*(i>0)}));PZ.forEach(p=>{p.g.position.x=p.x+Math.sin(t*.5+p.k*2)*.22;p.pz.forEach((z,i)=>z.rotation.x=-.12+.14*Math.sin(t*1.3+p.k+i*1.5))});
+ CU.forEach(c=>{c.g.position.set(c.x+Math.sin(t*.42+c.k*2)*.7,c.y+Math.sin(t*.8+c.k)*.18,c.z+Math.cos(t*.42)*.25);c.g.rotation.set(-.08+.08*Math.sin(t*.8),(c.k?1.1:-1.05)+.12*Math.sin(t*.42+1),.05*Math.sin(t*.6));c.pt.forEach(p=>p.p.rotation.x=(p.q?.9:.5)+.35*Math.sin(t*3+(p.s>0?0:Math.PI)+p.q*1.6))});
+ for(const l of[FI,DE]){l.g.position.y=AN[l==FI?'fito':'desc'].y+Math.sin(t*.7+(l==FI))*.08;l.g.quaternion.copy(cam.quaternion);l.d.rotation.z=.22*Math.sin(t*.35)}
+ if(!quieto){for(let i=0;i<nP;i++)pp[i*3+1]=1+(az(i,2)*8+t*.07)%8;pg.attributes.position.needsUpdate=true}RAY.forEach((r,i)=>r.material.opacity=.055+.025*Math.sin(t*.5+i));
+ E.t+=dt;BO.forEach((b,i)=>{const n=Math.floor(i/6),c=TR[n];b.visible=E.play&&!!c;if(b.visible){const u=((quieto?0:E.t*.35)+(i%6)/6)%1;b.position.copy(c.getPoint(u));b.scale.setScalar(Math.max(.45,1.5-n*.33)*Math.sin(Math.PI*clamp(u,.06,.94)))}});sucio=true}
+function fichas(){}
+function inicio(){irPaso(0,false);estado()}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+
+/* ---------- Evaluación final ---------- */
+Evaluacion({meta:'Armar cadenas alimentarias de la costa de Chile y explicar qué hacen los productores, los consumidores y los descomponedores.',
+antes:{p:'si desaparecen todos los locos, ¿qué pasa con los choritos?',op:['Desaparecen también','Hay más choritos que antes','No les pasa nada'],ok:1,por:'Los locos comen choritos. Si ya no están, nadie controla a los choritos y su número aumenta. Un cambio en una especie mueve a las demás.'},
+retos:[
+{t:'Una cadena de cuatro',x:'Arma una cadena con cuatro seres vivos que termine en el chungungo. No uses bacterias.',pre:()=>cfg([]),pista:'La cadena del huiro llega al chungungo con solo tres. Prueba partiendo por el fitoplancton.',ok:()=>!E.c.length?'Todavía no hay una cadena. Parte por un productor.':E.c.at(-1)!='chun'?'La cadena todavía no termina en el chungungo.':E.c.length<4?`Tiene ${E.c.length} seres vivos. Busca un camino más largo.`:true,si:'Partiste en un productor y pasaste por tres consumidores. La energía fue pasando de uno a otro.'},
+{t:'Que nada se pierda',x:'Arma una cadena que pase por las bacterias y vuelva al productor.',pre:()=>cfg([]),pista:'Las bacterias descomponen restos de cualquier ser vivo. Después de ellas, los nutrientes vuelven a un productor.',ok:()=>!E.c.includes('desc')?'Falta quien descompone los restos.':E.c.at(-1)=='desc'?'¿A quién le sirven los nutrientes que dejan las bacterias?':E.c.length<4?'Agrega al menos un consumidor.':true,si:'Los nutrientes hacen un ciclo. La energía, en cambio, hay que recibirla otra vez del sol.'},
+{t:'El caso de la roca cubierta',x:'En una playa, los choritos taparon casi toda la roca y hay pocas lapas. Averigua qué pasó: elige el cambio en «Cambios» y arma la cadena que lo explica.',pre:()=>cfg([]),pista:'¿Quién come choritos? Prueba qué pasa cuando falta. Después arma la cadena con ese animal.',ok:()=>E.caso=='normal'?'Todavía no has probado ningún cambio.':E.caso!='loco'?'Con ese cambio la roca no se llena de choritos. Mira las barras en «¿Cuántos hay?».':!(E.c.includes('chorito')&&E.c.includes('loco'))?'Encontraste el cambio. Ahora arma la cadena que muestra quién come choritos.':true,si:'Faltaban los locos. Usaste una prueba y una cadena para explicarlo, como en ecología.'}],
+proyecto:{met:'Aprendizaje basado en indagación',t:'Las cadenas de nuestro lugar',x:'En grupos de 3 o 4, investiguen quién se come a quién en un ecosistema cercano: el patio, una plaza, un humedal o la playa.',pasos:['Escriban una pregunta. Por ejemplo: ¿de quién se alimentan las aves de la plaza?','Observen diez minutos sin tocar a los animales. Dibujen y anoten lo que ven.','Armen dos cadenas con dibujos y lana. Marquen productores, consumidores y descomponedores.','Muestren su trama al curso y saquen una especie. ¿A quién le llega el tirón de la lana?'],crit:[['La cadena','Las flechas están al revés','Parte en un productor','Parte en un productor y suma descomponedores'],['Las pruebas','No anotamos lo que vimos','Anotamos algo','Separamos lo que vimos de lo que investigamos'],['La explicación','No dijimos qué cambia','Dijimos qué cambia en una especie','Explicamos cómo el cambio llega a otras']]},
+prof:['Tiempo sugerido: 30 minutos para los desafíos y dos clases para la investigación.','Error común: dibujar la flecha hacia quien es comido. Pide leerla como «le da energía a».','Buen cierre: cada niño representa una especie, sostiene la lana y el curso predice qué pasa si alguien la suelta.']});
+</script>
+</body>
+</html>

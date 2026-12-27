@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El taller de la imprenta · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de la imprenta y el paso a la época moderna para 8° básico en Chile, ligado al OA 2 de Historia, Geografía y Ciencias Sociales. Compón una palabra con tipos móviles, entinta, prensa y compara con un copista. También: Gutenberg, Reforma, Lutero, revolución científica, difusión del conocimiento, Edad Media, Edad Moderna, causas y consecuencias.">
+<meta name="description" content="Simulador 3D para la clase: compón una palabra con tipos móviles, imprímela y compara la prensa con un copista.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="El taller de la imprenta · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: compón una palabra con tipos móviles, imprímela y compara la prensa con un copista.">
+<meta property="og:image" content="https://proyectoja.cl/img/el-taller-de-la-imprenta.webp"><meta property="og:url" content="https://proyectoja.cl/el-taller-de-la-imprenta/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<link rel="stylesheet" href="../simuladores-educativos/evaluacion.css">
+<style>
+#esc{background:linear-gradient(#F6E3BE,#E9C58D)}
+#gm{display:flex;flex-wrap:wrap;gap:7px;align-items:center}#rep #gm button{padding:0 14px}
+#est article{padding:14px 16px}#est .va{font:800 26px/1.15 var(--fd);margin:4px 0 6px}#est p{margin:0}
+#pal{width:100%;min-height:46px;border:2px solid var(--tinta);border-radius:12px;padding:0 12px;font:800 20px var(--fd);text-transform:uppercase;letter-spacing:.12em;background:var(--blanco);color:inherit}
+#orl{list-style:none;padding:0;margin:0;display:grid;gap:7px}#orl li{display:grid;grid-template-columns:1fr 48px 48px;gap:6px;align-items:center;border:2px solid var(--tinta);border-radius:14px;padding:6px 8px 6px 12px;font-size:15px;line-height:1.3;background:var(--blanco)}#orl button{min-height:44px;padding:0;border-radius:12px;box-shadow:none;width:48px}#orl svg{width:18px;height:18px;display:block;margin:auto}
+#cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:9px;margin-top:6px}#cmp div{border:2px solid var(--tinta);border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.4}#cmp b{display:block;font:700 16px/1.2 var(--fd);margin-bottom:4px}#cmp p{margin:0 0 6px}#cmp i{font-style:normal;font-weight:700}
+.cam{display:block;margin:0 0 12px;font-weight:600}.cam output{float:right;font-weight:800}.cam input{width:100%;height:40px;margin:0}
+#rec #gm{grid-column:1/-1;flex-wrap:nowrap;gap:5px;margin-top:4px}#rec #gm button{width:auto;height:44px;border-radius:99px;padding:0 8px;font-size:14px;flex:1}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Preparando la tinta…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>El taller de la imprenta</h1><p>Historia, 8° básico · OA 2</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div id="gm"><button id="bplay">Imprimir</button><button id="bpa">Paso a paso</button></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Taller" data-i="ctl"><h2>Taller</h2>
+<div class="pan">
+   <h3 data-ficha>Compón tu palabra</h3><label class="sub" for="pal">Hasta 7 letras</label><input id="pal" maxlength="7" autocomplete="off" spellcheck="false" value="LIBRO">
+   <h3 style="margin:16px 0 8px">¿Cómo van los tipos?</h3><div class="chips" id="esp"><button data-m="0">Como se leen</button><button data-m="1">En espejo</button></div>
+   <h3 style="margin:16px 0 8px">Copista e imprenta</h3><label class="cam">Días de trabajo<output id="od"></output><input type="range" id="di" min="0" max="60" step="1" value="0"></label>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Comparar" data-i="datos"><h2>Comparar</h2>
+<div id="est"><article class="card"><h3>La impresión</h3><p class="va" id="d0"></p><p id="t0"></p></article><article class="card"><h3>El copista</h3><p class="va" id="d1"></p><p id="t1"></p></article><article class="card"><h3>La imprenta</h3><p class="va" id="d2"></p><p id="t2"></p></article></div>
+<h3 style="margin:16px 0 8px">Ordena: de las causas a las consecuencias</h3><ul id="orl"></ul><p class="sub" id="tor" style="margin:8px 0 0"></p><h3 style="margin:18px 0 6px">Edad Media y Edad Moderna: qué cambió y qué siguió</h3><div id="cmp"><div><b>Los libros</b><p><i>Antes:</i> se copiaban a mano. Eran pocos y caros.</p><p><i>Después:</i> cerca del año 1500 había imprentas en más de 200 ciudades de Europa.</p></div><div><b>La religión</b><p><i>Antes:</i> una sola Iglesia reunía a casi toda Europa occidental.</p><p><i>Después:</i> los textos de Lutero circularon impresos y surgieron iglesias protestantes.</p></div><div><b>La ciencia</b><p><i>Antes:</i> los errores se sumaban en cada copia.</p><p><i>Después:</i> muchas personas podían comparar la misma página y los mismos dibujos, como los de Copérnico en 1543.</p></div><div><b>El poder</b><p><i>Antes:</i> los reyes compartían el poder con señores feudales.</p><p><i>Después:</i> los reyes concentraron más poder. Imprimieron leyes y también censuraron libros.</p></div><div><b>Lo que siguió casi igual</b><p>La mayoría vivía en el campo y no sabía leer. Muchas ideas seguían pasando de boca en boca, en la plaza o en la misa.</p></div></div>
+</section>
+
+<section class="sec" id="v-eval" data-t="Evaluación" data-i="eval"></section>
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>¿Por qué los tipos se ponen en espejo?</summary><p>Porque al apretar el papel sobre ellos la imagen se da vuelta. Es lo mismo que pasa con un timbre.</p></details>
+<details><summary>¿Gutenberg inventó la imprenta de la nada?</summary><p>No. En China y en Corea ya se imprimía con bloques y con tipos móviles siglos antes. En Maguncia, hacia 1450, se combinaron tipos de metal, tinta aceitosa y una prensa.</p></details>
+<details><summary>Si casi nadie sabía leer, ¿por qué importó tanto?</summary><p>Porque los textos se leían en voz alta y se conversaban. También había hojas con dibujos que se entendían sin leer.</p></details>
+<details><summary>¿La imprenta causó la Reforma?</summary><p>Ayudó a que se extendiera rápido, pero no fue la única causa. Ya existían críticas a la Iglesia y conflictos entre gobernantes.</p></details>
+<details><summary>¿Todo lo que se imprimía era conocimiento?</summary><p>No. También circularon rumores, insultos y errores, ahora mucho más rápido.</p></details>
+<details><summary>¿A qué tecnología de hoy se parece?</summary><p>Compárala con internet: ¿qué se repite y qué es distinto?</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-37136_bases.pdf">Historia, Geografía y Ciencias Sociales 8° básico, OA 2</a>: comparar la sociedad medieval y moderna, considerando los cambios que implicó la ruptura de la unidad religiosa de Europa, el surgimiento del Estado centralizado, el impacto de la imprenta en la difusión del conocimiento y de las ideas, la revolución científica y el nacimiento de la ciencia moderna, entre otros.</p><ul><li>Difusión, precios, lectores y Reforma: <a href="https://www.worldhistory.org/trans/es/2-1632/la-revolucion-de-la-imprenta-en-la-europa-del-re/">World History Encyclopedia</a></li><li>Páginas por día y partes de la prensa: <a href="https://en.wikipedia.org/wiki/Printing_press">Wikipedia, «Printing press»</a> (en inglés)</li><li>Ciudades con imprenta hacia 1500: <a href="https://en.wikipedia.org/wiki/Spread_of_the_printing_press">Wikipedia, «Spread of the printing press»</a> (en inglés)</li><li>Modelo y preguntas: elaboración propia</li></ul>
+<p style="margin-top:12px">La evaluación final sigue el ciclo de planificar, monitorear y evaluar el propio aprendizaje que recomienda la <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition">Education Endowment Foundation</a>, y el uso formativo que plantea el <a href="https://www.curriculumnacional.cl/614/articles-332421_archivo_01.pdf">Ministerio de Educación</a>.</p></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>Los días y las páginas son aproximados. El ritmo dependía del taller, del tamaño de la hoja y de cuántas personas trabajaban.</li>
+<li>La prensa muestra las partes principales. Una prensa real tenía más piezas y el papel se humedecía antes.</li>
+<li>Los cambios entre la Edad Media y la Moderna fueron lentos y distintos en cada lugar. Aquí aparecen resumidos.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script src="../simuladores-educativos/evaluacion.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Taller: luces, materiales y piezas que se repiten. luz() prende la escena; las piezas reciben (padre, medidas…, material, x, y, z). */
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2,...o}),mt=m=>typeof m=='string'?mat(m):m;
+let sol;function luz({cielo=.8,sol:f=2.5,env=.45,tam=12,pos=[-12,22,14],piso='#D9C9A5',color='#FFF1D8',alto=.8}={}){ren.toneMappingExposure=1.05;const p=new THREE.PMREMGenerator(ren);S.environment=p.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=env;S.add(new THREE.HemisphereLight('#fff',piso,cielo));sol=new THREE.DirectionalLight(color,f);sol.position.set(...pos);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-tam,right:tam,top:tam*alto,bottom:-tam*alto,near:1,far:90});sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol)}
+const en_=(g,m,p,x,y,z)=>{const o=malla(g,mt(m),p);o.position.set(x,y,z);return o};
+const bx=(p,w,h,d,m,x=0,y=0,z=0)=>en_(new THREE.BoxGeometry(w,h,d),m,p,x,y,z),ci=(p,a,b,h,m,x=0,y=0,z=0,n=32)=>en_(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z),es=(p,r,m,x=0,y=0,z=0)=>en_(new THREE.SphereGeometry(r,32,24),m,p,x,y,z),co=(p,r,h,m,x=0,y=0,z=0,n=28)=>en_(new THREE.ConeGeometry(r,h,n),m,p,x,y,z),to=(p,r,t,m,x=0,y=0,z=0,a=Math.PI*2)=>en_(new THREE.TorusGeometry(r,t,14,56,a),m,p,x,y,z);
+const palo=(p,a,b,r,m)=>{const o=en_(new THREE.CylinderGeometry(r,r,a.distanceTo(b),12),m,p,0,0,0);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5);return s};
+/* lámina o prisma a partir de una silueta, centrado en z */
+const extr=(p,s,d,m,x=0,y=0,z=0,b=.05)=>en_(new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:20}).translate(0,0,-(d-2*b)/2),m,p,x,y,z);
+/* caja de cantos redondeados y losa acostada */
+const caja=(p,w,h,d,r,m,x=0,y=0,z=0)=>{const b=Math.min(r*.6,d/3);return extr(p,rr(w-2*b,h-2*b,r),d,m,x,y,z,b)},losa=(p,w,d,r,h,m,x=0,y=0,z=0)=>{const o=caja(p,w,d,h,r,m,x,y,z);o.rotation.x=-Math.PI/2;return o};
+const curva=(P,c=false,t=.5)=>new THREE.CatmullRomCurve3(P.map(p=>V(...p)),c,'catmullrom',t),tubo=(p,P,r,m,n=60)=>en_(new THREE.TubeGeometry(P.getPointAt?P:curva(P),n,r,12),m,p,0,0,0),giro=(p,P,m,x=0,y=0,z=0,n=56)=>en_(new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),n),m,p,x,y,z);
+/* silueta suave que pasa por los puntos */
+const sil=P=>{const s=new THREE.Shape(),n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];s.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));return s};
+/* textura con texto; devuelve un material */
+const rotulo=(t,{c='#1E2A3A',f='#FFFDF6',w=256,h=256,k=.62,peso=800,op=1}={})=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}let s=h*k;do{x.font=`${peso} ${s}px "Bricolage Grotesque",system-ui`;s-=2}while(x.measureText(t).width>w*.88&&s>8);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.53);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;return new THREE.MeshStandardMaterial({map:T,roughness:.6,transparent:!f,opacity:op})};
+const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p,x,y,z);o.castShadow=false;return o};
+/* árbol de copa irregular */
+const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
+const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
+/* voz del navegador */
+function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* Esculpido: une formas simples con bordes suaves y entrega una sola malla (surface nets). */
+const seg=(x,y,z,ax,ay,az_,bx,by,bz,r,q=r)=>{const dx=bx-ax,dy=by-ay,dz=bz-az_,t=clamp(((x-ax)*dx+(y-ay)*dy+(z-az_)*dz)/(dx*dx+dy*dy+dz*dz),0,1);return Math.hypot(x-ax-dx*t,y-ay-dy*t,z-az_-dz*t)-r-(q-r)*t};
+const eli=(x,y,z,a,b,c)=>{const k=Math.hypot(x/a,y/b,z/c),g=Math.hypot(x/a/a,y/b/b,z/c/c);return g<1e-6?-Math.min(a,b,c):k*(k-1)/g};
+const une=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25}, quita=(a,b,k)=>-une(-a,b,k);
+function esculpir(f,[x0,y0,z0],[x1,y1,z1],p,col){
+ const nx=Math.ceil((x1-x0)/p)+1,ny=Math.ceil((y1-y0)/p)+1,nz=Math.ceil((z1-z0)/p)+1,V=new Float32Array(nx*ny*nz),id=new Int32Array(nx*ny*nz).fill(-1),P=[],N=[],I=[],K=[],sx=1,sy=nx,sz=nx*ny;
+ for(let k=0,q=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)V[q++]=f(x0+i*p,y0+j*p,z0+k*p);
+ const E8=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],v=new Array(8);
+ for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const q=i+j*sy+k*sz;let m=0;for(let c=0;c<8;c++){v[c]=V[q+(c&1)+(c>>1&1)*sy+(c>>2)*sz];if(v[c]<0)m++}if(!m||m==8)continue;
+  let X=0,Y=0,Z=0,n=0;for(const[a,b]of E8)if(v[a]<0!=v[b]<0){const t=v[a]/(v[a]-v[b]);X+=mix(a&1,b&1,t);Y+=mix(a>>1&1,b>>1&1,t);Z+=mix(a>>2,b>>2,t);n++}
+  X=x0+(i+X/n)*p;Y=y0+(j+Y/n)*p;Z=z0+(k+Z/n)*p;id[q]=P.length/3;P.push(X,Y,Z);const e=p*.4,g=[f(X+e,Y,Z)-f(X-e,Y,Z),f(X,Y+e,Z)-f(X,Y-e,Z),f(X,Y,Z+e)-f(X,Y,Z-e)],l=Math.hypot(...g)||1;N.push(g[0]/l,g[1]/l,g[2]/l);if(col){const c=col(X,Y,Z);K.push(c.r,c.g,c.b)}}
+ const cara=(a,b,c,d,s)=>{if(a<0||b<0||c<0||d<0)return;s?I.push(a,b,c,a,c,d):I.push(a,c,b,a,d,c)};
+ for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const q=i+j*sy+k*sz,s=V[q]<0;
+  if(s!=V[q+sx]<0)cara(id[q-sy-sz],id[q-sz],id[q],id[q-sy],s);if(s!=V[q+sy]<0)cara(id[q-sx-sz],id[q-sx],id[q],id[q-sz],s);if(s!=V[q+sz]<0)cara(id[q-sx-sy],id[q-sy],id[q],id[q-sx],s)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));if(col)g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.setIndex(I);return g}
+/* Persona articulada de unos 17 de alto, con los pies en el origen y mirando a +z. Necesita esculpir.js.
+   persona({piel,polera,short,zapato,pelo}) entrega {G, J}; J tiene cadera, tronco, cabeza y, por lado (0 izquierda, 1 derecha), brazo, codo, pierna y rodilla.
+   anda(P, fase, tipo) la pone en un instante del ciclo: 'quieto', 'camina', 'trota', 'corre' o 'salta'. */
+function persona(o={}){const V=(...a)=>new THREE.Vector3(...a),br=(c,q={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.6,clearcoat:.15,clearcoatRoughness:.4,...q}),
+ mp=br(o.piel||'#E3A877'),mt=br(o.polera||'#7BD8B0',{roughness:.8,clearcoat:0}),ms=br(o.short||'#3E6FB8',{roughness:.85,clearcoat:0}),mz=br(o.zapato||'#FF6B4A',{roughness:.5}),mc=br(o.pelo||'#4A3020',{roughness:.7}),q=o.fino||.12;
+ const G=new THREE.Group(),cad=new THREE.Group(),tor=new THREE.Group(),cab=new THREE.Group();G.add(cad);cad.position.y=7;cad.add(tor);tor.add(cab);cab.position.y=6;
+ const tr=(a,y,z)=>{let d=eli(a,y-10.75,z,1.72,1.9,1.08);d=une(d,eli(a,y-8.7,z-.05,1.44,1.7,1.02),.6);return une(d,eli(a,y-7.2,z,1.58,1.05,1.08),.5)};
+ const m=(g,a,p,s=true)=>malla(g,a,p,s);
+ m(esculpir((x,y,z)=>{const a=Math.abs(x);let d=tr(a,y+7,z)-.12;d=une(d,seg(a,y+7,z,0,12.1,0,0,13.4,0,.72,.7),.3);d=une(d,eli(a-1.45,y+7-11.75,z,.72,.7,.72),.35);return Math.max(d,.35-y,y+7-12.62-.22*a+(z>0?z*.3:0))},[-2.6,.1,-1.6],[2.6,6.2,1.6],q),mt,tor);
+ m(esculpir((x,y,z)=>Math.max(tr(Math.abs(x),y+7,z)-.08,y-.75),[-2,-1.4,-1.5],[2,.95,1.5],q),ms,cad);
+ m(new THREE.CylinderGeometry(.62,.66,1.6,28),mp,tor).position.y=5.9;
+ const cf=(a,y,z)=>{let d=eli(a,y-2.05,z,1.66,1.86,1.68);d=une(d,eli(a,y-1.3,z-.12,1.36,1.1,1.36),.4);d=une(d,eli(a-1.66,y-1.8,z,.2,.42,.3),.12);return une(d,eli(a,y-1.65,z-1.66,.2,.17,.2),.14)};
+ m(esculpir((x,y,z)=>cf(Math.abs(x),y,z),[-2,.1,-2],[2,4.1,2],q),mp,cab);
+ const n=br('#22303F',{roughness:.2,clearcoat:1}),w=new THREE.MeshBasicMaterial({color:'#fff'});for(const s of[-1,1]){const e=m(new THREE.SphereGeometry(.2,20,14).scale(.85,1.2,.45),n,cab,false);e.position.set(s*.56,2.02,1.57);e.rotation.y=s*.3;const b=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),w);b.position.set(s*.56+.06,2.12,1.68);cab.add(b);const c=m(new THREE.SphereGeometry(.24,16,12).scale(1,.62,.2),mat('#F08E78',{roughness:1}),cab,false);c.position.set(s*.98,1.42,1.24);c.rotation.y=s*.7;const j=m(new THREE.CapsuleGeometry(.05,.26,4,8),mc,cab,false);j.position.set(s*.58,2.47,1.56);j.rotation.set(0,s*-.3,Math.PI/2+s*.14)}
+ const bo=m(new THREE.TorusGeometry(.4,.05,8,26,Math.PI*.72),mat('#9C3E34'),cab,false);bo.position.set(0,1.4,1.5);bo.rotation.set(-.12,0,Math.PI*1.14);
+ m(esculpir((x,y,z)=>{const a=Math.abs(x);let d=eli(a,y-2.12,z+.06,1.86,2.02,1.88);d=une(d,eli(x-.35,y-3.75,z-.55,1.15,.5,.95),.5)+.05*Math.sin(x*4.2+z*2.1)*Math.sin(z*3.4-x);const f=z>-.15?-(y-2.65-.3*Math.cos(x*2.4+.6)):-(y-.75-.25*a);return Math.max(d,f*.75)},[-2.1,.4,-2.2],[2.1,4.6,2.1],q),mc,cab);
+ const J={cadera:cad,tronco:tor,cabeza:cab,brazo:[],codo:[],pierna:[],rodilla:[]};
+ const gb=esculpir((x,y,z)=>seg(x,y,z,0,0,0,0,-2.55,0,.56,.45),[-.8,-3.1,-.8],[.8,.8,.8],q),gm=esculpir((x,y,z)=>Math.max(seg(x,y,z,0,0,0,0,-2.55,0,.7,.72),-1.55-y),[-1,-1.7,-1],[1,.9,1],q),ga=esculpir((x,y,z)=>{let d=seg(x,y,z,0,0,0,0,-2.2,.05,.45,.33);d=une(d,eli(x,y+2.75,z-.08,.27,.52,.38),.2);return une(d,seg(x,y,z,0,-2.4,.28,0,-2.85,.5,.13,.11),.1)},[-.7,-3.5,-.7],[.7,.7,.9],q),
+  gp=esculpir((x,y,z)=>seg(x,y,z,0,0,0,0,-2.9,0,.8,.57),[-1,-3.7,-1],[1,1,1],q),gc=esculpir((x,y,z)=>Math.max(seg(x,y,z,0,.2,0,0,-2.9,0,.9,.84),-1.95-y),[-1.1,-2.1,-1.1],[1.1,1.3,1.1],q),gt=esculpir((x,y,z)=>une(seg(x,y,z,0,0,0,0,-3.2,0,.57,.36),eli(x,y+1,z+.22,.45,.95,.42),.2),[-.8,-3.8,-.9],[.8,.8,.8],q),gz=esculpir((x,y,z)=>{let d=seg(x,y,z,0,-3.68,-.22,0,-3.72,.98,.52,.46);d=une(d,seg(x,y,z,0,-3.6,-.1,0,-3.05,-.05,.48,.46),.2);return Math.max(d,-4.1-y)},[-.8,-4.25,-1],[.8,-2.5,1.7],q);
+ for(const s of[-1,1]){const a=new THREE.Group(),c=new THREE.Group(),p=new THREE.Group(),r=new THREE.Group();a.position.set(s*1.75,4.75,0);tor.add(a);m(gb,mp,a);m(gm,mt,a);c.position.y=-2.6;a.add(c);m(ga,mp,c);p.position.set(s*.84,0,0);cad.add(p);m(gp,mp,p);m(gc,ms,p);r.position.y=-2.9;p.add(r);m(gt,mp,r);m(gz,mz,r);J.brazo.push(a);J.codo.push(c);J.pierna.push(p);J.rodilla.push(r)}
+ return{G,J}}
+const PASO={quieto:{a:0,k:.02,K:0,b:.06,c:.12,i:0,v:0},camina:{a:.42,k:.06,K:.75,b:.4,c:.25,i:.03,v:0},trota:{a:.58,k:.25,K:1.15,b:.62,c:1.35,i:.09,v:.35},corre:{a:.85,k:.3,K:1.6,b:.95,c:1.55,i:.17,v:.55}};
+function anda(P,f,tipo,t=0){const J=P.J;let alto=0;if(tipo=='salta'){const u=(f/Math.PI/2)%1,v=Math.max(0,Math.sin(u*2*Math.PI)),e=Math.max(0,-Math.sin(u*2*Math.PI));for(const i of[0,1]){J.pierna[i].rotation.x=-.12-.3*e;J.rodilla[i].rotation.x=.24+.6*e;J.brazo[i].rotation.set(.1,0,(i?1:-1)*.42);J.codo[i].rotation.set(-1.15+.18*Math.cos(f),0,(i?1:-1)*.5)}J.tronco.rotation.x=.05+.05*e;J.tronco.rotation.y=0;alto=v*1.1}
+ else{const q=PASO[tipo];for(const i of[0,1]){const h=f+(i?Math.PI:0);J.pierna[i].rotation.x=-q.a*Math.sin(h)-(q.k*.35);J.rodilla[i].rotation.x=q.k+q.K*Math.pow(Math.max(0,Math.cos(h)),1.4);J.brazo[i].rotation.set(q.b*Math.sin(h)*(tipo=='quieto'?0:1),0,(i?1:-1)*(tipo=='quieto'?.13:.16));J.codo[i].rotation.set(-q.c-.18*Math.sin(h)*(q.a?1:0),0,0)}J.tronco.rotation.x=q.i;J.tronco.rotation.y=-.16*Math.sin(f)*(q.a?1:0);J.cabeza.rotation.y=.12*Math.sin(f)*(q.a?1:0);alto=q.v*Math.abs(Math.cos(f))}
+ const y=i=>{const a=J.pierna[i].rotation.x,b=a+J.rodilla[i].rotation.x,p=c=>2.9*Math.cos(a)+4.1*Math.cos(b)+c*Math.sin(b);return Math.max(p(1.3),p(-.6))};J.cadera.position.y=Math.max(y(0),y(1))+alto;J.tronco.scale.y=1+.006*Math.sin(t*2)}
+/* hojas por día: la prensa podía llegar a unas 3.600 páginas; un copista, a unas pocas. Aquí se usan valores prudentes. */
+const COPIA=4,PRENSA=2000,LIB=200;
+const FAS=[['Componer','Las letras de metal se ordenan una por una dentro de un marco.'],['Entintar','Dos almohadillas de cuero reparten la tinta sobre los tipos.'],['Poner el papel','La hoja se sujeta en un marco con bisagra y se baja sobre los tipos.'],['Prensar','Se tira de la barra. El tornillo baja la plancha y aprieta el papel.'],['Sacar la hoja','El papel se levanta con el texto impreso. Los tipos sirven para la próxima copia.']],DU=[1.8,2.6,1.7,2.6,2];
+const E={play:false,tx:'',vista:'todo',etq:true,msg:'',pal:'LIBRO',esp:1,f:-1,u:0,solo:false,imp:0,dia:0,ord:[2,0,3,1,4],hecho:''};
+luz({tam:10,alto:1,pos:[-7,15,10],env:.42,cielo:.75,sol:2.6,color:'#FFE7BE',piso:'#A8794A'});
+const md=(c,r=.7)=>br(c,{roughness:r}),M1=md('#9A6236'),M2=md('#7D4C28'),M3=md('#B97B45'),FE=br('#596273',{metalness:.7,roughness:.35});
+/* ---------- El taller ---------- */
+for(let i=0;i<13;i++)caja(S,1.25,.3,11,.03,mat(['#B98553','#AE7A49','#C28E5C'][i%3]),-7.8+i*1.29,-.16,-.6);
+{const pa=mat('#F3E2C2');caja(S,16.7,7.4,.4,.06,pa,0,3.6,-6.1);for(const x of[-8.1,-2.9,2.9,8.1])caja(S,.42,7.6,.6,.05,M2,x,3.7,-5.9);caja(S,16.7,.45,.65,.05,M2,0,7.3,-5.9);caja(S,16.7,.35,.55,.05,M2,0,.5,-5.9);
+ const v=(x)=>{caja(S,2.9,3,.3,.06,M2,x,4.5,-5.82);bx(S,2.5,2.6,.12,new THREE.MeshStandardMaterial({color:'#CBEBFA',emissive:'#BFE6FA',emissiveIntensity:.45,roughness:.1}),x,4.5,-5.68);for(const a of[-.62,0,.62]){bx(S,.07,2.6,.08,M2,x+a,4.5,-5.6);bx(S,2.5,.07,.08,M2,x,4.5+a*1.35,-5.6)}};v(-5.5);v(5.5);
+ for(const y of[3.6,5.1]){caja(S,4.9,.16,.85,.04,M1,0,y,-5.45);for(let i=0;i<17;i++){if(az(i,y)>.88)continue;const h=.75+az(i,y+1)*.35,b=caja(S,.2,h,.6,.04,md(['#C8553D','#2F6E8E','#D9A441','#5B7F4B','#7A4E8A'][i*3%5]),-2.2+i*.275,y+.1+h/2,-5.42);for(const q of[.25,.7])bx(S,.21,.03,.5,md('#F2D58A'),-2.2+i*.275,y+.1+h*q,-5.36)}}}
+/* ---------- La prensa ---------- */
+const PR=new THREE.Group();PR.position.set(1.9,0,-1.6);S.add(PR);
+for(const s of[-1,1]){caja(PR,.62,6.6,.75,.08,M1,s*2,3.3,0);caja(PR,1,.45,2.8,.08,M2,s*2,.22,0);const p=caja(PR,.3,1.5,.35,.05,M2,s*2,.95,.85);p.rotation.x=-.6}
+caja(PR,4.9,.75,.95,.09,M2,0,6.55,0);caja(PR,4.1,.62,.9,.08,M1,0,4.75,0);caja(PR,3.4,.4,1,.07,M2,0,1.15,0);
+const TO_=new THREE.Group();PR.add(TO_);{const n=[];for(let i=0;i<=150;i++){const t=i/150*9*Math.PI*2;n.push(V(Math.cos(t)*.27,5.05+i/150*1.35,Math.sin(t)*.27))}ci(TO_,.24,.24,2.4,FE,0,5.35,0);tubo(TO_,new THREE.CatmullRomCurve3(n),.055,FE,500);ci(TO_,.42,.42,.4,M3,0,4.15,0);palo(TO_,V(0,4.15,0),V(-.3,4.15,2.5),.085,M3);es(TO_,.17,M2,-.31,4.15,2.56)}
+const PL=new THREE.Group();PR.add(PL);ci(PL,.17,.17,1.1,FE,0,3.7,0);caja(PL,2.7,.42,1.75,.06,M3,0,3.05,0);caja(PL,2.55,.14,1.65,.03,FE,0,2.8,0);
+for(const z of[0])for(const s of[-1,1])caja(PR,.16,.2,6.4,.03,M2,s*.95,1.5,1.35);for(const s of[-1,1])caja(PR,.2,1.45,.25,.04,M2,s*.95,.72,4.2);
+/* carro con los tipos */
+const CA=new THREE.Group();CA.position.set(0,1.62,2.9);PR.add(CA);caja(CA,2.5,.2,1.9,.05,M3,0,.05,0);caja(CA,2.4,.22,.14,.03,FE,0,.24,.82);caja(CA,2.4,.22,.14,.03,FE,0,.24,-.82);for(const s of[-1,1])caja(CA,.14,.22,1.78,.03,FE,s*1.13,.24,0);bx(CA,2.12,.1,1.5,mat('#8B8F9A',{metalness:.3}),0,.19,0);
+const lA=(ch,mir,tin)=>{const q=document.createElement('canvas');q.width=q.height=128;const x=q.getContext('2d');x.fillStyle=tin?'#5B606C':'#C7CCD6';x.fillRect(0,0,128,128);if(mir){x.translate(128,0);x.scale(-1,1)}x.fillStyle='#15181F';x.font='800 104px "Bricolage Grotesque",system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(ch,64,70);const t=new THREE.CanvasTexture(q);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t};
+let TI=[];const GT=new THREE.Group();CA.add(GT);const mPl=br('#AEB5C2',{metalness:.5,roughness:.35});
+function compon(){GT.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose()});GT.clear();const L=[...E.pal],n=L.length,w=Math.min(.42,2/Math.max(1,n)),o=E.esp?[...L].reverse():L;TI=o.map((ch,i)=>{const g=new THREE.Group();GT.add(g);bx(g,w*.94,.34,w*1.25,mPl,0,.17,0);const m=[0,1].map(t=>{const p=plano(g,w*.86,w*.86,new THREE.MeshStandardMaterial({map:lA(ch,E.esp,t),roughness:.4,metalness:.2}),0,.345,0);p.rotation.x=-Math.PI/2;return p});const x=(i-(n-1)/2)*w;g.userData={x,a:V(-2.4+az(i,3)*.7,.9,-.5+az(i,5)),m};return g});pinta()}
+/* hoja con la impresión (marco abatible) */
+const HO=new THREE.Group();HO.position.set(0,.4,-.92);CA.add(HO);caja(HO,2.45,1.75,.06,.03,M2,0,.9,-.07);const qH=document.createElement('canvas');qH.width=640;qH.height=460;const tH=new THREE.CanvasTexture(qH);tH.colorSpace=THREE.SRGBColorSpace;tH.anisotropy=8;const mH=new THREE.MeshStandardMaterial({map:tH,roughness:.95}),qB=document.createElement('canvas');qB.width=640;qB.height=460;const tB=new THREE.CanvasTexture(qB);tB.colorSpace=THREE.SRGBColorSpace;const hoja=plano(HO,2.2,1.55,mH,0,.9,-.02);
+/* La huella siempre es el espejo de los tipos */
+function dib(q,impr){const c=q.getContext('2d');c.setTransform(1,0,0,1,0,0);c.fillStyle='#FBF2DC';c.fillRect(0,0,640,460);c.fillStyle='rgba(160,120,60,.08)';for(let i=0;i<60;i++)c.fillRect(az(i,1)*640,az(i,2)*460,40*az(i,3),2);if(!impr)return;c.fillStyle='#1B1A20';c.textAlign='center';c.textBaseline='middle';let s=230;do{s-=4;c.font=`800 ${s}px "Bricolage Grotesque",system-ui`}while(c.measureText(E.pal).width>560);if(!E.esp){c.translate(640,0);c.scale(-1,1)}c.fillText(E.pal,320,236)}
+function pinta(){dib(qH,E.f<0?!!E.hecho:E.f>3||E.f==3&&E.u>.5);tH.needsUpdate=true;dib(qB,true);tB.needsUpdate=true;sucio=true}
+/* almohadillas de tinta */const AL=[-1,1].map(s=>{const g=new THREE.Group();PR.add(g);const c=es(g,.36,md('#2A2430',.45),0,0,0);c.scale.y=.75;ci(g,.09,.12,.6,M3,0,.42,0);es(g,.14,M3,0,.76,0);return{g,s,r:V(s*.32+3.4,1.98,1.9)}});
+{const m=new THREE.Group();m.position.set(3.4,0,1.9);PR.add(m);ci(m,.75,.7,.12,M1,0,1.55,0);for(let i=0;i<3;i++)palo(m,V(Math.cos(i*2.1)*.5,1.5,Math.sin(i*2.1)*.5),V(Math.cos(i*2.1)*.68,0,Math.sin(i*2.1)*.68),.07,M2);const t=ci(m,.6,.6,.03,br('#17141D',{roughness:.12}),0,1.63,0)}
+/* cuerda con hojas */tubo(S,[[-1.8,5.9,-4.6],[2,5.55,-4.4],[7.6,5.9,-4.6]],.025,mat('#8A6A40'),40);const CO=[];for(let i=0;i<5;i++){const x=-.9+i*1.85,g=new THREE.Group();g.position.set(x,5.72-.1*Math.cos((x-3)*.35),-4.45);S.add(g);const p=plano(g,1.35,.97,new THREE.MeshStandardMaterial({map:tB,side:2,roughness:.95}),0,-.52,0);p.castShadow=true;for(const s of[-.45,.45])caja(g,.07,.2,.08,.02,M3,s,-.02,.02);CO.push(g)}
+/* ---------- Mesa del copista ---------- */
+const CP=new THREE.Group();CP.position.set(-5.2,0,-.7);CP.rotation.y=.28;S.add(CP);caja(CP,2.9,.18,1.7,.05,M1,0,2,0);for(const x of[-1.2,1.2])for(const z of[-.65,.65])caja(CP,.18,2,.18,.03,M2,x,1,z);const atr=caja(CP,1.7,.12,1.25,.04,M3,.05,2.32,.05);atr.rotation.x=-.42+.84;const lib=new THREE.Group();lib.position.set(.05,2.43,.05);lib.rotation.x=.42;CP.add(lib);
+{const q=document.createElement('canvas');q.width=512;q.height=360;const c=q.getContext('2d');c.fillStyle='#F7E8C6';c.fillRect(0,0,512,360);c.fillStyle='#4A3526';for(let p=0;p<2;p++)for(let i=0;i<13;i++){if(!p&&i<4){c.fillRect(126,34+i*24,100-az(i,p)*14,5);continue}if(p&&i>6)break;c.fillRect(34+p*250,34+i*24,190-az(i,p)*24,5)}c.fillStyle='#B8322A';c.fillRect(34,30,80,84);c.fillStyle='#F2C94C';c.font='800 74px "Bricolage Grotesque",serif';c.textAlign='center';c.textBaseline='middle';c.fillText('A',74,75);const t=new THREE.CanvasTexture(q);t.colorSpace=THREE.SRGBColorSpace;caja(lib,1.55,.09,1.08,.03,md('#7A3B2A'),0,0,0);const p=plano(lib,1.46,1,new THREE.MeshStandardMaterial({map:t,roughness:.9}),0,.055,0);p.rotation.x=-Math.PI/2;p.rotation.z=Math.PI}
+ci(CP,.13,.15,.24,br('#2F4A6B'),1.15,2.2,.35);ci(CP,.12,.12,.5,mat('#FFF3D2'),-1.15,2.34,.4);const LL=es(CP,.085,new THREE.MeshStandardMaterial({color:'#FFE08A',emissive:'#FF9E2C',emissiveIntensity:1.6}),-1.15,2.72,.4);LL.scale.y=1.7;caja(CP,1.3,.14,1,.05,M2,.05,1.15,-1.55);for(const x of[-.4,.5])for(const z of[-1.9,-1.2])palo(CP,V(x,0,z),V(x,1.1,z),.07,M2);
+const PE=persona({fino:.13});PE.G.traverse(q=>{if(q.material){const k={'#7bd8b0':'#6B4A35','#3e6fb8':'#6B4A35','#ff6b4a':'#4A3222','#4a3020':'#5A4030'}['#'+q.material.color.getHexString()];if(k){q.material=q.material.clone();q.material.color.set(k)}}});PE.G.scale.setScalar(.205);PE.G.position.set(.05,.12,-1.5);CP.add(PE.G);{const J=PE.J;anda(PE,0,'quieto');J.cadera.position.y=6;for(const s of[0,1]){J.pierna[s].rotation.x=-1.5;J.rodilla[s].rotation.x=1.5}J.tronco.rotation.x=.18;J.cabeza.rotation.x=.42;J.brazo[0].rotation.set(-.85,0,-.12);J.codo[0].rotation.x=-1;J.brazo[1].rotation.set(-.85,0,.12);J.codo[1].rotation.x=-1}
+const PLU=new THREE.Group();CP.add(PLU);palo(PLU,V(0,0,0),V(.22,.75,-.2),.016,'#FFF8E6');{const h=new THREE.Shape();h.moveTo(0,0);h.quadraticCurveTo(.16,.3,.02,.72);h.quadraticCurveTo(-.12,.3,0,0);const m=en_(new THREE.ShapeGeometry(h),new THREE.MeshStandardMaterial({color:'#FFFDF6',side:2}),PLU,.09,.28,-.08);m.rotation.z=-.28}
+/* ---------- Montones de libros ---------- */
+const mk=(n,x,z,cols,c)=>{const g=new THREE.InstancedMesh(new THREE.BoxGeometry(.62,.16,.46),mat('#fff'),n),d=new THREE.Object3D();for(let i=0;i<n;i++){const h=12,k=Math.floor(i/h),y=i%h;d.position.set(x+(k%cols)*.78+(az(i,1)-.5)*.05,.1+y*.165,z+Math.floor(k/cols)*.64+(az(i,2)-.5)*.05);d.rotation.y=(az(i,3)-.5)*.16;d.updateMatrix();g.setMatrixAt(i,d.matrix);g.setColorAt(i,C(c[i*7%c.length]))}g.castShadow=g.receiveShadow=true;g.count=0;g.frustumCulled=false;S.add(g);return g};
+const MI=mk(600,-1.6,3.3,9,['#C8553D','#2F6E8E','#D9A441','#5B7F4B','#7A4E8A']),MC=mk(12,-6.6,3.3,1,['#8A3E2E']);
+/* ---------- Orden de causas ---------- */
+const HI=['En Europa crecen las ciudades y las universidades: más personas piden libros.','Hacia 1450, en Maguncia, se combinan tipos de metal, tinta y prensa.','Los talleres se multiplican y el libro baja de precio.','Desde 1517, los textos de Lutero circulan impresos por miles.','La Iglesia y los reyes publican listas de libros prohibidos.'];const FL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="',bien=()=>E.ord.filter((v,i)=>v==i).length;
+$('orl').innerHTML=HI.map((_,i)=>`<li><span></span><button data-i="${i}" data-s="-1" aria-label="Subir">${FL}M5 15l7-7 7 7"/></svg></button><button data-i="${i}" data-s="1" aria-label="Bajar">${FL}M5 9l7 7 7-7"/></svg></button></li>`).join('');
+$('orl').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,j=i+ +b.dataset.s;if(j<0||j>4)return;[E.ord[i],E.ord[j]]=[E.ord[j],E.ord[i]];estado()};
+/* ---------- Estado ---------- */
+const mil=n=>Math.round(n).toLocaleString('es-CL').replace(/^(\d)(\d{3})$/,'$1.$2');
+function estado(){const f=E.f;$('bplay').textContent=E.play?'Pausa':f>=0&&!E.solo?'Seguir':'Imprimir';$('bpa').textContent=f<0||!E.solo?'Paso a paso':f<4?'Siguiente':'Otra hoja';for(const b of $('esp').children)b.setAttribute('aria-pressed',+b.dataset.m==E.esp);
+ $('d0').textContent=E.hecho?(E.hecho[0]=='1'?'Se lee bien':'Salió al revés'):'Sin imprimir';$('t0').textContent=E.hecho?(E.hecho[0]=='1'?`Con los mismos tipos puedes repetir «${E.pal}» muchas veces.`:'La hoja queda como un espejo de los tipos. ¿Cómo hay que ponerlos?'):'Pon los tipos y haz la prueba.';
+ const a=E.dia*COPIA,b=E.dia*PRENSA,la=Math.floor(a/LIB),lb=Math.floor(b/LIB);$('od').textContent=E.dia;$('d1').textContent=`${mil(a)} páginas`;$('t1').textContent=E.dia?`${la==1?'Un libro':la+' libros'} de ${LIB} páginas en ${E.dia} ${E.dia==1?'día':'días'}, a unas ${COPIA} páginas diarias.`:'Mueve los días en «Taller».';$('d2').textContent=`${mil(b)} páginas`;$('t2').textContent=E.dia?`Alcanza para ${mil(lb)} libros de ${LIB} páginas, a unas ${mil(PRENSA)} páginas diarias.`:'Mueve los días en «Taller».';MC.count=Math.min(12,la);MI.count=Math.min(600,lb);
+ [...$('orl').children].forEach((l,i)=>l.firstChild.textContent=`${i+1}. ${HI[E.ord[i]]}`);$('tor').textContent=E.examen?'Ordénalos y revisa tu respuesta en la evaluación.':`${bien()} de 5 están en su lugar.`;
+ $('aviso').innerHTML=E.msg||(f>=0?`<b>${f+1}. ${FAS[f][0]}.</b> ${FAS[f][1]}`:E.hecho?`<b>${$('d0').textContent}.</b> ${$('t0').textContent}`:E.dia?`<b>${E.dia} ${E.dia==1?'día':'días'} de trabajo.</b> El copista: ${la} ${la==1?'libro':'libros'}. La imprenta: ${mil(lb)}.`:'<b>Un taller hacia 1500.</b> Toca «Imprimir» para ver cómo sale una hoja.');sucio=true}
+function parte(solo){E.msg='';E.f=0;E.u=0;E.solo=solo;E.play=true;E.hecho='';pinta();if(quieto&&!solo)fin();estado()}
+function fin(){E.f=-1;E.play=false;E.hecho=E.esp+E.pal;E.imp++;pinta();estado()}
+$('bplay').onclick=()=>{if(E.play)E.play=false;else if(E.f<0)return parte(false);else{E.solo=false;E.play=true}estado()};
+$('bpa').onclick=()=>{if(E.f<0||!E.solo)return parte(true);if(E.f>=4)return fin();E.f++;E.u=0;E.play=true;estado()};
+$('pal').oninput=e=>{const v=e.target.value.toUpperCase().replace(/[^A-ZÁÉÍÓÚÑÜ]/g,'');e.target.value=v;E.pal=v||'A';E.hecho='';E.f=-1;E.play=false;E.msg='';compon();estado()};
+$('esp').onclick=e=>{const m=e.target.dataset.m;if(m==null)return;E.esp=+m;E.hecho='';E.f=-1;E.play=false;E.msg='';compon();estado()};
+$('di').oninput=e=>{E.dia=+e.target.value;E.msg='';if(E.f<0)E.hecho='';estado()};
+et('Tipos móviles',()=>[1.9,2.7,1.5],'nm',()=>E.f<0&&E.vista!='copista');et('Tornillo',()=>[2.7,5.6,-1.6],'nm',()=>E.vista!='copista');et('Plancha',()=>[4.1,3.05,-1.2],'nm',()=>E.vista=='prensa');et('Copista',()=>[-5.7,4.35,-2.1],'',()=>E.vista!='tipos');et('Tinta',()=>[5.3,1.35,.5],'nm',()=>E.vista!='copista');et('Barra',()=>{const w=TO_.localToWorld(V(-.31,4.45,2.56));return[w.x,w.y,w.z]},'nm',()=>E.vista!='copista');
+const angV=()=>innerWidth<innerHeight*.8;
+const VISTAS={todo:{n:'El taller',cam:()=>angV()?[[1.2,8,23],[-.4,2.6,-1]]:[[.6,6.4,14.4],[-.5,2.5,-.8]]},prensa:{n:'La prensa',cam:()=>[[4.2,5.4,angV()?12.5:7.6],[2,2.7,-.6]]},tipos:{n:'Los tipos',cam:()=>angV()?[[1.9,6.4,5.6],[1.9,2,1.2]]:[[1.9,5.2,4],[1.9,2,1.1]]},copista:{n:'El copista',cam:()=>[[-2.6,4.6,angV()?8:4.6],[-5.1,2.5,-1]]}};
+const cfg=(o={},v='todo')=>{Object.assign(E,{f:-1,u:0,play:false,msg:'',hecho:'',dia:0,pal:'LIBRO',esp:1,examen:false,...o});$('pal').value=E.pal;$('di').value=E.dia;compon();volar(v);estado()};
+const PASOS=[
+ ['Antes: copiar a mano','Un copista escribía unas pocas páginas al día. Un libro podía tomarle meses, y cada copia traía errores nuevos.',()=>cfg({},'copista')],
+ ['Letras que se vuelven a usar','Cada letra es una pieza de metal. Mira los tipos: ¿por qué están al revés?',()=>cfg({},'tipos')],
+ ['La prensa en marcha','Mira los cinco pasos. Los mismos tipos sirven para cientos de hojas iguales.',()=>{cfg({},'prensa');parte(false)}],
+ ['Un mes de trabajo','Al centro están los libros de la imprenta. ¿Y los del copista? Todavía no termina el primero.',()=>cfg({dia:30})],
+ ['Las ideas viajan','Los textos de Lutero y los libros de ciencia llegaron a muchas ciudades. ¿Quién ganaba con eso? ¿Quién quería impedirlo?',()=>cfg({dia:60})],
+ ['Tu primera hoja','En «Taller», escribe una palabra y elige cómo van los tipos. Predice qué va a salir antes de imprimir.',()=>cfg({pal:'IDEAS',esp:0},'tipos')]];
+const CTL={minDistance:3,maxDistance:28,maxPolarAngle:1.5,maxAzimuthAngle:1.35,minAzimuthAngle:-1.35};
+const angosta=matchMedia('(max-width:760px)'),ubicaB=()=>{angosta.matches?$('rec').append($('gm')):$('rep').prepend($('gm'))};angosta.addEventListener('change',ubicaB);ubicaB();
+let ti=0;const ss=(a,b,x)=>sst(a,b,x);
+function alCuadro(dt,T){if(E.play){E.u+=dt/DU[E.f];if(E.f==3&&E.u>.5&&!E.pi){E.pi=1;pinta()}if(E.u>=1){E.u=1;if(E.solo){E.play=false;if(E.f==4){E.hecho=E.esp+E.pal;estado()}else estado()}else if(E.f<4){E.f++;E.u=0;estado()}else fin()}}if(E.f<3)E.pi=0;
+ const f=E.f,u=E.u,re=f<0;
+ TI.forEach((g,i)=>{const d=g.userData,k=f==0?ss(i/TI.length*.65,i/TI.length*.65+.35,u):1;g.position.set(mix(d.a.x,d.x,k),mix(d.a.y,.22,k)+Math.sin(k*Math.PI)*.5,mix(d.a.z,0,k));g.rotation.y=(1-k)*2;const t=f>1||f==1&&u>.25+i/TI.length*.5||re&&!!E.hecho;d.m[0].visible=!t;d.m[1].visible=t});
+ const pasa=f==1?ss(0,.2,u)*(1-ss(.82,1,u)):0;AL.forEach(a=>{const w=Math.sin(u*26+a.s)*.5;a.g.position.set(mix(a.r.x,a.s*.42+w*.7,pasa),a.r.y+Math.sin(pasa*Math.PI)*.8+pasa*(.55+Math.abs(Math.cos(u*26+a.s))*.14),mix(a.r.z,2.9+Math.cos(u*13)*.12,pasa))});
+ const ba=f==2?ss(.15,.9,u):f==3?1:f==4?1-ss(.35,.95,u):0;HO.rotation.x=mix(-.28,Math.PI/2+.02,ba);HO.position.y=mix(.4,.62,ba);
+ const en=f==3?ss(0,.25,u)*(1-ss(.78,1,u)):0;CA.position.z=mix(2.9,.02,en);const pr=f==3?ss(.3,.5,u)*(1-ss(.56,.74,u)):0;TO_.rotation.y=-.45+pr*1.25;PL.position.y=-pr*.36;TO_.position.y=-pr*.06;
+ CO.forEach((g,i)=>{g.visible=i<Math.min(5,E.dia?5:E.imp);g.rotation.x=quieto?0:.05*Math.sin(T*1.1+i)});
+ const t=quieto?0:T,px=.42*Math.sin(t*1.7),pz=-.16+.03*Math.sin(t*9);PLU.position.set(-.3+px*.4,2.47-pz*.3,.05+pz);PE.J.brazo[0].rotation.y=.05*Math.sin(t*1.7);PE.J.cabeza.rotation.y=.07*Math.sin(t*.85);LL.scale.set(1,1.7+.18*Math.sin(t*9),1);if(!quieto||E.play)sucio=true}
+function fichas(){}
+function inicio(){compon();irPaso(0,false);estado();document.fonts?.ready.then(()=>{compon();pinta()})}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+
+/* ---------- Evaluación final ---------- */
+Evaluacion({meta:'Comparar cómo circulaban las ideas antes y después de la imprenta, y explicar qué cambió y qué siguió igual.',
+antes:{p:'¿la imprenta hizo que casi toda la gente leyera libros?',op:['Sí, en pocos años','No: aumentaron los libros, pero la mayoría seguía sin saber leer','No cambió nada'],ok:1,por:'Hubo muchísimos más libros y más baratos, pero leer tardó siglos en ser algo común. Los cambios históricos no llegan a todas las personas al mismo tiempo.'},
+retos:[
+{t:'Imprime IDEAS',x:'Compón la palabra IDEAS para que se lea bien en el papel. Imprime y revisa la hoja.',pre:()=>cfg({pal:'LIBRO',esp:0},'tipos'),pista:'Piensa en un timbre: la figura del timbre está al revés que la marca que deja.',ok:()=>E.pal!='IDEAS'?'En el marco todavía no está la palabra IDEAS. Escríbela en «Taller».':!E.hecho?'Falta imprimir la hoja para comprobar.':E.esp?true:'La hoja salió al revés. ¿Cómo tienen que ir los tipos?',si:'El papel recibe la imagen invertida, por eso quienes componían aprendieron a leer al revés.'},
+{t:'¿Cuánto demora el copista?',x:'Calcula primero, sin mover nada: ¿cuántos días necesita el copista para terminar un libro de 200 páginas? Deja el control justo en ese día.',pre:()=>cfg({}),pista:'Escribe unas 4 páginas diarias. ¿Cuántas veces cabe 4 en 200?',ok:()=>!E.dia?'Mueve los días de trabajo en «Taller».':E.dia*COPIA<LIB?`En ${E.dia} ${E.dia==1?'día':'días'} lleva ${E.dia*COPIA} páginas. Todavía no termina.`:E.dia*COPIA>LIB?'Ya lo había terminado antes. Busca el día justo.':true,si:'Son 50 días. En ese tiempo la imprenta del modelo hizo unos 500 libros iguales.'},
+{t:'De la causa a la consecuencia',x:'Ordena los cinco hechos en «Comparar», desde lo que ocurrió primero hasta lo que vino después.',pre:()=>{cfg({ord:[3,2,4,0,1],examen:true});setTimeout(()=>{Visor.ir('v-datos');setTimeout(()=>$('orl').previousElementSibling.scrollIntoView({block:'start'}),450)},60)},pista:'Para que se prohíban libros, antes tienen que circular. Y antes de que alguien invente una máquina, tiene que hacer falta.',ok:()=>{const n=bien();return n==5?true:`${n==1?'Uno está':n+' están'} en su lugar. Pregúntate qué hecho hizo posible al siguiente.`},si:'Cada hecho hizo más probable al siguiente, aunque ninguno tiene una sola causa.'}],
+proyecto:{met:'Aprendizaje por roles y simulación histórica',t:'Una noticia, dos mundos',x:'El curso se divide en dos: un taller de copistas y una imprenta. Ambos reciben la misma noticia y tienen que hacerla llegar a la mayor cantidad de personas.',pasos:['Escriban una noticia de 25 palabras que podría haber circulado en 1520.','Durante diez minutos, un grupo la copia a mano. El otro la reproduce con timbres de papa, goma eva o cartón.','Cuenten las copias y revisen los errores de cada grupo. Anoten qué costó más.','Escriban en conjunto dos cambios y dos continuidades entre los dos mundos, con pruebas de lo que vivieron y de una fuente.'],crit:[['Comparar','Solo describimos una época','Dijimos diferencias','Dijimos diferencias y continuidades'],['Usar pruebas','No usamos datos','Usamos lo que contamos en clase','Usamos lo contado y una fuente histórica'],['Explicar causas','Dimos una sola causa','Dimos más de una','Explicamos cómo se relacionan']]},
+prof:['Tiempo sugerido: 30 minutos para los desafíos y dos clases para la simulación.','Los números del modelo son aproximados. Sirven para comparar órdenes de magnitud, no como datos exactos.','Buen cierre: comparar la imprenta con las redes sociales y decidir qué se parece, qué no y quién controla lo que circula.']});
+</script>
+</body>
+</html>

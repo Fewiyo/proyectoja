@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ola de contagios · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de transmisión de enfermedades infecciosas para 3° y 4° medio en Chile, ligado al OA 3 de Bienestar y salud, Ciencias para la Ciudadanía. Compara sarampión, influenza y VIH, y prueba vacunas, mascarilla, ventilación y aislamiento. También: epidemia, brote, contagio, R0, inmunidad de grupo, vacunación, prevención, virus.">
+<meta name="description" content="Simulador 3D para la clase: mira cómo se transmite una infección en un barrio y prueba qué medidas la detienen.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Ola de contagios · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: mira cómo se transmite una infección en un barrio y prueba qué medidas la detienen.">
+<meta property="og:image" content="https://proyectoja.cl/img/ola-de-contagios.webp"><meta property="og:url" content="https://proyectoja.cl/ola-de-contagios/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<link rel="stylesheet" href="../simuladores-educativos/evaluacion.css">
+<style>
+#esc{background:linear-gradient(#CFE6F5,#FFF3DC 80%)}
+.gr{display:flex;flex-wrap:wrap;gap:7px}#rep .gr button{padding:0 14px}
+#est article{padding:14px 16px}#est .va{font:800 28px/1.1 var(--fd);margin:4px 0 6px}#est p{margin:0}#est{grid-template-columns:1.6fr 1fr 1fr}#est canvas{height:150px!important}@media(max-width:760px){#est{grid-template-columns:minmax(0,1fr)}}
+.pan{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}.pan h3{margin:10px 0 6px}@media(max-width:760px){.pan{grid-template-columns:minmax(0,1fr)}}
+.le{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin-top:6px}.le i{display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid var(--tinta);margin-right:5px;vertical-align:-2px}
+#rec .gr{grid-column:1/-1;flex-wrap:nowrap;gap:5px;margin-top:4px}#rec .gr button{padding:0 2px;font-size:14px;width:auto;height:auto;min-height:44px;border-radius:99px;flex:1 1 auto}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Llegando al barrio…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>Ola de contagios</h1><p>Ciencias para la Ciudadanía, 3° y 4° medio · OA 3</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div class="gr" id="gm"><button id="bplay">Comenzar</button><button data-e="sar">Sarampión</button><button data-e="inf">Influenza</button><button data-e="vih">VIH</button></div>
+   <div class="desl"><label for="va"><span>Personas vacunadas</span><input id="va" type="range" min="0" max="100" step="5" value="0"></label><output id="ova"></output></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Medidas" data-i="ctl"><h2>Medidas</h2>
+<div class="pan">
+   <div><h3 data-ficha>Medidas</h3><div class="chips" id="me"><button data-m="mas">Mascarilla y ventilación</button><button data-m="ais">Quedarse en casa con síntomas</button></div><p class="sub" id="tme"></p></div>
+   <div><h3 id="ne"></h3><p id="te" style="font-size:15px"></p></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Resultados" data-i="datos"><h2>Resultados</h2>
+<div id="est"><article class="card"><h3>Personas que contagian, día a día</h3><canvas id="cu" aria-label="Curva de personas que contagian"></canvas><div class="le"><span><i style="background:#FF6B4A"></i>Esta vez</span><span><i style="background:#C9CFD8"></i>La vez anterior</span></div></article><article class="card"><h3>Se contagiaron</h3><p class="va" id="d0"></p><p id="t0"></p></article><article class="card"><h3>Cada persona contagia a</h3><p class="va" id="d1"></p><p id="t1"></p></article></div>
+<div class="le" style="margin-top:14px"><span><i style="background:#4C94E0"></i>Puede contagiarse</span><span><i style="background:#7BD8B0"></i>Protegida por la vacuna</span><span><i style="background:#FFB627"></i>Incubando</span><span><i style="background:#FF6B4A"></i>Contagia</span><span><i style="background:#B9A7F2"></i>Ya tuvo la infección</span></div>
+</section>
+
+<section class="sec" id="v-eval" data-t="Evaluación" data-i="eval"></section>
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>¿Qué significa que el R0 del sarampión sea cercano a 15?</summary><p>Que, si nadie tuviera defensas, cada persona enferma contagiaría en promedio a unas 15. En la influenza estacional es poco más de 1.</p></details>
+<details><summary>¿Por qué hay que vacunar a cerca del 95% contra el sarampión?</summary><p>Para frenar un brote, cada persona tiene que contagiar a menos de una. Con R0 de 15 se necesita que alrededor del 94% tenga defensas: 1 − 1/15.</p></details>
+<details><summary>¿A quién protege la vacuna, además de a quien la recibe?</summary><p>A quienes no pueden vacunarse, como guaguas muy chicas o personas con las defensas bajas. Si casi todos están protegidos, el virus no encuentra camino hasta ellas.</p></details>
+<details><summary>¿Por qué nadie se contagia de VIH en la plaza?</summary><p>Porque no se transmite por el aire, ni por conversar, abrazar o compartir comida. Se transmite por sangre, por relaciones sexuales sin protección y de madre a hijo durante el embarazo, el parto o la lactancia.</p></details>
+<details><summary>Dos corridas con las mismas medidas dan resultados distintos. ¿El modelo está malo?</summary><p>No. Los contagios dependen en parte del azar. Por eso conviene repetir varias veces antes de sacar conclusiones.</p></details>
+<details><summary>¿Qué medidas de este modelo cuestan más a unas personas que a otras?</summary><p>Piensa en quien trabaja por día o vive en una casa pequeña. ¿Qué apoyo necesitaría para quedarse en casa?</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/curriculum/3o-4o-medio">Ciencias para la Ciudadanía, módulo Bienestar y salud, 3° y 4° medio, OA 3</a>: analizar, a partir de evidencias, situaciones de transmisión de agentes infecciosos a nivel nacional y mundial (como virus de influenza, VIH-sida, hanta, hepatitis B, sarampión, entre otros), y evaluar críticamente posibles medidas de prevención como el uso de vacunas.</p><ul><li>R0 del sarampión (15 a 17 antes de la vacuna), de la influenza estacional (cerca de 1,4) y umbral de vacunación: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7140272">revisión en PubMed Central</a></li><li>Modelo y preguntas: elaboración propia</li></ul>
+<p style="margin-top:12px">La evaluación final sigue el ciclo de planificar, monitorear y evaluar el propio aprendizaje que recomienda la <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition">Education Endowment Foundation</a>, y el uso formativo que plantea el <a href="https://www.curriculumnacional.cl/614/articles-332421_archivo_01.pdf">Ministerio de Educación</a>.</p></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>El barrio tiene 200 personas. Cada una contagia al azar a gente cercana, con un promedio que depende de la infección y de las medidas.</li>
+<li>Las vacunas protegen aquí al 97% de quienes las reciben en el sarampión y al 50% en la influenza. En la realidad cambia según la edad, la temporada y las dosis.</li>
+<li>La mascarilla con ventilación reduce los contagios a la mitad. Es un valor de ejemplo: el efecto real depende del virus, del lugar y del uso.</li>
+<li>No muestra la gravedad de cada enfermedad ni las diferencias entre personas.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script src="../simuladores-educativos/evaluacion.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Taller: luces, materiales y piezas que se repiten. luz() prende la escena; las piezas reciben (padre, medidas…, material, x, y, z). */
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2,...o}),mt=m=>typeof m=='string'?mat(m):m;
+let sol;function luz({cielo=.8,sol:f=2.5,env=.45,tam=12,pos=[-12,22,14],piso='#D9C9A5',color='#FFF1D8',alto=.8}={}){ren.toneMappingExposure=1.05;const p=new THREE.PMREMGenerator(ren);S.environment=p.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=env;S.add(new THREE.HemisphereLight('#fff',piso,cielo));sol=new THREE.DirectionalLight(color,f);sol.position.set(...pos);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-tam,right:tam,top:tam*alto,bottom:-tam*alto,near:1,far:90});sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol)}
+const en_=(g,m,p,x,y,z)=>{const o=malla(g,mt(m),p);o.position.set(x,y,z);return o};
+const bx=(p,w,h,d,m,x=0,y=0,z=0)=>en_(new THREE.BoxGeometry(w,h,d),m,p,x,y,z),ci=(p,a,b,h,m,x=0,y=0,z=0,n=32)=>en_(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z),es=(p,r,m,x=0,y=0,z=0)=>en_(new THREE.SphereGeometry(r,32,24),m,p,x,y,z),co=(p,r,h,m,x=0,y=0,z=0,n=28)=>en_(new THREE.ConeGeometry(r,h,n),m,p,x,y,z),to=(p,r,t,m,x=0,y=0,z=0,a=Math.PI*2)=>en_(new THREE.TorusGeometry(r,t,14,56,a),m,p,x,y,z);
+const palo=(p,a,b,r,m)=>{const o=en_(new THREE.CylinderGeometry(r,r,a.distanceTo(b),12),m,p,0,0,0);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5);return s};
+/* lámina o prisma a partir de una silueta, centrado en z */
+const extr=(p,s,d,m,x=0,y=0,z=0,b=.05)=>en_(new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:20}).translate(0,0,-(d-2*b)/2),m,p,x,y,z);
+/* caja de cantos redondeados y losa acostada */
+const caja=(p,w,h,d,r,m,x=0,y=0,z=0)=>{const b=Math.min(r*.6,d/3);return extr(p,rr(w-2*b,h-2*b,r),d,m,x,y,z,b)},losa=(p,w,d,r,h,m,x=0,y=0,z=0)=>{const o=caja(p,w,d,h,r,m,x,y,z);o.rotation.x=-Math.PI/2;return o};
+const curva=(P,c=false,t=.5)=>new THREE.CatmullRomCurve3(P.map(p=>V(...p)),c,'catmullrom',t),tubo=(p,P,r,m,n=60)=>en_(new THREE.TubeGeometry(P.getPointAt?P:curva(P),n,r,12),m,p,0,0,0),giro=(p,P,m,x=0,y=0,z=0,n=56)=>en_(new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),n),m,p,x,y,z);
+/* silueta suave que pasa por los puntos */
+const sil=P=>{const s=new THREE.Shape(),n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];s.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));return s};
+/* textura con texto; devuelve un material */
+const rotulo=(t,{c='#1E2A3A',f='#FFFDF6',w=256,h=256,k=.62,peso=800,op=1}={})=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}let s=h*k;do{x.font=`${peso} ${s}px "Bricolage Grotesque",system-ui`;s-=2}while(x.measureText(t).width>w*.88&&s>8);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.53);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;return new THREE.MeshStandardMaterial({map:T,roughness:.6,transparent:!f,opacity:op})};
+const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p,x,y,z);o.castShadow=false;return o};
+/* árbol de copa irregular */
+const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
+const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
+/* voz del navegador */
+function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+const N=200,ENF={sar:{n:'Sarampión',r:15,lat:8,dur:8,ef:.97,t:'Se transmite por el aire y es una de las infecciones más contagiosas que se conocen. Hay una vacuna muy eficaz, que en Chile es parte del programa de inmunizaciones.'},inf:{n:'Influenza',r:1.6,lat:2,dur:5,ef:.5,t:'Se transmite por gotitas y por el aire cercano. El virus cambia, por eso la vacuna se renueva cada año. No siempre evita el contagio, pero reduce los casos graves.'},vih:{n:'VIH',r:0,lat:0,dur:9999,ef:0,t:'No se transmite por convivir, saludar ni compartir un lugar. No hay vacuna. Se previene con preservativo, examen y tratamiento: una persona en tratamiento con carga viral indetectable no transmite el virus por vía sexual.'}};
+const E={play:false,tx:'Comenzar',vista:'todo',etq:true,msg:'',e:'sar',va:0,mas:false,ais:false,d:0,cur:[],ant:[],cont:0,fin:false,ini:false,log:null,sel:-1};
+luz({tam:21,alto:.95,pos:[-14,24,14],env:.5,cielo:.8,sol:2.4});sol.shadow.camera.far=120;
+/* ---------- El barrio ---------- */
+const mad=c=>br(c,{roughness:.7});{const g=ci(S,20.5,21,1,mat('#9CCB86'),0,-.55,0,90);const p=ci(S,14.6,14.6,.12,mat('#EBD9B8'),0,.0,0,90);for(const r of[5.2,9.8,14.2]){const t=to(S,r,.05,'#D3BC92',0,.07,0);t.rotation.x=Math.PI/2;t.castShadow=false}
+ /* pileta */ci(S,2.1,2.3,.6,mad('#D8DEE5'),0,.3,0,48);const w=ci(S,1.85,1.85,.1,br('#5BB8EC',{roughness:.1,clearcoat:1}),0,.6,0,48);ci(S,.3,.45,1.6,mad('#C3CCD6'),0,1,0);ci(S,.9,.3,.25,mad('#D8DEE5'),0,1.85,0);es(S,.28,br('#5BB8EC',{roughness:.1,clearcoat:1}),0,2.1,0);
+ const col=['#FF8A6B','#FFD27A','#8EC9F5','#B9A7F2','#F59CC8','#A7E3C8'];for(let i=0;i<14;i++){const a=i/14*Math.PI*2+.22,r=17.6,g=new THREE.Group();g.position.set(Math.sin(a)*r,0,Math.cos(a)*r);g.rotation.y=a+Math.PI;if(Math.cos(a)>.55){arbol(S,g.position.x,0,g.position.z,2.2+az(i,4),'#6FB35A');continue}S.add(g);const h=2.6+az(i,3)*1.6;caja(g,3.4,h,2.6,.12,mad(col[i%6]),0,h/2,0);const s=new THREE.Shape();s.moveTo(-2,0);s.lineTo(2,0);s.lineTo(0,1.4);s.closePath();extr(g,s,3,mad(i%2?'#A9532B':'#7A4A5C'),0,h,0,.05);caja(g,.8,1.5,.1,.08,mad('#7A4A28'),0,.75,1.33);for(const x of[-1.1,1.1])caja(g,.7,.7,.08,.06,br('#DFF3FF',{roughness:.15}),x,1.5,1.33)}
+ for(let i=0;i<9;i++){const a=i/9*Math.PI*2+.1,r=12.6;const q=[Math.sin(a)*r,Math.cos(a)*r];caja(S,1.7,.14,.6,.05,mad('#B87945'),q[0],.5,q[1]).rotation.y=a;for(const s of[-.6,.6]){const p=caja(S,.12,.45,.5,.03,mad('#2F4A6B'),q[0]+Math.cos(a)*s,.24,q[1]-Math.sin(a)*s);p.rotation.y=a}}}
+/* ---------- La gente ---------- */
+const gC=new THREE.LatheGeometry([[0,0],[.3,0],[.36,.1],[.33,.55],[.24,.95],[.12,1.08],[0,1.1]].map(p=>new THREE.Vector2(...p)),18),IM=(g,m)=>{const o=new THREE.InstancedMesh(g,m,N);o.castShadow=true;o.receiveShadow=true;o.frustumCulled=false;S.add(o);return o};
+const CU=IM(gC,br('#fff',{roughness:.6})),CA=IM(new THREE.SphereGeometry(.27,18,14),br('#fff',{roughness:.6})),PE=IM(new THREE.SphereGeometry(.285,16,10,0,Math.PI*2,0,Math.PI*.46),mat('#fff')),MA=IM(new THREE.SphereGeometry(.282,14,8,-Math.PI*.3+Math.PI/2,Math.PI*.6,Math.PI*.5,Math.PI*.26),mat('#EAF6FF')),BU=IM(new THREE.SphereGeometry(.85,20,14),new THREE.MeshPhysicalMaterial({color:'#CFE8FF',transparent:true,opacity:.28,roughness:.1,depthWrite:false}));BU.castShadow=false;
+const CS={S:C('#4C94E0'),V:C('#7BD8B0'),E:C('#FFB627'),I:C('#FF6B4A'),R:C('#B9A7F2'),H:C('#F59CC8')},PI=['#E3A877','#8A5A3C','#F0C39A','#C98A5B','#B87950'],PL=['#3A2418','#1E1A18','#8A4B22','#C98B2E','#6B6B70'];
+const G=[...Array(N)].map((_,i)=>{const r=3+10.6*Math.sqrt(az(i,1.7)),a=i*2.39996;return{x:Math.sin(a)*r,z:Math.cos(a)*r,g:az(i,5)*6.28,v:.25+az(i,6)*.4,e:'S',t:0,k:.85+az(i,7)*.3,c:C('#4C94E0'),de:-1,n:0,casa:false,o:az(i*3.1,8.8)}});
+G.forEach((p,i)=>{PE.setColorAt(i,C(PL[i%5]));CA.setColorAt(i,C(PI[(i*3)%5]))});
+/* arcos de contagio */const ARC=[...Array(40)].map(()=>{const l=new THREE.Line(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:'#E0402E',transparent:true}));l.frustumCulled=false;l.visible=false;l.t=9;S.add(l);return l});let ia=0;
+function arco(a,b){const l=ARC[ia++%40],P=[],h=1+Math.hypot(a.x-b.x,a.z-b.z)*.35;for(let i=0;i<=16;i++){const t=i/16;P.push(V(mix(a.x,b.x,t),1+4*t*(1-t)*h,mix(a.z,b.z,t)))}l.geometry.setFromPoints(P);l.t=0;l.visible=true}
+/* ---------- Transmisión: cada persona que contagia hace en promedio R contagios posibles durante sus días ---------- */
+const en=()=>ENF[E.e],reff=()=>en().r*(E.mas?.5:1)*(E.ais&&E.e!='vih'?.35:1),cta=k=>G.filter(p=>p.e==k).length,poi=l=>{let k=0,p=Math.random(),q=Math.exp(-l);while(p>q){k++;p*=Math.random()}return k};
+function prepara(){E.play=false;E.d=0;E.fin=E.ini=false;E.cont=0;E.cur=[];const nv=E.e=='vih'?0:Math.round(N*E.va/100),orden=G.map((_,i)=>i).sort((a,b)=>G[a].o-G[b].o);G.forEach(p=>{p.e='S';p.t=0;p.de=-1;p.n=0;p.casa=false;p.vac=false});orden.slice(0,nv).forEach(i=>{G[i].vac=true;if(Math.random()<en().ef)G[i].e='V'});
+ const nc=E.e=='inf'?5:1;for(const c of orden.slice(N-nc)){G[c].e='I';G[c].t=0;G[c].vac=false;E.sel=c}E.cont=nc;E.msg='';E.tx='Comenzar';ARC.forEach(l=>l.visible=false);estado()}
+function dia(dt){const e=en();E.d+=dt;const I=G.filter(p=>p.e=='I');for(const p of I){p.t+=dt;p.casa=E.ais&&E.e!='vih'&&p.t>1;if(p.t>e.dur){p.e='R';p.casa=false;continue}const n=poi(e.r*(E.mas?.5:1)/e.dur*(p.casa?.12:1)*dt);for(let k=0;k<n;k++){let q;if(Math.random()<.65){let b=null,m=9e9;for(let j=0;j<14;j++){const o=G[Math.floor(Math.random()*N)],d=(o.x-p.x)**2+(o.z-p.z)**2;if(o!=p&&d<m){m=d;b=o}}q=b}else q=G[Math.floor(Math.random()*N)];if(q==p)continue;if(q.e=='S'){q.e=e.lat?'E':'I';q.t=0;E.cont++;p.n++;arco(p,q)}}}
+ for(const p of G)if(p.e=='E'){p.t+=dt;if(p.t>e.lat){p.e='I';p.t=0}}const d=Math.floor(E.d);if(E.cur.length<=d)E.cur.push(cta('I'));
+ const lim=E.e=='vih'?40:400;if((!cta('I')&&!cta('E'))||E.d>lim)termina()}
+function termina(){E.play=false;E.fin=true;E.tx='Otra vez';const p=Math.round(E.cont/N*100);E.log={e:E.e,va:E.va,mas:E.mas,ais:E.ais,p,c:E.cont};E.msg=E.e=='vih'?'<b>Pasaron 40 días y nadie se contagió.</b> El VIH no se transmite por convivir.':p<=10+(E.e=='inf')*5?`<b>El brote se detuvo.</b> Se contagiaron ${E.cont} de ${N} personas.`:`<b>Se contagió el ${p}% del barrio</b> en ${Math.round(E.d)} días.`;estado()}
+/* ---------- Información ---------- */
+function linea(){const[x,w,h]=lienzo($('cu'));const M=Math.max(20,...E.cur,...E.ant),n=Math.max(40,E.cur.length,E.ant.length),px=i=>34+(w-42)*i/(n-1||1),py=v=>h-20-(h-30)*v/M;x.font='500 13px Figtree';x.fillStyle='#4C5A72';x.strokeStyle='#D9DEE6';x.lineWidth=1;for(const v of[0,Math.round(M/2),M]){x.beginPath();x.moveTo(34,py(v));x.lineTo(w-8,py(v));x.stroke();x.textAlign='right';x.fillText(v,29,py(v)+4)}x.textAlign='center';x.fillText('día '+(n-1),w-26,h-4);x.fillText('día 0',44,h-4);for(const[L,c,g]of[[E.ant,'#B4BCC8',3],[E.cur,'#FF6B4A',4]]){if(L.length<2)continue;x.strokeStyle=c;x.lineWidth=g;x.lineJoin='round';x.beginPath();L.forEach((v,i)=>i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v)));x.stroke()}}
+const TM=()=>E.e=='vih'?'En la convivencia no hace falta ninguna de estas medidas. Aislar a una persona con VIH no previene nada y es discriminación.':E.mas&&E.ais?'Se combinan: menos virus en el aire y menos encuentros.':E.mas?'Baja la cantidad de virus que llega a otras personas.':E.ais?'Quien tiene síntomas deja de ir a la plaza. Contagia igual antes de darse cuenta.':'Sin medidas. Elige una para probar.';
+function estado(){const e=en(),v=E.e=='vih';for(const b of $('gm').querySelectorAll('[data-e]'))b.setAttribute('aria-pressed',b.dataset.e==E.e);$('va').value=E.va;$('va').disabled=v;$('ova').textContent=v?'No hay':E.va+'%';for(const b of $('me').children)b.setAttribute('aria-pressed',!!E[b.dataset.m]);$('tme').textContent=TM();$('ne').textContent=e.n;$('te').textContent=e.t;$('bplay').textContent=E.play?'Pausa':E.tx;
+ const p=Math.round(E.cont/N*100);$('d0').textContent=v?`0 de ${N-1}`:`${E.cont} de ${N}`;$('t0').textContent=E.fin?`El ${p}% del barrio, en ${Math.round(E.d)} días.`:E.ini?`Van ${Math.floor(E.d)} días.`:'Toca «Comenzar» para que pasen los días.';const im=v?0:E.va/100*e.ef,R=v?0:reff()*(1-im);$('d1').textContent=v?'0':num(R,1);$('t1').textContent=v?'Por convivir, a nadie.':R<1?'Menos de una persona: el brote tiende a apagarse.':R<1.3?'Cerca de una persona: el brote apenas avanza.':`Más de una persona: el brote crece. Sin defensas ni medidas serían ${num(e.r,1)}.`;
+ $('aviso').innerHTML=E.msg||(E.play||E.ini?v?`<b>Día ${Math.floor(E.d)}.</b> Conversan, se saludan y comparten la plaza. Nadie se contagia.`:`<b>Día ${Math.floor(E.d)}.</b> ${cta('I')} ${cta('I')==1?'persona contagia':'personas contagian'} ahora.`:`<b>${e.n}.</b> ${v?'Una persona del barrio vive con VIH.':`${E.e=='inf'?'Cinco personas llegaron contagiadas':'Una persona llegó contagiada'}. ${E.va?`Hay ${E.va}% de personas vacunadas.`:'Nadie está vacunado.'}`}`);linea();sucio=true}
+et('Llegó contagiada',()=>{const p=G[Math.max(0,E.sel)];return[p.x,2,p.z]},'hi',()=>E.d<6&&E.sel>=0&&E.e!='vih');
+const angV=()=>innerWidth<innerHeight*.8;
+const VISTAS={todo:{n:'Todo el barrio',cam:()=>angV()?[[0,36,27],[0,0,.5]]:[[0,24,31],[0,0,-1]]},cerca:{n:'De cerca',cam:()=>[[3,5.5,15],[0,.6,3.5]]},alto:{n:'Desde arriba',cam:()=>[[0,45,.5],[0,0,0]]}};
+const cfg=(o,v='todo',ya)=>{Object.assign(E,{e:'sar',va:0,mas:false,ais:false,...o});prepara();E.ant=[];volar(v);if(ya)corre()};
+function corre(){if(E.play){jugar(false);estado();return}if(E.fin){E.ant=E.cur;prepara()}E.ini=true;E.msg='';jugar(true);estado()}
+const PASOS=[
+ ['Una persona contagiada','En este barrio viven 200 personas y una llegó con sarampión. Nadie está vacunado. ¿A cuántas crees que alcance?',()=>cfg({})],
+ ['Sarampión sin vacunas','Cada persona enferma contagia en promedio a unas 15. Los arcos rojos muestran cada contagio.',()=>cfg({},'todo',true)],
+ ['Con 95% de vacunación','El virus casi no encuentra a quién contagiar. También quedan protegidas las personas que no pudieron vacunarse.',()=>cfg({va:95},'todo',true)],
+ ['Influenza','Contagia menos, y la vacuna no siempre evita el contagio. Prueba combinando medidas y repite varias veces.',()=>cfg({e:'inf',va:40},'todo',true)],
+ ['VIH: otra vía','Una persona vive con VIH en el barrio. Conversa, saluda y comparte con todos, y nadie se contagia.',()=>cfg({e:'vih'},'cerca',true)],
+ ['Decide las medidas','Elige una infección y combina medidas. ¿Cuál detiene el brote con el menor costo para las personas?',()=>cfg({e:'inf'})]];
+const CTL={minDistance:7,maxDistance:80,maxPolarAngle:1.45};
+$('bplay').onclick=corre;for(const b of $('gm').querySelectorAll('[data-e]'))b.onclick=()=>{E.e=b.dataset.e;E.ant=[];prepara()};$('va').oninput=e=>{E.va=+e.target.value;if(E.fin)E.ant=E.cur;prepara()};
+$('me').onclick=e=>{const m=e.target.dataset.m;if(m){E[m]=!E[m];if(E.fin||!E.ini){if(E.fin)E.ant=E.cur;prepara()}else estado()}};
+alTocar(()=>[CU,CA],h=>{const p=G[h.instanceId];E.msg=`<b>${{S:'Puede contagiarse',V:'Protegida por la vacuna',E:'Está incubando',I:E.e=='vih'?'Vive con VIH':'Está contagiando',R:'Ya tuvo la infección'}[p.e]}.</b> ${p.vac&&p.e!='V'?'Está vacunada, pero la vacuna no evitó que quedara expuesta. ':''}${p.n?`Contagió a ${p.n} ${p.n==1?'persona':'personas'}.`:p.e=='I'||p.e=='R'?'No ha contagiado a nadie.':''}`;estado()});
+const angosta=matchMedia('(max-width:760px)'),ubicaB=()=>{angosta.matches?$('rec').append($('gm')):$('rep').prepend($('gm'))};angosta.addEventListener('change',ubicaB);ubicaB();
+const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),Y=V(0,1,0),P=V(),Z=V();let tt=0;
+function alCuadro(dt,T){let mv=false;if(E.play){const v=E.e=='sar'?2.6:3.4;dia(dt*v);mv=true;tt+=dt;if(tt>.2&&E.play){tt=0;estado()}}
+ for(const l of ARC)if(l.visible){l.t+=dt;l.material.opacity=Math.max(0,1-l.t/1.1);if(l.t>1.1)l.visible=false;mv=true}
+ const anda=E.play;G.forEach((p,i)=>{if(anda){if(!p.casa){p.x+=Math.sin(p.g)*p.v*dt*1.6;p.z+=Math.cos(p.g)*p.v*dt*1.6;const r=Math.hypot(p.x,p.z);if(r>13.6||r<2.9){p.g=Math.atan2(p.x,p.z)+(r>13?Math.PI:0)+(az(i,Math.floor(T))-.5)*1.4}else if(Math.random()<dt*.5)p.g+=(Math.random()-.5)*2}}
+  const bo=anda&&!p.casa?Math.abs(Math.sin(T*6*p.v*2+i))*.07:0;Q.setFromAxisAngle(Y,p.g);const k=p.k*1.12;p.c.lerp(p.e=='I'&&E.e=='vih'?CS.H:CS[p.e],quieto||!anda?1:Math.min(1,dt*6));P.set(p.x,.07+bo,p.z);M.compose(P,Q,Z.setScalar(k));CU.setMatrixAt(i,M);CU.setColorAt(i,p.c);P.y+=1.27*k;M.compose(P,Q,Z.setScalar(k));CA.setMatrixAt(i,M);PE.setMatrixAt(i,M);M.compose(P,Q,Z.setScalar(E.mas&&E.e!='vih'?k:.0001));MA.setMatrixAt(i,M);P.y=.7;M.compose(P,Q,Z.setScalar(p.casa?1.1:.0001));BU.setMatrixAt(i,M)});
+ for(const o of[CU,CA,PE,MA,BU])o.instanceMatrix.needsUpdate=true;CU.instanceColor.needsUpdate=true;CU.boundingSphere=CA.boundingSphere=new THREE.Sphere(V(),25);if(mv)sucio=true}
+function fichas(){linea()}
+function inicio(){prepara();irPaso(0,false)}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+
+/* ---------- Evaluación final ---------- */
+Evaluacion({meta:'Explicar cómo se transmite una infección y elegir medidas de prevención con evidencia, sin discriminar a nadie.',
+antes:{p:'¿a qué parte de la población hay que vacunar para frenar el sarampión?',op:['A la mitad','A unas 7 de cada 10 personas','A unas 95 de cada 100 personas'],ok:2,por:'Una persona con sarampión contagiaría a unas 15. Para que contagie a menos de una, cerca del 94% tiene que tener defensas. Con 70% el brote igual crece.'},
+retos:[
+{t:'Detener el sarampión',x:'Encuentra la menor vacunación que frena el brote, sin usar otras medidas. Tiene que contagiarse el 10% o menos. Corre el modelo hasta el final.',pre:()=>cfg({va:50}),pista:'Mira el dato «Cada persona contagia a»: tiene que quedar cerca de 1 o menos. Sube de a poco.',ok:()=>{const l=E.log;return!l||l.e!='sar'?'Corre el modelo con sarampión hasta que termine.':l.mas||l.ais?'Prueba solo con la vacuna, sin otras medidas.':l.p>10?`Con ${l.va}% de vacunación se contagió el ${l.p}%. Todavía crece.`:l.va>=100?'Funciona, pero siempre hay personas que no pueden vacunarse. ¿Resulta con un poco menos?':true},si:'Con esa cobertura el virus casi no encuentra camino. Así quedan cubiertas las personas que no se pueden vacunar.'},
+{t:'Influenza con lo que hay',x:'Este año solo alcanzaron a vacunarse 3 de cada 10 personas. Con 30% de vacunación, logra que se contagie el 20% del barrio o menos.',pre:()=>cfg({e:'inf',va:30}),pista:'No puedes subir la vacunación, pero puedes sumar medidas. Están en «Medidas».',ok:()=>{const l=E.log;return!l||l.e!='inf'?'Corre el modelo con influenza hasta que termine.':l.va!=30?'La vacunación tiene que quedar en 30%.':l.p>20?`Se contagió el ${l.p}%. ¿Qué otra medida puedes sumar?`:!l.mas&&!l.ais?'Esta vez el azar ayudó. Repite y verás que sin medidas casi siempre crece más.':true},si:'Combinaste medidas. Ninguna es perfecta, pero juntas bajan los contagios a menos de uno por persona.'},
+{t:'Una persona con VIH',x:'En el curso alguien propone que una compañera con VIH use mascarilla y se quede en casa. Deja puestas solo las medidas que de verdad hacen falta en la convivencia y corre el modelo.',pre:()=>cfg({e:'vih',mas:true,ais:true}),pista:'Lee cómo se transmite el VIH en «Medidas». ¿Alguna de esas vías ocurre al compartir una sala?',ok:()=>{const l=E.log;return l?.e=='vih'&&!l.mas&&!l.ais||(E.mas||E.ais?'Todavía hay medidas puestas. ¿Previenen algo en este caso?':'Corre el modelo hasta el final para comprobarlo.')},si:'Nadie se contagia por convivir. Excluirla no protege a nadie y vulnera sus derechos.'}],
+proyecto:{met:'Estudio de caso',t:'Un plan de prevención para el colegio',x:'En grupos de 4, hagan un plan para una infección que afecte a su comunidad, con evidencia y pensando en a quién le cuesta más cumplirlo.',pasos:['Elijan una infección y busquen datos en el Ministerio de Salud: vías de transmisión, vacunas y casos en Chile.','Prueben en el modelo dos combinaciones de medidas. Corran cada una al menos cinco veces y anoten los resultados.','Decidan un plan. Expliquen qué evidencia lo respalda, cuánto cuesta y qué apoyo necesitan las personas.','Preséntenlo a otro grupo, que tiene que hacer una crítica con datos. Ajusten el plan.'],crit:[['Evidencia','Opinamos sin datos','Usamos datos del modelo','Usamos datos del modelo y de fuentes confiables'],['Límites del modelo','No los mencionamos','Nombramos alguno','Explicamos cómo cambian nuestra conclusión'],['Justicia','No pensamos en quién queda fuera','Lo mencionamos','El plan incluye apoyos y evita discriminar']]},
+prof:['Tiempo sugerido: 25 minutos para los desafíos y dos clases para el plan.','Si alguien del curso vive con alguna de estas infecciones, no lo expongas. El tercer desafío trata un caso inventado.','Haz que comparen resultados entre grupos: la variación por azar es una buena entrada a la discusión sobre evidencia.']});
+</script>
+</body>
+</html>
