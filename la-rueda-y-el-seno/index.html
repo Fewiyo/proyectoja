@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La rueda y el seno · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de funciones periódicas seno y coseno para 4° medio en Chile, ligado al OA 3 de Matemática. Una rueda de la fortuna dibuja la curva y puedes modelar mareas y horas de luz. También: trigonometría, amplitud, período, fase, línea media, modelo periódico, círculo unitario, noria.">
+<meta name="description" content="Simulador 3D para la clase: una rueda gigante dibuja la curva del seno y te ayuda a modelar mareas y horas de luz.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="La rueda y el seno · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: una rueda gigante dibuja la curva del seno y te ayuda a modelar mareas y horas de luz.">
+<meta property="og:image" content="https://proyectoja.cl/img/la-rueda-y-el-seno.webp"><meta property="og:url" content="https://proyectoja.cl/la-rueda-y-el-seno/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<link rel="stylesheet" href="../simuladores-educativos/evaluacion.css">
+<style>
+#esc{background:linear-gradient(#FFD9A8,#FFB9A0 55%,#C9B6E8)}
+.gr{display:grid;grid-template-columns:auto minmax(70px,1fr) 62px;gap:0 10px;align-items:center}
+#fx{font:800 19px/1.2 var(--fd);margin:0;white-space:nowrap}
+#gm{grid-column:1/-1}@media(min-width:761px){#rec{min-height:118px}#rep #gm input{height:24px;margin:0;min-height:0}#rep #gm label{margin:0}}
+#est article{padding:14px 16px}#est .va{font:800 24px/1.15 var(--fd);margin:4px 0 6px}#est p{margin:0}
+#rec #gm{grid-column:1/-1;margin-top:2px}#rec #gm .gr{grid-template-columns:72px minmax(70px,1fr) 58px;gap:0 8px}#rec #fx{text-align:center;font-size:17px}#rec #gm label{margin:0}#rec #gm input{min-height:34px}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Encendiendo la rueda…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>La rueda y el seno</h1><p>Matemática, 4° medio · OA 3</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div id="gm"><p id="fx"></p><div class="gr"><label for="iA">Amplitud</label><input id="iA" type="range"><output id="oA"></output><label for="ih">Centro</label><input id="ih" type="range"><output id="oh"></output><label for="iT">Período</label><input id="iT" type="range"><output id="oT"></output></div></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Ajustar" data-i="ctl"><h2>Ajustar</h2>
+<div class="pan">
+   <h3 data-ficha>¿Dónde parte?</h3><div class="chips" id="fa"><button data-f="0">En el centro, subiendo</button><button data-f="1">Arriba</button><button data-f="2">Abajo</button></div>
+   <h3 style="margin-top:16px">Situaciones</h3><div class="chips" id="si"></div><p class="sub" id="ts" style="margin:8px 0 0"></p>
+   <h3 style="margin-top:16px">Tiempo</h3><div class="chips"><button id="bplay">Pausa</button><button id="bre">Desde el inicio</button></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Datos" data-i="datos"><h2>Datos</h2>
+<div id="est"><article class="card"><h3>Ahora</h3><p class="va" id="d0"></p><p id="t0"></p></article><article class="card"><h3>Máximo y mínimo</h3><p class="va" id="d1"></p><p id="t1"></p></article><article class="card"><h3>Se repite</h3><p class="va" id="d2"></p><p id="t2"></p></article></div>
+
+</section>
+
+<section class="sec" id="v-eval" data-t="Evaluación" data-i="eval"></section>
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>¿Por qué una rueda dibuja una onda?</summary><p>Porque la altura de la cabina sube y baja siempre igual en cada vuelta. Si anotas esa altura en el tiempo, aparece la curva.</p></details>
+<details><summary>¿Qué es la amplitud?</summary><p>La distancia entre el centro y el punto más alto. En la rueda es el radio. No es la distancia entre el máximo y el mínimo: esa es el doble.</p></details>
+<details><summary>¿Por qué aparece 2π en la fórmula?</summary><p>Porque una vuelta completa mide 2π radianes. Al dividir por el período sabes cuánto gira en cada unidad de tiempo.</p></details>
+<details><summary>¿En qué se diferencian seno y coseno?</summary><p>Solo en el punto de partida. El seno parte en el centro y sube. El coseno parte arriba.</p></details>
+<details><summary>¿Sirve este modelo para cualquier cosa que se repite?</summary><p>No. Sirve cuando sube y baja de forma suave y pareja. Un semáforo también se repite, pero no sigue un seno.</p></details>
+<details><summary>¿Hasta cuándo puedo confiar en el modelo de la marea?</summary><p>Unos pocos días. La Luna y el Sol cambian de posición, y el viento y la presión también mueven el mar.</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/curriculum/3o-4o-medio">Matemática 4° medio, OA 3</a>: construir modelos de situaciones o fenómenos de crecimiento, decrecimiento y periódicos que involucren funciones potencias de exponente entero y trigonométricas sen(x) y cos(x), de forma manuscrita, con uso de herramientas tecnológicas y promoviendo la búsqueda, selección, contrastación y verificación de información en ambientes digitales y redes sociales.</p><p>Este simulador trabaja la parte de fenómenos periódicos.</p><ul><li>Para contrastar: <a href="https://www.shoa.cl/">Servicio Hidrográfico y Oceanográfico de la Armada</a> publica las tablas de marea de Chile.</li><li>Modelo y preguntas: elaboración propia</li></ul>
+<p style="margin-top:12px">La evaluación final sigue el ciclo de planificar, monitorear y evaluar el propio aprendizaje que recomienda la <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition">Education Endowment Foundation</a>, y el uso formativo que plantea el <a href="https://www.curriculumnacional.cl/614/articles-332421_archivo_01.pdf">Ministerio de Educación</a>.</p></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>La rueda gira en segundos. Una rueda real demora varios minutos en dar una vuelta.</li>
+<li>Las cabinas parten a tu altura favorita. En la realidad te subes abajo.</li>
+<li>La marea y las horas de luz usan valores aproximados. La marea real suma varias ondas distintas.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script src="../simuladores-educativos/evaluacion.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Taller: luces, materiales y piezas que se repiten. luz() prende la escena; las piezas reciben (padre, medidas…, material, x, y, z). */
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2,...o}),mt=m=>typeof m=='string'?mat(m):m;
+let sol;function luz({cielo=.8,sol:f=2.5,env=.45,tam=12,pos=[-12,22,14],piso='#D9C9A5',color='#FFF1D8',alto=.8}={}){ren.toneMappingExposure=1.05;const p=new THREE.PMREMGenerator(ren);S.environment=p.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=env;S.add(new THREE.HemisphereLight('#fff',piso,cielo));sol=new THREE.DirectionalLight(color,f);sol.position.set(...pos);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-tam,right:tam,top:tam*alto,bottom:-tam*alto,near:1,far:90});sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol)}
+const en_=(g,m,p,x,y,z)=>{const o=malla(g,mt(m),p);o.position.set(x,y,z);return o};
+const bx=(p,w,h,d,m,x=0,y=0,z=0)=>en_(new THREE.BoxGeometry(w,h,d),m,p,x,y,z),ci=(p,a,b,h,m,x=0,y=0,z=0,n=32)=>en_(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z),es=(p,r,m,x=0,y=0,z=0)=>en_(new THREE.SphereGeometry(r,32,24),m,p,x,y,z),co=(p,r,h,m,x=0,y=0,z=0,n=28)=>en_(new THREE.ConeGeometry(r,h,n),m,p,x,y,z),to=(p,r,t,m,x=0,y=0,z=0,a=Math.PI*2)=>en_(new THREE.TorusGeometry(r,t,14,56,a),m,p,x,y,z);
+const palo=(p,a,b,r,m)=>{const o=en_(new THREE.CylinderGeometry(r,r,a.distanceTo(b),12),m,p,0,0,0);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5);return s};
+/* lámina o prisma a partir de una silueta, centrado en z */
+const extr=(p,s,d,m,x=0,y=0,z=0,b=.05,cs=20)=>en_(new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelSize:b,bevelThickness:b,bevelSegments:cs<9?2:3,curveSegments:cs}).translate(0,0,-(d-2*b)/2),m,p,x,y,z);
+/* caja de cantos redondeados y losa acostada */
+const caja=(p,w,h,d,r,m,x=0,y=0,z=0)=>{const b=Math.min(r*.6,d/3);return extr(p,rr(w-2*b,h-2*b,r),d,m,x,y,z,b,r>.35?14:r>.12?8:5)},losa=(p,w,d,r,h,m,x=0,y=0,z=0)=>{const o=caja(p,w,d,h,r,m,x,y,z);o.rotation.x=-Math.PI/2;return o};
+const curva=(P,c=false,t=.5)=>new THREE.CatmullRomCurve3(P.map(p=>V(...p)),c,'catmullrom',t),tubo=(p,P,r,m,n=60)=>en_(new THREE.TubeGeometry(P.getPointAt?P:curva(P),n,r,12),m,p,0,0,0),giro=(p,P,m,x=0,y=0,z=0,n=56)=>en_(new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),n),m,p,x,y,z);
+/* silueta suave que pasa por los puntos */
+const sil=P=>{const s=new THREE.Shape(),n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];s.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));return s};
+/* textura con texto; devuelve un material */
+const rotulo=(t,{c='#1E2A3A',f='#FFFDF6',w=256,h=256,k=.62,peso=800,op=1}={})=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}let s=h*k;do{x.font=`${peso} ${s}px "Bricolage Grotesque",system-ui`;s-=2}while(x.measureText(t).width>w*.88&&s>8);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.53);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;return new THREE.MeshStandardMaterial({map:T,roughness:.6,transparent:!f,opacity:op})};
+const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p,x,y,z);o.castShadow=false;return o};
+/* árbol de copa irregular */
+const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
+const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
+/* voz del navegador */
+function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* k: unidades del mundo por unidad de altura; xm: largo del eje del tiempo; rangos [min,max,paso] */
+const SI=[
+ {n:'Rueda de la fortuna',u:'m',ut:'s',k:1,xm:24,ym:10,py:2,px:4,A:3,h:5,T:12,f:0,rA:[1,4.5,.5],rh:[3,6,.5],rT:[4,24,1],t:'La altura de tu cabina, en metros. El tiempo va en segundos.',que:'La cabina',eje:'altura (m)',ejx:'tiempo (s)'},
+ {n:'Marea en un puerto',u:'m',ut:'h',k:5,xm:48,ym:2,py:.4,px:8,A:.4,h:1,T:12.4,f:1,rA:[.1,1,.1],rh:[.5,1.2,.1],rT:[6,24,.2],t:'El nivel del mar, en metros. Entre una marea alta y la siguiente pasan unas 12,4 horas.',que:'El mar',eje:'nivel (m)',ejx:'tiempo (h)'},
+ {n:'Horas de luz en Santiago',u:'h',ut:'meses',k:.5,xm:24,ym:20,py:4,px:4,A:2.2,h:12.2,T:12,f:1,rA:[0,6,.2],rh:[10,14,.2],rT:[6,18,1],t:'Cuántas horas de luz tiene el día. El mes 0 es fines de diciembre, cuando el día es más largo.',que:'El día',eje:'luz (h)',ejx:'tiempo (meses)'}];
+const E={play:true,tx:'',vista:'todo',etq:true,msg:'',s:0,A:3,h:5,T:12,f:0,t:0,meta:null};
+luz({tam:15,alto:.3,pos:[-10,16,16],env:.55,cielo:.75,sol:2.3});
+const nn=(v,d=2)=>{const s=(Math.round(v*100)/100).toFixed(d).replace(/(\.\d*?)0+$/,'$1').replace(/\.$/,'').replace('.',',').replace('-','−');return s=='−0'?'0':s},W=()=>2*Math.PI/E.T,an=t=>W()*t+[0,Math.PI/2,-Math.PI/2][E.f],F=t=>E.h+E.A*Math.sin(an(t)),Q=()=>SI[E.s];
+const CX=-6.6,GX=.2,GW=12,yW=v=>v*Q().k,xW=t=>GX+t/Q().xm*GW;
+/* ---------- Parque ---------- */
+ci(S,19,19.3,.6,mat('#E9C9A8'),1,-.62,0,96);{const c=ci(S,18.2,18.2,.05,mat('#8CC46C'),1,-.31,0,96);c.castShadow=false}losa(S,26,5,2.4,.12,mat('#EAD7BC'),1,-.27,2.2).castShadow=false;
+for(let i=0;i<13;i++){const x=-13+i*2.4;if(Math.abs(x-CX)<2)continue;arbol(S,x,-.3,-7-az(i,1)*5,1.1+az(i,2)*.7,['#5FA94F','#7DB85C','#4C9360'][i%3])}
+for(let i=0;i<2;i++)for(const s of[0,1]){}const LUZ=[];const gu=(x0,x1,y,z)=>{const P=[];for(let i=0;i<=16;i++){const u=i/16;P.push([mix(x0,x1,u),y-Math.sin(u*Math.PI)*.8,z])}tubo(S,P,.025,mat('#3A3350'),24);for(let i=1;i<16;i++){const m=es(S,.09,new THREE.MeshBasicMaterial({color:['#FFE08A','#FF9A7B','#FFFDF6'][i%3]}),P[i][0],P[i][1]-.1,z);m.castShadow=false;LUZ.push(m)}};for(const x of[-13.5,-1.2,14])palo(S,V(x,-.3,-3.6),V(x,4.3,-3.6),.08,mat('#3A3350'));gu(-13.5,-1.2,4.3,-3.6);
+/* carpa de entradas */{const g=new THREE.Group();g.position.set(-12,-.3,1.2);g.rotation.y=.5;S.add(g);caja(g,2,1.7,1.6,.08,br('#FFFDF6'),0,.85,0);for(let i=0;i<8;i++){const a=i/8*6.283,s=new THREE.Shape();const m=co(g,.001,.001,mat('#fff'),0,0,0,3);m.visible=false}const t=ci(g,.12,1.75,1,br('#FF6B4A'),0,2.2,0,8);t.rotation.y=.39;for(let i=0;i<4;i++){const m=en_(new THREE.CylinderGeometry(.125,1.76,1.01,2,1,true,i*Math.PI/2+.39,Math.PI/4),new THREE.MeshStandardMaterial({color:'#FFFDF6',side:2}),g,0,2.2,0)}es(g,.16,br('#FFB627'),0,2.8,0);caja(g,1.3,.7,.1,.04,mat('#2F4A6B'),0,1.05,.8);caja(g,1.6,.12,.5,.04,br('#FFB627'),0,.65,.95)}
+/* ---------- Rueda ---------- */
+const RU=new THREE.Group();S.add(RU);const mA=br('#FFFDF6',{roughness:.35}),mR=br('#FF6B4A',{roughness:.3}),mP=br('#7C6BC9',{roughness:.4});const GI=new THREE.Group();RU.add(GI);const NC=8,CAB=[];let rueda=[];
+const CO=['#FFB627','#8EC9F5','#7BD8B0','#B9A7F2','#F59CC8','#8EC9F5','#7BD8B0','#B9A7F2'];for(let i=0;i<NC;i++){const g=new THREE.Group();RU.add(g);const k=i?.8:1;g.scale.setScalar(k);const c=br(CO[i],{roughness:.35});giro(g,[[0,-1],[.42,-.98],[.52,-.85],[.55,-.5],[.5,-.48],[.47,-.82],[0,-.86]],c,0,0,0,28);giro(g,[[0,.08],[.3,.0],[.58,-.18],[.56,-.22],[0,-.1]],i?mA:mR,0,0,0,28);for(let j=0;j<4;j++){const a=j*1.571+.78;palo(g,V(Math.cos(a)*.48,-.52,Math.sin(a)*.48),V(Math.cos(a)*.48,-.15,Math.sin(a)*.48),.025,mA)}const b=es(g,.15,mat(['#E3A877','#C98B5E','#F2C9A0'][i%3]),0,-.38,0),q=es(g,.2,c,0,-.68,0);CAB.push(g)}
+const BASE=new THREE.Group();S.add(BASE);const PEN=es(S,.2,br('#FFB627',{roughness:.2}),0,0,0),HIL=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1,8),new THREE.MeshBasicMaterial({color:'#FF6B4A'}));HIL.rotation.z=Math.PI/2;S.add(HIL);
+function rueda_(){for(const m of rueda){m.parent.remove(m);m.geometry.dispose()}rueda=[];const r=Math.max(.05,E.A*Q().k),H=yW(E.h),ad=(g,m)=>{rueda.push(m);return m};for(const z of[-.42,.42]){ad(GI,to(GI,r,.07,mR,0,0,z));if(r>1.4)ad(GI,to(GI,r*.55,.045,mA,0,0,z));for(let i=0;i<NC;i++){const a=i/NC*6.283;ad(GI,palo(GI,V(0,0,z),V(Math.cos(a)*r,Math.sin(a)*r,z),.035,mA))}}for(let i=0;i<NC;i++){const a=i/NC*6.283;ad(GI,palo(GI,V(Math.cos(a)*r,Math.sin(a)*r,-.42),V(Math.cos(a)*r,Math.sin(a)*r,.42),.045,mA))}const ej=ci(GI,.24,.24,1.4,mP,0,0,0,24);ej.rotation.x=Math.PI/2;ad(GI,ej);for(const z of[-.75,.75])for(const s of[-1,1])ad(BASE,palo(BASE,V(0,H,z),V(s*Math.min(2,H*.45),-.3,z*1.5),.11,mP));GI.position.y=H;RU.position.x=CX;BASE.position.x=CX;const k=clamp(r/3,.16,1);CAB.forEach((g,i)=>g.scale.setScalar((i?.8:1)*k))}
+/* ---------- Papel ---------- */
+const PC=document.createElement('canvas');PC.width=1560;PC.height=1300;const pT=new THREE.CanvasTexture(PC);pT.colorSpace=THREE.SRGBColorSpace;pT.anisotropy=8;caja(S,13.5,11.3,.2,.25,br('#4A3F78'),GX+GW/2-.1,5.05,-.62);plano(S,13,10.83,new THREE.MeshBasicMaterial({map:pT}),GX+GW/2-.1,5.05,-.5);for(const x of[1.6,10.6])palo(S,V(x,-.3,-1.4),V(x,5,-.72),.12,br('#4A3F78'));
+/* el papel va de x=GX-.6 a GX+12.4 y de y=-.365 a 10.465 */const px=X=>(X-(GX-.6))*120,py=Y=>(10.465-Y)*120;
+function papel(){const x=PC.getContext('2d'),q=Q();x.fillStyle='#FFFDF6';x.fillRect(0,0,1560,1300);x.lineWidth=2;for(let t=0;t<=q.xm+1e-6;t+=q.px/4){x.strokeStyle=Math.abs(t/q.px-Math.round(t/q.px))<1e-6?'#C3D3E4':'#E5EBF1';x.beginPath();x.moveTo(px(xW(t)),py(10));x.lineTo(px(xW(t)),py(0));x.stroke()}for(let v=0;v<=q.ym+1e-6;v+=q.py/2){x.strokeStyle=Math.abs(v/q.py-Math.round(v/q.py))<1e-6?'#C3D3E4':'#E5EBF1';x.beginPath();x.moveTo(px(GX),py(yW(v)));x.lineTo(px(GX+GW),py(yW(v)));x.stroke()}x.strokeStyle='#1E2A3A';x.lineWidth=7;x.beginPath();x.moveTo(px(GX),py(10));x.lineTo(px(GX),py(0));x.lineTo(px(GX+GW),py(0));x.stroke();x.fillStyle='#1E2A3A';x.font='700 46px "Bricolage Grotesque",sans-serif';x.textAlign='center';for(let t=q.px;t<=q.xm;t+=q.px)x.fillText(nn(t),px(xW(t))-(t==q.xm?26:0),py(0)-14);x.textAlign='right';for(let v=q.py;v<=q.ym+1e-6;v+=q.py)x.fillText(nn(v),px(GX)-10,py(yW(v))+13+(v>q.ym-.01?14:0));x.font='800 38px "Bricolage Grotesque",sans-serif';x.textAlign='left';x.fillText(q.eje,px(GX)+20,py(10)-14);x.textAlign='right';x.fillText(q.ejx,px(GX+GW)-10,py(0)-66);
+ /* línea media */x.strokeStyle='#8E77E6';x.setLineDash([18,14]);x.lineWidth=5;x.beginPath();x.moveTo(px(GX),py(yW(E.h)));x.lineTo(px(GX+GW),py(yW(E.h)));x.stroke();x.setLineDash([]);const cu=(g,c,w,d=[])=>{x.strokeStyle=c;x.lineWidth=w;x.setLineDash(d);x.lineCap='round';x.lineJoin='round';x.beginPath();for(let i=0;i<=400;i++){const t=i/400*q.xm;x[i?'lineTo':'moveTo'](px(xW(t)),py(yW(g(t))))}x.stroke();x.setLineDash([])};if(E.meta?.A!=null){const m=E.meta;cu(t=>m.h+m.A*Math.sin(2*Math.PI/m.T*t+[0,Math.PI/2,-Math.PI/2][m.f]),'#2E9E6B',9,[4,22])}if(E.meta?.t)for(const t of E.meta.t){x.fillStyle='#2E9E6B';x.beginPath();x.moveTo(px(xW(t)),py(10)-2);x.lineTo(px(xW(t))-20,py(10)-36);x.lineTo(px(xW(t))+20,py(10)-36);x.fill()}cu(F,'rgba(255,107,74,.28)',7);pT.needsUpdate=true;sucio=true}
+let TR=null;const mTr=br('#FF6B4A',{roughness:.3});let ultT=-1;function traza(){if(TR){S.remove(TR);TR.geometry.dispose();TR=null}const P=[];const n=Math.min(260,Math.ceil(E.t/Q().xm*260));if(n<2)return;for(let i=0;i<=n;i++){const t=E.t*i/n;P.push(V(xW(t),yW(F(t)),-.32))}TR=en_(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),n,.075,6),mTr,S,0,0,0);TR.castShadow=false}
+const formu=()=>`${nn(E.h)} ${E.f==2?'−':'+'} ${nn(E.A)} · ${E.f?'cos':'sen'}(2π/${nn(E.T)} · t)`;
+function rangos(){const q=Q();for(const[k,r]of[['A',q.rA],['h',q.rh],['T',q.rT]]){const e=$('i'+k);e.min=r[0];e.max=r[1];e.step=r[2]}}
+function estado(){const q=Q(),v=F(E.t),d=Math.cos(an(E.t));for(const k of['A','h','T']){$('i'+k).value=E[k];$('o'+k).textContent=nn(E[k])+' '+(k=='T'?q.ut=='meses'?'m.':q.ut:q.u)}$('fx').textContent='f(t) = '+formu();for(const b of $('fa').children)b.setAttribute('aria-pressed',b.dataset.f==E.f);for(const b of $('si').children)b.setAttribute('aria-pressed',b.dataset.s==E.s);$('ts').textContent=q.t;$('bplay').textContent=E.play?'Pausa':'Seguir';
+ lee();$('d1').textContent=`${nn(E.h+E.A)} y ${nn(E.h-E.A)} ${q.u}`;$('t1').textContent=`Centro más amplitud: ${nn(E.h)} + ${nn(E.A)}. Centro menos amplitud: ${nn(E.h)} − ${nn(E.A)}.`;$('d2').textContent=`Cada ${nn(E.T)} ${q.ut}`;$('t2').textContent=`Da ${nn(q.xm/E.T,1)} vueltas en ${q.xm} ${q.ut}.`;papel();rueda_();traza();ultT=E.t;sucio=true}
+function lee(){const q=Q(),v=F(E.t),d=Math.cos(an(E.t));$('d0').textContent=`${nn(v)} ${q.u}`;const w=Math.abs(d)<.15?(v>E.h?'Está en lo más alto.':'Está en lo más bajo.'):d>0?'Está subiendo.':'Está bajando.';$('t0').textContent=`t = ${nn(E.t,1)} ${q.ut}. ${w}`;$('aviso').innerHTML=E.msg||`<b>t = ${nn(E.t,1)} ${q.ut}: ${nn(v,E.s==1?2:1)} ${q.u}.</b> ${w}`}
+$('si').innerHTML=SI.map((s,i)=>`<button data-s="${i}">${s.n}</button>`).join('');
+const pon=(s,o={})=>{const q=SI[s];E.s=s;rangos();Object.assign(E,{A:q.A,h:q.h,T:q.T,f:q.f,t:0,play:true,msg:'',meta:null,...o});estado()};
+const cam_=()=>{const q=Q();E.msg='';if((E.h-E.A)<-1e-9){E.msg=E.s==0?'<b>La rueda toca el suelo.</b> Sube el centro o baja la amplitud.':'<b>Ojo:</b> con estos valores el mínimo es negativo.'}else if(E.h+E.A>q.ym+1e-9)E.msg='<b>La curva se sale del papel.</b> Baja el centro o la amplitud.';estado()};
+for(const k of['A','h','T'])$('i'+k).oninput=e=>{E[k]=Math.round(+e.target.value*100)/100;cam_()};$('fa').onclick=e=>{const f=e.target.dataset.f;if(f!=null){E.f=+f;E.t=0;cam_()}};$('si').onclick=e=>{const s=e.target.dataset.s;if(s!=null)pon(+s)};$('bplay').onclick=()=>{E.play=!E.play;estado()};$('bre').onclick=()=>{E.t=0;E.play=true;estado()};
+et('',()=>[CX+Math.cos(an(E.t))*E.A*Q().k-.2,yW(F(E.t))+1,.6],'hi');const eCa=[...document.querySelectorAll('.et')].pop();et('Centro',()=>[GX+GW-1,yW(E.h)+.4,-.3]);et('Tu desafío',()=>[xW(E.meta.t?E.meta.t[0]:2),10.95,-.3],'',()=>!!E.meta);
+const angV=()=>innerWidth<innerHeight*.8;
+const VISTAS={todo:{n:'La rueda y la curva',cam:()=>angV()?[[1,6.6,43],[.6,4.4,0]]:[[2,6.4,25],[.6,3.9,0]]},rueda:{n:'La rueda',cam:()=>[[CX+2.5,5.5,angV()?24:15],[CX,4.6,0]]},papel:{n:'La curva',cam:()=>[[GX+6.4,5.2,angV()?30:15.5],[GX+6,4.5,0]]}};
+const cfg=(s,o,v='todo')=>{pon(s,o);volar(v)};
+const PASOS=[
+ ['La rueda dibuja','La cabina amarilla tiene un lápiz. Mira qué curva deja su altura mientras gira.',()=>cfg(0)],
+ ['Amplitud y centro','La amplitud es el radio de la rueda. El centro es la altura del eje. Muévelos y mira el papel.',()=>cfg(0,{A:2,h:4})],
+ ['El período','Es lo que demora una vuelta. Si la rueda gira más rápido, ¿la curva se estira o se junta?',()=>cfg(0,{T:6})],
+ ['¿Seno o coseno?','Ahora la cabina parte arriba y la fórmula usa coseno. La forma es la misma.',()=>cfg(0,{f:1})],
+ ['El mar también sube y baja','Aquí no hay rueda, pero la misma fórmula sirve. El período es de 12,4 horas.',()=>cfg(1)],
+ ['Los días del año','En junio Santiago tiene unas 10 horas de luz y en diciembre más de 14. ¿Qué tendrías que cambiar para Punta Arenas?',()=>cfg(2)]];
+const CTL={minDistance:7,maxDistance:78,maxPolarAngle:1.55,minAzimuthAngle:-1.1,maxAzimuthAngle:1.1};
+const angosta=matchMedia('(max-width:760px)'),ubicaB=()=>{angosta.matches?$('rec').append($('gm')):$('rep').prepend($('gm'))};angosta.addEventListener('change',ubicaB);ubicaB();
+let uL=0;function alCuadro(dt,T){const q=Q();if(E.play){E.t+=dt*q.xm/(quieto?40:20);if(E.t>=q.xm){E.t=0}if(Math.abs(E.t-ultT)>q.xm/260||E.t<ultT){ultT=E.t;traza()}if(T-uL>.2||T<uL){uL=T;lee()}sucio=true}const r=E.A*q.k,H=yW(E.h),a=an(E.t);GI.rotation.z=a;CAB.forEach((g,i)=>{const b=a+i/NC*6.283;g.position.set(Math.cos(b)*r,H+Math.sin(b)*r,0);g.rotation.z=quieto?0:Math.sin(T*1.7+i)*.05;g.visible=i==0||E.s==0});const y=yW(F(E.t)),x0=CX+Math.cos(a)*r,x1=xW(E.t);PEN.position.set(x1,y,-.25);HIL.position.set((x0+x1)/2,y,-.1);HIL.scale.y=Math.max(.01,x1-x0);eCa.textContent=`${q.que}: ${nn(F(E.t),1)} ${q.u}`;if(!quieto)LUZ.forEach((m,i)=>m.scale.setScalar(.9+.25*Math.sin(T*3+i)))}
+function fichas(){}
+function inicio(){pon(0);irPaso(0,false)}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+
+/* ---------- Evaluación final ---------- */
+Evaluacion({meta:'Construir un modelo con seno o coseno a partir de un máximo, un mínimo y un período, y decir hasta dónde sirve.',
+antes:{p:'la cabina llega a 9 m como máximo y a 1 m como mínimo. ¿Cuál es la amplitud?',op:['8 m','4 m','5 m'],ok:1,por:'La amplitud va del centro al máximo. El centro está en 5 m, así que la amplitud es 4 m.'},
+retos:[
+{t:'Calca la curva',x:'Haz que tu rueda dibuje la curva verde.',pre:()=>cfg(0,{A:2,h:5,T:12,meta:{A:3,h:4,T:8,f:0}}),pista:'Mira el máximo y el mínimo de la curva verde. El centro está justo en la mitad.',ok:()=>{const m=E.meta;return !m||E.s!=0?'Vuelve a la rueda de la fortuna. Reinicia el desafío si lo necesitas.':E.h!=m.h?'El centro no calza. Promedia el máximo y el mínimo.':E.A!=m.A?'El centro está bien. La amplitud no.':E.T!=m.T?'La altura está bien. Mira cada cuánto se repite.':E.f!=m.f?'La curva verde parte en el centro y sube.':true},si:'Leíste el centro, la amplitud y el período en el gráfico. Con eso queda listo el modelo.'},
+{t:'Aviso para la caleta',x:'La marea alta es de 1,6 m y la baja es de 0,4 m. Ajusta el modelo para que la caleta sepa cuándo salir.',pre:()=>cfg(1,{A:.2,h:.8}),pista:'Centro = (máximo + mínimo) ÷ 2. Amplitud = (máximo − mínimo) ÷ 2.',ok:()=>E.s!=1?'Elige la situación de la marea.':Math.abs(E.h-1)>.01?`Con ese centro, la mitad entre la alta y la baja sería ${nn(E.h)} m.`:Math.abs(E.A-.6)>.01?`Tu marea va de ${nn(E.h-E.A)} m a ${nn(E.h+E.A)} m.`:true,si:'El centro es 1 m y la amplitud es 0,6 m. El período de 12,4 horas no cambió.'},
+{t:'Arriba a la hora justa',x:'Quieres estar en lo más alto a los 3 segundos y volver a estar arriba recién a los 15 segundos. Ajusta la rueda.',pre:()=>cfg(0,{T:16,f:1,meta:{t:[3,15]}}),pista:'Entre una vez arriba y la siguiente pasa un período completo. Después decide desde dónde parte.',ok:()=>E.s!=0?'Vuelve a la rueda.':E.T!=12?`Con tu período pasan ${nn(E.T)} segundos entre una vez arriba y la siguiente.`:E.f!=0?'El período está bien. ¿Desde dónde debe partir para demorar un cuarto de vuelta en llegar arriba?':true,si:'El período es 12 s. Al partir del centro, llega arriba en un cuarto de vuelta: 3 s.'}],
+proyecto:{met:'Aprendizaje basado en investigación',t:'Un modelo que se pueda comprobar',x:'En grupos, modelen un fenómeno que se repita y comparen su modelo con datos reales.',pasos:['Elijan uno: mareas, horas de luz, temperatura de su ciudad u otro. Busquen datos en dos fuentes y revisen quién los publica.','Calculen centro, amplitud y período. Escriban la función a mano.','Dibujen el modelo sobre los datos en una planilla o en GeoGebra.','Digan en qué momentos se equivoca más y por qué.'],crit:[['Los datos','Sin fuente','Con una fuente','Con dos fuentes comparadas'],['El modelo','No calza','Calza en parte','Calza y explicamos cada número'],['Los límites','No los vimos','Dijimos que hay error','Medimos el error y lo explicamos']]},
+prof:['Tiempo sugerido: 45 minutos con el simulador y dos o tres clases para la investigación.','Error común: usar la distancia entre máximo y mínimo como amplitud. La pregunta inicial sirve para detectarlo.','La hoja de datos puede venir del SHOA para mareas o de la Dirección Meteorológica para temperatura.']});
+</script>
+</body>
+</html>
