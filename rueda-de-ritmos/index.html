@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rueda de ritmos · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de creación musical para 5° básico en Chile, ligado al OA 5 de Música. Crea ritmos y melodías poniendo piezas en una rueda que gira y toca bombo, caja, maracas y metalófono. También: pulso, compás, ritmo, melodía, tempo, forma, pregunta y respuesta, improvisar, componer, percusión.">
+<meta name="description" content="Simulador 3D para la clase: pon piezas en una rueda que gira y crea tu propia música con bombo, caja, maracas y metalófono.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Rueda de ritmos · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: pon piezas en una rueda que gira y crea tu propia música con bombo, caja, maracas y metalófono.">
+<meta property="og:image" content="https://proyectoja.cl/img/rueda-de-ritmos.webp"><meta property="og:url" content="https://proyectoja.cl/rueda-de-ritmos/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<link rel="stylesheet" href="../simuladores-educativos/evaluacion.css">
+<style>
+#esc{background:linear-gradient(#F3D9C4,#FFF4DD 75%)}
+.gr{display:flex;flex-wrap:wrap;gap:7px}#rep .gr button{padding:0 14px}
+#est article{padding:14px 16px}#est .va{font:800 26px/1.1 var(--fd);margin:4px 0 6px}#est p{margin:0}
+.pan{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}.pan h3{margin-top:8px}@media(max-width:760px){.pan{grid-template-columns:minmax(0,1fr)}}
+#rec .gr{grid-column:1/-1;flex-wrap:nowrap;gap:5px;margin-top:4px}#rec .gr button{padding:0 8px;font-size:14px;width:auto;height:auto;min-height:44px;border-radius:99px;flex:1}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Afinando los instrumentos…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>Rueda de ritmos</h1><p>Música, 5° básico · OA 5</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div class="gr" id="gm"><button id="bplay">Tocar</button><button id="pA" aria-pressed="true">Parte A</button><button id="pB" aria-pressed="false">Parte B</button><button id="bz">Improvisa</button></div>
+   <div class="gr"><button id="bl">Vaciar la parte</button></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Tempo y forma" data-i="ctl"><h2>Tempo y forma</h2>
+<div class="pan">
+   <div><h3 data-ficha>Velocidad y volumen</h3><label class="sl" for="tp">Tempo <b id="otp"></b><input id="tp" type="range" min="50" max="160" step="2" value="96"></label><label class="sl" for="vo">Dinámica <b id="ovo"></b><input id="vo" type="range" min="1" max="4" step="1" value="3"></label></div>
+   <div><h3>Forma</h3><p class="sub">En qué orden suenan las partes.</p><div class="chips" id="fo"></div><h3>Pulsos por vuelta</h3><div class="chips" id="cm"></div></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Lo que suena" data-i="datos"><h2>Lo que suena</h2>
+<div id="est"><article class="card"><h3>Ritmo</h3><p class="va" id="d0"></p><p id="t0"></p></article><article class="card"><h3>Melodía</h3><p class="va" id="d1" style="font-size:20px;min-height:1.4em"></p><p id="t1"></p></article><article class="card"><h3>Forma</h3><p class="va" id="d2"></p><p id="t2"></p></article></div>
+
+</section>
+
+<section class="sec" id="v-eval" data-t="Evaluación" data-i="eval"></section>
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>¿El pulso y el ritmo son lo mismo?</summary><p>No. El pulso es el latido parejo que podrías marcar con el pie. El ritmo es la combinación de sonidos y silencios que se arma sobre ese pulso.</p></details>
+<details><summary>Saca una pieza de la rueda. ¿El silencio también es parte de la música?</summary><p>Sí. El silencio dura lo mismo que el sonido que reemplaza, y ayuda a que se note lo que viene después.</p></details>
+<details><summary>¿Qué cambia si subes el tempo?</summary><p>Todo suena más rápido, pero el orden de sonidos y silencios sigue igual. Por eso reconoces el mismo ritmo.</p></details>
+<details><summary>¿Por qué una melodía que termina en Do suena a final?</summary><p>En esta escala, Do es la nota de reposo. Si terminas en otra nota, queda la sensación de que falta algo.</p></details>
+<details><summary>Escucha la forma A A B A. ¿Dónde aparece lo distinto?</summary><p>En la tercera vuelta. Repetir ayuda a recordar, y cambiar despierta la atención. Muchas canciones se arman así.</p></details>
+<details><summary>Toca el pulso con el pie y uno de los ritmos con las manos. ¿Cuál te cuesta más?</summary><p>Parte lento y sube el tempo de a poco. ¿Qué te sirvió para no perder el pulso?</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-22394_bases.pdf">Música 5° básico, OA 5</a>: improvisar y crear ideas musicales con un propósito dado y un dominio adecuado de los elementos del lenguaje musical.</p><ul><li>Modelo, sonidos y preguntas: elaboración propia</li></ul>
+<p style="margin-top:12px">La evaluación final sigue el ciclo de planificar, monitorear y evaluar el propio aprendizaje que recomienda la <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition">Education Endowment Foundation</a>, y el uso formativo que plantea el <a href="https://www.curriculumnacional.cl/614/articles-332421_archivo_01.pdf">Ministerio de Educación</a>.</p></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>Cada pulso se divide en cuatro partes iguales. En la música de verdad hay otras divisiones, y quien toca adelanta o atrasa un poco los golpes.</li>
+<li>Los sonidos se crean en el computador e imitan a cada instrumento. No reemplazan tocar, cantar y escuchar en grupo.</li>
+<li>El metalófono usa cinco notas (Do, Re, Mi, Sol y La), que suenan bien juntas en cualquier orden.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script src="../simuladores-educativos/evaluacion.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Taller: luces, materiales y piezas que se repiten. luz() prende la escena; las piezas reciben (padre, medidas…, material, x, y, z). */
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2,...o}),mt=m=>typeof m=='string'?mat(m):m;
+let sol;function luz({cielo=.8,sol:f=2.5,env=.45,tam=12,pos=[-12,22,14],piso='#D9C9A5',color='#FFF1D8',alto=.8}={}){ren.toneMappingExposure=1.05;const p=new THREE.PMREMGenerator(ren);S.environment=p.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=env;S.add(new THREE.HemisphereLight('#fff',piso,cielo));sol=new THREE.DirectionalLight(color,f);sol.position.set(...pos);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-tam,right:tam,top:tam*alto,bottom:-tam*alto,near:1,far:90});sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol)}
+const en_=(g,m,p,x,y,z)=>{const o=malla(g,mt(m),p);o.position.set(x,y,z);return o};
+const bx=(p,w,h,d,m,x=0,y=0,z=0)=>en_(new THREE.BoxGeometry(w,h,d),m,p,x,y,z),ci=(p,a,b,h,m,x=0,y=0,z=0,n=32)=>en_(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z),es=(p,r,m,x=0,y=0,z=0)=>en_(new THREE.SphereGeometry(r,32,24),m,p,x,y,z),co=(p,r,h,m,x=0,y=0,z=0,n=28)=>en_(new THREE.ConeGeometry(r,h,n),m,p,x,y,z),to=(p,r,t,m,x=0,y=0,z=0,a=Math.PI*2)=>en_(new THREE.TorusGeometry(r,t,14,56,a),m,p,x,y,z);
+const palo=(p,a,b,r,m)=>{const o=en_(new THREE.CylinderGeometry(r,r,a.distanceTo(b),12),m,p,0,0,0);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5);return s};
+/* lámina o prisma a partir de una silueta, centrado en z */
+const extr=(p,s,d,m,x=0,y=0,z=0,b=.05)=>en_(new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:20}).translate(0,0,-(d-2*b)/2),m,p,x,y,z);
+/* caja de cantos redondeados y losa acostada */
+const caja=(p,w,h,d,r,m,x=0,y=0,z=0)=>{const b=Math.min(r*.6,d/3);return extr(p,rr(w-2*b,h-2*b,r),d,m,x,y,z,b)},losa=(p,w,d,r,h,m,x=0,y=0,z=0)=>{const o=caja(p,w,d,h,r,m,x,y,z);o.rotation.x=-Math.PI/2;return o};
+const curva=(P,c=false,t=.5)=>new THREE.CatmullRomCurve3(P.map(p=>V(...p)),c,'catmullrom',t),tubo=(p,P,r,m,n=60)=>en_(new THREE.TubeGeometry(P.getPointAt?P:curva(P),n,r,12),m,p,0,0,0),giro=(p,P,m,x=0,y=0,z=0,n=56)=>en_(new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),n),m,p,x,y,z);
+/* silueta suave que pasa por los puntos */
+const sil=P=>{const s=new THREE.Shape(),n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];s.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));return s};
+/* textura con texto; devuelve un material */
+const rotulo=(t,{c='#1E2A3A',f='#FFFDF6',w=256,h=256,k=.62,peso=800,op=1}={})=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}let s=h*k;do{x.font=`${peso} ${s}px "Bricolage Grotesque",system-ui`;s-=2}while(x.measureText(t).width>w*.88&&s>8);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.53);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;return new THREE.MeshStandardMaterial({map:T,roughness:.6,transparent:!f,opacity:op})};
+const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p,x,y,z);o.castShadow=false;return o};
+/* árbol de copa irregular */
+const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
+const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
+/* voz del navegador */
+function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+const NO=['Do','Re','Mi','Sol','La'],FR=[523.25,587.33,659.25,783.99,880],COL=['#FF6B4A','#FFB627','#7BD8B0','#B9A7F2'],INS=['Bombo','Caja','Maracas','Metalófono'],NC=['#E4572E','#F2A33A','#E9D04B','#4FB286','#4C94E0'];
+const FO=[['A'],['A','B'],['A','A','B','A']],VOL=['','Suave','Medio suave','Medio fuerte','Fuerte'];
+const E={play:false,tx:'Tocar',vista:'todo',etq:true,msg:'',P:{A:null,B:null},ed:'A',tempo:96,vol:3,fo:0,pul:4,vu:0,f:0,ult:-1};
+const vacio=()=>[...Array(4)].map(()=>Array(16).fill(0));E.P.A=vacio();E.P.B=vacio();
+const N=()=>E.pul*4;
+luz({tam:13,alto:.9,pos:[-9,20,11],env:.6,cielo:.7,sol:2.3,piso:'#D9B48A'});
+/* ---------- Sonido ---------- */
+let ac=null,sal,rui;function audio(){if(ac||window.__quieto)return;try{ac=new AudioContext();sal=ac.createGain();const k=ac.createDynamicsCompressor();sal.connect(k).connect(ac.destination);rui=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate);const d=rui.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){}}
+function golpe(i,n){if(!ac)return;ac.resume();sal.gain.value=[0,.12,.28,.5,.85][E.vol];const t=ac.currentTime+.01,g=ac.createGain();g.connect(sal);
+ const osc=(f,f2,d,v,ty='sine')=>{const o=ac.createOscillator(),h=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d*.5);h.gain.setValueAtTime(v,t);h.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(h).connect(g);o.start(t);o.stop(t+d)};
+ const ru=(tipo,f,d,v)=>{const s=ac.createBufferSource(),q=ac.createBiquadFilter(),h=ac.createGain();s.buffer=rui;q.type=tipo;q.frequency.value=f;h.gain.setValueAtTime(v,t);h.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(q).connect(h).connect(g);s.start(t);s.stop(t+d)};
+ if(i==0){osc(120,48,.42,1);ru('lowpass',500,.05,.4)}else if(i==1){osc(210,150,.12,.4,'triangle');ru('highpass',1600,.16,.55)}else if(i==2)ru('highpass',6000,.07,.4);else{osc(FR[n-1],0,1.1,.4);osc(FR[n-1]*3.98,0,.25,.12)}}
+/* ---------- Mesa y rueda ---------- */
+const mad=c=>br(c,{roughness:.55});ci(S,9.6,9.9,.5,mad('#B87945'),0,-.95,0,72);ci(S,1.1,1.6,.5,mad('#7A4A28'),0,-.5,0);
+const rue=new THREE.Group();S.add(rue);const R0=[2.75,4.15,5.55,6.95],AN=1.28;
+giro(rue,[[0,-.2],[7.8,-.2],[7.95,-.1],[7.95,.16],[7.8,.24],[0,.24]],mad('#E8BE86'),0,0,0,96);
+R0.forEach((r,i)=>{const g=new THREE.RingGeometry(r-AN/2+.04,r+AN/2-.04,96);const m=en_(g,mat(C(COL[i]).lerp(C('#fff'),.45),{roughness:.9}),rue,0,.25,0);m.rotation.x=-Math.PI/2;m.castShadow=false});
+ci(rue,1.55,1.75,.5,mad('#1E2A3A'),0,.4,0);ci(rue,.5,.5,.5,br('#FFB627',{metalness:.5,roughness:.3}),0,.75,0);
+/* rayos de pulso, hoyos y piezas */
+const ray=new THREE.Group();rue.add(ray);const HM=mat('#7A5A3C',{roughness:1}),HO=[],PZ=[];
+const gh=new THREE.CylinderGeometry(.3,.3,.04,20),gp=new THREE.CylinderGeometry(.4,.46,.55,24),gt=new THREE.CylinderGeometry(.62,.62,.6,10);
+for(let i=0;i<4;i++){HO.push([]);PZ.push([]);for(let k=0;k<16;k++){const h=malla(gh,HM,rue,false);h.userData={i,k};const p=new THREE.Group();rue.add(p);const m=malla(gp,br(COL[i],{roughness:.35,clearcoat:.8}),p);m.position.y=.28;const c=en_(new THREE.SphereGeometry(.2,16,12),'#FFFDF6',p,0,.52,0);c.scale.y=.45;p.userData={i,k,m,s:0};h.userData.t=en_(gt,new THREE.MeshBasicMaterial({visible:false}),rue,0,0,0);h.userData.t.userData={i,k};h.userData.t.castShadow=false;HO[i].push(h);PZ[i].push(p)}}
+const ang=k=>-k/N()*Math.PI*2; /* el paso k queda bajo el brazo cuando la rueda giró k/N de vuelta */
+function reparte(){ray.clear();for(let q=0;q<E.pul;q++){const a=q/E.pul*Math.PI*2-Math.PI/N(),b=bx(ray,.1,.05,6.1,'#1E2A3A',Math.sin(-a)*4.8,.26,Math.cos(-a)*4.8);b.rotation.y=-a;b.castShadow=false}
+ for(let i=0;i<4;i++)for(let k=0;k<16;k++){const v=k<N(),a=ang(k),x=Math.sin(a)*R0[i],z=Math.cos(a)*R0[i];HO[i][k].visible=v;HO[i][k].position.set(x,.27,z);HO[i][k].scale.setScalar(k%4?.7:1);const t=HO[i][k].userData.t;t.position.set(x,.4,z);t.visible=v;PZ[i][k].position.set(x,.25,z)}}
+/* brazo lector, atrás */
+const BR=new THREE.Group();BR.rotation.y=Math.PI;S.add(BR);caja(BR,1.2,2.6,1,.2,br('#2F4A6B'),0,.4,9);caja(BR,.55,.42,8,.15,br('#3E6FB8',{clearcoat:.7}),0,1.85,5.4);
+const MZ=R0.map((r,i)=>{const g=new THREE.Group();g.position.set(0,1.75,r);BR.add(g);ci(g,.09,.09,.7,br('#E8E8E8',{metalness:.7,roughness:.25}),0,-.2,0);es(g,.24,br(COL[i],{clearcoat:1}),0,-.5,0);return g});
+/* ---------- Instrumentos, detrás de la rueda ---------- */
+const IN=[];const inst=(x,z,ry=0)=>{const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;S.add(g);IN.push({g,s:0,y:0});return g};
+{const g=inst(-9.5,-6.2,.5);const c=new THREE.Group();c.rotation.x=1.35;c.position.y=2.1;g.add(c);ci(c,2.3,2.3,2.4,mad('#A9532B'),0,0,0,48);for(const s of[-1,1]){to(c,2.36,.17,mad('#5B331C'),0,s*1.15,0).rotation.x=Math.PI/2;ci(c,2.25,2.25,.1,mat('#F3E3C4',{roughness:.7}),0,s*1.22,0,48)}for(let k=0;k<16;k++){const a=k/16*6.283,b=(k+.5)/16*6.283,d=(k+1)/16*6.283;palo(c,V(Math.cos(a)*2.4,1.1,Math.sin(a)*2.4),V(Math.cos(b)*2.4,-1.1,Math.sin(b)*2.4),.04,'#FFF4DD');palo(c,V(Math.cos(b)*2.4,-1.1,Math.sin(b)*2.4),V(Math.cos(d)*2.4,1.1,Math.sin(d)*2.4),.04,'#FFF4DD')}caja(g,3.2,.5,1.6,.15,mad('#7A4A28'),0,-.45,0)}
+{const g=inst(-3.4,-9.6,.15);ci(g,1.5,1.5,1,br('#C9D3DE',{metalness:.6,roughness:.25}),0,2.6,0,48);for(const s of[-1,1])to(g,1.55,.1,br('#FFB627',{metalness:.5,roughness:.3}),0,2.6+s*.5,0).rotation.x=Math.PI/2;ci(g,1.46,1.46,.06,mat('#FFFDF6'),0,3.14,0,48);for(let k=0;k<3;k++){const a=k*2.094+.5;palo(g,V(0,1.6,0),V(Math.cos(a)*1.3,-.7,Math.sin(a)*1.3),.08,br('#8C97A5',{metalness:.8,roughness:.3}))}palo(g,V(0,2,0),V(0,1.1,0),.13,br('#8C97A5',{metalness:.8,roughness:.3}));for(const s of[-1,1])palo(g,V(s*.2,3.24,.2),V(s*1.5,3.5,2.1),.07,mad('#D9A163'))}
+{const g=inst(2.8,-9.4);for(const s of[-1,1]){const h=new THREE.Group();h.position.set(s*.95,.4,0);h.rotation.z=-s*.28;g.add(h);palo(h,V(0,-1,0),V(0,1.4,0),.2,mad('#8A5A34'));const b=es(h,.95,br('#7BD8B0',{clearcoat:.9}),0,2.3,0);b.scale.y=1.2;for(const [y,c] of[[2,'#FF6B4A'],[2.5,'#FFFDF6']])to(h,.93,.07,c,0,y,0).rotation.x=Math.PI/2}caja(g,3.6,.4,1.6,.15,mad('#7A4A28'),0,-.5,0)}
+const BA=[];{const g=inst(9.6,-5.6,-.5);for(const z of[-1,1]){const b=bx(g,6.2,.5,.4,mad('#A9743F'),0,1,z*.95);b.rotation.y=z*.06}for(const x of[-2.6,2.6])for(const z of[-.8,.8])ci(g,.14,.18,1.7,mad('#7A4A28'),x,.1,z);NO.forEach((n,i)=>{const b=caja(g,1,.22,3.3-i*.28,.1,br(NC[i],{metalness:.35,roughness:.25,clearcoat:.8}),-2.4+i*1.2,1.42,0);const p=plano(g,.8,.8,rotulo(n,{f:null,c:'#1E2A3A',k:.6,w:200,h:200}),-2.4+i*1.2,1.56,.5);p.rotation.x=-Math.PI/2;BA.push({b,s:0})})}
+/* ---------- Edición ---------- */
+const pat=()=>E.P[E.ed],suena=()=>FO[E.fo][E.vu%FO[E.fo].length];
+function pon(i,k){const p=pat();if(i==3){p[3][k]=(p[3][k]+1)%6;if(p[3][k])toca(3,p[3][k])}else{p[i][k]=p[i][k]?0:1;if(p[i][k])toca(i,1)}E.msg='';estado()}
+function toca(i,n){audio();golpe(i,n);IN[i].s=1;MZ[i].userData.s=1;if(i==3)BA[n-1].s=1}
+const de=(s)=>[...s].map(c=>c=='.'?0:+c);
+function carga(a,b,q={}){const m=L=>L.map(s=>de(s.padEnd(16,'.')).slice(0,16));E.P.A=m(a);E.P.B=b?m(b):vacio();Object.assign(E,{ed:'A',fo:0,pul:4,tempo:96,vol:3,vu:0,f:0,ult:-1,msg:''},q);E.f=0;reparte();estado()}
+function improvisa(){const p=vacio(),n=N();for(let k=0;k<n;k+=2){if(k%8==0||Math.random()<.18)p[0][k]=1;if(k%8==4||Math.random()<.08)p[1][k]=1;if(Math.random()<.8)p[2][k]=1}let q=Math.floor(Math.random()*5);for(let k=0;k<n;k+=2)if(Math.random()<.55){q=clamp(q+Math.round(Math.random()*4-2),0,4);p[3][k]=q+1}let u=15;while(u>=0&&!p[3][u])u--;if(u>=0&&E.ed=='B')p[3][u]=1;E.P[E.ed]=p;E.msg=`<b>Una idea para la parte ${E.ed}.</b> Escúchala y cambia lo que no te guste.`;estado();if(!E.play){audio();jugar(true)}}
+/* ---------- Información ---------- */
+$('fo').innerHTML=FO.map((f,i)=>`<button data-i="${i}">${f.join(' ')}</button>`).join('');$('cm').innerHTML=[3,4].map(n=>`<button data-n="${n}">${n} pulsos</button>`).join('');
+const cuenta=(p,i)=>p[i].slice(0,N()).filter(Boolean).length,mel=p=>p[3].slice(0,N()).filter(Boolean);
+function estado(){const p=pat(),g=[0,1,2].reduce((a,i)=>a+cuenta(p,i),0),m=mel(p);
+ for(let i=0;i<4;i++)for(let k=0;k<16;k++){const o=PZ[i][k];o.visible=k<N()&&!!p[i][k];if(i==3&&p[3][k])o.userData.m.material.color.set(NC[p[3][k]-1]);o.scale.y=i==3&&p[3][k]?.7+p[3][k]*.18:1}
+ $('pA').setAttribute('aria-pressed',E.ed=='A');$('pB').setAttribute('aria-pressed',E.ed=='B');[...$('fo').children].forEach((b,i)=>b.setAttribute('aria-pressed',i==E.fo));[...$('cm').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==E.pul));
+ $('tp').value=E.tempo;$('otp').textContent=E.tempo+' pulsos por minuto';$('vo').value=E.vol;$('ovo').textContent=VOL[E.vol];
+ $('d0').textContent=`${g} ${g==1?'golpe':'golpes'}`;$('t0').textContent=`Parte ${E.ed}: bombo ${cuenta(p,0)}, caja ${cuenta(p,1)} y maracas ${cuenta(p,2)}, en ${N()} tiempos.`;
+ $('d1').textContent=m.length?m.map(n=>NO[n-1]).join(' '):'Sin notas';$('t1').textContent=!m.length?'Toca el anillo de afuera para poner notas.':m.at(-1)==1?'Termina en Do: suena a final.':`Termina en ${NO[m.at(-1)-1]}: suena a que sigue.`;
+ $('d2').textContent=FO[E.fo].join(' ');$('t2').textContent=E.fo==0?'Una sola parte que se repite.':E.fo==1?'Dos partes distintas, como una pregunta y su respuesta.':'La parte A vuelve después del contraste.';
+ $('aviso').innerHTML=E.msg||`<b>Parte ${E.ed}.</b> Toca los hoyos de la rueda para poner o sacar piezas.`;sucio=true}
+INS.forEach((n,i)=>et(n,()=>{const g=IN[i].g.position;return[g.x,[5,4.4,4.6,2.9][i],g.z]},'',()=>E.vista!='alto'));
+const nr=et('',()=>[0,2.9,-5],'hi');
+const angV=()=>innerWidth<innerHeight*.8;
+const VISTAS={todo:{n:'Todo',cam:()=>angV()?[[0,25,14],[0,0,-.6]]:[[0,19.5,20.5],[0,.2,-.9]]},alto:{n:'Desde arriba',cam:()=>[[0,28,.5],[0,0,.4]]},met:{n:'El metalófono',cam:()=>[[4.5,8,5.5],[9,1,-5.4]]},per:{n:'La percusión',cam:()=>[[-4,7,5],[-5,1.6,-8]]}};
+const PASOS=[
+ ['El pulso','El bombo suena en cada pulso, parejo como un latido. Toca «Tocar» y síguelo con el pie.',()=>{carga(['1...1...1...1...','','','']);volar('todo')}],
+ ['Sonidos y silencios','Ahora hay ritmo: la caja responde al bombo y las maracas llenan los espacios. ¿Dónde hay silencio?',()=>{carga(['1.....1.1.......','....1.......1...','1.1.1.1.1.1.1.1.','']);volar('todo')}],
+ ['Una melodía','El anillo de afuera toca el metalófono. Cada vez que tocas la misma pieza sube una nota: Do, Re, Mi, Sol y La.',()=>{carga(['1.......1.......','....1.......1...','','1...2...3.4.3...']);volar('todo')}],
+ ['Pregunta y respuesta','La parte A termina en Sol y deja una pregunta. La parte B vuelve a Do y responde.',()=>{carga(['1.......1.......','....1.......1...','1.1.1.1.1.1.1.1.','3.3.4...5.5.4...'],['1.......1.......','....1.......1...','1.1.1.1.1.1.1.1.','4.3.2...2.3.1...'],{fo:1});volar('todo')}],
+ ['Tres pulsos','Con tres pulsos por vuelta la música se mece como un vals. Cuenta uno, dos, tres.',()=>{carga(['1...........','....1...1...','','3...4...5...'],['1...........','....1...1...','','3...2...1...'],{pul:3,fo:1,tempo:120});volar('todo')}],
+ ['Tu creación','La rueda está vacía. Decide para qué es tu música: bailar, dormir, dar suspenso. Después ponle piezas.',()=>{carga(['','','','']);volar('todo')}]];
+const CTL={minDistance:9,maxDistance:62,maxPolarAngle:1.42};
+$('bplay').onclick=()=>{audio();jugar(!E.play)};$('pA').onclick=()=>{E.ed='A';E.msg='';estado()};$('pB').onclick=()=>{E.ed='B';E.msg='';if(E.fo==0)E.fo=1;estado()};$('bz').onclick=improvisa;$('bl').onclick=()=>{E.P[E.ed]=vacio();E.msg='';estado()};
+$('tp').oninput=e=>{E.tempo=+e.target.value;estado()};$('vo').oninput=e=>{E.vol=+e.target.value;estado()};
+$('fo').onclick=e=>{const i=e.target.dataset.i;if(i){E.fo=+i;E.vu=0;estado()}};$('cm').onclick=e=>{const n=e.target.dataset.n;if(n){E.pul=+n;E.f=0;E.ult=-1;reparte();estado()}};
+alTocar(()=>[...HO.flat().map(h=>h.userData.t),...IN.map(i=>i.g)],h=>{const u=h.object.userData;if(u.k!=null)return pon(u.i,u.k);const i=IN.findIndex(q=>{let o=h.object;while(o&&o!=q.g)o=o.parent;return o});if(i>=0){const b=BA.findIndex(q=>q.b==h.object);toca(i,b>=0?b+1:1);sucio=true}});
+const angosta=matchMedia('(max-width:760px)'),ubicaB=()=>{angosta.matches?$('rec').append($('gm')):$('rep').prepend($('gm'))};angosta.addEventListener('change',ubicaB);ubicaB();
+let nrT='';
+function alCuadro(dt){let v=false;if(E.play){v=true;E.f+=dt*E.tempo/60*4;if(E.f>=N()){E.f-=N();E.vu++;E.ult=-1}const k=Math.floor(E.f);if(k!=E.ult&&k<N()){E.ult=k;const L=suena();if(L!=E.ed&&k==0&&E.fo){E.ed=L;estado()}const p=E.P[L];for(let i=0;i<4;i++)if(p[i][k]){toca(i,p[i][k]);PZ[i][k].userData.s=1}}}
+ rue.rotation.y=Math.PI+E.f/N()*Math.PI*2;const t=E.play?`${suena()} · pulso ${Math.floor(E.f/4)+1}`:'Aquí suena';if(t!=nrT){nr.e.textContent=nrT=t;v=true}
+ const baja=(o,k)=>{if(o.s>0){o.s=Math.max(0,o.s-dt*k);v=true}return o.s||0};
+ IN.forEach((q,i)=>{const s=baja(q,5);q.g.position.y=s*(i==2?.8:.18);q.g.rotation.z=i==2?Math.sin(s*14)*.16*s:0;q.g.scale.setScalar(1+.06*s)});MZ.forEach(m=>m.position.y=1.75-.55*baja(m.userData,9));BA.forEach(b=>b.b.position.y=1.42-.14*baja(b,6));PZ.flat().forEach(o=>{const s=baja(o.userData,4);o.userData.m.material.emissive.set(COL[o.userData.i]).multiplyScalar(s*.6)});if(v)sucio=true}
+function fichas(){}
+function inicio(){reparte();PASOS[1][2]();irPaso(0,false);carga(['1...1...1...1...','','',''])}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+
+/* ---------- Evaluación final ---------- */
+Evaluacion({meta:'Crear una idea musical con un propósito, y poder explicar qué decidiste con el ritmo, la melodía, el tempo y la forma.',
+antes:{p:'¿qué hace que reconozcas un ritmo aunque lo toquen más rápido?',op:['Los instrumentos que suenan','El orden de sonidos y silencios','El volumen'],ok:1,por:'Si cambias el tempo, el orden de sonidos y silencios se mantiene. Por eso un ritmo se reconoce con las palmas, con un bombo, lento o rápido.'},
+retos:[
+{t:'Marca el pulso',x:'La rueda tiene 4 pulsos. Pon el bombo en cada pulso, y en ninguna otra parte.',pre:()=>carga(['','','','']),pista:'El bombo es el anillo de más adentro. Las líneas oscuras de la rueda muestran dónde empieza cada pulso.',ok:()=>{const b=E.P[E.ed][0].slice(0,N()),q=b.map((v,k)=>v?k:-1).filter(k=>k>=0);return q.length==E.pul&&q.every(k=>k%4==0)||(q.length<E.pul?`Hay ${q.length} de ${E.pul} golpes de bombo. Falta alguno.`:'Hay golpes que no caen justo al comienzo de un pulso. Escucha: ¿suena parejo?')},si:'El bombo suena parejo, al comienzo de cada pulso.'},
+{t:'Pregunta y respuesta',x:'Crea dos partes con melodía, de al menos 3 notas cada una. La parte A tiene que quedar como pregunta y la parte B, como respuesta. Usa la forma A B.',pre:()=>carga(['1.......1.......','','',''],['1.......1.......','','',''],{fo:1}),pista:'Una melodía que termina en Do suena a final. ¿En qué nota debería terminar la pregunta? Cambia de parte con los botones Parte A y Parte B.',ok:()=>{const a=mel(E.P.A),b=mel(E.P.B);return a.length<3||b.length<3?`La parte A tiene ${a.length} notas y la parte B tiene ${b.length}. Cada una necesita al menos 3.`:E.fo==0?'Falta que suenen las dos partes. Elige la forma A B en «Tempo y forma».':a.at(-1)==1?'La parte A termina en Do, y eso suena a final. Déjala abierta.':b.at(-1)!=1?`La parte B termina en ${NO[b.at(-1)-1]} y todavía suena a pregunta. ¿Qué nota da reposo?`:true},si:'La parte A queda abierta y la parte B descansa en Do. Cántalas y siente la diferencia.'},
+{t:'Música para dormir',x:'Una guagua se tiene que dormir. Cambia esta música para ese propósito: el tempo, el volumen y los golpes.',pre:()=>carga(['1.1.1.1.1.1.1.1.','..1...1...1...1.','1111111111111111','5.4.5.4.3.4.5.5.'],null,{tempo:150,vol:4}),pista:'Piensa en cómo te cantaban para dormir: lento, suave y con pocos sonidos. El tempo y la dinámica están en «Tempo y forma».',ok:()=>{const p=E.P.A,g=cuenta(p,0)+cuenta(p,1)+cuenta(p,2);return E.tempo>84?`Va a ${E.tempo} pulsos por minuto. Todavía es muy movida.`:E.vol>2?'Todavía suena fuerte. Baja la dinámica.':g>8?`Tiene ${g} golpes. Deja más silencio.`:mel(p).length<3?'Quedó sin melodía. Una canción de cuna necesita algo que cantar.':true},si:'Lenta, suave, con espacios y con una melodía. Tus decisiones calzan con el propósito.'}],
+proyecto:{met:'Aprendizaje basado en proyectos',t:'La banda sonora de un momento del colegio',x:'En grupos de 3 o 4, elijan un momento real del colegio (la entrada, el recreo, una despedida) y creen música para él.',pasos:['Escriban en una frase el propósito: qué quieren que sienta quien escucha.','Creen dos partes en la rueda y anoten sus decisiones: tempo, volumen, instrumentos y forma.','Pásenla a sus cuerpos e instrumentos: palmas, mesa, voz, metalófono.','Muéstrenla sin decir el propósito. ¿El resto del curso lo adivinó? Ajusten lo que haga falta.'],crit:[['Propósito','Todavía no se nota','Se nota en algunas partes','Todas las decisiones apuntan al propósito'],['Pulso en conjunto','Nos perdemos seguido','Nos perdemos y volvemos','Tocamos juntos de principio a fin'],['Forma musical','Una sola idea que se repite','Dos partes distintas','Dos partes que se responden']]},
+prof:['Tiempo sugerido: 10 minutos para la etapa Planifico y el primer desafío, 15 para los otros dos y una clase para el proyecto.','En el último desafío hay muchas soluciones válidas. Pide que comparen dos versiones y expliquen qué decidieron.']});
+</script>
+</body>
+</html>

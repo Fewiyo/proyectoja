@@ -1,0 +1,30 @@
+/* Evaluación final: etapas, desafíos y bitácora. Acompaña a evaluacion.js. */
+#v-eval{background:var(--calido)}
+#v-eval h3{margin:20px 0 8px;font-size:18px}#v-eval .chips{margin-bottom:6px}
+#v-eval .chips button{min-height:44px;font-size:15px;text-align:left;border-radius:14px;padding:6px 14px;line-height:1.25}
+.ev-tabs{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 3px 8px 0}.ev-tabs button{flex:none;box-shadow:none;padding:0 14px 0 6px;display:flex;align-items:center;gap:8px}
+.ev-tabs i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--tinta);color:#fff;font-style:normal;font-size:14px}
+.ev-meta{font-size:17px;margin:10px 0 0}
+.ev-sig{display:block;margin-top:22px;background:var(--menta)}.ev-am,#rec .ev-am{background:var(--ambar)}
+.ev-l{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+.ev-l li{background:var(--blanco);border:2px solid var(--tinta);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;justify-content:space-between;align-items:flex-start}.ev-l li.si{background:#DDF5EA}
+#v-eval .ev-l h3{margin:0 0 4px}.ev-l p{margin:0 0 4px}
+.ev-t{border-collapse:collapse;width:100%;max-width:720px;margin:0 0 10px}.ev-t th,.ev-t td{text-align:left;padding:8px 10px 8px 0;border-bottom:2px solid var(--tinta);font-size:15px;vertical-align:top}.ev-t th{font:700 14px/1.2 var(--fd)}
+.ev-b{display:inline-flex;gap:3px;margin-right:8px}.ev-b i{width:12px;height:12px;border:2px solid var(--tinta);border-radius:3px;background:var(--blanco)}.ev-b .on{background:var(--ambar)}
+.ev-f{background:var(--blanco);border:2px solid var(--tinta);border-radius:14px;padding:10px 14px}.ev-f.si{background:#DDF5EA}
+.ev-r{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}.ev-r label{font-weight:600;font-size:15px}
+.ev-r textarea{display:block;width:100%;margin-top:5px;font:16px/1.4 var(--fb);color:var(--tinta);background:var(--blanco);border:2px solid var(--tinta);border-radius:12px;padding:9px 11px;resize:vertical}
+.ev-p{margin:0;padding-left:22px;max-width:68ch}.ev-p li{margin-bottom:6px}
+.ev-c{border-top:2px solid var(--tinta);padding:10px 0 6px}.ev-c h4{font:700 16px/1.3 var(--fd);margin:0 0 6px}.ev-n{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:start}.ev-n>span{padding-top:11px;font-size:14px;font-weight:600}
+#ev-bit{background:var(--blanco);border:2px solid var(--tinta);border-radius:16px;padding:16px 18px;margin-top:12px}#v-eval #ev-bit h3{margin:0 0 6px}
+#ev-bit dl,#ev-imp dl{margin:0}#ev-bit dl div{display:grid;grid-template-columns:minmax(120px,230px) 1fr;gap:4px 16px;padding:7px 0;border-top:1px solid #1E2A3A33}#ev-bit dt{font-weight:700;font-size:15px}#ev-bit dd{margin:0;overflow-wrap:anywhere}
+.ev-a{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 10px}.ev-pr{margin-top:22px}
+#rec.ev-on{grid-template-columns:minmax(0,1fr)}#rec.ev-on>.tx,#rec.ev-on>#rx,#rec.ev-on>#ra,#rec.ev-on>#rs{display:none}
+#ev-m{grid-column:1/-1}#ev-m h3{font-size:18px}#ev-m p{margin:3px 0 10px;font-size:16px;line-height:1.4}#ev-m p.si{font-weight:500}
+.ev-mt{display:flex;justify-content:space-between;align-items:center;margin-bottom:2px}.ev-mt span{font:600 13px/1.3 var(--fb);color:var(--suave)}
+#rec #ev-m button{display:inline-block;width:auto;height:auto;min-height:44px;padding:6px 16px;font-size:15px}#rec .ev-mt button{min-height:36px;padding:2px 14px;font-size:14px;box-shadow:none}
+.ev-mb{display:flex;flex-wrap:wrap;gap:8px}.ev-mb button{flex:0 1 auto}
+#ev-imp{display:none}
+@media(max-width:760px){.ev-n{grid-template-columns:1fr;gap:2px}.ev-n>span{padding:2px 0}#ev-bit dl div{grid-template-columns:1fr}.ev-mb button{flex:1}#ev-m p{font-size:15px;margin-bottom:8px}#ev-m h3{font-size:17px}}
+@media print{html,body{height:auto!important;overflow:visible!important;background:#fff}body>*:not(#ev-imp){display:none!important}#ev-imp{display:block;font:14px/1.45 var(--fb);color:#000}#ev-imp dl div{padding:7px 0;border-top:1px solid #999;break-inside:avoid}#ev-imp dt{font-weight:700}#ev-imp dd{margin:2px 0 0;min-height:1.4em}}
+#rec.ev-on .gr{margin-top:12px;padding-top:10px;border-top:2px solid var(--calido)}

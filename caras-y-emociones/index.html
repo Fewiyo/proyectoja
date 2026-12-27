@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Caras y emociones · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D sobre emociones para 5° básico en Chile, ligado al OA 2 de Orientación. Mueve cejas, ojos, boca y hombros para armar expresiones, y prueba formas de decir lo que sientes según cómo afectan a otra persona. También: reconocer emociones, expresar emociones, empatía, convivencia, comunicación, mensajes yo, regulación emocional.">
+<meta name="description" content="Simulador 3D para la clase: arma expresiones con cejas, ojos y boca, y prueba cómo decir lo que sientes sin dañar.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Caras y emociones · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: arma expresiones con cejas, ojos y boca, y prueba cómo decir lo que sientes sin dañar.">
+<meta property="og:image" content="https://proyectoja.cl/img/caras-y-emociones.webp"><meta property="og:url" content="https://proyectoja.cl/caras-y-emociones/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<link rel="stylesheet" href="../simuladores-educativos/evaluacion.css">
+<style>
+#esc{background:linear-gradient(#DCD3F7,#FFEFE0 80%)}
+.gr{display:flex;flex-wrap:wrap;gap:7px}#rep .gr button{padding:0 14px}
+#est article{padding:14px 16px}#est .va{font:800 26px/1.1 var(--fd);margin:4px 0 6px}#est p{margin:0}
+.pan{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}.pan h3{margin:10px 0 6px}@media(max-width:760px){.pan{grid-template-columns:minmax(0,1fr)}}.pan .chips button{text-align:left}
+.et.glo{white-space:normal;width:230px;font:600 15px/1.35 var(--fb);padding:8px 12px;border-radius:14px}.et.glo.b{background:#EAF6FF}@media(max-width:760px){.et.glo{width:158px;font-size:13px;padding:6px 9px;line-height:1.28}}
+#rec .gr{grid-column:1/-1;flex-wrap:nowrap;gap:5px;margin-top:4px}#rec .gr button{padding:0 6px;font-size:14px;width:auto;height:auto;min-height:44px;border-radius:99px;flex:1}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Preparando las caras…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>Caras y emociones</h1><p>Orientación, 5° básico · OA 2</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div class="gr" id="gm"><button id="bplay">Decirlo</button><button id="b0">Explotar</button><button id="b1">Callar</button><button id="bs">Otra situación</button></div>
+   <p class="sub" id="si" style="flex:1 1 100%;font-size:15px"></p>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Cara y palabras" data-i="ctl"><h2>Cara y palabras</h2>
+<div class="pan">
+   <div><h3 data-ficha>Arma una cara</h3><div class="chips" id="em"></div><label class="sl" for="k_in">Intensidad <b id="o_in"></b><input id="k_in" type="range" min="0" max="100" step="5" value="100"></label>
+   <label class="sl" for="k_ci">Cejas arriba o abajo<input id="k_ci" type="range" min="-100" max="100" step="5"></label><label class="sl" for="k_cf">Centro de las cejas<input id="k_cf" type="range" min="-100" max="100" step="5"></label><label class="sl" for="k_oj">Ojos<input id="k_oj" type="range" min="20" max="130" step="5"></label><label class="sl" for="k_bo">Puntas de la boca<input id="k_bo" type="range" min="-100" max="100" step="5"></label><label class="sl" for="k_ab">Boca abierta<input id="k_ab" type="range" min="0" max="100" step="5"></label></div>
+   <div><h3>Arma lo que dices</h3><p class="sub">Elige una parte de cada grupo y toca «Decirlo».</p><h3>Me siento…</h3><div class="chips" id="f0"></div><h3>cuando…</h3><div class="chips" id="f1"></div><h3>y me gustaría…</h3><div class="chips" id="f2"></div></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Qué se nota y qué llega" data-i="datos"><h2>Qué se nota y qué llega</h2>
+<div id="est"><article class="card"><h3>La cara de Ale</h3><p class="va" id="d0"></p><p id="t0"></p></article><article class="card"><h3>Lo que dice</h3><p class="va" id="d1" style="font-size:18px;line-height:1.3"></p><p id="t1"></p></article><article class="card"><h3>Cómo le llega a Cris</h3><p class="va" id="d2"></p><p id="t2"></p></article></div>
+
+</section>
+
+<section class="sec" id="v-eval" data-t="Evaluación" data-i="eval"></section>
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>¿Hay emociones buenas y malas?</summary><p>No. Todas avisan algo: el miedo, que hay un riesgo; la rabia, que algo te parece injusto; la pena, que perdiste algo que te importa. Lo que puedes elegir es cómo expresarlas.</p></details>
+<details><summary>¿Se puede saber qué siente alguien solo mirando su cara?</summary><p>No con seguridad. La cara da pistas, pero la misma expresión puede significar cosas distintas según la persona y la situación. Lo mejor es preguntar.</p></details>
+<details><summary>¿Qué diferencia hay entre decir «me dio rabia cuando se rompió mi cuaderno» y «eres un desastre»?</summary><p>La primera cuenta lo que pasó y lo que sientes. La segunda juzga a la otra persona, que se va a defender en vez de escuchar.</p></details>
+<details><summary>Callar, ¿es siempre una mala idea?</summary><p>No. A veces conviene esperar a que baje la intensidad. Pero si nunca lo dices, la otra persona no sabe qué te pasa.</p></details>
+<details><summary>¿Qué cambia en el cuerpo cuando sientes miedo o rabia?</summary><p>Suben los hombros, se aprieta la boca, el corazón late más rápido. Notarlo a tiempo ayuda a elegir qué hacer.</p></details>
+<details><summary>Piensa en la última vez que alguien entendió cómo te sentías. ¿Qué hizo esa persona?</summary><p>¿Qué podrías hacer tú para que otra persona sienta lo mismo?</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-22394_bases.pdf">Orientación 5° básico, OA 2</a>: distinguir y describir emociones, y reconocer y practicar formas apropiadas de expresarlas, considerando el posible impacto en otros.</p><ul><li>Por qué una cara no basta para saber qué siente alguien: <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6640856/">Barrett y otros (2019), Emotional Expressions Reconsidered</a></li><li>Modelo, situaciones y preguntas: elaboración propia</li></ul>
+<p style="margin-top:12px">La evaluación final sigue el ciclo de planificar, monitorear y evaluar el propio aprendizaje que recomienda la <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition">Education Endowment Foundation</a>, y el uso formativo que plantea el <a href="https://www.curriculumnacional.cl/614/articles-332421_archivo_01.pdf">Ministerio de Educación</a>.</p></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>Las expresiones son ejemplos. Las personas, las familias y las culturas muestran sus emociones de formas distintas, y hay quienes las muestran poco.</li>
+<li>La respuesta de Cris sigue una regla simple. En la vida real también importan el tono, el momento y la confianza que se tengan.</li>
+<li>Si algo te hace daño o te da miedo, no tienes que resolverlo por tu cuenta: habla con una persona adulta de confianza.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script src="../simuladores-educativos/evaluacion.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Taller: luces, materiales y piezas que se repiten. luz() prende la escena; las piezas reciben (padre, medidas…, material, x, y, z). */
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2,...o}),mt=m=>typeof m=='string'?mat(m):m;
+let sol;function luz({cielo=.8,sol:f=2.5,env=.45,tam=12,pos=[-12,22,14],piso='#D9C9A5',color='#FFF1D8',alto=.8}={}){ren.toneMappingExposure=1.05;const p=new THREE.PMREMGenerator(ren);S.environment=p.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=env;S.add(new THREE.HemisphereLight('#fff',piso,cielo));sol=new THREE.DirectionalLight(color,f);sol.position.set(...pos);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-tam,right:tam,top:tam*alto,bottom:-tam*alto,near:1,far:90});sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol)}
+const en_=(g,m,p,x,y,z)=>{const o=malla(g,mt(m),p);o.position.set(x,y,z);return o};
+const bx=(p,w,h,d,m,x=0,y=0,z=0)=>en_(new THREE.BoxGeometry(w,h,d),m,p,x,y,z),ci=(p,a,b,h,m,x=0,y=0,z=0,n=32)=>en_(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z),es=(p,r,m,x=0,y=0,z=0)=>en_(new THREE.SphereGeometry(r,32,24),m,p,x,y,z),co=(p,r,h,m,x=0,y=0,z=0,n=28)=>en_(new THREE.ConeGeometry(r,h,n),m,p,x,y,z),to=(p,r,t,m,x=0,y=0,z=0,a=Math.PI*2)=>en_(new THREE.TorusGeometry(r,t,14,56,a),m,p,x,y,z);
+const palo=(p,a,b,r,m)=>{const o=en_(new THREE.CylinderGeometry(r,r,a.distanceTo(b),12),m,p,0,0,0);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5);return s};
+/* lámina o prisma a partir de una silueta, centrado en z */
+const extr=(p,s,d,m,x=0,y=0,z=0,b=.05)=>en_(new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:20}).translate(0,0,-(d-2*b)/2),m,p,x,y,z);
+/* caja de cantos redondeados y losa acostada */
+const caja=(p,w,h,d,r,m,x=0,y=0,z=0)=>{const b=Math.min(r*.6,d/3);return extr(p,rr(w-2*b,h-2*b,r),d,m,x,y,z,b)},losa=(p,w,d,r,h,m,x=0,y=0,z=0)=>{const o=caja(p,w,d,h,r,m,x,y,z);o.rotation.x=-Math.PI/2;return o};
+const curva=(P,c=false,t=.5)=>new THREE.CatmullRomCurve3(P.map(p=>V(...p)),c,'catmullrom',t),tubo=(p,P,r,m,n=60)=>en_(new THREE.TubeGeometry(P.getPointAt?P:curva(P),n,r,12),m,p,0,0,0),giro=(p,P,m,x=0,y=0,z=0,n=56)=>en_(new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),n),m,p,x,y,z);
+/* silueta suave que pasa por los puntos */
+const sil=P=>{const s=new THREE.Shape(),n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];s.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));return s};
+/* textura con texto; devuelve un material */
+const rotulo=(t,{c='#1E2A3A',f='#FFFDF6',w=256,h=256,k=.62,peso=800,op=1}={})=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}let s=h*k;do{x.font=`${peso} ${s}px "Bricolage Grotesque",system-ui`;s-=2}while(x.measureText(t).width>w*.88&&s>8);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.53);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;return new THREE.MeshStandardMaterial({map:T,roughness:.6,transparent:!f,opacity:op})};
+const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p,x,y,z);o.castShadow=false;return o};
+/* árbol de copa irregular */
+const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
+const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
+/* voz del navegador */
+function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+/* Esculpido: une formas simples con bordes suaves y entrega una sola malla (surface nets). */
+const seg=(x,y,z,ax,ay,az_,bx,by,bz,r,q=r)=>{const dx=bx-ax,dy=by-ay,dz=bz-az_,t=clamp(((x-ax)*dx+(y-ay)*dy+(z-az_)*dz)/(dx*dx+dy*dy+dz*dz),0,1);return Math.hypot(x-ax-dx*t,y-ay-dy*t,z-az_-dz*t)-r-(q-r)*t};
+const eli=(x,y,z,a,b,c)=>{const k=Math.hypot(x/a,y/b,z/c),g=Math.hypot(x/a/a,y/b/b,z/c/c);return g<1e-6?-Math.min(a,b,c):k*(k-1)/g};
+const une=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25}, quita=(a,b,k)=>-une(-a,b,k);
+function esculpir(f,[x0,y0,z0],[x1,y1,z1],p,col){
+ const nx=Math.ceil((x1-x0)/p)+1,ny=Math.ceil((y1-y0)/p)+1,nz=Math.ceil((z1-z0)/p)+1,V=new Float32Array(nx*ny*nz),id=new Int32Array(nx*ny*nz).fill(-1),P=[],N=[],I=[],K=[],sx=1,sy=nx,sz=nx*ny;
+ for(let k=0,q=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)V[q++]=f(x0+i*p,y0+j*p,z0+k*p);
+ const E8=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],v=new Array(8);
+ for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const q=i+j*sy+k*sz;let m=0;for(let c=0;c<8;c++){v[c]=V[q+(c&1)+(c>>1&1)*sy+(c>>2)*sz];if(v[c]<0)m++}if(!m||m==8)continue;
+  let X=0,Y=0,Z=0,n=0;for(const[a,b]of E8)if(v[a]<0!=v[b]<0){const t=v[a]/(v[a]-v[b]);X+=mix(a&1,b&1,t);Y+=mix(a>>1&1,b>>1&1,t);Z+=mix(a>>2,b>>2,t);n++}
+  X=x0+(i+X/n)*p;Y=y0+(j+Y/n)*p;Z=z0+(k+Z/n)*p;id[q]=P.length/3;P.push(X,Y,Z);const e=p*.4,g=[f(X+e,Y,Z)-f(X-e,Y,Z),f(X,Y+e,Z)-f(X,Y-e,Z),f(X,Y,Z+e)-f(X,Y,Z-e)],l=Math.hypot(...g)||1;N.push(g[0]/l,g[1]/l,g[2]/l);if(col){const c=col(X,Y,Z);K.push(c.r,c.g,c.b)}}
+ const cara=(a,b,c,d,s)=>{if(a<0||b<0||c<0||d<0)return;s?I.push(a,b,c,a,c,d):I.push(a,c,b,a,d,c)};
+ for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const q=i+j*sy+k*sz,s=V[q]<0;
+  if(s!=V[q+sx]<0)cara(id[q-sy-sz],id[q-sz],id[q],id[q-sy],s);if(s!=V[q+sy]<0)cara(id[q-sx-sz],id[q-sx],id[q],id[q-sz],s);if(s!=V[q+sz]<0)cara(id[q-sx-sy],id[q-sy],id[q],id[q-sx],s)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));if(col)g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.setIndex(I);return g}
+const EM={calma:['Calma',{ci:0,cf:0,oj:1,bo:.3,ab:0,ca:0,ho:-.2,ru:0},'Cejas sueltas y boca relajada.'],alegria:['Alegría',{ci:.25,cf:0,oj:.82,bo:1,ab:.4,ca:.25,ho:0,ru:.35},'La boca sube y los ojos se achican un poco.'],tristeza:['Tristeza',{ci:-.1,cf:1,oj:.62,bo:-.8,ab:0,ca:-.8,ho:-.7,ru:0},'El centro de las cejas sube, la boca y los hombros bajan.'],rabia:['Rabia',{ci:-.6,cf:-1,oj:.7,bo:-.7,ab:.12,ca:-.2,ho:.7,ru:.55},'El centro de las cejas baja y la boca se aprieta.'],miedo:['Miedo',{ci:.8,cf:.75,oj:1.25,bo:-.45,ab:.4,ca:.05,ho:1,ru:0},'Ojos muy abiertos, cejas arriba y hombros subidos.'],sorpresa:['Sorpresa',{ci:1,cf:0,oj:1.25,bo:.05,ab:.95,ca:.3,ho:.2,ru:0},'Cejas arriba y boca abierta.'],verguenza:['Vergüenza',{ci:.05,cf:.5,oj:.52,bo:.12,ab:0,ca:-1,ho:.5,ru:1},'La cabeza baja, los ojos se esconden y la cara se pone roja.']};
+const DUDA={ci:.5,cf:.45,oj:.95,bo:-.25,ab:.05,ca:.05,ho:.1,ru:0},ATENTO={ci:.35,cf:.35,oj:.95,bo:.25,ab:0,ca:.1,ho:-.2,ru:0};
+const SEN=[['rabia','con rabia'],['tristeza','con pena'],['miedo','con miedo'],['verguenza','con vergüenza'],['alegria','con alegría']];
+/* situación: [nombre, relato, emociones posibles, hechos [texto, cuida], pedidos [texto, cuida], impulso, silencio] */
+const SIT=[
+['El cuaderno roto','A Cris se le cayó jugo sobre el cuaderno de Ale. Fue sin querer.',['rabia','tristeza'],[['eres un desastre',0],['se arruinó mi trabajo',1]],[['que me ayudes a rehacerlo',1],['que no te me acerques más',0]],'¡Siempre arruinas todo!','…'],
+['Fuera del equipo','Ale quería jugar y Cris armó el equipo sin llamar a Ale.',['tristeza','rabia','verguenza'],[['no me llamaron para jugar',1],['solo piensas en ti',0]],[['que me avises la próxima vez',1],['que te vaya mal en el partido',0]],'¡Ya no eres mi amigo!','…'],
+['La presentación','Mañana les toca exponer juntos y a Ale le cuesta hablar frente al curso.',['miedo','verguenza'],[['me obligas a hacer cosas',0],['pienso en hablar frente a todos',1]],[['que lo hagas todo sin mí',0],['que ensayemos hoy',1]],'¡No voy a ir y punto!','…'],
+['El concurso','Ale ganó el concurso de dibujo. Cris también participó y no ganó.',['alegria'],[['mi dibujo era mejor que el tuyo',0],['dibujamos juntos toda la semana',1]],[['celebrarlo contigo',1],['que admitas que perdiste',0]],'¡Gané, gané! ¡Te gané!','…']];
+const E={play:false,tx:'Decirlo',vista:'todo',etq:true,msg:'',s:0,fr:[null,null,null],modo:null,man:false,emo:'calma',int:100,A:{...EM.calma[1]},B:{...EM.calma[1]},rb:null,cara:false};
+luz({tam:9,alto:1,pos:[-6,12,13],env:.55,cielo:.85,sol:2.1,color:'#FFF4E4'});
+/* ---------- Dos personas, de la cintura para arriba ---------- */
+const cf_=(a,y,z)=>{let d=eli(a,y-2.05,z,1.66,1.86,1.68);d=une(d,eli(a,y-1.3,z-.12,1.36,1.1,1.36),.4);d=une(d,eli(a-1.66,y-1.8,z,.2,.42,.3),.12);return une(d,eli(a,y-1.62,z-1.7,.21,.17,.22),.16)};
+/* superficie de la cara en (x, y), para apoyar boca, cejas y mejillas */const zf=(x,y)=>{let a=0,b=2.2;for(let i=0;i<11;i++){const m=(a+b)/2;cf_(Math.abs(x),y,m)>0?b=m:a=m}return a};
+const gCab=esculpir((x,y,z)=>cf_(Math.abs(x),y,z),[-2.05,.05,-1.9],[2.05,4.1,2.15],.075);
+const gTor=esculpir((x,y,z)=>{const a=Math.abs(x);let d=eli(a,y+3.6,z,2.15,3.1,1.35);d=une(d,eli(a-1.55,y+1.35,z,1.05,.95,1),.7);d=une(d,seg(a,y,z,2.35,-1.7,0,2.75,-4.2,.25,.72,.62),.35);return Math.max(d,-4.6-y,y+.42-.3*a+(z>0?z*.25:0))},[-3.8,-4.7,-1.6],[3.8,.6,1.6],.12);
+function gente({piel,ropa,pelo,corte,labio}){const G=new THREE.Group(),cab=new THREE.Group();S.add(G);const sk=br(piel,{roughness:.62}),hp=br(pelo,{roughness:.7}),tor=malla(gTor,br(ropa,{roughness:.85,clearcoat:0}),G);const cue=ci(G,.62,.72,1.6,sk,0,-.35,0);G.add(cab);malla(gCab,sk,cab);
+ const lar=corte=='largo';malla(esculpir((x,y,z)=>{const a=Math.abs(x);let d=eli(a,y-2.14,z+.08,1.87,2.03,1.88);d=une(d,eli(x-(lar?-.5:.35),y-3.75,z-.55,1.2,.5,.95),.5)+.05*Math.sin(x*4.2+z*2.1)*Math.sin(z*3.4-x);if(lar)d=une(d,eli(a-1.35,y-1,z+.45,.62,1.7,.85),.35);const f=z>-.1?-(y-2.95-.28*Math.cos(x*2.2+(lar?-.7:.6))-(lar?0:.05)):-(y-(lar?-.6:.75)-.25*a);const L=lar?Math.min(f,-(y+.7)>0?1:Math.max(z-.35,1.18-a,-.75-y)):f;return Math.max(d,L*.75)},[-2.25,-.9,-2.25],[2.25,4.7,2.2],.1),hp,cab);
+ const bl=br('#FFFFFF',{roughness:.25,clearcoat:1}),ir=br(corte=='largo'?'#6B3F1E':'#3B2A20',{roughness:.25,clearcoat:1}),O=[],Q=[],K=[];
+ for(const s of[-1,1]){const g=new THREE.Group();g.position.set(s*.62,2.08,zf(.62,2.08)-.2);g.rotation.y=s*.26;cab.add(g);const e=es(g,.36,bl,0,0,0);e.scale.set(1,1.12,.75);const m=new THREE.Group();g.add(m);const p=es(m,.2,ir,0,0,.2);p.scale.z=.4;const q=es(m,.105,'#12161C',0,0,.255);q.scale.z=.4;es(m,.045,new THREE.MeshBasicMaterial({color:'#fff'}),.07,.08,.29);
+  const pa=(ab)=>{const o=en_(new THREE.SphereGeometry(.395,28,14,0,Math.PI*2,0,Math.PI/2),sk,g,0,0,0);o.scale.set(1.02,1.13,.84);o.rotation.x=ab;return o};const u=pa(0),l=pa(Math.PI);O.push({g,m,u,l});
+  const c=en_(new THREE.CapsuleGeometry(.075,.55,6,14),hp,cab,0,0,0);c.castShadow=false;Q.push({c,s});const ch=en_(new THREE.SphereGeometry(.36,20,14),new THREE.MeshStandardMaterial({color:'#F0604A',transparent:true,opacity:.2,roughness:1,depthWrite:false}),cab,s*1.02,1.36,zf(1.02,1.36)-.03);ch.scale.set(1,.7,.18);ch.rotation.y=s*.72;ch.castShadow=false;K.push(ch)}
+ const bo=malla(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({color:'#5B1B1E',roughness:.8,side:2}),cab,false),di=malla(new THREE.BufferGeometry(),br('#FFFDF6',{roughness:.3,side:2}),cab,false),le=malla(new THREE.BufferGeometry(),new THREE.MeshStandardMaterial({color:'#E0787A',roughness:.7,side:2}),cab,false),la=malla(new THREE.BufferGeometry(),br(labio,{roughness:.55}),cab,false);
+ const la_=es(cab,.07,br('#8EC9F5',{roughness:.05,clearcoat:1,transparent:true,opacity:.9}),0,0,0);la_.scale.set(.9,1.4,.7);
+ return{G,cab,tor,O,Q,K,bo,di,le,la,lag:la_,p:{...EM.calma[1]},cla:''}}
+const tira=(g,N,f)=>{const P=[],I=[];for(let i=0;i<=N;i++)for(const q of f(i/N))P.push(...q);for(let i=0;i<N;i++){const a=i*2;I.push(a,a+1,a+2,a+1,a+3,a+2)}g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();g.computeBoundingSphere()};
+const par_=a=>mix(.55,-.95,a/1.3);
+function rostro(H){const p=H.p,k=[p.ci,p.cf,p.oj,p.bo,p.ab,p.ca,p.ho,p.ru].map(v=>v.toFixed(3)).join();if(k==H.cla)return;H.cla=k;
+ for(const{u,l}of H.O){const a=clamp(p.oj,0,1.35);u.rotation.x=par_(a);l.rotation.x=Math.PI-mix(.1,-.65,a/1.3)-(p.bo>.5?.5*(p.bo-.5):0)}
+ H.Q.forEach(({c,s})=>{const y=2.66+p.ci*.24,x=.64;const inn=.23*p.cf;c.position.set(s*x,y+(p.cf<0?.09*p.cf:.03),zf(x,y)+.03);c.rotation.set(-.25,0,0);c.rotation.order='YXZ';c.rotation.y=s*.42;c.rotation.z=Math.PI/2-s*(inn*2.3+.06)});
+ H.K.forEach(m=>m.material.opacity=.14+.5*p.ru);
+ /* boca: curva de arriba y de abajo sobre la superficie de la cara */const w=.56+.18*Math.max(0,p.bo)-.17*p.ab+(p.bo<0?.02:0),y0=.98,N=22;const cu=t=>{const x=(t*2-1)*w,q=Math.pow(Math.abs(t*2-1),1.8);return[x,y0+p.bo*.26*(q-.35)]},ab=t=>Math.pow(Math.max(0,1-(t*2-1)**2),.55),pt=(x,y,e)=>[x,y,zf(x,y)+e];
+ const su=t=>{const[x,y]=cu(t);return[x,y+p.ab*.16*ab(t)]},ba=t=>{const[x,y]=cu(t);return[x,y-p.ab*.46*ab(t)*(1-.25*Math.max(0,-p.bo))]};
+ const op=p.ab>.03;H.bo.visible=H.di.visible=op;H.le.visible=p.ab>.3;if(op){tira(H.bo.geometry,N,t=>[pt(...su(t),.012),pt(...ba(t),.012)]);tira(H.di.geometry,N,t=>{const a=su(t),b=ba(t),h=Math.min(.13,(a[1]-b[1])*.42);return[pt(...a,.024),pt(a[0],a[1]-h,.024)]});if(H.le.visible)tira(H.le.geometry,N,t=>{const u=.2+.6*t,b=ba(u),h=.16*p.ab*Math.sin(Math.PI*t);return[pt(b[0],b[1]+h,.02),pt(...b,.02)]})}
+ const L=[];if(op){for(let i=0;i<=N;i++)L.push(V(...pt(...su(i/N),.02)));for(let i=N-1;i>0;i--)L.push(V(...pt(...ba(i/N),.02)))}else for(let i=0;i<=N;i++)L.push(V(...pt(...cu(i/N),.015)));H.la.geometry.dispose();H.la.geometry=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(L,op),op?90:50,op?.045:.052,8,op);
+ H.cab.rotation.x=-p.ca*.24+(p.ca<0?.02:0);H.cab.position.y=.28+p.ca*.05-Math.max(0,p.ho)*.1;H.tor.position.y=-.25+p.ho*.2;H.tor.scale.x=1-.03*p.ho;H.lag.visible=p.cf>.8&&p.bo<-.6;}
+const HA=gente({piel:'#E3A877',ropa:'#FFB627',pelo:'#3A2418',corte:'corto',labio:'#B4574C'}),HB=gente({piel:'#B87950',ropa:'#4FB286',pelo:'#1F1712',corte:'largo',labio:'#8E4038'});
+HA.G.position.x=-3.7;HB.G.position.x=3.7;
+/* un banco de plaza y fondo suave */
+{const g=new THREE.Group();g.position.set(0,-5.2,-1.2);S.add(g);losa(g,17,2.8,.5,.5,br('#D9A163'),0,.6,1);for(const y of[2.1,3.1])caja(g,17,.75,.35,.15,br('#D9A163'),0,y,-1.2);for(const x of[-7,0,7])caja(g,.6,4.4,.5,.12,br('#2F4A6B'),x,1.4,-1.5);const p=en_(new THREE.CircleGeometry(15,64),mat('#BFE3C2'),S,0,-5.9,0);p.rotation.x=-Math.PI/2;for(const[x,z,h]of[[-9.5,-7,9],[9.8,-8,10],[-14,-3,7]])arbol(S,x,-6,z,h,'#8CCB9B')}
+/* ---------- Lo que se dice y cómo llega ---------- */
+const sit=()=>SIT[E.s],lista=()=>E.fr.every(v=>v!=null),frase=()=>{const s=sit(),f=E.fr;return`Me siento ${f[0]==null?'…':SEN[f[0]][1]} ${E.s==3?'porque':'cuando'} ${f[1]==null?'…':s[3][f[1]][0]}. Me gustaría ${f[2]==null?'…':s[4][f[2]][0]}.`};
+function resp(){const s=sit();if(E.modo=='grito')return{n:'Se siente mal',t:'El grito tapa el mensaje. Cris se defiende y no alcanza a entender qué te pasó.',b:E.s%2?EM.tristeza[1]:{...EM.rabia[1],ab:0},d:['¿Por qué me hablas así?','No quiero seguir conversando.','¡Pero si era de los dos!','Yo también me esforcé…'][E.s],k:0};
+ if(E.modo=='callo')return{n:'No se entera',t:'Cris nota algo raro, pero no sabe qué pasa ni cómo ayudar.',b:DUDA,d:'¿Te pasa algo?',k:0};
+ if(E.modo=='dice'){const h=s[3][E.fr[1]][1],q=s[4][E.fr[2]][1],e=s[2].includes(SEN[E.fr[0]][0]);if(h&&q)return e?{n:'Te entiende',t:'Contaste lo que pasó, lo que sientes y lo que necesitas. Cris sabe qué hacer.',b:E.s==3?{...EM.alegria[1],ab:0,bo:.6}:ATENTO,d:['Perdón, fue sin querer. ¿Lo hacemos hoy en la tarde?','No me di cuenta. Mañana juegas con nosotros.','A mí también me asusta. ¿Partimos por el comienzo?','¡Qué bueno! Me da un poco de pena, pero celebremos.'][E.s],k:2}:{n:'Le cuesta entender',t:'Lo que dices cuida a Cris, pero la emoción que nombras no parece calzar con lo que pasó. ¿Es lo que sientes de verdad?',b:DUDA,d:'¿En serio te sientes así?',k:1};
+  return h||q?{n:'Le llega a medias',t:h?'Contaste lo que pasó, pero el pedido aleja a Cris.':'El pedido ayuda, pero juzgaste a Cris y se puso a la defensiva.',b:DUDA,d:h?'Entiendo, pero eso me dolió.':'¿Por qué me tratas así?',k:1}:{n:'Se siente mal',t:'Juzgaste a Cris y tu pedido lo aleja. El problema sigue ahí.',b:EM.tristeza[1],d:'Mejor me voy.',k:0}}return null}
+function expresa(m){if(m=='dice'&&!lista()){E.msg='<b>Faltan partes.</b> Elige qué sientes, cuándo y qué te gustaría en «Cara y palabras».';estado();return}E.modo=m;E.cara=false;E.man=false;const s=sit(),emo=m=='dice'?SEN[E.fr[0]][0]:s[2][0];E.emo=emo;const f=EM[emo][1];if(m=='grito'){E.int=100;E.A=E.s==3?{...f,ab:.8}:{...EM.rabia[1],ab:.85,ho:1}}else if(m=='callo'){E.int=60;E.A={...mezcla(f,.7),bo:-.35,ab:0,ca:-.9}}else{E.int=55;E.A=mezcla(f,.55)}E.rb=resp();E.B={...E.rb.b};E.msg=`<b>${E.rb.n}.</b> ${E.rb.t}`;E.log={m,s:E.s,k:E.rb.k};if(m!='callo')voz(m=='grito'?s[5]:frase());if(E.vista=='cara')volar('todo');estado()}
+const mezcla=(f,k)=>Object.fromEntries(Object.keys(f).map(q=>[q,mix(EM.calma[1][q],f[q],k)]));
+function situa(i){Object.assign(E,{s:(i+SIT.length)%SIT.length,fr:[null,null,null],modo:null,rb:null,msg:'',cara:false,man:false,int:70});E.emo=sit()[2][0];E.A=mezcla(EM[E.emo][1],.7);E.B=E.s==3?mezcla(EM.tristeza[1],.35):{...EM.calma[1]};opciones();estado()}
+function emocion(k,int=100){E.emo=k;E.int=int;E.man=false;E.cara=true;E.modo=null;E.rb=null;E.msg='';E.A=mezcla(EM[k][1],int/100);estado()}
+/* a qué se parece: distancia entre los rasgos visibles */
+const parec=()=>{let b=null;for(const k in EM){const q=EM[k][1],d=Math.hypot((q.ci-E.A.ci)*.8,(q.cf-E.A.cf)*1.1,(q.oj-E.A.oj)*1.1,(q.bo-E.A.bo),(q.ab-E.A.ab)*1.2);if(!b||d<b[1])b=[k,d]}return b};
+/* ---------- Información ---------- */
+$('em').innerHTML=Object.entries(EM).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('');$('f0').innerHTML=SEN.map((s,i)=>`<button data-g="0" data-i="${i}">${s[1]}</button>`).join('');$('f1').innerHTML='<button data-g="1" data-i="0"></button><button data-g="1" data-i="1"></button>';$('f2').innerHTML='<button data-g="2" data-i="0"></button><button data-g="2" data-i="1"></button>';
+function opciones(){const s=sit();[...$('f1').children].forEach((b,i)=>b.textContent=s[3][i][0]);[...$('f2').children].forEach((b,i)=>b.textContent=s[4][i][0])}
+const ga=et('',()=>[-4.6,5.7,0],'glo',()=>!!E.modo&&E.vista=='todo'),gb=et('',()=>[4.6,5.7,0],'glo b',()=>!!E.rb&&E.vista=='todo');et('Ale',()=>[-3.7,-2.6,1.9]);et('Cris',()=>[3.7,-2.6,1.9]);
+function estado(){const s=sit(),q=parec();for(const b of $('em').children)b.setAttribute('aria-pressed',E.cara&&!E.man&&b.dataset.k==E.emo);[0,1,2].forEach(g=>[...$('f'+g).children].forEach((b,i)=>b.setAttribute('aria-pressed',E.fr[g]===i)));for(const k of['ci','cf','oj','bo','ab'])$('k_'+k).value=E.A[k]*100;$('k_in').value=E.int;$('o_in').textContent=E.int+'%';
+ $('si').innerHTML=`<b>${s[0]}.</b> ${s[1]}`;$('b0').setAttribute('aria-pressed',E.modo=='grito');$('b1').setAttribute('aria-pressed',E.modo=='callo');$('bplay').textContent='Decirlo';
+ ga.e.textContent=E.modo=='grito'?s[5]:E.modo=='callo'?'(No dice nada)':E.modo=='dice'?frase():'';gb.e.textContent=E.rb?E.rb.d:'';
+ $('d0').textContent=q[1]<.55?EM[q[0]][0]:'Mezcla';$('t0').textContent=q[1]<.55?EM[q[0]][2]:`A lo que más se parece es a ${EM[q[0]][0].toLowerCase()}. ¿Qué le falta?`;
+ $('d1').textContent=E.modo=='grito'?'«'+s[5]+'»':E.modo=='callo'?'Nada':frase();$('t1').textContent=E.modo=='grito'?'Es lo primero que sale, sin pensar.':E.modo=='callo'?'La emoción sigue ahí, aunque no se diga.':lista()?'Una emoción, un hecho y un pedido.':'Arma la frase en «Cara y palabras».';$('d2').textContent=E.rb?E.rb.n:'Sin saber';$('t2').textContent=E.rb?E.rb.t:'Cris todavía no sabe qué le pasa a Ale.';
+ $('aviso').innerHTML=E.msg||(E.cara?`<b>${q[1]<.55?EM[q[0]][0]:'Una mezcla'}.</b> ${q[1]<.55?EM[q[0]][2]:'Mueve cejas, ojos y boca. ¿Qué emoción se nota?'}`:`<b>${s[0]}.</b> ${s[1]} ¿Cómo lo expresa Ale?`);sucio=true}
+const angV=()=>innerWidth<innerHeight*.8;
+const VISTAS={todo:{n:'Las dos personas',cam:()=>angV()?[[0,2.4,19],[0,1.4,0]]:[[0,2.4,19.5],[0,1,0]]},cara:{n:'La cara de Ale',cam:()=>[[-2.4,2.2,9.6],[-3.7,1.7,0]]},otra:{n:'La cara de Cris',cam:()=>[[2.4,2.2,9.6],[3.7,1.7,0]]}};
+const PASOS=[
+ ['La cara da pistas','Cejas, ojos, boca y hombros cambian con lo que sentimos. Esta es una cara de alegría. ¿En qué se nota?',()=>{emocion('alegria');volar('cara',false)}],
+ ['Rabia y tristeza','En las dos la boca baja. Mira las cejas: en la rabia el centro baja y en la tristeza sube.',()=>{emocion('rabia');volar('cara')}],
+ ['Más o menos intensa','La misma emoción puede ser suave o fuerte. Este es un miedo suave. Sube la intensidad en «Cara y palabras».',()=>{emocion('miedo',40);volar('cara')}],
+ ['Pasa algo','A Cris se le cayó jugo sobre el cuaderno de Ale. Toca «Explotar» y mira la cara de Cris.',()=>{situa(0);volar('todo')}],
+ ['Callar','Ale no dice nada. Cris nota algo raro y no sabe qué hacer.',()=>{situa(1);expresa('callo');volar('todo')}],
+ ['Decirlo','Nombrar lo que sientes, lo que pasó y lo que necesitas. Elige las tres partes y toca «Decirlo».',()=>{situa(0);E.fr=[0,1,0];expresa('dice');volar('todo')}]];
+const CTL={minDistance:6,maxDistance:46,maxPolarAngle:1.75,minAzimuthAngle:-1,maxAzimuthAngle:1};
+$('bplay').onclick=()=>expresa('dice');$('b0').onclick=()=>expresa('grito');$('b1').onclick=()=>expresa('callo');$('bs').onclick=()=>{situa(E.s+1);volar('todo')};
+$('em').onclick=e=>{const k=e.target.dataset.k;if(k){emocion(k);volar('cara')}};for(const g of[0,1,2])$('f'+g).onclick=e=>{const i=e.target.dataset.i;if(i!=null){E.fr[g]=+i;E.modo=null;E.rb=null;E.cara=false;E.msg='';E.B={...EM.calma[1]};estado()}};
+$('k_in').oninput=e=>{const m=E.man;emocion(E.emo,+e.target.value);if(E.vista!='cara')volar('cara')};for(const k of['ci','cf','oj','bo','ab'])$('k_'+k).oninput=e=>{E.A={...E.A,[k]:+e.target.value/100};E.man=true;E.cara=true;E.modo=null;E.rb=null;E.msg='';if(E.vista!='cara')volar('cara');estado()};
+alTocar(()=>[HA.G,HB.G],h=>{let o=h.object;while(o.parent!=S)o=o.parent;volar(o==HA.G?(E.vista=='cara'?'todo':'cara'):(E.vista=='otra'?'todo':'otra'))});
+const angosta=matchMedia('(max-width:760px)'),ubicaB=()=>{angosta.matches?$('rec').append($('gm')):$('rep').prepend($('gm'))};angosta.addEventListener('change',ubicaB);ubicaB();
+let tp=2,par=0;
+function alCuadro(dt,T){let v=false;const s=quieto?1:1-Math.exp(-dt*7);for(const[H,D]of[[HA,E.A],[HB,E.B]]){let m=0;for(const k in D){const d=D[k]-H.p[k];if(Math.abs(d)>.002){H.p[k]+=d*s;m=1}else H.p[k]=D[k]}if(m){v=true}rostro(H)}
+ if(!quieto){tp-=dt;if(tp<0){tp=2.5+Math.random()*3;par=.16}if(par>0){par-=dt;const c=Math.sin(clamp(par/.16,0,1)*Math.PI);for(const H of[HA,HB])for(const{u}of H.O){u.rotation.x=mix(par_(clamp(H.p.oj,0,1.35)),.6,c)}v=true;if(par<=0)HA.cla=HB.cla=''}
+  if(HA.lag.visible||HB.lag.visible)v=true;for(const H of[HA,HB])if(H.lag.visible){const k=(T*.35)%1,x=.78,y=mix(1.75,.7,k);H.lag.position.set(x,y,zf(x,y)+.03);H.lag.scale.setScalar(sst(0,.1,k)*(1-sst(.85,1,k))+.001)}}
+ else for(const H of[HA,HB])if(H.lag.visible)H.lag.position.set(.78,1.4,zf(.78,1.4)+.03);
+ /* se miran entre sí en la escena; de frente en el primer plano */const m=E.vista=='todo'?.32:.06;for(const[H,q]of[[HA,1],[HB,-1]]){const g=q*m;if(Math.abs(H.G.rotation.y-g)>.002){H.G.rotation.y=quieto?g:mix(H.G.rotation.y,g,Math.min(1,dt*4));v=true}}
+ if(v)sucio=true}
+function fichas(){}
+function inicio(){situa(0);irPaso(0,false);emocion('alegria');E.vista='cara'}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+
+/* ---------- Evaluación final ---------- */
+Evaluacion({meta:'Reconocer emociones y expresarlas de una forma que la otra persona pueda entender.',
+antes:{p:'si alguien te hizo sentir mal, ¿qué ayuda más a que lo entienda?',op:['Decirle cómo es: «eres así, eres asá»','No decir nada y esperar que se dé cuenta','Contarle qué pasó y qué sentiste'],ok:2,por:'Cuando cuentas un hecho y nombras lo que sientes, la otra persona puede escuchar sin defenderse. Si además dices qué necesitas, sabe cómo ayudar.'},
+retos:[
+{t:'Esculpe la tristeza',x:'La cara de Ale está en calma. Muévela con los controles hasta que se note la tristeza, sin usar los botones de emociones.',pre:()=>{emocion('calma');setTimeout(()=>{volar('cara');Visor.ir('v-ctl')},60)},pista:'Prueba con el centro de las cejas hacia arriba, las puntas de la boca hacia abajo y los ojos más cerrados.',ok:()=>{const q=parec();return!E.man?'Usa los controles deslizantes para armar la cara.':q[0]=='tristeza'&&q[1]<.75||`Por ahora se parece más a ${EM[q[0]][0].toLowerCase()}${q[1]<.75?'':', aunque no del todo'}. Mira las cejas y la boca.`},si:'Se nota la tristeza. El centro de las cejas y la boca hicieron la diferencia.'},
+{t:'Dilo y que te entiendan',x:'Cris armó el equipo sin llamar a Ale. Arma una frase para que Cris entienda lo que pasó y toca «Decirlo».',pre:()=>{situa(1);E.log=null;setTimeout(()=>volar('todo'),60)},pista:'La frase se arma en «Cara y palabras». Busca un hecho, no un juicio sobre Cris, y un pedido que Cris pueda cumplir.',ok:()=>!E.log||E.log.s!=1?'Todavía no le dices nada a Cris.':E.log.m!='dice'?'Así Cris no entiende qué pasó. Prueba con una frase completa.':E.log.k==2||resp()?.t||'Revisa cómo le llegó a Cris.',si:'Cris entendió qué pasó, qué sentiste y qué puede hacer.'},
+{t:'Una alegría que también cuida',x:'Ale ganó el concurso y Cris no. Expresa la alegría de Ale sin que Cris se sienta peor.',pre:()=>{situa(3);E.log=null;setTimeout(()=>volar('todo'),60)},pista:'No tienes que esconder la alegría. Busca algo que hayan compartido.',ok:()=>!E.log||E.log.s!=3?'Todavía no le dices nada a Cris.':E.log.m!='dice'?(E.log.m=='callo'?'Esconder la alegría tampoco ayuda. Cris no sabe qué pasa.':'Mira la cara de Cris. ¿Qué habrá sentido?'):E.log.k==2||resp()?.t||'Revisa cómo le llegó a Cris.',si:'Ale celebra y Cris se siente parte. Expresar también es mirar a quien escucha.'}],
+proyecto:{met:'Aprendizaje por dramatización',t:'Dos finales para una misma escena',x:'En grupos de 4, creen una escena corta sobre algo que pasa en los recreos y muéstrenla con dos finales.',pasos:['Inventen una situación con personajes inventados. No usen nombres ni casos de personas del curso.','Actúen el primer final: alguien explota o se queda callado.','Pregunten al público: ¿qué sintió cada personaje?, ¿en qué se notó?','Actúen el segundo final con una frase que diga qué pasó, qué siente y qué necesita. Comparen los dos.'],crit:[['Mostrar la emoción','No se notó qué sentía','Se notó en la cara o en la voz','Se notó en la cara, la voz y el cuerpo'],['Decirlo con respeto','La frase juzgaba a alguien','Contaba lo que pasó, sin un pedido','Contaba lo que pasó, la emoción y un pedido'],['Escuchar al grupo','Nos costó dar turnos','Casi todos opinaron','Todas las ideas se tomaron en cuenta']]},
+prof:['Tiempo sugerido: 20 minutos para los desafíos y una clase para las escenas.','Cuida que nadie tenga que contar algo personal. Si aparece una situación que preocupa, sigue el protocolo de convivencia de tu colegio.','No corrijas emociones: pregunta en qué se fijaron para reconocerlas.']});
+</script>
+</body>
+</html>

@@ -30,7 +30,7 @@ window.Visor={encuadre,abrir,ir};
 
 /* ---------- Botones que abren información ---------- */
 const secs=[...rollo.querySelectorAll('[data-t]')],IC={
- rec:'M5 19c5 0 3-7 7-7s2-7 7-7M5 19h.01M19 5h.01',ctl:'M4 7h9M18 7h2M4 17h2M11 17h9M15.500 4.500v5M8.500 14.500v5',datos:'M5 20V11M12 20V4M19 20v-6',extra:'M2 12c3-9 5-9 8 0s5 9 8 0l2-5',preg:'M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .6-1.500 1.300-1.500 2.300M12 18.500h.01',fue:'M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13'};
+ rec:'M5 19c5 0 3-7 7-7s2-7 7-7M5 19h.01M19 5h.01',ctl:'M4 7h9M18 7h2M4 17h2M11 17h9M15.500 4.500v5M8.500 14.500v5',datos:'M5 20V11M12 20V4M19 20v-6',extra:'M2 12c3-9 5-9 8 0s5 9 8 0l2-5',preg:'M8.500 9a3.500 3.500 0 1 1 5 3.200c-1 .6-1.500 1.300-1.500 2.300M12 18.500h.01',eval:'M6 21V4M6 5h12l-3.500 4L18 13H6',fue:'M12 6.500C10 5 7 4.500 4 5v13c3-.5 6 0 8 1.500 2-1.500 5-2 8-1.500V5c-3-.5-6 0-8 1.500zM12 6.500v13'};
 bot.innerHTML=secs.map(s=>`<button data-s="${s.id}" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[s.dataset.i]}"/></svg>${s.dataset.t}</button>`).join('');
 const activa=()=>{if(fijada)return fijada;const y=rollo.scrollTop+rollo.clientHeight*.25;let a=secs[0];for(const s of secs)if(lugar(s)<=y)a=s;return a.id};
 const lugar=s=>s.getBoundingClientRect().top-rollo.getBoundingClientRect().top+rollo.scrollTop;

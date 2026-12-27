@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teorema de Pitágoras · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D del teorema de Pitágoras para 8° básico en Chile, ligado al OA 12 de Matemática. Gira un modelo con agua, mueve piezas y apoya una escalera para comprobar que los cuadrados de los catetos suman el cuadrado de la hipotenusa. También: triángulo rectángulo, catetos, hipotenusa, área, demostración, trío pitagórico, raíz cuadrada.">
+<meta name="description" content="Simulador 3D para la clase: gira el modelo y mira cómo el agua de los dos cuadrados chicos llena justo el grande.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Teorema de Pitágoras · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: gira el modelo y mira cómo el agua de los dos cuadrados chicos llena justo el grande.">
+<meta property="og:image" content="https://proyectoja.cl/img/teorema-de-pitagoras.webp"><meta property="og:url" content="https://proyectoja.cl/teorema-de-pitagoras/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<link rel="stylesheet" href="../simuladores-educativos/evaluacion.css">
+<style>
+#esc{background:linear-gradient(#CFE4F5,#FFF4DD 85%)}
+.gr{display:flex;flex-wrap:wrap;gap:7px}#rep .gr button{padding:0 14px}
+#dos{flex:1 1 100%;display:grid;grid-template-columns:1fr 1fr;gap:4px 18px}#dos .sl{display:block;margin:0}
+#est article{padding:14px 16px}#est .va{font:800 26px/1.1 var(--fd);margin:4px 0 6px}#est p{margin:0}
+#rec .gr{grid-column:1/-1;flex-wrap:nowrap;gap:5px;margin-top:4px}#rec .gr button{padding:0 6px;font-size:14px;width:auto;height:auto;min-height:44px;border-radius:99px;flex:1}#rec #dos{grid-column:1/-1;margin-top:6px}#rec .sl{font-size:14px}#rec .sl b{font-size:15px}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Llenando los cuadrados…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>Teorema de Pitágoras</h1><p>Matemática, 8° básico · OA 12</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div class="gr" id="gm"><button id="bplay">Girar</button><button data-k="agua">Agua</button><button data-k="piezas">Piezas</button><button data-k="escalera">Escalera</button></div>
+   <div id="dos"><label class="sl" for="ra_">Cateto a <b id="oa"></b><input id="ra_" type="range" min="3" max="12" step="1" value="4"></label><label class="sl" for="rb_">Cateto b <b id="ob"></b><input id="rb_" type="range" min="3" max="12" step="1" value="3"></label></div>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Ángulo y giro" data-i="ctl"><h2>Ángulo y giro</h2>
+<div class="pan">
+   <div><h3 data-ficha>El ángulo entre a y b</h3><label class="sl" for="an">Ángulo <b id="oan"></b><input id="an" type="range" min="60" max="120" step="1" value="90"></label><div class="chips" style="margin-top:8px"><button id="a90">Volver a 90°</button></div><p class="sub" id="tan"></p><label class="sl" for="gi">Giro del modelo <b id="ogi"></b><input id="gi" type="range" min="0" max="180" step="1" value="0"></label></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Las cuentas" data-i="datos"><h2>Las cuentas</h2>
+<div id="est"><article class="card"><h3>Cuadrados de los catetos</h3><p class="va" id="d0"></p><p id="t0"></p></article><article class="card"><h3>Cuadrado de la hipotenusa</h3><p class="va" id="d1"></p><p id="t1"></p></article><article class="card"><h3>La hipotenusa</h3><p class="va" id="d2"></p><p id="t2"></p></article></div>
+
+</section>
+
+<section class="sec" id="v-eval" data-t="Evaluación" data-i="eval"></section>
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>¿Qué dice el teorema de Pitágoras?</summary><p>En todo triángulo rectángulo, el área del cuadrado construido sobre la hipotenusa es igual a la suma de las áreas de los cuadrados construidos sobre los catetos: a² + b² = c².</p></details>
+<details><summary>¿El agua demuestra el teorema?</summary><p>No. Muestra que se cumple en los casos que pruebas. Las piezas sí explican por qué: los mismos cuatro triángulos dejan libre siempre la misma área.</p></details>
+<details><summary>¿Se cumple en cualquier triángulo?</summary><p>No. Si el ángulo entre a y b es menor que 90°, sobra agua. Si es mayor, falta. Solo calza con el ángulo recto.</p></details>
+<details><summary>¿Para qué sirve si ya tengo una regla?</summary><p>Para calcular distancias que no puedes medir directamente, como la altura que alcanza una escalera o la diagonal de una cancha.</p></details>
+<details><summary>Si duplicas los dos catetos, ¿qué pasa con la hipotenusa y con las áreas?</summary><p>La hipotenusa se duplica y las áreas se multiplican por cuatro. Compruébalo con 3 y 4, y después con 6 y 8.</p></details>
+<details><summary>Encuentra un ángulo recto en tu sala. ¿Cómo comprobarías, con una cuerda, que de verdad es recto?</summary><p>Mide 3 unidades por un lado y 4 por el otro. ¿Cuánto tendría que medir la diagonal?</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-37136_bases.pdf">Matemática 8° básico, OA 12</a>: explicar, de manera concreta, pictórica y simbólica, la validez del teorema de Pitágoras y aplicarlo a la resolución de problemas geométricos y de la vida cotidiana.</p><ul><li>Modelo y preguntas: elaboración propia. La demostración con cuatro triángulos es una de las más antiguas que se conocen.</li></ul>
+<p style="margin-top:12px">La evaluación final sigue el ciclo de planificar, monitorear y evaluar el propio aprendizaje que recomienda la <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition">Education Endowment Foundation</a>, y el uso formativo que plantea el <a href="https://www.curriculumnacional.cl/614/articles-332421_archivo_01.pdf">Ministerio de Educación</a>.</p></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>El agua se calcula por área: cada cuadrado tiene el mismo fondo, así que comparar agua es comparar áreas.</li>
+<li>En un modelo real el agua demora en pasar por las uniones y siempre queda un poco en las paredes.</li>
+<li>La escalera se dibuja sin grosor en el cálculo y no se considera si resbala.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script src="../simuladores-educativos/evaluacion.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Taller: luces, materiales y piezas que se repiten. luz() prende la escena; las piezas reciben (padre, medidas…, material, x, y, z). */
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2,...o}),mt=m=>typeof m=='string'?mat(m):m;
+let sol;function luz({cielo=.8,sol:f=2.5,env=.45,tam=12,pos=[-12,22,14],piso='#D9C9A5',color='#FFF1D8',alto=.8}={}){ren.toneMappingExposure=1.05;const p=new THREE.PMREMGenerator(ren);S.environment=p.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=env;S.add(new THREE.HemisphereLight('#fff',piso,cielo));sol=new THREE.DirectionalLight(color,f);sol.position.set(...pos);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-tam,right:tam,top:tam*alto,bottom:-tam*alto,near:1,far:90});sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol)}
+const en_=(g,m,p,x,y,z)=>{const o=malla(g,mt(m),p);o.position.set(x,y,z);return o};
+const bx=(p,w,h,d,m,x=0,y=0,z=0)=>en_(new THREE.BoxGeometry(w,h,d),m,p,x,y,z),ci=(p,a,b,h,m,x=0,y=0,z=0,n=32)=>en_(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z),es=(p,r,m,x=0,y=0,z=0)=>en_(new THREE.SphereGeometry(r,32,24),m,p,x,y,z),co=(p,r,h,m,x=0,y=0,z=0,n=28)=>en_(new THREE.ConeGeometry(r,h,n),m,p,x,y,z),to=(p,r,t,m,x=0,y=0,z=0,a=Math.PI*2)=>en_(new THREE.TorusGeometry(r,t,14,56,a),m,p,x,y,z);
+const palo=(p,a,b,r,m)=>{const o=en_(new THREE.CylinderGeometry(r,r,a.distanceTo(b),12),m,p,0,0,0);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5);return s};
+/* lámina o prisma a partir de una silueta, centrado en z */
+const extr=(p,s,d,m,x=0,y=0,z=0,b=.05)=>en_(new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelSize:b,bevelThickness:b,bevelSegments:3,curveSegments:20}).translate(0,0,-(d-2*b)/2),m,p,x,y,z);
+/* caja de cantos redondeados y losa acostada */
+const caja=(p,w,h,d,r,m,x=0,y=0,z=0)=>{const b=Math.min(r*.6,d/3);return extr(p,rr(w-2*b,h-2*b,r),d,m,x,y,z,b)},losa=(p,w,d,r,h,m,x=0,y=0,z=0)=>{const o=caja(p,w,d,h,r,m,x,y,z);o.rotation.x=-Math.PI/2;return o};
+const curva=(P,c=false,t=.5)=>new THREE.CatmullRomCurve3(P.map(p=>V(...p)),c,'catmullrom',t),tubo=(p,P,r,m,n=60)=>en_(new THREE.TubeGeometry(P.getPointAt?P:curva(P),n,r,12),m,p,0,0,0),giro=(p,P,m,x=0,y=0,z=0,n=56)=>en_(new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),n),m,p,x,y,z);
+/* silueta suave que pasa por los puntos */
+const sil=P=>{const s=new THREE.Shape(),n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];s.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));return s};
+/* textura con texto; devuelve un material */
+const rotulo=(t,{c='#1E2A3A',f='#FFFDF6',w=256,h=256,k=.62,peso=800,op=1}={})=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}let s=h*k;do{x.font=`${peso} ${s}px "Bricolage Grotesque",system-ui`;s-=2}while(x.measureText(t).width>w*.88&&s>8);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.53);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;return new THREE.MeshStandardMaterial({map:T,roughness:.6,transparent:!f,opacity:op})};
+const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p,x,y,z);o.castShadow=false;return o};
+/* árbol de copa irregular */
+const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
+const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
+/* voz del navegador */
+function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+const E={play:false,tx:'Girar',vista:'todo',etq:true,msg:'',a:4,b:3,an:90,modo:'agua',g:0,meta:0,p:0,pm:0,giro:0};
+const Cx='#FF6B4A',Cy='#4C94E0',Cc='#7BD8B0';
+const c_=()=>Math.sqrt(E.a**2+E.b**2-2*E.a*E.b*Math.cos(E.an*Math.PI/180)),dec=v=>Math.abs(v-Math.round(v))<1e-6?num(Math.round(v)):num(v,2);
+luz({tam:13,alto:1,pos:[-7,14,16],env:.6,cielo:.8,sol:2.2});
+/* ---------- Mesa y soporte ---------- */
+const mad=c=>br(c,{roughness:.55});losa(S,34,13,2,.6,mad('#D9A163'),0,-9.3,0);
+const sop=new THREE.Group();S.add(sop);losa(sop,9,5,.8,.5,mad('#2F4A6B'),0,-8.75,-1);caja(sop,.9,9,.6,.2,mad('#2F4A6B'),0,-4.3,-1.6);const eje=ci(sop,.5,.5,1.6,br('#FFB627',{metalness:.4,roughness:.3}),0,0,-1);eje.rotation.x=Math.PI/2;
+/* ---------- Modelo con agua ---------- */
+const GI=new THREE.Group(),AG=new THREE.Group();S.add(GI,AG);const FO=.9;
+const aguaM=new THREE.MeshPhysicalMaterial({color:'#3FA7E8',roughness:.12,clearcoat:1,transparent:true,opacity:.88}),vid=new THREE.MeshPhysicalMaterial({color:'#EAF6FF',roughness:.05,transparent:true,opacity:.2,depthWrite:false,clearcoat:1});
+let geo=null;const L=8.6; /* tamaño máximo del conjunto, en unidades de la escena */
+const cuad=(p,q,o)=>{const dx=q[0]-p[0],dy=q[1]-p[1];let n=[dy,-dx];const m=[(p[0]+q[0])/2-o[0],(p[1]+q[1])/2-o[1]];if(n[0]*m[0]+n[1]*m[1]<0)n=[-dy,dx];return[p,q,[q[0]+n[0],q[1]+n[1]],[p[0]+n[0],p[1]+n[1]]]};
+function mide(){const g=E.an*Math.PI/180,c=c_();/* vértice del ángulo abajo; la hipotenusa, arriba */let P=[0,0],A=[E.a*Math.cos(Math.PI/2+0),0];const t0=Math.PI/2-g/2; A=[E.a*Math.cos(t0),E.a*Math.sin(t0)];let B=[E.b*Math.cos(t0+g),E.b*Math.sin(t0+g)];
+ /* deja la hipotenusa horizontal */const r=-Math.atan2(A[1]-B[1],A[0]-B[0]),R=q=>[q[0]*Math.cos(r)-q[1]*Math.sin(r),q[0]*Math.sin(r)+q[1]*Math.cos(r)];A=R(A);B=R(B);const O=[(A[0]+B[0]+P[0])/3,(A[1]+B[1]+P[1])/3];let Q=[cuad(P,A,O),cuad(P,B,O),cuad(A,B,O)];
+ let x0=0;for(const q of Q)for(const v of q)x0=Math.max(x0,Math.hypot(v[0]-O[0],v[1]-O[1]));const k=L/x0,T=v=>[(v[0]-O[0])*k,(v[1]-O[1])*k];return{k,t:[P,A,B].map(T),q:Q.map(q=>q.map(T)),c}}
+const forma=P=>{const s=new THREE.Shape();P.forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));s.closePath();return s};
+const limpia=g=>{g.traverse(o=>{o.geometry?.dispose()});g.clear()};
+const LET=[];['a²','b²','c²'].forEach((t,i)=>LET.push(rotulo(t,{f:null,c:'#1E2A3A',k:.7,w:220,h:220})));
+function arma(){geo=mide();limpia(GI);const{k,t,q,c}=geo,col=[Cx,Cy,Cc],n=[E.a,E.b,c];
+ extr(GI,forma(t),FO,br('#FFFDF6',{roughness:.6}),0,0,0,.02);
+ q.forEach((Q,i)=>{const f=extr(GI,forma(Q),.12,br(C(col[i]).lerp(C('#fff'),.55),{roughness:.7}),0,0,-FO/2,.02);f.castShadow=true;const v=extr(GI,forma(Q),.05,vid,0,0,FO/2,.01);v.castShadow=false;v.renderOrder=3;
+  for(let j=0;j<4;j++){const A=Q[j],B=Q[(j+1)%4],d=Math.hypot(B[0]-A[0],B[1]-A[1]),b=caja(GI,d+.16,.16,FO+.14,.05,br(col[i],{roughness:.4,clearcoat:.6}),(A[0]+B[0])/2,(A[1]+B[1])/2,0);b.rotation.z=Math.atan2(B[1]-A[1],B[0]-A[0])}
+  /* cuadrícula de 1 × 1 */const N=n[i],ent=Math.abs(N-Math.round(N))<1e-6;if(ent)for(let j=1;j<Math.round(N);j++)for(const[u,w]of[[0,1],[1,2]]){const A=Q[u],B=Q[w],D=Q[(u+3)%4],E_=Q[(w+1)%4],z=j/N,a=[mix(A[0],B[0],z),mix(A[1],B[1],z)],b=[mix(D[0],E_[0],z),mix(D[1],E_[1],z)];const l=bx(GI,Math.hypot(b[0]-a[0],b[1]-a[1]),.045,.02,C(col[i]).lerp(C('#1E2A3A'),.35),(a[0]+b[0])/2,(a[1]+b[1])/2,FO/2+.05);l.rotation.z=Math.atan2(b[1]-a[1],b[0]-a[0]);l.castShadow=false}});
+ if(E.an==90){const u=.55,A=t[0],n1=[(t[1][0]-A[0]),(t[1][1]-A[1])],n2=[(t[2][0]-A[0]),(t[2][1]-A[1])],l1=Math.hypot(...n1),l2=Math.hypot(...n2),p=(x,y)=>V(A[0]+n1[0]/l1*x+n2[0]/l2*y,A[1]+n1[1]/l1*x+n2[1]/l2*y,FO/2+.04);palo(GI,p(u,0),p(u,u),.05,'#1E2A3A');palo(GI,p(u,u),p(0,u),.05,'#1E2A3A')}
+ agua()}
+/* recorta un polígono con y < h y entrega el área que queda */
+const corta=(P,h)=>{const R=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],ia=a[1]<=h,ib=b[1]<=h;if(ia)R.push(a);if(ia!=ib){const t=(h-a[1])/(b[1]-a[1]);R.push([mix(a[0],b[0],t),h])}}return R},area=P=>{let s=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];s+=a[0]*b[1]-b[0]*a[1]}return Math.abs(s/2)};
+const vol=()=>{const c2=geo.c**2,W=E.a**2+E.b**2,f=sst(35,165,E.g),en=Math.min(W*f,c2),re=(W-en)/W;return[E.a**2*re,E.b**2*re,en]};
+function agua(){limpia(AG);if(E.modo!='agua')return;const r=E.g*Math.PI/180,co=Math.cos(r),se=Math.sin(r),v=vol();geo.q.forEach((Q,i)=>{if(v[i]<.02)return;const P=Q.map(p=>[p[0]*co-p[1]*se,p[0]*se+p[1]*co]),M=v[i]*geo.k**2,A=area(P);let H;if(M>=A*.999)H=P;else{let a=Math.min(...P.map(p=>p[1])),b=Math.max(...P.map(p=>p[1]));for(let j=0;j<22;j++){const m=(a+b)/2;area(corta(P,m))<M?a=m:b=m}H=corta(P,(a+b)/2)}if(H.length<3)return;const o=extr(AG,forma(H),FO-.24,aguaM,0,0,.02,.01);o.castShadow=false;o.renderOrder=2})}
+const GOT=[...Array(26)].map((_,i)=>{const g=es(S,.11,aguaM,0,0,0);g.visible=false;g.castShadow=false;return g});
+/* ---------- Las piezas ---------- */
+const PZ=new THREE.Group();S.add(PZ);let TRI=[],HU=[];
+function piezas(){limpia(PZ);TRI=[];HU=[];const a=E.a,b=E.b,s=a+b,k=13/s,T=p=>[(p[0]-s/2)*k,(p[1]-s/2)*k];const marco=13+.5;for(const[x,y,w,h]of[[0,marco/2,marco+.5,.5],[0,-marco/2,marco+.5,.5],[marco/2,0,.5,marco],[-marco/2,0,.5,marco]])caja(PZ,w,h,1.1,.12,mad('#2F4A6B'),x,y,0);caja(PZ,13.2,13.2,.2,.05,br('#FFFDF6',{roughness:.8}),0,0,-.35);
+ const h=(P,c,t,q)=>{const m=en_(new THREE.ShapeGeometry(forma(P.map(T))),new THREE.MeshStandardMaterial({color:c,transparent:true,roughness:.8}),PZ,0,0,-.2);m.castShadow=false;const cx=P.reduce((u,p)=>u+T(p)[0],0)/4,cy=P.reduce((u,p)=>u+T(p)[1],0)/4,z=Math.min(3.4,Math.sqrt(area(P))*k*.62),e=plano(PZ,z,z,LET[q].clone(),cx,cy,-.15);HU.push({m,e,q})};
+ h([[a,0],[s,a],[b,s],[0,b]],Cc,'c²',2);h([[0,b],[a,b],[a,s],[0,s]],Cx,'a²',0);h([[a,0],[s,0],[s,b],[a,b]],Cy,'b²',1);
+ const D=[[[[0,0],[a,0],[0,b]],[0,0]],[[[s,0],[s,a],[a,0]],[0,b]],[[[s,s],[b,s],[s,a]],[-b,-a]],[[[0,s],[0,b],[b,s]],[a,0]]];D.forEach(([P,d],i)=>{const o=extr(PZ,forma(P.map(T)),.55,br(['#FFB627','#FFC95C','#F2A33A','#FFD683'][i],{roughness:.4,clearcoat:.5}),0,0,.15,.05);TRI.push({o,d:[d[0]*k,d[1]*k]})})}
+/* ---------- La escalera ---------- */
+const ES=new THREE.Group();S.add(ES);
+function escalera(){limpia(ES);const a=E.a,b=E.b,k=13/Math.max(a+1.5,b+1.2),x0=-a*k/2-1,y0=-8.8,X=x0+a*k,Y=y0+b*k;/* muro a la izquierda */const alto=b*k+.5;const m=caja(ES,1.4,alto,6.5,.1,mad('#E08A5B'),x0-.72,y0+alto/2,0);for(let i=0;i<alto/1.05;i++)for(let j=0;j<4;j++){const l=caja(ES,.06,.82,1.42,.05,mad(['#D9794A','#E59A6F','#CF6E42'][(i*2+j)%3]),x0+.01,y0+.55+i*1.05,-2.35+j*1.56+(i%2?.35:-.2));l.castShadow=false}
+ for(const z of[-.75,.75])palo(ES,V(X,y0,z),V(x0+.05,Y,z),.17,mad('#FFB627'));const n=Math.max(5,Math.round(c_()*1.4)),t1=.6/(c_()*k);for(let i=1;i<n;i++){const t=i/n;palo(ES,V(mix(X,x0,t),mix(y0,Y,t),-.75),V(mix(X,x0,t),mix(y0,Y,t),.75),.11,mad('#F2D08A'))}
+ caja(ES,a*k,.12,.3,.03,br(Cx),x0+a*k/2,y0+.08,2.4);caja(ES,.12,b*k,.3,.03,br(Cy),x0+.12,y0+b*k/2,2.4);for(let i=0;i<=a;i++)bx(ES,.06,.3,.34,'#1E2A3A',x0+i*k,y0+.15,2.4);for(let i=0;i<=b;i++)bx(ES,.3,.06,.34,'#1E2A3A',x0+.18,y0+i*k,2.4);
+ /* un gato arriba del muro */const g=new THREE.Group();g.position.set(x0-.72,y0+alto,0);ES.add(g);const n1=br('#39465A',{roughness:.8});const cu=es(g,.75,n1,0,.62,0);cu.scale.set(1.25,.95,.9);es(g,.55,n1,.75,1.45,0);for(const s of[-1,1]){co(g,.2,.42,n1,.75,2,s*.28);es(g,.09,br('#B6F09C',{roughness:.2}),1.23,1.55,s*.2)}tubo(g,[[-.8,.6,0],[-1.4,.9,0],[-1.5,1.7,0],[-1.2,2,0]],.12,n1);ES.userData={x0,y0,X,Y,k}}
+/* ---------- Estado ---------- */
+function forma_(){E.modo=='agua'?arma():limpia(AG);if(E.modo=='piezas')piezas();if(E.modo=='escalera')escalera()}
+function modo(k){E.modo=k;if(k!='agua')E.an=90;E.play=false;E.g=E.meta=0;E.p=E.pm=0;E.tx=k=='piezas'?'Mover las piezas':'Girar';E.msg='';GI.visible=AG.visible=sop.visible=k=='agua';PZ.visible=k=='piezas';ES.visible=k=='escalera';forma_();estado()}
+function medidas(a,b,an=90){Object.assign(E,{a,b,an,msg:''});E.g=E.meta=0;E.p=E.pm=0;E.play=false;forma_();estado()}
+function accion(){if(E.modo=='agua'){E.meta=E.g>90?0:180;E.play=true}else if(E.modo=='piezas'){E.pm=E.pm?0:1;E.play=true}E.msg='';estado()}
+function estado(){const a=E.a,b=E.b,c=c_(),s=a*a+b*b,d=s-c*c,r=E.an==90;$('ra_').value=a;$('rb_').value=b;$('oa').textContent=a;$('ob').textContent=b;$('an').value=E.an;$('an').disabled=$('a90').disabled=$('gi').disabled=E.modo!='agua';$('oan').textContent=E.an+'°';$('gi').value=E.g;$('ogi').textContent=Math.round(E.g)+'°';
+ $('tan').textContent=E.modo!='agua'?'Se cambia en el modelo con agua.':r?'Es un triángulo rectángulo.':'Ya no es un triángulo rectángulo.';
+ for(const q of $('gm').querySelectorAll('[data-k]'))q.setAttribute('aria-pressed',q.dataset.k==E.modo);$('bplay').hidden=E.modo=='escalera';$('bplay').textContent=E.modo=='piezas'?(E.pm?'Volver':'Mover'):E.g>90||E.meta>90?'Volver':'Girar';
+ $('d0').textContent=`${a*a} + ${b*b} = ${s}`;$('t0').textContent=`Un cuadrado de ${a} por ${a} y otro de ${b} por ${b}.`;$('d1').textContent=dec(c*c);$('t1').textContent=r?'Es la misma área que suman los otros dos.':d>0?`Es menos que ${s}: el agua no cabe completa.`:`Es más que ${s}: el agua no alcanza a llenarlo.`;$('d2').textContent=r?`√${s} = ${dec(c)}`:dec(c);$('t2').textContent=r?(Math.abs(c-Math.round(c))<1e-6?`${Math.min(a,b)}, ${Math.max(a,b)} y ${Math.round(c)} forman un trío pitagórico.`:'No es un número entero.'):'Con otro ángulo, a² + b² no es igual a c².';
+ const lleno=E.g>172;$('aviso').innerHTML=E.msg||(E.modo=='agua'?(lleno?(r?`<b>Calza justo.</b> ${a*a} + ${b*b} = ${s}`:d>0?'<b>Sobró agua.</b> El cuadrado grande no alcanza para toda.':'<b>Faltó agua.</b> El cuadrado grande quedó a medio llenar.'):E.g>20?'<b>El agua va pasando.</b> Mira cuánto baja en cada cuadrado y cuánto sube en el otro.':'<b>Los dos cuadrados chicos tienen agua.</b> ¿Cabrá justo en el grande? Toca «Girar».'):E.modo=='piezas'?(E.pm?'<b>Los mismos cuatro triángulos.</b> Ahora dejan libres a² y b².':'<b>Cuatro triángulos iguales en un marco.</b> Lo que queda libre es c².'):`<b>La escalera mide ${dec(c)} m.</b> Está a ${a} m del muro y llega a ${b} m de altura.`);sucio=true}
+const pe=(i,z=FO/2+.2)=>{const r=E.g*Math.PI/180,q=geo.q[i],x=(q[0][0]+q[2][0])/2,y=(q[0][1]+q[2][1])/2;return[x*Math.cos(r)-y*Math.sin(r),x*Math.sin(r)+y*Math.cos(r),z]};
+const EA=[0,1,2].map(i=>et('',()=>pe(i),['','','hi'][i],()=>E.modo=='agua'));
+const e1=et('',()=>{const u=ES.userData;return[(u.x0+u.X)/2,u.y0+.7,2.6]},'',()=>E.modo=='escalera'),e2=et('',()=>{const u=ES.userData;return[u.x0+1.1,(u.y0+u.Y)/2+(u.Y-u.y0)*.05,2.6]},'',()=>E.modo=='escalera'),e3=et('',()=>{const u=ES.userData;return[mix(u.X,u.x0,.5)+1.1,mix(u.y0,u.Y,.5)+.9,1]},'hi',()=>E.modo=='escalera');
+let sec='';const rot=()=>{const k=[E.a,E.b,E.an,E.modo].join();if(k==sec)return;sec=k;const c=c_();EA[0].e.textContent=`a² = ${E.a**2}`;EA[1].e.textContent=`b² = ${E.b**2}`;EA[2].e.textContent=`c² = ${dec(c*c)}`;e1.e.textContent=`a = ${E.a} m`;e2.e.textContent=`b = ${E.b} m`;e3.e.textContent=E.oculta?'c = ?':`c = ${dec(c)} m`};
+const angV=()=>innerWidth<innerHeight*.8;
+const VISTAS={todo:{n:'De frente',cam:()=>[[3.2,2.2,angV()?30:31],[0,-.4,0]]},lado:{n:'De costado',cam:()=>[[24,7,24],[0,-.4,0]]},cerca:{n:'De cerca',cam:()=>[[1,2,21],[0,0,0]]}};
+const PASOS=[
+ ['Tres cuadrados','Cada lado del triángulo tiene un cuadrado. Los dos de abajo están llenos de agua. ¿Cabrá justo en el de arriba?',()=>{modo('agua');medidas(4,3);volar('todo')}],
+ ['Girar para comprobar','El agua pasó completa y calzó justo: 16 + 9 = 25. Cambia los catetos y prueba otra vez.',()=>{modo('agua');medidas(4,3);accion();volar('todo')}],
+ ['¿Siempre calza?','Este triángulo no tiene ángulo recto: mide 70°. Toca «Girar» y mira qué pasa con el agua.',()=>{modo('agua');medidas(5,4,70);volar('todo')}],
+ ['Por qué funciona','Cuatro triángulos iguales dentro de un marco dejan libre c². Toca «Mover»: el mismo espacio ahora es a² + b².',()=>{modo('piezas');medidas(4,3);volar('todo')}],
+ ['Con otras medidas','Cambia a y b. Las piezas siempre caben, sin importar las medidas. Por eso vale para todo triángulo rectángulo.',()=>{modo('piezas');medidas(7,4);accion();volar('todo')}],
+ ['Subir al muro','La escalera es la hipotenusa. Está a 5 m del muro y llega a 12 m: 25 + 144 = 169, y la raíz de 169 es 13.',()=>{modo('escalera');medidas(5,12);volar('todo')}]];
+const CTL={minDistance:12,maxDistance:80,maxPolarAngle:1.7,minAzimuthAngle:-1.2,maxAzimuthAngle:1.2};
+$('bplay').onclick=accion;for(const q of $('gm').querySelectorAll('[data-k]'))q.onclick=()=>{modo(q.dataset.k);volar('todo')};
+$('ra_').oninput=e=>medidas(+e.target.value,E.b,E.an);$('rb_').oninput=e=>medidas(E.a,+e.target.value,E.an);$('an').oninput=e=>{if(E.modo=='agua')medidas(E.a,E.b,+e.target.value)};$('a90').onclick=()=>medidas(E.a,E.b,90);$('gi').oninput=e=>{if(E.modo!='agua')return;E.g=E.meta=+e.target.value;E.play=false;agua();estado()};
+alTocar(()=>[GI,PZ],()=>accion());
+const angosta=matchMedia('(max-width:760px)'),ubicaB=()=>{angosta.matches?$('rec').append($('dos'),$('gm')):$('rep').prepend($('gm'),$('dos'))};angosta.addEventListener('change',ubicaB);ubicaB();
+let gt=0;
+function alCuadro(dt){let v=false;rot();if(E.modo=='agua'){if(E.play){const d=E.meta-E.g,q=quieto?999:46*dt;if(Math.abs(d)<=q){E.g=E.meta;E.play=false;E.vueltas=(E.vueltas||0)+(E.g==180)}else E.g+=Math.sign(d)*q;agua();estado();v=true}GI.rotation.z=E.g*Math.PI/180;const f=sst(35,165,E.g),cae=E.play&&f>.02&&f<.97&&geo;gt+=dt;GOT.forEach((g,i)=>{g.visible=!!cae;if(!cae)return;const s=E.meta>90?[i%2,2]:[2,i%2],A=pe(s[0],0),B=pe(s[1],0),t=(gt*1.1+i/26)%1,m=[0,0];const x=t<.5?mix(A[0],m[0],t*2):mix(m[0],B[0],t*2-1),y=t<.5?mix(A[1],m[1],t*2):mix(m[1],B[1],t*2-1);g.position.set(x+(az(i,1)-.5)*.5,y+(az(i,2)-.5)*.5,FO/2+.12);g.scale.setScalar(.6+az(i,3)*.8)})}
+ else{GOT.forEach(g=>g.visible=false);if(E.modo=='piezas'){const d=E.pm-E.p;if(Math.abs(d)>.0005){E.p=quieto?E.pm:E.p+Math.sign(d)*Math.min(Math.abs(d),dt/2.2);v=true}else E.play=false;TRI.forEach((t,i)=>{const k=sst(0,1,clamp(E.p*1.6-i*.2,0,1));t.o.position.set(t.d[0]*k,t.d[1]*k,.15+Math.sin(Math.PI*k)*(1+i*.75))});HU.forEach(h=>{const o=h.q==2?1-sst(0,.35,E.p):sst(.7,1,E.p);h.m.material.opacity=o;h.e.material.opacity=o;h.m.visible=h.e.visible=o>.01})}}
+ if(v)sucio=true}
+function fichas(){}
+function inicio(){irPaso(0,false);modo('agua')}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+
+/* ---------- Evaluación final ---------- */
+Evaluacion({meta:'Explicar por qué se cumple el teorema de Pitágoras y usarlo para calcular una medida que no conoces.',
+antes:{p:'los catetos de un triángulo rectángulo miden 6 y 8. ¿Cuánto mide la hipotenusa?',op:['14, porque 6 + 8 = 14','10, porque 36 + 64 = 100','100, porque 36 + 64 = 100'],ok:1,por:'Se suman las áreas de los cuadrados, no los lados: 36 + 64 = 100. Ese 100 es el área del cuadrado grande, y su lado mide 10.'},
+retos:[
+{t:'Un trío exacto',x:'Con 3 y 4, la hipotenusa mide 5. Encuentra otros dos catetos, de hasta 12, que den una hipotenusa entera, y gira el modelo para comprobarlo.',pre:()=>{modo('agua');medidas(4,4);E.vueltas=0},pista:'Prueba duplicando 3 y 4, o busca dos cuadrados que sumen otro cuadrado: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169, 225.',ok:()=>{const c=c_();return E.modo!='agua'||E.an!=90?'Usa el modelo con agua y el ángulo de 90°.':Math.abs(c-Math.round(c))>1e-6?`Con ${E.a} y ${E.b} la hipotenusa mide ${dec(c)}. No es entera.`:Math.min(E.a,E.b)==3?'Ese es el trío del ejemplo. Busca otro.':E.g>170||'Es un trío. Ahora gira el modelo y comprueba el agua.'},si:'Encontraste un trío pitagórico y lo comprobaste.'},
+{t:'Que sobre agua',x:'Cambia el triángulo para que, al girarlo, sobre agua. Después piensa: ¿qué tuvo que cambiar?',pre:()=>{modo('agua');medidas(5,5)},pista:'No depende de las medidas de a y b. Mira el control del ángulo, en «Ángulo y giro».',ok:()=>E.modo!='agua'?'Vuelve al modelo con agua.':E.an==90?'Con 90° siempre calza justo, con cualquier medida.':E.an>90?'Con ese ángulo falta agua. ¿Y si fuera más cerrado?':E.g>170||'Falta girar el modelo para comprobarlo.',si:'Con un ángulo menor que 90°, c² es menor que a² + b². El teorema solo vale para el triángulo rectángulo.'},
+{t:'Rescatar al gato',x:'El muro mide 8 m y la escalera mide 10 m. ¿A cuántos metros del muro va el pie de la escalera? Calcúlalo antes de mover los controles.',pre:()=>{modo('escalera');medidas(3,8)},pista:'La escalera es la hipotenusa: a² + 8² = 10². ¿Cuánto vale a²?',ok:()=>E.modo!='escalera'?'Vuelve a la escalera.':E.b!=8?'El muro mide 8 m. Deja el cateto b en 8.':E.a==6||`Con el pie a ${E.a} m, la escalera tendría que medir ${dec(c_())} m. Tiene que medir 10.`,si:'100 − 64 = 36, y la raíz de 36 es 6. Calculaste un cateto a partir de la hipotenusa.'}],
+proyecto:{met:'Resolución de problemas en terreno',t:'Medir lo que no se alcanza',x:'En grupos de 3 o 4, usen el teorema para calcular en el colegio una distancia que no pueden medir directamente.',pasos:['Elijan qué quieren saber: la diagonal de la cancha, el largo de una rampa, la altura que alcanza una escalera.','Estimen el resultado antes de medir. Anoten cuánta seguridad tienen.','Midan dos lados, calculen el tercero y dibujen el triángulo con sus datos.','Comprueben con una cuerda o una huincha. ¿Cuánto se alejó del cálculo y por qué?'],crit:[['Modelo','No se ve dónde está el ángulo recto','El dibujo muestra el triángulo','El dibujo muestra el triángulo, sus datos y lo que se busca'],['Cálculo','Sumamos o restamos los lados','Usamos los cuadrados con ayuda','Usamos los cuadrados y explicamos cada paso'],['Comprobación','No comparamos con la medida real','Comparamos las dos medidas','Comparamos y explicamos la diferencia']]},
+prof:['Tiempo sugerido: 5 minutos para la predicción, 20 para los desafíos y una clase para medir en terreno.','Una respuesta frecuente en la primera pregunta es 14. No la corrijas al comienzo: el modelo con agua permite que la contrasten.']});
+</script>
+</body>
+</html>
