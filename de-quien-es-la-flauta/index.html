@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿De quién es la flauta? · Proyecto Ja</title>
+<meta name="claude:search" content="Simulador educativo 3D de ética y justicia para 4° medio en Chile, ligado al OA 2 de Filosofía. Tres personas piden la misma flauta con buenas razones. Decide qué valores pesan más, cambia los hechos y formula preguntas filosóficas. También: Amartya Sen, utilitarismo, igualdad, libertad, justicia, dilema.">
+<meta name="description" content="Simulador 3D para la clase: tres buenas razones, una sola flauta. Decide qué valores pesan más y pregúntate por qué.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="¿De quién es la flauta? · Proyecto Ja"><meta property="og:description" content="Simulador 3D para la clase: tres buenas razones, una sola flauta. Decide qué valores pesan más y pregúntate por qué.">
+<meta property="og:image" content="https://proyectoja.cl/img/de-quien-es-la-flauta.webp"><meta property="og:url" content="https://proyectoja.cl/de-quien-es-la-flauta/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../simuladores-educativos/visor.css">
+<link rel="stylesheet" href="../simuladores-educativos/evaluacion.css">
+<style>
+#esc{background:linear-gradient(#CBE7F5,#E9F1E1 62%,#CFE0B8)}
+#pq,#he,#sa{display:grid;gap:8px}#pq button,#he button,#sa button{width:100%;text-align:left;box-shadow:none;border-radius:12px;padding:10px 13px;font-size:15px;line-height:1.35;white-space:normal;height:auto;min-height:44px}
+.gr{display:grid;gap:16px 26px;grid-template-columns:1fr 1fr;margin-bottom:16px}@media(max-width:760px){.gr{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:761px){#rec{min-height:118px}#rep .desl{flex-basis:100%}#rep input{height:24px;min-height:0;margin:0}#rep{gap:6px 12px}}
+#rep label i{display:inline-block;width:13px;height:13px;border-radius:4px;border:2px solid var(--tinta);margin-right:6px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<div id="esc">
+ <div id="car">Ordenando las razones…</div>
+ <div class="ab"><div id="aviso" aria-live="polite"></div></div>
+</div>
+<div id="v-top" class="tapa">
+ <header>
+  <a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+  <div><h1>¿De quién es la flauta?</h1><p>Filosofía, 4° medio · OA 2</p></div>
+  <a class="mas" href="../simuladores-educativos/" aria-label="Buscar más simuladores" title="Buscar más simuladores"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></a>
+ </header>
+ <nav id="v-bot" aria-label="Información"></nav>
+</div>
+<div id="v-lat" class="tapa">
+ <button id="v-bcap" aria-label="Vistas y etiquetas" title="Vistas y etiquetas" aria-expanded="false" aria-controls="v-capas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.500L21 8.500l-9 5-9-5zM3.500 13l8.500 4.700 8.500-4.700M3.500 17l8.500 4.700 8.500-4.700"/></svg></button>
+ <button id="v-cen" aria-label="Centrar el modelo" title="Centrar el modelo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2.500V6M12 18v3.500M2.500 12H6M18 12h3.500M12 12h.01"/></svg></button>
+ <div class="zoom"><button id="v-mas" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button id="v-men" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button></div>
+</div>
+<div id="v-capas" class="card" hidden><h3>Vistas</h3><div id="vis" role="group" aria-label="Vistas"></div></div>
+<main id="v-hoja" class="tapa">
+<button id="v-asa"></button>
+<div id="v-rollo">
+<div id="v-tope" data-t="Recorrido" data-i="rec">
+ <div id="rec"><button id="ra" aria-label="Paso anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="tx"><span id="rn"></span><h3 id="rt"></h3></div><p id="rx" aria-live="polite"></p><button id="rs" aria-label="Paso siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div id="rep">
+   <div class="desl"><div class="desl"><label><i style="background:#FFB627"></i><span>Bienestar</span><input id="w0" type="range" min="0" max="4" step="1" value="0"></label><output id="o0"></output></div></div>
+   <div class="desl"><div class="desl"><label><i style="background:#4C94E0"></i><span>Igualdad</span><input id="w1" type="range" min="0" max="4" step="1" value="0"></label><output id="o1"></output></div></div>
+   <div class="desl"><div class="desl"><label><i style="background:#4FB57F"></i><span>Trabajo propio</span><input id="w2" type="range" min="0" max="4" step="1" value="0"></label><output id="o2"></output></div></div>
+   <button id="bplay" hidden></button>
+ </div>
+</div>
+<section class="sec" id="v-ctl" data-t="Razones" data-i="ctl"><h2>Razones</h2>
+<div class="pan">
+   <div class="gr"><div><h3 data-ficha id="fn"></h3><p id="ft"></p></div><div><h3>¿Y si los hechos fueran otros?</h3><div id="he"></div></div></div>
+   <div class="gr"><div><h3>¿Cuáles son preguntas filosóficas?</h3><p class="sub">Marca las que no se responden solo buscando un dato.</p><div id="pq"></div><p id="pr"></p></div><div><h3>Otras salidas</h3><div id="sa"></div><p id="st"></p></div></div>
+</div>
+</section>
+<section class="sec" id="v-datos" data-t="Resultado" data-i="datos"><h2>Resultado</h2>
+<div id="est"><article class="card"><h3>Tus razones apuntan a</h3><p class="va" id="d0"></p><p id="t0"></p></article><article class="card"><h3>Valor que más pesa</h3><p class="va" id="d1"></p><p id="t1"></p></article><article class="card"><h3>Hechos cambiados</h3><p class="va" id="d2"></p><p id="t2"></p></article></div>
+
+</section>
+
+<section class="sec" id="v-eval" data-t="Evaluación" data-i="eval"></section>
+<section class="sec" id="v-preg" data-t="Preguntas" data-i="preg"><h2>Preguntas</h2>
+<details><summary>¿Cuál es la respuesta correcta?</summary><p>Ese es el punto: Amartya Sen propone este ejemplo para mostrar que puede haber varias razones de justicia, serias e imparciales, que no llevan a la misma decisión.</p></details>
+<details><summary>Entonces, ¿da lo mismo lo que uno piense?</summary><p>No. Hay decisiones mejor y peor fundadas. Una buena respuesta da razones, considera los hechos y escucha lo que se pierde al elegir.</p></details>
+<details><summary>¿Qué diría el utilitarismo?</summary><p>Que hay que elegir lo que produce más bienestar para todas las personas. Por eso importan las consecuencias: quién la disfrutaría más y a quién más alegraría su música.</p></details>
+<details><summary>¿Qué diría alguien que busca la igualdad?</summary><p>Que hay que mirar quién tiene menos y acortar la diferencia. Pero cabe otra pregunta: ¿igualdad de qué cosa?</p></details>
+<details><summary>¿Y quien pone primero el trabajo propio?</summary><p>Que cada persona tiene derecho a lo que hizo con su esfuerzo. Esta idea se relaciona con la libertad y con el límite de lo que otros pueden quitarnos.</p></details>
+<details><summary>¿Qué hace que una pregunta sea filosófica?</summary><p>No se cierra con un dato. Pide aclarar conceptos, dar razones y revisar lo que damos por obvio. ¿Qué pregunta tuya cumple con eso?</p></details>
+</section>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/curriculum/3o-4o-medio/filosofia-4o-medio/4-medio-fg">Filosofía 4° medio, OA 2</a>: formular preguntas filosóficas referidas a la praxis que sean significativas para su vida, considerando teorías éticas fundamentales y conceptos como la justicia, la libertad y la igualdad.</p><ul><li>El ejemplo de la flauta es de Amartya Sen, en «La idea de la justicia» (2009). <a href="https://www.opendemocracy.net/en/amartya-sen-and-idea-of-justice/">Comentario en openDemocracy</a></li><li>Hechos que cambian, modelo y preguntas: elaboración propia</li></ul>
+<p style="margin-top:12px">La evaluación final sigue el ciclo de planificar, monitorear y evaluar el propio aprendizaje que recomienda la <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition">Education Endowment Foundation</a>, y el uso formativo que plantea el <a href="https://www.curriculumnacional.cl/614/articles-332421_archivo_01.pdf">Ministerio de Educación</a>.</p></div>
+<div><h2>Qué simplifica este modelo</h2><ul>
+<li>Es un experimento mental, no un caso real. Los nombres son inventados.</li>
+<li>Los puntos de cada razón son una forma de hacer visible lo que pesa para ti. La justicia no se calcula con una suma.</li>
+<li>Cada teoría ética se resume en una idea. Todas tienen más matices y críticas.</li>
+</ul></div></div></section>
+</div>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<script src="../simuladores-educativos/visor.js"></script>
+<script src="../simuladores-educativos/evaluacion.js"></script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+/* ========== Núcleo común de los simuladores de Proyecto Ja ========== */
+const $=i=>document.getElementById(i), clamp=(v,a,b)=>Math.min(b,Math.max(a,v)), mix=(a,b,t)=>a+(b-a)*t;
+const sst=(a,b,v)=>{v=clamp((v-a)/(b-a),0,1);return v*v*(3-2*v)};
+const num=(v,d=0)=>v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d});
+const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=$('esc');
+let ren;
+try{ren=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'})}
+catch(e){$('car').textContent='Este navegador no puede mostrar 3D. Prueba con Chrome, Edge o Firefox actualizados y la aceleración gráfica activada.';throw e}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.toneMapping=THREE.NeutralToneMapping;
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFShadowMap;
+esc.prepend(ren.domElement);
+ren.domElement.tabIndex=0;ren.domElement.setAttribute('aria-label','Vista 3D. Arrastra para girar, usa la rueda o dos dedos para acercar.');
+const S=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.5,400), ctl=new OrbitControls(cam,ren.domElement);
+const C=h=>new THREE.Color(h), mat=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,metalness:0,...o});
+const malla=(g,m,p=S,sombra=true)=>{const o=new THREE.Mesh(g,m);o.castShadow=o.receiveShadow=sombra;p.add(o);return o};
+function az(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function ru(x,z){const a=Math.floor(x),b=Math.floor(z),u=sst(0,1,x-a),v=sst(0,1,z-b);return mix(mix(az(a,b),az(a+1,b),u),mix(az(a,b+1),az(a+1,b+1),u),v)}
+const fbm=(x,z)=>ru(x,z)*.5+ru(x*2.1,z*2.1)*.28+ru(x*4.3,z*4.3)*.15+ru(x*8.9,z*8.9)*.07;
+function lienzo(c){const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio||1,2);if(c.width!=Math.round(w*d)||c.height!=Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);return[x,w,h]}
+let sucio=true, anim=null, paso=0;
+/* Etiquetas: pos() entrega [x,y,z]; ver() decide si corresponde mostrarla. Las primeras tienen prioridad. */
+const ets=[];
+function et(txt,pos,cls='',ver=()=>true){const e=document.createElement('div');e.className='et '+cls;e.innerHTML=txt;esc.append(e);const o={e,pos,ver,v:new THREE.Vector3()};ets.push(o);return o}
+
+/* Taller: luces, materiales y piezas que se repiten. luz() prende la escena; las piezas reciben (padre, medidas…, material, x, y, z). */
+const V=(...a)=>new THREE.Vector3(...a),br=(c,o={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.5,clearcoat:.2,...o}),mt=m=>typeof m=='string'?mat(m):m;
+let sol;function luz({cielo=.8,sol:f=2.5,env=.45,tam=12,pos=[-12,22,14],piso='#D9C9A5',color='#FFF1D8',alto=.8}={}){ren.toneMappingExposure=1.05;const p=new THREE.PMREMGenerator(ren);S.environment=p.fromScene(new RoomEnvironment(),.04).texture;S.environmentIntensity=env;S.add(new THREE.HemisphereLight('#fff',piso,cielo));sol=new THREE.DirectionalLight(color,f);sol.position.set(...pos);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-tam,right:tam,top:tam*alto,bottom:-tam*alto,near:1,far:90});sol.shadow.bias=-.0005;sol.shadow.normalBias=.03;S.add(sol)}
+const en_=(g,m,p,x,y,z)=>{const o=malla(g,mt(m),p);o.position.set(x,y,z);return o};
+const bx=(p,w,h,d,m,x=0,y=0,z=0)=>en_(new THREE.BoxGeometry(w,h,d),m,p,x,y,z),ci=(p,a,b,h,m,x=0,y=0,z=0,n=32)=>en_(new THREE.CylinderGeometry(a,b,h,n),m,p,x,y,z),es=(p,r,m,x=0,y=0,z=0)=>en_(new THREE.SphereGeometry(r,32,24),m,p,x,y,z),co=(p,r,h,m,x=0,y=0,z=0,n=28)=>en_(new THREE.ConeGeometry(r,h,n),m,p,x,y,z),to=(p,r,t,m,x=0,y=0,z=0,a=Math.PI*2)=>en_(new THREE.TorusGeometry(r,t,14,56,a),m,p,x,y,z);
+const palo=(p,a,b,r,m)=>{const o=en_(new THREE.CylinderGeometry(r,r,a.distanceTo(b),12),m,p,0,0,0);o.position.copy(a).lerp(b,.5);o.quaternion.setFromUnitVectors(V(0,1,0),b.clone().sub(a).normalize());return o};
+const rr=(w,h,r)=>{const s=new THREE.Shape(),a=w/2,b=h/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.absarc(a-r,-b+r,r,-Math.PI/2,0);s.lineTo(a,b-r);s.absarc(a-r,b-r,r,0,Math.PI/2);s.lineTo(-a+r,b);s.absarc(-a+r,b-r,r,Math.PI/2,Math.PI);s.lineTo(-a,-b+r);s.absarc(-a+r,-b+r,r,Math.PI,Math.PI*1.5);return s};
+/* lámina o prisma a partir de una silueta, centrado en z */
+const extr=(p,s,d,m,x=0,y=0,z=0,b=.05,cs=20)=>en_(new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,d-2*b),bevelSize:b,bevelThickness:b,bevelSegments:cs<9?2:3,curveSegments:cs}).translate(0,0,-(d-2*b)/2),m,p,x,y,z);
+/* caja de cantos redondeados y losa acostada */
+const caja=(p,w,h,d,r,m,x=0,y=0,z=0)=>{const b=Math.min(r*.6,d/3);return extr(p,rr(w-2*b,h-2*b,r),d,m,x,y,z,b,r>.35?14:r>.12?8:5)},losa=(p,w,d,r,h,m,x=0,y=0,z=0)=>{const o=caja(p,w,d,h,r,m,x,y,z);o.rotation.x=-Math.PI/2;return o};
+const curva=(P,c=false,t=.5)=>new THREE.CatmullRomCurve3(P.map(p=>V(...p)),c,'catmullrom',t),tubo=(p,P,r,m,n=60)=>en_(new THREE.TubeGeometry(P.getPointAt?P:curva(P),n,r,12),m,p,0,0,0),giro=(p,P,m,x=0,y=0,z=0,n=56)=>en_(new THREE.LatheGeometry(P.map(q=>new THREE.Vector2(...q)),n),m,p,x,y,z);
+/* silueta suave que pasa por los puntos */
+const sil=P=>{const s=new THREE.Shape(),n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];s.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)s.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));return s};
+/* textura con texto; devuelve un material */
+const rotulo=(t,{c='#1E2A3A',f='#FFFDF6',w=256,h=256,k=.62,peso=800,op=1}={})=>{const q=document.createElement('canvas');q.width=w;q.height=h;const x=q.getContext('2d');if(f){x.fillStyle=f;x.fillRect(0,0,w,h)}let s=h*k;do{x.font=`${peso} ${s}px "Bricolage Grotesque",system-ui`;s-=2}while(x.measureText(t).width>w*.88&&s>8);x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(t,w/2,h*.53);const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;T.anisotropy=8;return new THREE.MeshStandardMaterial({map:T,roughness:.6,transparent:!f,opacity:op})};
+const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p,x,y,z);o.castShadow=false;return o};
+/* árbol de copa irregular */
+const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
+const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
+/* voz del navegador */
+function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* Esculpido: une formas simples con bordes suaves y entrega una sola malla (surface nets). */
+const seg=(x,y,z,ax,ay,az_,bx,by,bz,r,q=r)=>{const dx=bx-ax,dy=by-ay,dz=bz-az_,t=clamp(((x-ax)*dx+(y-ay)*dy+(z-az_)*dz)/(dx*dx+dy*dy+dz*dz),0,1);return Math.hypot(x-ax-dx*t,y-ay-dy*t,z-az_-dz*t)-r-(q-r)*t};
+const eli=(x,y,z,a,b,c)=>{const k=Math.hypot(x/a,y/b,z/c),g=Math.hypot(x/a/a,y/b/b,z/c/c);return g<1e-6?-Math.min(a,b,c):k*(k-1)/g};
+const une=(a,b,k)=>{const h=Math.max(k-Math.abs(a-b),0)/k;return Math.min(a,b)-h*h*k*.25}, quita=(a,b,k)=>-une(-a,b,k);
+function esculpir(f,[x0,y0,z0],[x1,y1,z1],p,col){
+ const nx=Math.ceil((x1-x0)/p)+1,ny=Math.ceil((y1-y0)/p)+1,nz=Math.ceil((z1-z0)/p)+1,V=new Float32Array(nx*ny*nz),id=new Int32Array(nx*ny*nz).fill(-1),P=[],N=[],I=[],K=[],sx=1,sy=nx,sz=nx*ny;
+ for(let k=0,q=0;k<nz;k++)for(let j=0;j<ny;j++)for(let i=0;i<nx;i++)V[q++]=f(x0+i*p,y0+j*p,z0+k*p);
+ const E8=[[0,1],[2,3],[4,5],[6,7],[0,2],[1,3],[4,6],[5,7],[0,4],[1,5],[2,6],[3,7]],v=new Array(8);
+ for(let k=0;k<nz-1;k++)for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const q=i+j*sy+k*sz;let m=0;for(let c=0;c<8;c++){v[c]=V[q+(c&1)+(c>>1&1)*sy+(c>>2)*sz];if(v[c]<0)m++}if(!m||m==8)continue;
+  let X=0,Y=0,Z=0,n=0;for(const[a,b]of E8)if(v[a]<0!=v[b]<0){const t=v[a]/(v[a]-v[b]);X+=mix(a&1,b&1,t);Y+=mix(a>>1&1,b>>1&1,t);Z+=mix(a>>2,b>>2,t);n++}
+  X=x0+(i+X/n)*p;Y=y0+(j+Y/n)*p;Z=z0+(k+Z/n)*p;id[q]=P.length/3;P.push(X,Y,Z);const e=p*.4,g=[f(X+e,Y,Z)-f(X-e,Y,Z),f(X,Y+e,Z)-f(X,Y-e,Z),f(X,Y,Z+e)-f(X,Y,Z-e)],l=Math.hypot(...g)||1;N.push(g[0]/l,g[1]/l,g[2]/l);if(col){const c=col(X,Y,Z);K.push(c.r,c.g,c.b)}}
+ const cara=(a,b,c,d,s)=>{if(a<0||b<0||c<0||d<0)return;s?I.push(a,b,c,a,c,d):I.push(a,c,b,a,d,c)};
+ for(let k=1;k<nz-1;k++)for(let j=1;j<ny-1;j++)for(let i=1;i<nx-1;i++){const q=i+j*sy+k*sz,s=V[q]<0;
+  if(s!=V[q+sx]<0)cara(id[q-sy-sz],id[q-sz],id[q],id[q-sy],s);if(s!=V[q+sy]<0)cara(id[q-sx-sz],id[q-sx],id[q],id[q-sz],s);if(s!=V[q+sz]<0)cara(id[q-sx-sy],id[q-sy],id[q],id[q-sx],s)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));if(col)g.setAttribute('color',new THREE.Float32BufferAttribute(K,3));g.setIndex(I);return g}
+/* Persona articulada de unos 17 de alto, con los pies en el origen y mirando a +z. Necesita esculpir.js.
+   persona({piel,polera,short,zapato,pelo}) entrega {G, J}; J tiene cadera, tronco, cabeza y, por lado (0 izquierda, 1 derecha), brazo, codo, pierna y rodilla.
+   anda(P, fase, tipo) la pone en un instante del ciclo: 'quieto', 'camina', 'trota', 'corre' o 'salta'. */
+function persona(o={}){const V=(...a)=>new THREE.Vector3(...a),br=(c,q={})=>new THREE.MeshPhysicalMaterial({color:c,roughness:.6,clearcoat:.15,clearcoatRoughness:.4,...q}),
+ mp=br(o.piel||'#E3A877'),mt=br(o.polera||'#7BD8B0',{roughness:.8,clearcoat:0}),ms=br(o.short||'#3E6FB8',{roughness:.85,clearcoat:0}),mz=br(o.zapato||'#FF6B4A',{roughness:.5}),mc=br(o.pelo||'#4A3020',{roughness:.7}),q=o.fino||.12;
+ const G=new THREE.Group(),cad=new THREE.Group(),tor=new THREE.Group(),cab=new THREE.Group();G.add(cad);cad.position.y=7;cad.add(tor);tor.add(cab);cab.position.y=6;
+ const tr=(a,y,z)=>{let d=eli(a,y-10.75,z,1.72,1.9,1.08);d=une(d,eli(a,y-8.7,z-.05,1.44,1.7,1.02),.6);return une(d,eli(a,y-7.2,z,1.58,1.05,1.08),.5)};
+ const m=(g,a,p,s=true)=>malla(g,a,p,s);
+ m(esculpir((x,y,z)=>{const a=Math.abs(x);let d=tr(a,y+7,z)-.12;d=une(d,seg(a,y+7,z,0,12.1,0,0,13.4,0,.72,.7),.3);d=une(d,eli(a-1.45,y+7-11.75,z,.72,.7,.72),.35);return Math.max(d,.35-y,y+7-12.62-.22*a+(z>0?z*.3:0))},[-2.6,.1,-1.6],[2.6,6.2,1.6],q),mt,tor);
+ m(esculpir((x,y,z)=>Math.max(tr(Math.abs(x),y+7,z)-.08,y-.75),[-2,-1.4,-1.5],[2,.95,1.5],q),ms,cad);
+ m(new THREE.CylinderGeometry(.62,.66,1.6,28),mp,tor).position.y=5.9;
+ const cf=(a,y,z)=>{let d=eli(a,y-2.05,z,1.66,1.86,1.68);d=une(d,eli(a,y-1.3,z-.12,1.36,1.1,1.36),.4);d=une(d,eli(a-1.66,y-1.8,z,.2,.42,.3),.12);return une(d,eli(a,y-1.65,z-1.66,.2,.17,.2),.14)};
+ m(esculpir((x,y,z)=>cf(Math.abs(x),y,z),[-2,.1,-2],[2,4.1,2],q),mp,cab);
+ const n=br('#22303F',{roughness:.2,clearcoat:1}),w=new THREE.MeshBasicMaterial({color:'#fff'});for(const s of[-1,1]){const e=m(new THREE.SphereGeometry(.2,20,14).scale(.85,1.2,.45),n,cab,false);e.position.set(s*.56,2.02,1.57);e.rotation.y=s*.3;const b=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),w);b.position.set(s*.56+.06,2.12,1.68);cab.add(b);const c=m(new THREE.SphereGeometry(.24,16,12).scale(1,.62,.2),mat('#F08E78',{roughness:1}),cab,false);c.position.set(s*.98,1.42,1.24);c.rotation.y=s*.7;const j=m(new THREE.CapsuleGeometry(.05,.26,4,8),mc,cab,false);j.position.set(s*.58,2.47,1.56);j.rotation.set(0,s*-.3,Math.PI/2+s*.14)}
+ const bo=m(new THREE.TorusGeometry(.4,.05,8,26,Math.PI*.72),mat('#9C3E34'),cab,false);bo.position.set(0,1.4,1.5);bo.rotation.set(-.12,0,Math.PI*1.14);
+ m(esculpir((x,y,z)=>{const a=Math.abs(x);let d=eli(a,y-2.12,z+.06,1.86,2.02,1.88);d=une(d,eli(x-.35,y-3.75,z-.55,1.15,.5,.95),.5)+.05*Math.sin(x*4.2+z*2.1)*Math.sin(z*3.4-x);const f=z>-.15?-(y-2.65-.3*Math.cos(x*2.4+.6)):-(y-.75-.25*a);return Math.max(d,f*.75)},[-2.1,.4,-2.2],[2.1,4.6,2.1],q),mc,cab);
+ const J={cadera:cad,tronco:tor,cabeza:cab,brazo:[],codo:[],pierna:[],rodilla:[]};
+ const gb=esculpir((x,y,z)=>seg(x,y,z,0,0,0,0,-2.55,0,.56,.45),[-.8,-3.1,-.8],[.8,.8,.8],q),gm=esculpir((x,y,z)=>Math.max(seg(x,y,z,0,0,0,0,-2.55,0,.7,.72),-1.55-y),[-1,-1.7,-1],[1,.9,1],q),ga=esculpir((x,y,z)=>{let d=seg(x,y,z,0,0,0,0,-2.2,.05,.45,.33);d=une(d,eli(x,y+2.75,z-.08,.27,.52,.38),.2);return une(d,seg(x,y,z,0,-2.4,.28,0,-2.85,.5,.13,.11),.1)},[-.7,-3.5,-.7],[.7,.7,.9],q),
+  gp=esculpir((x,y,z)=>seg(x,y,z,0,0,0,0,-2.9,0,.8,.57),[-1,-3.7,-1],[1,1,1],q),gc=esculpir((x,y,z)=>Math.max(seg(x,y,z,0,.2,0,0,-2.9,0,.9,.84),-1.95-y),[-1.1,-2.1,-1.1],[1.1,1.3,1.1],q),gt=esculpir((x,y,z)=>une(seg(x,y,z,0,0,0,0,-3.2,0,.57,.36),eli(x,y+1,z+.22,.45,.95,.42),.2),[-.8,-3.8,-.9],[.8,.8,.8],q),gz=esculpir((x,y,z)=>{let d=seg(x,y,z,0,-3.68,-.22,0,-3.72,.98,.52,.46);d=une(d,seg(x,y,z,0,-3.6,-.1,0,-3.05,-.05,.48,.46),.2);return Math.max(d,-4.1-y)},[-.8,-4.25,-1],[.8,-2.5,1.7],q);
+ for(const s of[-1,1]){const a=new THREE.Group(),c=new THREE.Group(),p=new THREE.Group(),r=new THREE.Group();a.position.set(s*1.75,4.75,0);tor.add(a);m(gb,mp,a);m(gm,mt,a);c.position.y=-2.6;a.add(c);m(ga,mp,c);p.position.set(s*.84,0,0);cad.add(p);m(gp,mp,p);m(gc,ms,p);r.position.y=-2.9;p.add(r);m(gt,mp,r);m(gz,mz,r);J.brazo.push(a);J.codo.push(c);J.pierna.push(p);J.rodilla.push(r)}
+ return{G,J}}
+const PASO={quieto:{a:0,k:.02,K:0,b:.06,c:.12,i:0,v:0},camina:{a:.42,k:.06,K:.75,b:.4,c:.25,i:.03,v:0},trota:{a:.58,k:.25,K:1.15,b:.62,c:1.35,i:.09,v:.35},corre:{a:.85,k:.3,K:1.6,b:.95,c:1.55,i:.17,v:.55}};
+function anda(P,f,tipo,t=0){const J=P.J;let alto=0;if(tipo=='salta'){const u=(f/Math.PI/2)%1,v=Math.max(0,Math.sin(u*2*Math.PI)),e=Math.max(0,-Math.sin(u*2*Math.PI));for(const i of[0,1]){J.pierna[i].rotation.x=-.12-.3*e;J.rodilla[i].rotation.x=.24+.6*e;J.brazo[i].rotation.set(.1,0,(i?1:-1)*.42);J.codo[i].rotation.set(-1.15+.18*Math.cos(f),0,(i?1:-1)*.5)}J.tronco.rotation.x=.05+.05*e;J.tronco.rotation.y=0;alto=v*1.1}
+ else{const q=PASO[tipo];for(const i of[0,1]){const h=f+(i?Math.PI:0);J.pierna[i].rotation.x=-q.a*Math.sin(h)-(q.k*.35);J.rodilla[i].rotation.x=q.k+q.K*Math.pow(Math.max(0,Math.cos(h)),1.4);J.brazo[i].rotation.set(q.b*Math.sin(h)*(tipo=='quieto'?0:1),0,(i?1:-1)*(tipo=='quieto'?.13:.16));J.codo[i].rotation.set(-q.c-.18*Math.sin(h)*(q.a?1:0),0,0)}J.tronco.rotation.x=q.i;J.tronco.rotation.y=-.16*Math.sin(f)*(q.a?1:0);J.cabeza.rotation.y=.12*Math.sin(f)*(q.a?1:0);alto=q.v*Math.abs(Math.cos(f))}
+ const y=i=>{const a=J.pierna[i].rotation.x,b=a+J.rodilla[i].rotation.x,p=c=>2.9*Math.cos(a)+4.1*Math.cos(b)+c*Math.sin(b);return Math.max(p(1.3),p(-.6))};J.cadera.position.y=Math.max(y(0),y(1))+alto;J.tronco.scale.y=1+.006*Math.sin(t*2)}
+const FINO=.24;
+/* copias livianas de una persona con otros colores; necesita esculpir.js y persona.js */
+const ba=persona({fino:typeof FINO=='undefined'?.18:FINO});function copia(o){const J0=ba.J,m=new Map(),g=ba.G.clone(true),A=[],B=[];ba.G.traverse(q=>A.push(q));g.traverse(q=>B.push(q));A.forEach((q,i)=>m.set(q,B[i]));const J={};for(const k in J0)J[k]=Array.isArray(J0[k])?J0[k].map(q=>m.get(q)):m.get(J0[k]);const M={};g.traverse(q=>{if(q.material){const k={'#7bd8b0':'polera','#3e6fb8':'short','#e3a877':'piel','#ff6b4a':'zapato','#4a3020':'pelo'}['#'+q.material.color.getHexString()];if(k&&o[k]){M[k]??=q.material.clone();M[k].color.set(o[k]);q.material=M[k]}}});return{G:g,J}}
+/* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
+function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
+ const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};
+ el.addEventListener('pointerdown',e=>a=[e.clientX,e.clientY,performance.now()]);
+ el.addEventListener('pointerup',e=>{if(a&&Math.hypot(e.clientX-a[0],e.clientY-a[1])<7&&performance.now()-a[2]<600){const h=tiro(e);if(h)fn(h)}a=null});
+ el.addEventListener('pointermove',e=>{if(e.pointerType!='mouse'||e.buttons)return;const h=tiro(e);el.style.cursor=h?'pointer':'';pasar&&pasar(h)})}
+const VA=[['Bienestar','#FFB627','Mirar qué decisión hace mejor a más personas. Es la idea central del utilitarismo.'],['Igualdad','#4C94E0','Mirar quién tiene menos y acortar la distancia.'],['Trabajo propio','#4FB57F','Respetar el derecho de cada persona a lo que creó con su esfuerzo.']];
+const KI=[{n:'Emilia',r:'«Soy la única que sabe tocarla»',x:'Es la única que sabe tocar la flauta, y nadie lo discute. En sus manos habría música, para ella y para quienes escuchen.'},{n:'Tomás',r:'«No tengo ningún juguete»',x:'Su familia tiene poco dinero y no tiene juguetes propios. La flauta le cambiaría los días más que a nadie.'},{n:'Colomba',r:'«La hice yo»',x:'Trabajó varios meses para fabricarla. Justo cuando terminó, llegaron los demás a pedirla.'}];
+const HE=[['Tomás tiene otros juguetes','Su razón de igualdad pierde fuerza.'],['Colomba usó madera de otra persona, sin permiso','El trabajo fue suyo, pero el material no.'],['Los tres saben tocar','El bienestar ya no favorece solo a Emilia.']];
+const PQ=[['¿Merecemos lo que fabricamos?',1],['¿De qué madera está hecha la flauta?',0],['¿Es justo tratar igual a quienes parten de situaciones distintas?',1],['¿Cuántos meses tardó Colomba?',0],['¿Quién sabe tocarla mejor?',0],['¿Puede ser justa una decisión que hace infeliz a alguien?',1]];
+const SA=[['Turnos','Todos la usan. Pero alguien debe decidir los turnos: ¿con qué criterio?'],['Hacer más flautas juntos','Colomba enseña y nadie se queda sin una. ¿Y si no quiere enseñar? ¿Se le puede exigir?'],['Que decidan entre los tres','Se escuchan y acuerdan. ¿Es justo un acuerdo si alguien no se atreve a hablar?']];
+const E={play:false,tx:'Decidir',vista:'todo',etq:true,msg:'',w:[0,0,0],h:[0,0,0],k:null,q:PQ.map(()=>0),s:null,vis:new Set(),mis:false};
+const MZ=()=>[E.h[2]?[2,2,2]:[3,1,1],E.h[0]?[0,1,1]:[0,3,1],[0,0,E.h[1]?1:3]],pun=i=>MZ().reduce((a,f,v)=>a+f[i]*E.w[v],0),gana=()=>{const p=[0,1,2].map(pun),m=Math.max(...p);return m&&p.filter(q=>q==m).length==1?p.indexOf(m):-1};
+luz({tam:12,alto:.8,pos:[-7,15,10],env:.6,cielo:.75,sol:2,piso:'#A7C98A',color:'#FFF1D6'});
+const mad=br('#B87C48',{roughness:.55}),mad2=br('#8C5A35',{roughness:.55}),cr=br('#FFFDF6',{roughness:.5});
+/* plaza */ci(S,10.2,10.6,.8,br('#8C6A48',{roughness:.9}),0,-.55,0,80);ci(S,10.2,10.2,.3,br('#93C176',{roughness:.95}),0,-.13,0,80);ci(S,6.7,6.7,.08,br('#EAD9BC',{roughness:.85}),0,.04,.2,80);for(const[r,c]of[[5.9,'#D9C29C'],[2.1,'#D9C29C']]){const t=to(S,r,.05,br(c),0,.08,.2);t.rotation.x=Math.PI/2}for(let i=0;i<16;i++){const a=i/16*6.283;const p=bx(S,3.6,.012,.05,'#D9C29C',Math.cos(a)*4,.088,.2+Math.sin(a)*4);p.rotation.y=-a}
+for(const[x,z,h,c]of[[-8,-3.6,4.6,'#6FAE55'],[8.1,-3.2,4.2,'#5FA34B'],[-4.4,-8,5,'#5FA34B'],[4.6,-8,4.7,'#7DB862'],[0,-8.8,5.4,'#6FAE55']])arbol(S,x,0,z,h,c);{const R=i=>{const s=Math.sin(i*91.7)*4e4;return s-Math.floor(s)};const g=new THREE.ConeGeometry(.05,.34,5);g.translate(0,.17,0);const q=new THREE.InstancedMesh(g,br('#6FA653'),420),o=new THREE.Object3D();for(let i=0;i<420;i++){const a=R(i)*6.283,r=7+R(i+500)*3;o.position.set(Math.cos(a)*r,0,Math.sin(a)*r);o.rotation.set((R(i+9)-.5)*.5,a,0);o.scale.setScalar(.6+R(i+3)*.8);o.updateMatrix();q.setMatrixAt(i,o.matrix)}S.add(q);for(let i=0;i<26;i++){const a=R(i+70)*6.283,r=7.1+R(i+33)*2.7;es(S,.11,['#FF6B4A','#FFFDF6','#F59CC8','#FFB627'][i%4],Math.cos(a)*r,.24,Math.sin(a)*r)}}
+/* tres rincones */const PX=[-4.1,0,4.1],PZ=[.6,-1.5,.6];
+{/* atril */const g=new THREE.Group();g.position.set(-5.9,.08,-1.5);g.rotation.y=.45;S.add(g);palo(g,V(0,.3,0),V(0,2.4,0),.05,'#3A4350');for(let i=0;i<3;i++){const a=i*2.094;palo(g,V(0,.6,0),V(Math.cos(a)*.7,.03,Math.sin(a)*.7),.045,'#3A4350')}const t=new THREE.Group();t.position.set(0,2.7,.05);t.rotation.x=-.35;g.add(t);caja(t,1.9,1.35,.08,.05,br('#3A4350'),0,0,0);const q=document.createElement('canvas');q.width=512;q.height=360;const x=q.getContext('2d');x.fillStyle='#FFFDF6';x.fillRect(0,0,512,360);x.strokeStyle='#1E2A3A';x.lineWidth=2;for(let p=0;p<2;p++)for(let l=0;l<5;l++){x.beginPath();x.moveTo(30,70+p*150+l*16);x.lineTo(482,70+p*150+l*16);x.stroke()}x.fillStyle='#1E2A3A';[4,3,2,1,2,4,1,0].forEach((n,i)=>{const p=i>3?1:0,X=100+(i%4)*110,y=70+p*150+n*16;x.beginPath();x.ellipse(X,y,13,9,-.35,0,7);x.fill();x.fillRect(X+10,y-56,4,56)});const T=new THREE.CanvasTexture(q);T.colorSpace=THREE.SRGBColorSpace;plano(t,1.75,1.2,new THREE.MeshStandardMaterial({map:T}),0,.02,.05);caja(t,1.9,.08,.25,.03,br('#3A4350'),0,-.68,.12)}
+{/* repisa casi vacía */const g=new THREE.Group();g.position.set(0,.08,-4.3);S.add(g);for(const y of[.1,1.25,2.4,3.5])caja(g,3.4,.13,1,.04,mad,0,y,0);for(const x of[-1.7,1.7])caja(g,.13,3.5,1,.04,mad2,x,1.8,0);caja(g,3.3,3.4,.07,.03,mad2,0,1.8,-.47);caja(g,.75,.12,.95,.03,'#5B8DEF',-1.05,2.52,.05);caja(g,.68,.12,.9,.03,'#FF6B4A',-1.05,2.65,.05)}
+{/* banco de taller */const g=new THREE.Group();g.position.set(6,.08,-1.4);g.rotation.y=-.45;S.add(g);caja(g,2.7,.2,1.3,.05,mad,0,1.45,0);for(const x of[-1.15,1.15])for(const z of[-.48,.48])bx(g,.17,1.4,.17,mad2,x,.7,z);caja(g,2.4,.1,1.05,.03,mad2,0,.45,0);const f=ci(g,.1,.1,1.5,br('#D9A66B'),-.3,1.66,.15,18);f.rotation.z=Math.PI/2;/* formón, serrucho, virutas */const h=ci(g,.08,.06,.4,'#D8453A',.75,1.62,-.2,14);h.rotation.z=Math.PI/2;bx(g,.5,.03,.1,'#B7C0CA',.32,1.6,-.2);const s=new THREE.Shape();s.moveTo(0,0);s.lineTo(1.1,.1);s.lineTo(1.1,.2);s.lineTo(0,.36);s.closePath();const e=extr(g,s,.025,'#C9D1D9',-1.15,1.57,-.2,.004);e.rotation.x=-Math.PI/2;caja(g,.35,.12,.42,.05,mad2,-1.2,1.6,-.38);for(let i=0;i<13;i++){const t=to(g,.07+i%3*.02,.018,'#E8C590',-1+((i*.61)%2.1),i<7?1.6:.12,.42+((i*.37)%.5),4.6);t.rotation.set(1.2+i,i*2,i)}}
+/* pilas de razones */const FI=[0,1,2].map(i=>{const g=new THREE.Group();g.position.set(PX[i],.08,PZ[i]);S.add(g);ci(g,1.12,1.2,.18,cr,0,.09,0,48);const d=VA.map(v=>{const m=br(v[1],{roughness:.35,clearcoat:.5}),q=[];for(let j=0;j<12;j++){const c=giro(g,[[0,0],[.97,0],[1.02,.03],[1.02,.075],[.97,.105],[0,.105]],m,0,0,0,40);q.push(c)}return q});return{g,d,h:0,o:0}});
+/* niños y niñas */const COL=[['#E3A877','#FFB627','#3E6FB8','#3A2418'],['#C98B5E','#4C94E0','#48566B','#1E1A18'],['#F0C9A0','#4FB57F','#7A5236','#8A4B2B']];const NI=COL.map(([piel,polera,short,pelo],i)=>{const P=copia({piel,polera,short,pelo,zapato:'#FFFDF6'}),g=new THREE.Group();P.G.scale.setScalar(.155);g.add(P.G);g.position.set(PX[i],0,PZ[i]);g.rotation.y=[.42,0,-.42][i];S.add(g);anda(P,0,'quieto');g.P=P;g.userData.k=i;if(i!=1){const m=br(pelo,{roughness:.7});if(i){const o=en_(new THREE.CapsuleGeometry(1.3,2,8,22),m,P.J.cabeza,0,.25,-.85);o.scale.set(1.2,1.15,.6)}else for(const s of[-1,1]){const o=en_(new THREE.CapsuleGeometry(.42,1.7,6,16),m,P.J.cabeza,s*1.5,.5,-.35);o.rotation.z=s*.22;to(P.J.cabeza,.42,.13,'#FF6B4A',s*1.42,1.35,-.35).rotation.x=1.57}}return g});
+/* cojín y flauta */{ci(S,.75,.85,1.0,br('#FFFDF6',{roughness:.4}),0,.58,2.4,40);const c=caja(S,1.7,.3,1.05,.14,br('#B9A7F2',{roughness:.85}),0,1.2,2.4);for(const x of[-.85,.85])for(const z of[-.5,.5])es(S,.08,'#FFB627',x,1.2,2.4+z)}
+const FL=new THREE.Group();S.add(FL);{const m=br('#A3622F',{roughness:.3,clearcoat:.8}),o=br('#F1DDBB',{roughness:.3}),g=new THREE.Group();g.rotation.z=Math.PI/2;FL.add(g);giro(g,[[.04,1.15],[.1,1.13],[.12,.95],[.17,.9],[.17,.7],[.13,.66],[.12,-.6],[.15,-.63],[.15,-.72],[.11,-.76],[.12,-.95],[.17,-1.12],[.08,-1.12]],m,0,0,0,30);for(const y of[.68,-.68])to(g,.15,.03,o,0,y,0).rotation.x=Math.PI/2;for(let i=0;i<7;i++){const c=ci(g,.032,.032,.02,'#2A1810',0,.4-i*.15-(i>5?.13:0),.127,12);c.rotation.x=Math.PI/2}bx(g,.1,.09,.03,'#2A1810',0,.83,.16)}
+const HA=en_(new THREE.RingGeometry(1.25,1.45,56),new THREE.MeshBasicMaterial({color:'#FF6B4A',transparent:true,opacity:.9,toneMapped:false}),S,0,.12,0);HA.rotation.x=-Math.PI/2;HA.castShadow=false;
+function dib(){const M=MZ();FI.forEach((f,i)=>{let n=0;f.d.forEach((q,v)=>q.forEach((c,j)=>{c.visible=j<M[v][i]*E.w[v];if(c.visible){c.position.y=.18+n*.11;n++}}));f.o=.26+n*.11})}
+function estado(){const g=gana();for(const i of[0,1,2]){$('w'+i).value=E.w[i];$('o'+i).textContent=E.w[i]+' de 4'}if(g>=0)E.vis.add(g);const k=E.k??Math.max(0,g);$('fn').textContent=KI[k].n;$('ft').innerHTML=`<b>${KI[k].r}.</b> ${KI[k].x}`;
+ $('he').innerHTML=HE.map((h,i)=>`<button data-i="${i}" aria-pressed="${!!E.h[i]}">${h[0]}</button>`).join('');$('pq').innerHTML=PQ.map((h,i)=>`<button data-i="${i}" aria-pressed="${!!E.q[i]}">${h[0]}</button>`).join('');$('sa').innerHTML=SA.map((h,i)=>`<button data-i="${i}" aria-pressed="${E.s===i}">${h[0]}</button>`).join('');$('st').textContent=E.s==null?'Decidir quién se la queda no es la única opción.':SA[E.s][1];const n=E.q.filter(Boolean).length;$('pr').textContent=n?`Marcaste ${n}. Comprueba con cada una: ¿bastaría un dato para responderla?`:'';
+ const mx=Math.max(...E.w),mv=E.w.map((w,i)=>w==mx?i:-1).filter(i=>i>=0),p=[0,1,2].map(pun);$('d0').textContent=g>=0?KI[g].n:mx?'Hay empate':'Nadie todavía';$('t0').textContent=mx?KI.map((q,i)=>`${q.n}: ${p[i]}`).join(', ')+'.':'Dale peso a algún valor.';$('d1').textContent=!mx?'Ninguno':mv.length==1?VA[mv[0]][0]:'Varios por igual';$('t1').textContent=mx&&mv.length==1?VA[mv[0]][2]:'Mueve los controles para decir qué importa más para ti.';const h=E.h.filter(Boolean).length;$('d2').textContent=h||'Ninguno';$('t2').textContent=h?HE.filter((q,i)=>E.h[i]).map(q=>q[1]).join(' '):'Pruébalos en «Razones».';
+ $('aviso').innerHTML=E.msg||(!mx?'<b>Las tres razones son serias.</b> ¿Qué valor pesa más para ti?':g<0?'<b>Empate.</b> La flauta espera. ¿Qué te haría inclinarte?':`<b>${KI[g].n}.</b> ¿Qué se pierde con esta decisión?`);dib();sucio=true}
+const pon=(w=[0,0,0],o={})=>{jugar(false);Object.assign(E,{w:[...w],h:[0,0,0],k:null,q:PQ.map(()=>0),s:null,vis:new Set(),msg:''},o);estado()};
+for(const i of[0,1,2])$('w'+i).oninput=()=>{E.w[i]=+$('w'+i).value;E.k=null;E.msg='';estado()};const cli=(id,fn)=>$(id).onclick=e=>{const b=e.target.closest('button');if(b){fn(+b.dataset.i);estado()}};cli('he',i=>{E.h[i]=E.h[i]?0:1;E.msg=`<b>${E.h[i]?'¿Y si…?':'Como al principio.'}</b> ${E.h[i]?HE[i][0]+'. '+HE[i][1]:''}`});cli('pq',i=>E.q[i]=E.q[i]?0:1);cli('sa',i=>{E.s=E.s===i?null:i;E.msg=''});
+$('bplay').onclick=()=>{};
+KI.forEach((k,i)=>et(k.n,()=>[PX[i],FI[i].h+(gana()==i?4.35:3.75),PZ[i]]));et('La flauta',()=>[0,1.95,2.4],'nm',()=>gana()<0);et('Sabe tocarla',()=>[-6,4,-1.6],'nm');et('No tiene juguetes',()=>[1.9,1.9,-3.8],'nm');et('La fabricó',()=>[6.3,2.5,-1.3],'nm');
+const angV=()=>innerWidth<innerHeight*.8;
+const VISTAS={todo:{n:'La plaza',cam:()=>angV()?[[0,8.4,20],[0,2.2,-.4]]:[[0,6.6,14.6],[0,2.3,-.6]]},emilia:{n:'Emilia',cam:()=>[[-3,4,angV()?10:8],[-4.6,2.3,0]]},tomas:{n:'Tomás',cam:()=>[[.8,4,angV()?9:7.2],[0,2.4,-1.8]]},colomba:{n:'Colomba',cam:()=>[[2.6,4.6,angV()?11:9.5],[4.5,2.6,0]]},flauta:{n:'La flauta',cam:()=>[[.8,3.4,6.6],[0,1.5,2]]}};
+const PASOS=[
+ ['Una flauta, tres razones','Emilia, Tomás y Colomba quieren la misma flauta. Toca a cada quien para escuchar su razón.',()=>{pon();volar('todo')}],
+ ['Emilia sabe tocarla','Si importa el bienestar, con Emilia habría música para todos. ¿Basta con eso?',()=>{pon([3,0,0],{k:0});volar('todo')}],
+ ['Tomás tiene menos','Si importa la igualdad, la flauta ayudaría a quien no tiene juguetes.',()=>{pon([0,3,0],{k:1});volar('todo')}],
+ ['Colomba la hizo','Si importa el trabajo propio, quitársela sería injusto, aunque sea por una buena causa.',()=>{pon([0,0,3],{k:2});volar('todo')}],
+ ['Los hechos también pesan','Con los mismos valores, un hecho nuevo puede cambiar la decisión. Pruébalo en «Razones».',()=>{pon([2,4,2],{h:[1,0,0]});volar('todo')}],
+ ['¿Y tú qué decides?','Reparte el peso de los valores. Después explica qué se pierde con tu decisión.',()=>{pon();volar('todo')}]];
+const CTL={minDistance:4,maxDistance:58,maxPolarAngle:1.5};
+alTocar(()=>NI,h=>{for(let o=h.object;o;o=o.parent)if(o.userData.k!=null){E.k=o.userData.k;const k=KI[E.k];E.msg=`<b>${k.n}: ${k.r}.</b> ${k.x}`;estado();return}});
+const fp=V(0,1.5,2.4);function alCuadro(dt,T){const g=gana(),t=quieto?0:T,s=quieto?1:Math.min(1,dt*5);FI.forEach((f,i)=>{f.h=Math.abs(f.o-f.h)<.004?f.o:mix(f.h,f.o,s);NI[i].position.y=f.h+.08;const J=NI[i].P.J,w=g==i;J.brazo[1].rotation.x=w?mix(J.brazo[1].rotation.x,-2.7+.12*Math.sin(t*3),s):mix(J.brazo[1].rotation.x,-.75+.06*Math.sin(t*1.4+i),s);J.codo[1].rotation.x=w?-.25:-.75;J.brazo[0].rotation.x=w?-.1:-.15;const a=g>=0&&!w?clamp(Math.atan2(PX[g]-PX[i],PZ[g]+2-PZ[i])-NI[i].rotation.y,-.8,.8)*.7:0;J.cabeza.rotation.y=mix(J.cabeza.rotation.y,a,s);J.cabeza.rotation.x=.03*Math.sin(t*.9+i)});const d=g<0?V(0,1.48,2.4):V(PX[g],FI[g].h+3.62+.08*Math.sin(t*2),PZ[g]+.25);fp.lerp(d,s);FL.position.copy(fp);FL.rotation.y=g<0?0:quieto?.3:Math.sin(t*.7)*.6;FL.rotation.z=g<0?0:.18;HA.visible=g>=0;if(g>=0)HA.position.set(PX[g],.12,PZ[g]);if(!quieto)sucio=true}
+function fichas(){}
+function inicio(){irPaso(0,false);pon()}
+
+/* ========== Núcleo común: etiquetas, cámara, recorrido y ciclo ========== */
+function etiquetas(){const w=esc.clientWidth,h=esc.clientHeight,puestas=[];
+ for(const b of document.querySelectorAll('.tapa,.ab div')){const r=b.getBoundingClientRect();puestas.push([r.left,r.top,r.right,r.bottom])}
+ for(const o of ets){let ver=E.etq&&o.ver();
+  if(ver){o.v.set(...o.pos()).project(cam);const aw=o.e.offsetWidth,ah=o.e.offsetHeight;ver=aw>0&&o.v.z<1&&Math.abs(o.v.x)<1.02&&Math.abs(o.v.y)<1.02;
+   if(ver){const X=clamp((o.v.x*.5+.5)*w,aw/2+4,w-aw/2-4),Y0=(-o.v.y*.5+.5)*h;ver=false;
+    for(const d of[0,-20,20,-40,40]){const c=[X-aw/2,Y0+d-ah/2,X+aw/2,Y0+d+ah/2];
+     if(c[1]>=2&&c[3]<=h-2&&puestas.every(p=>c[2]<p[0]||c[0]>p[2]||c[3]<p[1]||c[1]>p[3])){puestas.push(c);o.e.style.transform=`translate(${c[0]}px,${c[1]}px)`;ver=true;break}}}}
+  o.e.style.visibility=ver?'visible':'hidden'}}
+/* Cada vista es una función que entrega [posición, punto al que mira]. En pantallas angostas la cámara se aleja. */
+function destino(k){const[p,o]=VISTAS[k].cam(),a=cam.aspect,f=a<1.25?Math.min(2.1,1.35/a):1,O=new THREE.Vector3(...o),P=new THREE.Vector3(...p).sub(O).multiplyScalar(f).add(O);return[P,O]}
+function volar(k,ya){E.vista=k;document.querySelectorAll('#vis button[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==k));
+ if(ya||quieto){const[P,O]=destino(k);cam.position.copy(P);ctl.target.copy(O);anim=null;ctl.update();sucio=true;return}
+ anim={t:0,p0:cam.position.clone(),o0:ctl.target.clone(),k}}
+function jugar(v){E.play=v;$('bplay').textContent=v?'Pausa':E.tx||'Reproducir';sucio=true}
+function irPaso(i,mover=true){paso=clamp(i,0,PASOS.length-1);const p=PASOS[paso];$('rt').textContent=p[0];$('rx').textContent=p[1];$('rn').textContent=`Paso ${paso+1} de ${PASOS.length}`;$('ra').disabled=!paso;$('rs').disabled=paso==PASOS.length-1;if(mover)p[2]()}
+$('vis').innerHTML=Object.entries(VISTAS).filter(e=>e[1].n).map(([k,v])=>`<button data-v="${k}">${v.n}</button>`).join('')+'<button id="bet" aria-pressed="true">Etiquetas</button>';
+$('vis').addEventListener('click',e=>{const v=e.target.dataset.v;if(v)VISTAS[v].al?VISTAS[v].al():volar(v)});
+$('bet').onclick=e=>{E.etq=!E.etq;e.target.setAttribute('aria-pressed',E.etq);sucio=true};
+$('ra').onclick=()=>irPaso(paso-1);$('rs').onclick=()=>irPaso(paso+1);
+Object.assign(ctl,{enableDamping:!quieto,dampingFactor:.08,maxPolarAngle:1.6,...CTL});
+ctl.addEventListener('change',()=>sucio=true);ctl.addEventListener('start',()=>anim=null);
+function medir(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);Visor.encuadre(cam,w,h);sucio=true;fichas();if(window.__sim){ren.render(S,cam);etiquetas()}}
+let ant=0,ultimoAncho=0;
+new ResizeObserver(()=>{medir();if(Math.abs(esc.clientWidth-ultimoAncho)>120){ultimoAncho=esc.clientWidth;volar(E.vista,true)}}).observe(esc);
+function cuadro(ms){const dt=clamp((ms-ant)/1000,0,.05);ant=ms;
+ alCuadro(dt,ms/1000);
+ if(anim){anim.t=Math.min(1,anim.t+dt/1.1);const k=sst(0,1,anim.t),[P,O]=destino(anim.k);cam.position.lerpVectors(anim.p0,P,k);ctl.target.lerpVectors(anim.o0,O,k);sucio=true;if(anim.t>=1)anim=null}
+ ctl.update();
+ if(sucio){sucio=false;ren.render(S,cam);etiquetas()}}
+medir();ultimoAncho=esc.clientWidth;inicio();volar(E.vista,true);$('car').remove();
+document.fonts?.ready.then(()=>{fichas();sucio=true});
+window.__sim={cam,ctl,E,S,ren,volar,irPaso,cuadro,jugar,marcar(){sucio=true}};
+if(!window.__quieto)ren.setAnimationLoop(cuadro);
+
+/* ---------- Evaluación final ---------- */
+Evaluacion({meta:'Formular preguntas filosóficas sobre un conflicto y explicar qué valores y hechos sostienen una decisión.',
+antes:{p:'¿puede haber dos decisiones distintas, y las dos con buenas razones de justicia?',op:['No, siempre hay una sola correcta','Sí, si se apoyan en valores distintos','Sí, porque todo es cuestión de gustos'],ok:1,por:'Valores como la igualdad o la libertad pueden chocar. Eso no lo vuelve un asunto de gustos: hay que dar razones.'},
+retos:[
+{t:'Ponte los tres lentes',x:'Mueve los valores hasta que la flauta haya llegado, por turnos, a cada una de las tres personas.',pre:()=>{pon();volar('todo')},pista:'Sube un solo valor a la vez y mira qué pila crece más.',ok:()=>E.h.some(Boolean)?'Hazlo sin cambiar los hechos.':E.vis.size==3?true:`Llevas ${E.vis.size} de 3.${E.vis.size?' Falta '+KI.filter((k,i)=>!E.vis.has(i)).map(k=>k.n).join(' y ')+'.':''}`,si:'Cada valor lleva a otra decisión. Ninguna es un capricho: todas tienen una razón seria.'},
+{t:'Cambia un hecho, no los valores',x:'Tus valores ahora favorecen a Tomás. Sin moverlos, cambia un solo hecho para que la flauta llegue a Colomba.',pre:()=>{pon([2,4,2]);volar('todo')},pista:'¿Qué hecho sostiene la razón de Tomás?',ok:()=>E.w.join()!='2,4,2'?'Los valores deben quedar en 2, 4 y 2.':E.h.filter(Boolean).length>1?'Cambia un solo hecho.':gana()==2?true:'Con ese hecho la decisión no cambia. Prueba otro.',si:'Decidimos con valores y también con hechos. Por eso conviene averiguar antes de juzgar.'},
+{t:'Encuentra las preguntas filosóficas',x:'En «Razones» hay seis preguntas. Marca solo las que son filosóficas.',pre:()=>{pon([2,2,2]);volar('flauta')},pista:'Si se responde midiendo, contando o preguntándole a alguien, le basta un dato.',ok:()=>{const n=E.q.filter(Boolean).length,m=PQ.filter((p,i)=>E.q[i]&&!p[1]).length,f=PQ.filter((p,i)=>!E.q[i]&&p[1]).length;return!n?'Marca al menos una.':m?`Marcaste ${m} que se ${m>1?'responden':'responde'} con un dato.`:f?`Vas bien. Falta${f>1?'n':''} ${f}.`:true},si:'Merecer, tratar igual y ser justo son conceptos que hay que discutir. Ahora escribe una pregunta tuya.'}],
+proyecto:{met:'Comunidad de indagación',t:'Nuestra propia flauta',x:'Encuentren un conflicto de su vida diaria donde choquen dos valores y conviértanlo en un diálogo filosófico.',pasos:['Elijan un conflicto cercano sobre algo que se reparte, como un espacio, un turno o un premio.','Escriban tres preguntas filosóficas y elijan entre todos la más desafiante.','Dialoguen en círculo: cada persona responde a una razón anterior antes de dar la suya.','Cierren escribiendo qué decidirían, qué teoría ética se parece a su razón y qué se pierde.'],crit:[['Pregunta','Se responde con un dato','Es abierta','Es abierta y examina un concepto'],['Razones','Solo opiniones','Razones con un valor','Razones con valores, hechos y una objeción'],['Diálogo','No escucha','Escucha y espera','Construye sobre lo que otros dicen']]},
+prof:['Tiempo sugerido: 40 minutos para los desafíos y dos clases para el diálogo.','No cierres con una respuesta correcta. Evalúa la calidad de las razones y no la decisión.','Pregunta clave: ¿aceptarías la misma regla si no supieras cuál de las tres personas te tocó ser?']});
+</script>
+</body>
+</html>
