@@ -75,7 +75,7 @@
 <details><summary>¿Qué diferencia hay entre I like e I'd like?</summary><p>I like apples dice que te gustan. I'd like an apple es una forma amable de pedir una.</p></details>
 <details><summary>What would you like for a picnic?</summary><p>Contesta con dos cantidades y una comparación. Por ejemplo: I'd like a few sandwiches and more water than juice.</p></details>
 </section>
-<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/portal/Ejes/Ingles/Comunicacion-oral/70366:IN08-OA-08">Inglés 8° básico, OA 8</a>: demostrar conocimiento y uso del idioma inglés en conversaciones, discusiones y exposiciones por medio de funciones como expresar cantidades, contar y enumerar; expresar gustos y preferencias; comparar; identificar y describir objetos, lugares y personas; y unir ideas.</p><p>Este simulador trabaja cantidades, gustos y comparaciones. El texto del OA está resumido.</p><ul><li>Modelo, frases y preguntas: elaboración propia</li></ul>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/portal/Ejes/Ingles/Comunicacion-oral/70366:IN08-OA-08">Inglés 8° básico, OA 8</a>: demostrar conocimiento y uso del idioma inglés en conversaciones, discusiones y exposiciones por medio de funciones como expresar cantidades, contar y enumerar; expresar gustos y preferencias; comparar; identificar y describir objetos, lugares y personas; y unir ideas.</p><p>Este simulador trabaja cantidades, gustos y comparaciones. El texto del OA está resumido.</p><ul><li>Modelo, frases y preguntas: elaboración propia</li><li>Voz en inglés grabada con <a href="https://github.com/resemble-ai/chatterbox">Chatterbox</a>, un programa que crea voces</li></ul>
 <p style="margin-top:12px">La evaluación final sigue el ciclo de planificar, monitorear y evaluar el propio aprendizaje que recomienda la <a href="https://educationendowmentfoundation.org.uk/education-evidence/guidance-reports/metacognition">Education Endowment Foundation</a>, y el uso formativo que plantea el <a href="https://www.curriculumnacional.cl/614/articles-332421_archivo_01.pdf">Ministerio de Educación</a>.</p></div>
 <div><h2>Qué simplifica este modelo</h2><ul>
 <li>Los precios son inventados y están en dólares.</li>
@@ -86,6 +86,8 @@
 </main>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
 <script src="../simuladores-educativos/visor.js"></script>
+<script src="voz/lista.js"></script>
+<script src="../simuladores-educativos/voz.js"></script>
 <script src="../simuladores-educativos/evaluacion.js"></script>
 <script type="module">
 import * as THREE from 'three';
@@ -137,8 +139,8 @@ const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p
 /* árbol de copa irregular */
 const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
 const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
-/* voz del navegador */
-function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* voz grabada, con la del navegador de respaldo: voz.js */
+function voz(t,l='es',v=.85){VozJa.di(t,l,v)}
 /* Esculpido: une formas simples con bordes suaves y entrega una sola malla (surface nets). */
 const seg=(x,y,z,ax,ay,az_,bx,by,bz,r,q=r)=>{const dx=bx-ax,dy=by-ay,dz=bz-az_,t=clamp(((x-ax)*dx+(y-ay)*dy+(z-az_)*dz)/(dx*dx+dy*dy+dz*dz),0,1);return Math.hypot(x-ax-dx*t,y-ay-dy*t,z-az_-dz*t)-r-(q-r)*t};
 const eli=(x,y,z,a,b,c)=>{const k=Math.hypot(x/a,y/b,z/c),g=Math.hypot(x/a/a,y/b/b,z/c/c);return g<1e-6?-Math.min(a,b,c):k*(k-1)/g};
@@ -237,7 +239,7 @@ function estado(){const n=E.n,$_=total(),fe=GE.filter(g=>g.ok(n)),k=E.it;$('it')
  $('aviso').innerHTML=E.msg||(n[k]?`<b>${cuanto(k,n[k])}</b> ${cap(exact(k,n[k]))}.`:`<b>${E.dec}</b>`);for(const p of PIE)p.userData.on=p.userData.i<n[p.userData.k];GE.forEach((g,i)=>{const o=g.ok(n);if(o!=E.H[i]){E.H[i]=o;g.f0=o?1:0}COZ[i].visible=o});sucio=true}
 $('it').innerHTML=$('c1').innerHTML=$('c2').innerHTML=KS.map(k=>`<option value="${k}">${cap(pl(k))}</option>`).join('');$('c2').value='cookie';$('fr').innerHTML=GE.map((g,i)=>`<li><button data-g="${i}"></button></li>`).join('');
 const pon_=(k,d)=>{E.it=k;const v=E.n[k]+d;E.msg='';if(v>MAXI){E.msg=`<b>That's enough!</b> There are only six.`;E.msgv="That's enough!"}else E.n[k]=Math.max(0,v);estado()},pide=i=>{const g=GE[i],o=g.ok(E.n);E.msgv=o?g.t:g.f;E.msg=`<b>${g.n}:</b> ${E.msgv}`;voz(E.msgv,'en');estado()};
-$('it').onchange=e=>{E.it=e.target.value;E.msg='';estado()};$('bmas').onclick=()=>pon_(E.it,1);$('bmen').onclick=()=>pon_(E.it,-1);$('bvo').onclick=()=>voz(E.dec,'en');$('fr').onclick=e=>{const b=e.target.closest('button');b&&pide(+b.dataset.g)};$('c1').onchange=$('c2').onchange=estado;$('bcv').onclick=()=>voz($('cf').textContent,'en');$('bva').onclick=()=>{KS.forEach(k=>E.n[k]=0);E.msg='';estado()};
+$('it').onchange=e=>{E.it=e.target.value;E.msg='';estado()};$('bmas').onclick=()=>pon_(E.it,1);$('bmen').onclick=()=>pon_(E.it,-1);$('bvo').onclick=()=>{const L=KS.filter(k=>E.n[k]);voz(!E.msg&&!E.n[E.it]&&L.length?['We have:',...L.map(k=>cap(exact(k,E.n[k]))+'.')]:E.dec,'en')};$('fr').onclick=e=>{const b=e.target.closest('button');b&&pide(+b.dataset.g)};$('c1').onchange=$('c2').onchange=estado;$('bcv').onclick=()=>voz($('cf').textContent,'en');$('bva').onclick=()=>{KS.forEach(k=>E.n[k]=0);E.msg='';estado()};
 alTocar(()=>[...Object.values(BIN),...PIE.filter(p=>p.visible),...GE.map(g=>g.P.G)],h=>{for(let o=h.object;o;o=o.parent){if(o.userData.g!=null)return pide(o.userData.g);if(o.userData.k)return pon_(o.userData.k,o.parent==CA?-1:1)}});
 KS.forEach((k,i)=>et(cap(pl(k)),()=>[-4.48+i*1.28,2.28,-3.2],'',()=>innerWidth>760));GE.forEach((g,i)=>et(g.n,()=>[g.x,2.32,g.z]));
 const angV=()=>innerWidth<innerHeight*.8;

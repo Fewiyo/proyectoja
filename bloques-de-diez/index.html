@@ -68,7 +68,7 @@
 <details><summary>¿Qué cambia al poner una barra? ¿Y al poner un cubo?</summary><p>Con una barra cambia el dígito de las decenas. Con un cubo cambia el de las unidades, y a veces también el de las decenas.</p></details>
 <details><summary>Busca algo que venga de a diez en tu casa o en tu sala.</summary><p>Cuenta cuántos grupos de diez hay y cuántos quedan sueltos. ¿Qué número formaste?</p></details>
 </section>
-<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-212684_recurso_pdf.pdf">Matemática 2° básico, OA 7</a>: identificar las unidades y decenas en números del 0 al 100, representando las cantidades de acuerdo a su valor posicional, con material concreto, pictórico y simbólico.</p><ul><li>Modelo y preguntas: elaboración propia</li></ul></div>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-212684_recurso_pdf.pdf">Matemática 2° básico, OA 7</a>: identificar las unidades y decenas en números del 0 al 100, representando las cantidades de acuerdo a su valor posicional, con material concreto, pictórico y simbólico.</p><ul><li>Modelo y preguntas: elaboración propia</li><li>Voces grabadas con <a href="https://github.com/resemble-ai/chatterbox">Chatterbox</a>, un programa que imita voces, a partir de <a href="https://www.openslr.org/71/">grabaciones de voluntarios de Chile (OpenSLR 71)</a>, con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a></li></ul></div>
 <div><h2>Qué simplifica este modelo</h2><ul>
 <li>Aquí se trabaja hasta el 100. Con diez barras se forma una centena, que se estudia más adelante.</li>
 <li>Los cubos se cuentan solos. En la sala conviene contar en voz alta y mover material de verdad antes de escribir el número.</li>
@@ -77,6 +77,8 @@
 </main>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
 <script src="../simuladores-educativos/visor.js"></script>
+<script src="voz/lista.js"></script>
+<script src="../simuladores-educativos/voz.js"></script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -127,8 +129,8 @@ const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p
 /* árbol de copa irregular */
 const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
 const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
-/* voz del navegador */
-function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* voz grabada, con la del navegador de respaldo: voz.js */
+function voz(t,l='es',v=.85){VozJa.di(t,l,v)}
 /* Toque o clic sin arrastre: avisa con el primer objeto tocado de la lista. */
 function alTocar(lista,fn,pasar){const el=ren.domElement,ray=new THREE.Raycaster(),m=new THREE.Vector2();let a=null;
  const tiro=e=>{const r=el.getBoundingClientRect();m.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(m,cam);return ray.intersectObjects(lista(),true).find(h=>{for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true})};

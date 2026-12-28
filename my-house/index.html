@@ -72,17 +72,19 @@
 <details><summary>Work in pairs. One student hides the cat, the other asks questions. (En parejas: uno esconde al gato, el otro pregunta.)</summary><p>Usen: Is it in the bedroom? Is it under the bed? Respondan: Yes, it is, o No, it isn't.</p></details>
 <details><summary>What is there in your favourite room? (¿Qué hay en tu lugar favorito de la casa?)</summary><p>Digan tres oraciones con there is y there are. También sirve describir una sala o una casa inventada.</p></details>
 </section>
-<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-20548_programa.pdf">Inglés 5° básico, OA 12</a>: participar en diálogos con pares y profesores al realizar funciones como identificar y expresar cantidades (there is a/an/one…, there are two/twenty…) y describir la posición de objetos (the… is on/in/under the…).</p><ul><li><a href="https://www.curriculumnacional.cl/614/w3-article-22049.html">Unidad 2: The place where I live</a>, Currículum Nacional</li><li>Casa, gato y preguntas: elaboración propia</li></ul></div>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/614/articles-20548_programa.pdf">Inglés 5° básico, OA 12</a>: participar en diálogos con pares y profesores al realizar funciones como identificar y expresar cantidades (there is a/an/one…, there are two/twenty…) y describir la posición de objetos (the… is on/in/under the…).</p><ul><li><a href="https://www.curriculumnacional.cl/614/w3-article-22049.html">Unidad 2: The place where I live</a>, Currículum Nacional</li><li>Casa, gato y preguntas: elaboración propia</li><li>Voz en inglés grabada con <a href="https://github.com/resemble-ai/chatterbox">Chatterbox</a>, un programa que crea voces</li></ul></div>
 <div><h2>Qué simplifica este modelo</h2><ul>
 <li>La casa está cortada por delante para ver las piezas, como una casa de muñecas.</li>
 <li>Hay casas de muchas formas. Esta es solo un ejemplo y no tiene por qué parecerse a la tuya.</li>
 <li>Se usa inglés británico. En Estados Unidos es más común decir closet en vez de wardrobe.</li>
-<li>La voz la pone tu navegador. En algunos equipos no hay voz en inglés y el botón «Listen» no suena.</li>
+<li>La voz es grabada y dice las frases con un solo acento. En inglés hay muchos.</li>
 </ul></div></div></section>
 </div>
 </main>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
 <script src="../simuladores-educativos/visor.js"></script>
+<script src="voz/lista.js"></script>
+<script src="../simuladores-educativos/voz.js"></script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -133,8 +135,8 @@ const plano=(p,w,h,m,x=0,y=0,z=0)=>{const o=en_(new THREE.PlaneGeometry(w,h),m,p
 /* árbol de copa irregular */
 const arbol=(p,x,y,z,h,c='#5FA34B')=>{ci(p,.07*h*.6,.11*h*.6,h*.5,'#8A5A34',x,y+h*.25,z,10);[[0,.68,0,.33],[.16,.55,.1,.23],[-.17,.57,-.05,.24]].forEach(([a,b,d,r],i)=>{const s=new THREE.SphereGeometry(r*h,20,14),v=s.attributes.position;for(let k=0;k<v.count;k++){const X=v.getX(k)/h*2,Y=v.getY(k)/h*2,Z=v.getZ(k)/h*2,f=1+.22*(fbm(X*3+i*4+x,Y*3+Z)-.45);v.setXYZ(k,v.getX(k)*f,v.getY(k)*f,v.getZ(k)*f)}s.computeVertexNormals();en_(s,c,p,x+a*h,y+b*h,z+d*h)})};
 const ojos=(p,x,y,z,s=.09,k=1)=>{for(const l of[-1,1]){es(p,s,br('#22303F',{roughness:.2,clearcoat:1}),l*x*k,y,z);es(p,s*.32,'#fff',l*x*k+s*.3,y+s*.4,z+s*.8)}};
-/* voz del navegador */
-function voz(t,l='es',v=.85){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t),L=s.getVoices();u.lang=l=='es'?'es-CL':'en-GB';u.rate=v;const q=L.find(o=>o.lang.replace('_','-')==u.lang)||L.find(o=>l=='es'&&/^es[-_](MX|US|419)/.test(o.lang))||L.find(o=>o.lang.startsWith(l));if(q)u.voice=q;s.speak(u)}catch(e){}}
+/* voz grabada, con la del navegador de respaldo: voz.js */
+function voz(t,l='es',v=.85){VozJa.di(t,l,v)}
 /* Esculpido: une formas simples con bordes suaves y entrega una sola malla (surface nets). */
 const seg=(x,y,z,ax,ay,az_,bx,by,bz,r,q=r)=>{const dx=bx-ax,dy=by-ay,dz=bz-az_,t=clamp(((x-ax)*dx+(y-ay)*dy+(z-az_)*dz)/(dx*dx+dy*dy+dz*dz),0,1);return Math.hypot(x-ax-dx*t,y-ay-dy*t,z-az_-dz*t)-r-(q-r)*t};
 const eli=(x,y,z,a,b,c)=>{const k=Math.hypot(x/a,y/b,z/c),g=Math.hypot(x/a/a,y/b/b,z/c/c);return g<1e-6?-Math.min(a,b,c):k*(k-1)/g};

@@ -74,17 +74,19 @@
 <details><summary>What is there in your neighbourhood? (¿Qué hay en tu barrio?)</summary><p>Usen there is y there are. Por ejemplo: There is a square. There are two bakeries.</p></details>
 <details><summary>How do you get from your school to the nearest bus stop? (¿Cómo llegas de tu escuela al paradero más cercano?)</summary><p>Dibujen un plano simple y escriban tres o cuatro instrucciones. Agreguen first, then y finally para ordenar los pasos.</p></details>
 </section>
-<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/docente/629/articles-20549_programa.pdf">Inglés 6° básico, OA 12</a>: participar en diálogos con pares y profesores al realizar funciones como describir posiciones, dar indicaciones de dirección y su secuencia (por ejemplo: turn right/left, then go straight; the zoo is in front of the park).</p><ul><li><a href="https://www.curriculumnacional.cl/614/articles-22010_recurso_pdf.pdf">Actividades sugeridas del programa</a>: turn right, turn left, go straight ahead y lugares de la ciudad</li><li>Ciudad, rutas y preguntas: elaboración propia</li></ul></div>
+<section class="sec" id="v-fue" data-t="OA y fuentes" data-i="fue"><div class="g"><div><h2>Objetivo y fuentes</h2><p><a href="https://www.curriculumnacional.cl/docente/629/articles-20549_programa.pdf">Inglés 6° básico, OA 12</a>: participar en diálogos con pares y profesores al realizar funciones como describir posiciones, dar indicaciones de dirección y su secuencia (por ejemplo: turn right/left, then go straight; the zoo is in front of the park).</p><ul><li><a href="https://www.curriculumnacional.cl/614/articles-22010_recurso_pdf.pdf">Actividades sugeridas del programa</a>: turn right, turn left, go straight ahead y lugares de la ciudad</li><li>Ciudad, rutas y preguntas: elaboración propia</li><li>Voz en inglés grabada con <a href="https://github.com/resemble-ai/chatterbox">Chatterbox</a>, un programa que crea voces</li></ul></div>
 <div><h2>Qué simplifica este modelo</h2><ul>
 <li>En esta ciudad todas las cuadras miden lo mismo y las esquinas son rectas. En una ciudad real no siempre es así.</li>
 <li>El simulador muestra una de las rutas más cortas. Puede haber otras igual de buenas.</li>
 <li>Se usa inglés británico en algunas palabras, como cinema y chemist. En Estados Unidos es más común decir movie theater y drugstore.</li>
-<li>La voz la pone tu navegador. En algunos equipos no hay voz en inglés y el botón «Listen» no suena.</li>
+<li>La voz es grabada y dice las frases con un solo acento. En inglés hay muchos.</li>
 </ul></div></div></section>
 </div>
 </main>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
 <script src="../simuladores-educativos/visor.js"></script>
+<script src="voz/lista.js"></script>
+<script src="../simuladores-educativos/voz.js"></script>
 <script type="module">
 import * as THREE from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
@@ -221,7 +223,7 @@ let FR=[];
 function plan(l){E.meta=l;E.ruta=ruta(l);E.paso=0;FR=frases(E.ruta,l);dibRuta()}
 function dibRuta(){for(const o of RU.children)o.geometry.dispose();RU.clear();if(!E.meta||E.paso>=E.ruta.length)return;const P_=[V(nx(E.i),.06,nz(E.j))];let i=E.i,j=E.j,d=E.d;E.ruta.slice(E.paso).forEach((m,k,A)=>{if(m=='F'){const f=k==A.length-1?.5:1;P_.push(V(nx(i+DI[d][0]*f),.06,nz(j+DI[d][1]*f)));i+=DI[d][0];j+=DI[d][1]}else d=(d+(m=='L'?3:1))%4});for(let k=1;k<P_.length;k++){const a=P_[k-1],b=P_[k],n=Math.round(a.distanceTo(b)/.62);for(let q=1;q<=n;q++){const o=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.03,16),mRu);o.position.lerpVectors(a,b,q/n);RU.add(o)}}}
 /* ---------- Voz ---------- */
-function di(t){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.85;const v=s.getVoices().find(v=>/^en[-_]GB/i.test(v.lang))||s.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;s.speak(u)}catch(e){}}
+function di(t){VozJa.di(t,'en')}
 /* ---------- Dónde queda ---------- */
 const en=(x,z)=>L.find(l=>l.x==x&&l.z==z),opu=l=>en(l.x,l.z%2?l.z-1:l.z+1),tras_=l=>en(l.x,l.z%2?l.z+1:l.z-1),vec=l=>[en(l.x-1,l.z),en(l.x+1,l.z)].filter(Boolean);
 function pistas(l){const v=vec(l),o=opu(l),t=tras_(l),A=[];if(v.length==2)A.push(`between ${art(v[0])} and ${art(v[1])}`);A.push(`opposite ${art(o)}`);v.forEach(q=>A.push(`next to ${art(q)}`));if(t)A.push(`behind ${art(t)}`);return A}
