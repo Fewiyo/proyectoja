@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa político de Chile</title>
+<meta name="description" content="Los 155 diputados y 50 senadores de Chile en un mapa de nodos: mira quiénes votan parecido, agrúpalos por partido o región y simula si una ley junta los votos. Usa 12 votaciones de la Cámara y cita sus fuentes.">
+<link rel="icon" href="../favicon.svg">
+<meta property="og:title" content="Mapa político de Chile · Proyecto Ja"><meta property="og:description" content="Los 155 diputados y 50 senadores de Chile en un mapa de nodos: mira quiénes votan parecido, agrúpalos por partido o región y simula si una ley junta los votos. Usa 12 votaciones de la Cámara y cita sus fuentes.">
+<meta property="og:image" content="https://proyectoja.cl/img/mapa-politico-de-chile.webp"><meta property="og:url" content="https://proyectoja.cl/mapa-politico-de-chile/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<meta name="claude:search" content="Mapa interactivo del Congreso de Chile: 155 diputados y 50 senadores como hexágonos conectados tipo red neuronal. Se conectan quienes votan parecido, y se pueden agrupar por partido, región o votación, o simular si una ley junta los votos. Fondo papel punteado, estilo sticker. Grafo de políticos, simulador de quórum, red de votaciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1E2A3A;--papel:#FFF4DD;--mut:#4C5870;--ambar:#FFB627;--coral:#FF6B4A;--menta:#7BD8B0;--lila:#B9A7F2;--azul:#8EC9F5;
+--d:"Bricolage Grotesque",system-ui,sans-serif;--b:Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;color:var(--ink);font:16px/1.45 var(--b);background:var(--papel) radial-gradient(rgba(30,42,58,.17) 1.5px,transparent 1.8px) 0 0/26px 26px}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1.08;letter-spacing:-.015em}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+header{position:fixed;inset:0 0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:8px;background:rgba(255,244,221,.95);border-bottom:3px solid var(--ink);z-index:2}
+.brand{display:flex;align-items:center;gap:8px;font:800 20px/1 var(--d);letter-spacing:-.01em;color:var(--ink);text-decoration:none;flex:none}
+.brand svg{width:40px;height:40px;transform:rotate(4deg);flex:none}
+.app{display:flex;align-items:center;gap:10px;flex:1;padding-left:12px;border-left:2px solid var(--ink)}
+.app svg{width:56px;height:56px;margin:-6px 0;flex:none}
+.tag{display:block;font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+header h1{font-size:clamp(17px,2.4vw,24px)}
+@media(max-width:699px){.app svg,.tag{display:none}.app{padding-left:9px}}
+@media(max-width:519px){.brand span{display:none}.brand svg{width:36px;height:36px}header{padding-inline:10px}header .bt{padding:0 11px}}
+.bt{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:800 15px/1 var(--d);box-shadow:2px 3px 0 var(--ink);cursor:pointer;flex:none}
+.bt:active{transform:translate(1px,2px);box-shadow:1px 1px 0 var(--ink)}
+.bt[aria-pressed=true]{background:var(--menta)}
+#ley{position:fixed;left:0;right:0;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;padding:6px 10px;font:600 13px/1.3 var(--b);pointer-events:none}
+#ley span{display:inline-flex;align-items:center;gap:5px}
+.hx{width:15px;height:16px;flex:none;background:var(--ink);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:inline-grid;place-items:center}
+.hx::after{content:"";width:11px;height:12px;background:var(--c);clip-path:inherit}
+#pie{position:fixed;inset:auto 0 0;z-index:2;display:grid;justify-items:center;padding:0 12px calc(10px + env(safe-area-inset-bottom));gap:10px;pointer-events:none}
+#pie>*{pointer-events:auto}
+#txt{width:min(640px,100%);background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:4px 5px 0 var(--ink);padding:12px 16px 13px;display:grid;grid-auto-rows:max-content;gap:7px;max-height:48vh;overflow-y:auto}
+#busca{max-height:80vh}#datos{max-height:80vh}#txt a{color:var(--ink);font-weight:600}
+#txt h2{font-size:19px}
+#txt p{font-size:15px;color:var(--mut)}
+nav{width:min(640px,100%);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#fff}
+nav button{min-height:46px;border:0;border-left:2px solid var(--ink);background:none;font:800 clamp(13px,3.6vw,15px)/1 var(--d);cursor:pointer;padding:0 2px}
+nav button:first-child{border-left:0}
+nav button[aria-pressed=true]{background:var(--ambar)}
+nav button:focus-visible{outline-offset:-4px}
+.fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fila select{flex:1;min-height:44px;border:2px solid var(--ink);border-radius:12px;background:var(--papel);padding:0 8px;font-size:16px;width:100%}
+.ch{min-height:44px;padding:0 11px;border:2px solid var(--ink);border-radius:12px;background:#fff;font:800 14px/1 var(--d);cursor:pointer}
+#pv,#nv{font-size:26px}.ch[aria-pressed=true]{background:var(--c)}
+.chs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px}
+.chs>*{flex:none}
+.bar{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:8px;align-items:center;font-weight:600;font-size:14px}
+.bar i{display:block;height:20px;border:2px solid var(--ink);border-radius:7px;position:relative;background:var(--papel);overflow:hidden}
+.bar i b{position:absolute;inset:0 auto 0 0;background:var(--menta);transition:width .35s}
+.bar i u{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.bar.no i b{background:var(--coral)}
+.sheet{position:fixed;z-index:5;background:#fff;border:3px solid var(--ink);box-shadow:5px 6px 0 var(--ink);border-radius:22px;inset:auto 10px calc(10px + env(safe-area-inset-bottom));max-height:46vh;overflow-y:auto;padding:16px 18px 18px;display:none;gap:12px}
+.sheet.on{display:grid}
+@media(min-width:900px){.sheet{inset:84px 20px auto auto;width:390px;max-height:calc(100vh - 110px)}}
+.cab{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:12px;align-items:center}
+.cab .g{width:52px;height:58px;background:var(--ink);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center}
+.cab .g span{width:45px;height:51px;clip-path:inherit;background:var(--c);display:grid;place-items:center;font:800 13px/1 var(--d);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.cab h2{font-size:22px}
+.x{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.sheet p,.sheet li{font-size:15px}
+.sheet h3{font-size:16px;margin-top:4px}
+.sheet a{font-weight:600;text-underline-offset:3px}
+.mut{color:var(--mut)}
+.ls{display:grid;margin:0;padding:0;list-style:none}
+.ls li{border-top:1.5px solid rgba(30,42,58,.18)}
+.ls li>*{width:100%;min-height:44px;display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:9px;align-items:center;text-align:left;background:none;border:0;padding:7px 0;color:inherit;text-decoration:none;font-weight:500;line-height:1.25}
+.ls button,.ls a{cursor:pointer}
+.ls .v{grid-template-columns:minmax(0,1fr) auto}
+.pill{font:700 13px/1 var(--b);border:2px solid var(--ink);border-radius:999px;padding:5px 9px;background:var(--c,#fff);white-space:nowrap}
+#q{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:12px;padding:0 14px;font-size:16px;background:var(--papel)}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Mapa de nodos con diputados y senadores de Chile. Usa el botón Buscar para llegar a una persona con el teclado."></canvas>
+<header><a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a><div class="app"><svg viewBox="2 2 56 56" aria-hidden="true"><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" transform="translate(3 3.5)" fill="#1E2A3A"/><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" fill="#8EC9F5" stroke="#1E2A3A" stroke-width="3.2" stroke-linejoin="round"/><g stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round"><path d="M20 22l16-3M20 22l9 14M36 19l-7 17"/><circle cx="20" cy="22" r="4" fill="#FF6B4A"/><circle cx="36" cy="19" r="4" fill="#FFF4DD"/><circle cx="29" cy="36" r="4" fill="#FFB627"/></g></svg><div><span class="tag">Datos</span><h1>Mapa político de Chile</h1></div></div><button class="bt" id="bq">Buscar</button><button class="bt" id="bi">Datos</button></header>
+<div id="ley"></div>
+<div id="pie"><section id="txt" aria-live="polite"></section>
+<nav id="nav" aria-label="Formas de ver el mapa"></nav></div>
+<aside class="sheet" id="ficha" aria-label="Ficha"></aside>
+<aside class="sheet" id="busca" aria-label="Buscar"><div class="fila"><h2 style="flex:1">Buscar</h2><button class="x" data-x aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div><input id="q" type="search" placeholder="Nombre, partido, región o distrito" aria-label="Nombre, partido, región o distrito" autocomplete="off"><ul class="ls" id="res"></ul></aside>
+<aside class="sheet" id="datos" aria-label="De dónde salen los datos"></aside>
+<script>
+{
+/* ---------- Datos ---------- */
+// id de la Cámara | nombre | distrito | partido
+const DIP=`1009|Jorge Alessandri|10|UDI
+1116|Felipe Camaño|19|IND
+1059|Ximena Ossandón|12|RN
+1186|Ignacio Achurra|14|FA
+803|René Alinco|27|IND
+1099|Jaime Araya|3|IND
+1100|Cristián Araya|11|PREP
+1187|Carlo Arqueros|3|PREP
+1102|Roberto Arroyo|20|IND
+1104|Chiara Barchiesi|6|PREP
+1188|Marcos Barraza|8|PC
+1012|Boris Barrera|9|PC
+1105|Héctor Barría|25|DC
+1189|Jaime Bassa|7|FA
+1190|Enrique Bassaletti|8|IND
+1191|Valentina Becerra|13|PREP
+1107|María Francisca Bello|6|FA
+1108|Juan Carlos Beltrán|22|RN
+1013|Alejandro Bernales|26|PL
+1192|Lilian Betancurt|21|PDG
+1110|Carlos Bianchi|28|IND
+815|Sergio Bobadilla|20|UDI
+1193|Patricio Briones|20|PDG
+1015|Jorge Brito|7|FA
+1114|Félix Bugueño|16|FA
+1194|Daniel Bustos|18|PREP
+1207|Valentina Cáceres|15|IND
+1017|Álvaro Carter|12|PREP
+1195|Carlos Carvajal|2|IND
+1196|Priscilla Castillo|17|DC
+1117|Nathalie Castillo|5|PC
+1184|Roberto Celedón|17|IND
+1021|Andrés Celis|7|RN
+1197|Carlos Chandía|19|RN
+1198|Paz Charpentier|20|PREP
+1199|Jaime Coloma|14|UDI
+1119|Sara Concha|19|PCCH
+1200|Cristian Contreras|8|PDG
+1201|Flor Contreras|23|PDG
+1265|Ruggero Cozzi|11|RN
+1202|Eduardo Cretton|22|UDI
+1204|Francisco Crisóstomo|19|PS
+1203|Sebastián Cristoffanini|16|PREP
+1205|Carlos Cuadrado|9|PPD
+1206|Carolina Cucumides|16|IND
+1122|Luis Alberto Cuello|7|PC
+1025|Catalina Del Real|11|PREP
+1208|Jorge Díaz|1|DC
+1028|Eduardo Durán|13|RN
+1209|Matías Fernández|24|FA
+1127|Lorena Fries|10|FA
+843|René Manuel García|23|RN
+1210|Gustavo Gatica|8|IND
+1128|Ana María Gazmuri|12|PAH
+1211|Sofía González|6|PC
+1131|Mauro González|26|RN
+1212|Erich Grohs|5|PNL
+1132|Jorge Guzmán|17|EVOP
+1213|Irací Hassler|10|PC
+986|Marcela Hernando|3|PR
+1214|Constanza Hube|11|UDI
+1038|Marcos Ilabaca|24|PS
+1133|Juan Irarrázaval|14|PREP
+1216|Stephanie Jéldrez|1|PREP
+1039|Pamela Jiles|12|PDG
+1215|Álvaro Jofré|2|PNL
+1217|Pier Karlezi|8|PNL
+1218|José Antonio Kast Adriasola|10|PREP
+1219|Tomás Kast|23|EVOP
+1220|Leandro Kunstmann|24|PREP
+1044|Raúl Leiva|14|PS
+1140|Daniel Lilayu|25|UDI
+1221|Benjamín Lorca|6|PREP
+1222|Andrea Macías|27|PS
+1141|Luis Malla|1|PL
+1142|Daniel Manouchehri|5|PS
+1266|Pía Margarit|9|UDI
+1223|Hans Marowski|10|PNL
+1143|Cristóbal Martínez|19|UDI
+1224|Cristian Mella|6|DC
+1225|Cristian Menchaca|18|IND
+1146|José Carlos Meza|9|PREP
+1226|José Montalva|23|IND
+1227|Claudia Mora|11|RN
+1148|Javiera Morales|28|FA
+1150|Benjamín Moreno|17|PREP
+872|Jaime Mulet|4|FRVS
+1054|Francesca Muñoz|20|PCCH
+1228|Paulina Muñoz|25|PNL
+1229|Javier Muñoz|17|DC
+1230|Alex Nahuelquin|26|PDG
+1231|Ximena Naranjo|2|IND
+1152|Gloria Naveillan|22|PNL
+1232|Cristian Neira|23|PREP
+1233|Ricardo Neumann|16|UDI
+1056|Emilia Nuyado|25|PS
+1153|Coca Ñanco|23|FA
+1234|Mario Olavarría|8|UDI
+1235|Javier Olivares|6|PDG
+1236|Paula Olmos|4|PDG
+1237|Francisco Orrego|10|RN
+1238|Álvaro Ortiz|20|DC
+1239|Fabián Ossandón|3|PDG
+1060|Luis Pardo|6|RN
+1240|Zandra Parisi|12|PDG
+1061|Andrea Parra|22|PPD
+1157|Marlene Pérez|20|IND
+1062|Joanna Pérez|21|DEM
+1241|Patricio Pinilla|21|DC
+1159|Lorena Pizarro|13|PC
+1242|Rodrigo Ramírez|18|IND
+1243|Tamara Ramírez|9|PDG
+1244|Claudia Reyes|26|PREP
+1245|Alejandro Riquelme|28|PREP
+1246|José Antonio Rivas|20|PS
+1247|Javiera Rodríguez|9|PREP
+1165|Agustín Romero|8|PREP
+1166|Natalia Romero|15|IND
+1248|Felipe Ross|13|PREP
+1249|Omar Sabat|24|IND
+1250|Bernardo Salinas|5|PC
+1170|Luis Sánchez|7|PREP
+1073|Juan Santana|4|PS
+1251|Macarena Santelices|12|IND
+1074|Marisela Santibáñez|14|IND
+1171|Emilia Schneider|10|FA
+1252|Constanza Schonhaut|11|FA
+1172|Stephan Schubert|23|PREP
+1173|Daniela Serrano|12|PC
+1077|Raúl Soto|15|PPD
+1174|Marco Antonio Sulantay|5|UDI
+1175|Cristián Tapia|4|IND
+1176|Hotuiti Teao|7|IND
+1177|Carolina Tello|5|FA
+1253|Fernando Ugarte|15|PREP
+1178|Héctor Ulloa|26|IND
+1254|Ignacio Urcullú|4|PREP
+1255|Eileen Urqueta|5|PDG
+1256|Tatiana Urrutia|8|FA
+1082|Cristóbal Urruticoechea|21|PNL
+1257|Alejandra Valdebenito|27|UDI
+1258|Guillermo Valdés|17|PDG
+1259|Juan Marcelo Valenzuela|7|PDG
+1260|César Valenzuela|9|PS
+1261|Daniel Valenzuela|24|IND
+1180|Consuelo Veloso|18|FA
+1181|Nelson Venegas|6|PS
+915|Germán Verdugo|17|PNL
+1262|Diego Vergara|14|PREP
+1182|Sebastián Videla|3|IND
+1183|Flor Weisse|21|UDI
+1086|Gonzalo Winter|10|FA
+1087|Gael Yeomans|13|FA
+1263|Sebastián Zamora|7|IND
+1264|Fernando Zamorano|15|PPD`;
+// Senado: nombre | región | partido | n = elegido en 2025 (periodo 2026-2034), si no 2022-2030
+const SEN=`Paulina Núñez|2|RN
+Esteban Velásquez|2|FRVS
+Pedro Araya|2|PPD
+Sergio Gahona|4|UDI
+Matías Walker|4|DEM
+Daniel Núñez|4|PC
+Rojo Edwards|6|IND
+Manuel José Ossandón|6|RN
+Luciano Cruz-Coke|6|EVOP
+Fabiola Campillai|6|IND
+Claudia Pascual|6|PC
+Javier Macaya|7|UDI
+Alejandra Sepúlveda|7|IND
+Juan Luis Castro|7|PS
+Gustavo Sanhueza|9|UDI
+Loreto Carvajal|9|PPD
+Enrique van Rysselberghe|10|UDI
+Sebastián Keitel|10|EVOP
+Gastón Saavedra|10|PS
+María José Gatica|12|RN
+Alfonso de Urresti|12|PS
+Iván Flores|12|DC
+Iván Moreira|13|UDI
+Carlos Kuschel|13|RN
+Fidel Espinoza|13|PS
+Alejandro Kusanovic|15|IND
+Karim Bianchi|15|IND
+Enrique Lee|0|IND|n
+Vlado Mirosevic|0|PL|n
+Renzo Trisotti|1|PREP|n
+Danisa Astudillo|1|PS|n
+Daniella Cicardini|3|PS|n
+Yasna Provoste|3|DC|n
+Arturo Squella|5|PREP|n
+Camila Flores|5|RN|n
+Andrés Longton|5|RN|n
+Karol Cariola|5|PC|n
+Diego Ibáñez|5|FA|n
+Ignacio Urrutia|8|PREP|n
+Cristian Vial|8|IND|n
+Andrea Balladares|8|RN|n
+Paulina Vodanovic|8|PS|n
+Beatriz Sánchez|8|FA|n
+Rodolfo Carter|11|IND|n
+Vanessa Kaiser|11|PNL|n
+Miguel Ángel Becker|11|RN|n
+Ricardo Celis|11|PPD|n
+Francisco Huenchumilla|11|DC|n
+Miguel Ángel Calisto|14|IND|n
+Ximena Órdenes|14|IND|n`;
+const REG=['Arica y Parinacota','Tarapacá','Antofagasta','Atacama','Coquimbo','Valparaíso','Metropolitana','O’Higgins','Maule','Ñuble','Biobío','La Araucanía','Los Ríos','Los Lagos','Aysén','Magallanes'];
+const D2R=[,0,1,2,3,4,5,5,6,6,6,6,6,6,6,7,7,8,8,9,10,10,11,11,12,13,13,14,15];
+// partido: [nombre, sigla corta, sector]
+const PAR={PC:['Partido Comunista','PC','opo'],FA:['Frente Amplio','FA','opo'],PS:['Partido Socialista','PS','opo'],PPD:['Partido por la Democracia','PPD','opo'],DC:['Democracia Cristiana','DC','opo'],PL:['Partido Liberal','PL','opo'],PR:['Partido Radical','PR','opo'],FRVS:['Regionalista Verde Social','FRVS','opo'],PAH:['Acción Humanista','AH','ind'],IND:['Independientes','IND','ind'],PDG:['Partido de la Gente','PDG','pdg'],PNL:['Nacional Libertario','PNL','pnl'],DEM:['Demócratas','DEM','gob'],EVOP:['Evópoli','EVO','gob'],RN:['Renovación Nacional','RN','gob'],UDI:['Unión Demócrata Independiente','UDI','gob'],PCCH:['Social Cristiano','PSC','gob'],PREP:['Partido Republicano','REP','gob']};
+const SEC={opo:['Oposición','#FF6B4A'],ind:['Independientes y otros','#FFFFFF'],pdg:['Partido de la Gente','#FFB627'],pnl:['Libertarios','#B9A7F2'],gob:['Oficialismo','#8EC9F5']};
+const ORD=Object.keys(PAR);
+// en qué lista llegaron los diputados independientes (Chilevisión, elecciones 2025)
+const CUPO={1116:'DC',803:'FRVS',1099:'PPD',1190:'PREP',1207:'FA',1195:'PPD',1184:'FA',1206:'PS',1210:'PC',1225:'PREP',1226:'PPD',1231:'UDI',1157:'UDI',1242:'RN',1166:'UDI',1249:'UDI',1251:'PREP',1074:'PC',1175:'PPD',1176:'UDI',1178:'PPD',1261:'RN',1182:'PL',1263:'PREP'};
+// id | fecha | título | qué se votó | sí | no | abst | votos en el orden de DIP: 1 sí, 0 no, 2 abstención, 4 no votó, - aún no asumía
+const VOT=[
+{id:92128,f:'22 de diciembre',t:'Contaminación de la mina Los Bronces',q:'Resolución que exige a la minera dejar de contaminar el Mapocho y reparar el daño.',y:67,n:50,a:4,s:'41214100441414004011141414101111420011100101110401101110411104044440001401110041001040110110400140110110110411012040010410104110140141040114211141400101104'},
+{id:92071,f:'22 de diciembre',t:'Financiamiento de la casa propia',q:'Un agregado del Senado al artículo 4 de la reforma al mercado de capitales.',y:87,n:58,a:0,s:'40100111110404114101411401011000411111111011001010010001010000141001110110001010111141010011011041111011111100111101111101010001011110111100111010001010011'},
+{id:92044,f:'21 de diciembre',t:'Reajuste del sector público',q:'Los artículos 118, 119 y 120 que agregó el Senado.',y:106,n:27,a:12,s:'40110011110414114121011111110121411111111010011211111001110112111111110110201111112141011011111241111111401124111101111101010141020212101111111211011111110'},
+{id:91991,f:'16 de diciembre',t:'Sanciones a adolescentes por delitos graves',q:'Un artículo que el Senado reemplazó en la reforma a la responsabilidad penal adolescente.',y:99,n:35,a:2,s:'411011114104041144111110144102004111111-101000111001000111411011411111411011-111414141111111111041111211101100111141111104010001011110111101111010411110010'},
+{id:91921,f:'15 de diciembre',t:'Responsabilidad parental',q:'El proyecto que la fortalece, completo.',y:108,n:14,a:9,s:'111014111104144141111111114111014411411-141110111011000121011111422141111111-241111141112111211241411114111110111111111104410111014411111112111112441111011'},
+{id:91915,f:'15 de diciembre',t:'Prevención de la infertilidad',q:'La letra a) del proyecto que suma prestaciones de algunos profesionales de la salud.',y:47,n:74,a:5,s:'010104401014044040110011104000114400401-040011000010111000110100400040400111-041000040000010400140110014102201010010020044401110104401000140211121440101140'},
+{id:91687,f:'23 de noviembre',t:'Presupuesto 2027: Culturas',q:'La partida del Ministerio de las Culturas, como la dejó el Senado.',y:67,n:71,a:3,s:'010111400014110040101001101011114000000-010111014110111001114100400010100111-001401240400100002140000111014111110010010210101140110101010010000101400101101'},
+{id:91678,f:'23 de noviembre',t:'Presupuesto 2027: Trabajo',q:'Eliminar las transferencias de un programa de la partida 15, como pidió el Senado.',y:54,n:86,a:1,s:'100000410104001140000100010100004011000-101000104000000010004011411101011000-110410041421001111041100000004000001101111101010041001010101001100000411010010'},
+{id:91661,f:'23 de noviembre',t:'Presupuesto 2027: Justicia',q:'Reponer una asignación de la partida 10, como pidió el Senado.',y:66,n:72,a:3,s:'011111400014110040101001101011114000020-010111014110111001114100400000100111-001401040400102000140000110114111010010000010101140110101010010001101400101101'},
+{id:91614,f:'18 de noviembre',t:'Sala cuna para más trabajadores',q:'El artículo 8 del proyecto.',y:102,n:42,a:0,s:'101011111104001141141110010114404111111-101100101001000141011011111111011010-110111141111011111041111011114100111101111101014001011110111101111010011110011'},
+{id:91589,f:'17 de noviembre',t:'Protección de datos personales',q:'Proyecto que posterga la entrada en vigencia de la ley. El detalle de qué parte se votó no cargó.',y:95,n:46,a:0,s:'101000111104001141141110010110004111111-111004101001400141011011111111011010-110111141011011111041411014114100111101111101010001011140101101111010011114011'},
+{id:91565,f:'16 de noviembre',t:'Alza de los combustibles',q:'Si se admitía una indicación del diputado Manouchehri al proyecto.',y:54,n:84,a:1,s:'010111000014110040144001401011114000200-040114010110111040110100000000100111-001001040400140000140000100014014000010000010101110110101010010000101100104101'}
+];
+const nVot=VOT.length,N=[];
+DIP.split('\n').forEach((l,i)=>{const[id,n,d,p]=l.split('|');N.push({k:'d',id:+id,n,d:+d,p,r:D2R[+d],v:VOT.map(v=>v.s[i])})});
+SEN.split('\n').forEach((l,i)=>{const[n,r,p,e]=l.split('|');N.push({k:'s',id:9000+i,n,p,r:+r,e,v:null})});
+const byId=Object.fromEntries(N.map(n=>[n.id,n]));
+N.forEach((n,i)=>{n.i=i;n.sec=PAR[n.p][2];n.col=SEC[n.sec][1];n.R=n.k==='s'?13:10.5;n.x=n.y=n.tx=n.ty=0;n.vx=n.vy=0;n.a=1;n.ph=i*2.4;n.ok=n.v?n.v.filter(x=>x!=='4'&&x!=='-').length:0});
+const DD=N.filter(n=>n.k==='d'),SS=N.filter(n=>n.k==='s'),MIN=6,DV=DD.filter(n=>n.ok>=MIN),PO=DD.filter(n=>n.ok<MIN);
+const agree=(a,b)=>{let s=0,t=0;for(let i=0;i<nVot;i++){const x=a.v[i],y=b.v[i];if('012'.includes(x)&&'012'.includes(y)){t++;if(x===y)s++}}return{s,t,q:t?s/t:0}};
+const A=DV.map(a=>DV.map(b=>agree(a,b)));
+DV.forEach((n,i)=>n.j=i);
+const pct=q=>Math.round(q*100)+'%';
+const mean=(P,Q)=>{let t=0,c=0;for(const a of P)for(const b of Q)if(a!==b&&A[a.j][b.j].t>4){t+=A[a.j][b.j].q;c++}return c?t/c:0};
+const deP=(...p)=>DV.filter(n=>p.includes(n.p)),deS=s=>DV.filter(n=>n.sec===s);
+
+/* ---------- Posición por parecido de votos (escalamiento multidimensional) ---------- */
+const X=DV.map((n,i)=>[({gob:1,pnl:.8,pdg:.5,ind:0,opo:-1})[n.sec]+Math.sin(i*7.1)*.2,Math.cos(i*3.3)*.4]);
+for(let it=0;it<160;it++){
+  const Y=X.map(()=>[0,0]);
+  for(let i=0;i<X.length;i++){let w=0;for(let j=0;j<X.length;j++){if(i===j||A[i][j].t<4)continue;
+    const dx=X[i][0]-X[j][0],dy=X[i][1]-X[j][1],d=Math.hypot(dx,dy)||1e-6,D=(1-A[i][j].q)*2;
+    Y[i][0]+=X[j][0]+dx/d*D;Y[i][1]+=X[j][1]+dy/d*D;w++}
+    Y[i][0]/=w;Y[i][1]/=w}
+  Y.forEach((y,i)=>X[i]=y);
+}
+{ // la oposición queda a la izquierda y el oficialismo a la derecha
+  const c=s=>{const g=deS(s);return[g.reduce((t,n)=>t+X[n.j][0],0)/g.length,g.reduce((t,n)=>t+X[n.j][1],0)/g.length]},a=c('opo'),b=c('gob'),t=-Math.atan2(b[1]-a[1],b[0]-a[0]),C=Math.cos(t),S=Math.sin(t);
+  X.forEach(p=>{const x=p[0]*C-p[1]*S,y=p[0]*S+p[1]*C;p[0]=x;p[1]=y});
+}
+/* Conexiones: los 3 más parecidos y, si hay, el mejor puente con otro sector */
+const L=[],seen=new Set();
+const link=(a,b,k)=>{const id=Math.min(a.i,b.i)+'-'+Math.max(a.i,b.i);if(seen.has(id))return;seen.add(id);L.push({a,b,k,q:A[a.j][b.j].q,ph:(a.i*.37+b.i*.61)%1})};
+const close=(a,f)=>DV.filter(b=>b!==a&&f(b)&&A[a.j][b.j].t>=MIN-1).sort((b,c)=>A[a.j][c.j].q-A[a.j][b.j].q||A[a.j][c.j].t-A[a.j][b.j].t||Math.hypot(X[a.j][0]-X[b.j][0],X[a.j][1]-X[b.j][1])-Math.hypot(X[a.j][0]-X[c.j][0],X[a.j][1]-X[c.j][1])||b.i-c.i);
+DV.forEach(a=>{close(a,()=>1).slice(0,3).forEach(b=>A[a.j][b.j].q>=.7&&link(a,b,0));const o=close(a,b=>b.sec!==a.sec)[0];if(o&&A[a.j][o.j].q>=.75)link(a,o,1)});
+
+/* ---------- Disposiciones: cada una deja n.tx, n.ty, n.on y las etiquetas ---------- */
+let W=0,H=0,top=0,bot=0,wide=false,labs=[],mode='',vi=0,sel=null,flip=new Set(),si=new Set(['gob']),quo=0;
+const siP=new Set(ORD.filter(p=>PAR[p][2]==='gob'));
+const srt=g=>g.slice().sort((a,b)=>ORD.indexOf(a.p)-ORD.indexOf(b.p)||(a.k<b.k?1:-1)||a.i-b.i);
+const SP=25;
+function spiral(n){const o=[[0,0]],dir=[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]];for(let r=1;o.length<n;r++){let q=0,s=-r;for(const[dq,ds]of[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]].map((_,i)=>dir[i]))for(let k=0;k<r&&o.length<n;k++){o.push([q,s]);q+=dq;s+=ds}}return o.map(([q,s])=>[(q+s/2)*SP*1.06,s*SP*.92])}
+function grid(g,x0,y0,cols){g.forEach((n,i)=>{const r=Math.floor(i/cols),c=i%cols;n.tx=x0+(c+(r%2?.5:0))*SP*1.06;n.ty=y0+r*SP*.95;n.on=1});return Math.ceil(g.length/cols)*SP*.95}
+function relax(P,rad,it){for(let k=0;k<it;k++){let mv=0;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,m=rad(a)+rad(b);if(Math.abs(dx)>=m||Math.abs(dy)>=m)continue;const d=Math.hypot(dx,dy)||.01;if(d<m){const f=(m-d)/d/2;a.x-=dx*f;a.y-=dy*f;b.x+=dx*f;b.y+=dy*f;mv++}}if(!mv)break}}
+const LAY={
+cercania(){
+  N.forEach(n=>n.on=0);
+  const xs=X.map(p=>p[0]),ys=X.map(p=>p[1]),mx=(Math.min(...xs)+Math.max(...xs))/2,my=(Math.min(...ys)+Math.max(...ys))/2,hx=(Math.max(...xs)-Math.min(...xs))/2,hy=(Math.max(...ys)-Math.min(...ys))/2;
+  const EX=wide?420:215,EY=wide?190:255,P=DV.map((n,i)=>({n,x:(X[i][0]-mx)/hx*EX+Math.sin(i)*2,y:(X[i][1]-my)/hy*EY+Math.cos(i)*2}));
+  relax(P,()=>12.6,400);P.forEach(p=>{p.n.tx=p.x;p.n.ty=p.y;p.n.on=1});
+  const y=Math.max(...P.map(p=>p.y))+66,w=PO.length*SP;labs=[{x:0,y:y-20,t:'Con pocos votos para ubicarlos'}];
+  srt(PO).forEach((n,i)=>{n.tx=-w/2+(i+.5)*SP;n.ty=y;n.on=1});
+},
+partidos(){
+  const G=ORD.map(p=>({p,g:srt(N.filter(n=>n.p===p))})).filter(o=>o.g.length);
+  const col={opo:-1,ind:0,pdg:0,pnl:0,gob:1};
+  G.forEach((o,i)=>{o.r=Math.sqrt(o.g.length)*SP*.56+20;const c=col[PAR[o.p][2]];o.x=c*(wide?330:110)+Math.sin(i*5)*20;o.y=(i%5-2)*(wide?40:110)});
+  for(let k=0;k<260;k++){G.forEach(o=>{const c=col[PAR[o.p][2]];o.x+=(c*(wide?300:125)-o.x)*.03;o.y+=(0-o.y)*(wide?.03:.008)});relax(G,o=>o.r+7,3)}
+  relax(G,o=>o.r+7,200);
+  labs=[];G.forEach(o=>{const s=spiral(o.g.length);let my=0;o.g.forEach((n,i)=>{n.tx=o.x+s[i][0];n.ty=o.y+s[i][1]+5;n.on=1;my=Math.min(my,s[i][1])});labs.push({x:o.x,y:o.y+my-13,t:o.p==='IND'?'Independientes '+o.g.length:PAR[o.p][1]+' '+o.g.length})});
+},
+regiones(){
+  labs=[];const cols=wide?30:13;let y=0;const colW=cols*SP*1.06;
+  REG.forEach((r,i)=>{const g=srt(N.filter(n=>n.r===i));labs.push({x:-12,y:y+4,t:r,al:'right'});y+=grid(g,8,y,cols)+9});
+},
+votos(){
+  N.forEach(n=>n.on=0);labs=[];
+  const of=o=>srt(DD.filter(n=>o.includes(n.v[vi]))),V=VOT[vi],cols=wide?17:14;
+  const a=of('1'),b=of('0'),c=of('2'),d=of('4');
+  const put=(g,x,y,t,co)=>{if(!g.length)return 0;labs.push({x,y:y-24,t:t+' '+g.length,al:'left'});return grid(g,x+4,y,co)+46};
+  if(wide){put(a,-470,0,'A favor',cols);put(b,0,0,'En contra',cols);const y=Math.max(Math.ceil(a.length/cols),Math.ceil(b.length/cols))*SP*.95+50;put(d,-470,y,'No votó',cols);put(c,0,y,'Se abstuvo',cols)}
+  else{let y=0;y+=put(a,0,y,'A favor',cols);y+=put(b,0,y,'En contra',cols);y+=put(c,0,y,'Se abstuvo',cols);put(d,0,y,'No votó',cols)}
+},
+simular(){
+  labs=[];const yes=N.filter(fav),no=N.filter(n=>!fav(n)),f=(g,k)=>srt(g.filter(n=>n.k===k)),cols=wide?18:9,x2=cols*SP*1.06+42;
+  const rows=c=>Math.ceil(Math.max(f(yes,c).length,f(no,c).length,1)/cols)*SP*.95;
+  let y=0;[['d','Cámara'],['s','Senado']].forEach(([k,t])=>{const a=f(yes,k),b=f(no,k);labs.push({x:-6,y:y-24,t:t+': sí '+a.length,al:'left'},{x:x2-6,y:y-24,t:'no '+b.length,al:'left'});grid(a,0,y,cols);grid(b,x2,y,cols);y+=rows(k)+52});
+}};
+const fav=n=>siP.has(n.p)!==flip.has(n.id);
+
+/* ---------- Cámara (vista) y física ---------- */
+const cv=document.getElementById('c'),g=cv.getContext('2d'),$=i=>document.getElementById(i);
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches,cam={x:0,y:0,k:1},ct={x:0,y:0,k:1};let user=false,kmin=.4;
+function fit(b=bot,rx=0){
+  const V=N.filter(n=>n.on);if(!V.length||!W)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  g.font='800 13px "Bricolage Grotesque",system-ui';
+  V.forEach(n=>{x0=Math.min(x0,n.tx-15);x1=Math.max(x1,n.tx+15);y0=Math.min(y0,n.ty-16);y1=Math.max(y1,n.ty+18)});
+  labs.forEach(l=>{const w=g.measureText(l.t).width*1.25;x0=Math.min(x0,l.al==='right'?l.x-w:l.al?l.x:l.x-w/2);x1=Math.max(x1,l.al==='right'?l.x:l.al?l.x+w:l.x+w/2);y0=Math.min(y0,l.y-14)});
+  const aw=W-20-rx,ah=Math.max(120,H-top-b-14);kmin=Math.min(aw/(x1-x0),ah/(y1-y0));
+  ct.k=Math.min(kmin,1.9);kmin*=.7;ct.x=(x0+x1)/2+rx/2/ct.k;ct.y=(y0+y1)/2;ct.oy=top+7+ah/2;user=false;
+}
+const sx=x=>(x-cam.x)*cam.k+W/2,sy=y=>(y-cam.y)*cam.k+(cam.oy||H/2);
+const FT='"Bricolage Grotesque",system-ui,sans-serif',INK='#1E2A3A',PAP='#FFF4DD';
+const HX=[...Array(6)].map((_,i)=>[Math.cos(Math.PI/3*i-Math.PI/6),Math.sin(Math.PI/3*i-Math.PI/6)]);
+const hex=(x,y,r)=>{g.beginPath();HX.forEach(([a,b],i)=>i?g.lineTo(x+a*r,y+b*r):g.moveTo(x+a*r,y+b*r));g.closePath()};
+let mxp=null,T=0,near=null;
+function setSel(n){sel=n;near=null;if(n&&n.j!==undefined&&mode==='cercania'){near=new Map(close(n,()=>1).slice(0,6).concat(close(n,b=>b.sec!==n.sec).slice(0,3)).map(b=>[b,A[n.j][b.j].q]))}}
+function frame(ts){
+  T=ts/1000;const e=RM?1:.13;
+  for(const k of['x','y','k'])cam[k]+=(ct[k]-cam[k])*e;cam.oy=(cam.oy||ct.oy)+((ct.oy||H/2)-(cam.oy||ct.oy))*e;
+  g.setTransform(DP,0,0,DP,0,0);g.clearRect(0,0,W,H);g.lineJoin=g.lineCap='round';
+  for(const n of N){
+    const br=RM||mode!=='cercania'?0:2.2,tx=n.tx+Math.sin(T*.8+n.ph)*br,ty=n.ty+Math.cos(T*.65+n.ph*1.3)*br;
+    if(RM){n.x=tx;n.y=ty;n.a=n.on}else{
+      let ax=(tx-n.x)*.035,ay=(ty-n.y)*.035;
+      if(mxp){const dx=sx(n.x)-mxp.x,dy=sy(n.y)-mxp.y,d=Math.hypot(dx,dy);if(d<60&&d>.1){const f=(1-d/60)**2*1.6/cam.k;ax+=dx/d*f;ay+=dy/d*f}}
+      n.vx=(n.vx+ax)*.8;n.vy=(n.vy+ay)*.8;n.x+=n.vx;n.y+=n.vy;n.a+=(n.on-n.a)*.09}
+  }
+  const dim=n=>!sel?1:n===sel||(near?near.has(n):n.p===sel.p)?1:.2;
+  if(LK>.01||mode==='cercania'){
+    LK+=((mode==='cercania'?1:0)-LK)*(RM?1:.06);
+    for(const l of L){
+      if(sel&&near)continue;
+      const x1=sx(l.a.x),y1=sy(l.a.y),x2=sx(l.b.x),y2=sy(l.b.y);
+      g.globalAlpha=LK*(l.k?.2:.34);g.strokeStyle=INK;g.lineWidth=l.k?1.1:1.5;g.setLineDash(l.k?[2,5]:[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+      if(!RM&&(l.k||l.ph<.35)){const t=(T*(l.k?.16:.35)+l.ph*3)%1;g.setLineDash([]);g.globalAlpha=LK*Math.sin(Math.PI*t);g.fillStyle=l.a.col;g.lineWidth=1.3;g.beginPath();g.arc(x1+(x2-x1)*t,y1+(y2-y1)*t,3,0,7);g.fill();g.stroke()}
+    }
+    g.setLineDash([]);
+    if(sel&&near)for(const[b,q]of near){g.globalAlpha=.9;g.strokeStyle=INK;g.lineWidth=1+q*3;g.beginPath();g.moveTo(sx(sel.x),sy(sel.y));g.lineTo(sx(b.x),sy(b.y));g.stroke();
+      if(!RM){const t=(T*.5+b.ph)%1;g.fillStyle=b.col;g.lineWidth=1.5;g.beginPath();g.arc(sx(sel.x+(b.x-sel.x)*t),sy(sel.y+(b.y-sel.y)*t),4.5,0,7);g.fill();g.stroke()}}
+  }
+  g.textAlign='center';g.textBaseline='middle';
+  for(const n of N){
+    if(n.a<.02)continue;const r=n.R*cam.k*(n===sel?1.35:1),x=sx(n.x),y=sy(n.y);if(x<-30||x>W+30||y<-30||y>H+30)continue;
+    g.globalAlpha=n.a*dim(n);const poco=mode==='cercania'&&n.ok<MIN,bw=Math.max(1.2,r*.13);
+    if(!poco){hex(x+r*.14,y+r*.2,r);g.fillStyle=INK;g.fill()}
+    hex(x,y,r);g.fillStyle=poco?PAP:n.col;g.fill();g.strokeStyle=INK;g.lineWidth=bw;g.setLineDash(poco?[3,3]:[]);g.stroke();g.setLineDash([]);
+    if(n.k==='s'&&n.a>.3){hex(x,y,r*.76);g.lineWidth=bw*.6;g.stroke()}
+    if(r>10.5){g.fillStyle=INK;const t=PAR[n.p][1];g.font='800 '+r*(t.length>3?.56:.7)*(n.k==='s'?.86:1)+'px '+FT;g.fillText(t,x,y+r*.04)}
+  }
+  g.globalAlpha=sel?.45:1;g.textBaseline='alphabetic';const fs=Math.max(13,Math.min(17,13*cam.k));g.font='800 '+fs+'px '+FT;g.lineWidth=5;g.strokeStyle=PAP;g.fillStyle=INK;
+  for(const l of labs){g.textAlign=l.al||'center';const x=sx(l.x),y=sy(l.y)+4;g.strokeText(l.t,x,y);g.fillText(l.t,x,y)}
+  g.globalAlpha=1;g.textAlign='center';
+  const nm=(n,s)=>{const x=Math.max(60,Math.min(W-60,sx(n.x))),y=sy(n.y)-n.R*cam.k*1.35-6;g.font='800 '+s+'px '+FT;g.lineWidth=6;g.strokeText(n.n,x,y);g.fillText(n.n,x,y)};
+  if(hov&&hov!==sel&&hov.on)nm(hov,14);if(sel&&sel.on)nm(sel,17);
+  if(!sel&&cam.k>2.1)for(const n of N)if(n.on){const x=sx(n.x),y=sy(n.y);if(x>0&&x<W&&y>top&&y<H-bot){g.font='700 13px '+FT;g.lineWidth=4;const s=n.n.split(' '),t=s[s.length-1];g.strokeText(t,x,y+n.R*cam.k+13);g.fillText(t,x,y+n.R*cam.k+13)}}
+  requestAnimationFrame(frame);
+}
+let DP=1,LK=0,hov=null;
+function size(){
+  W=innerWidth;H=innerHeight;DP=Math.min(2,devicePixelRatio||1);cv.width=W*DP;cv.height=H*DP;
+  const hh=document.querySelector('header').offsetHeight;$('ley').style.top=hh+'px';top=hh+$('ley').offsetHeight;bot=$('pie').offsetHeight+4;const w=W>700&&W/(H-top-bot)>1.15;
+  if(w!==wide||!labs.length){wide=w;if(mode)LAY[mode]()}
+}
+const ro=new ResizeObserver(()=>{size();fit()});ro.observe($('pie'));ro.observe(document.body);
+
+/* ---------- Gestos ---------- */
+const pt=new Map();let mv=0,pd=0;
+const hit=(x,y)=>{let b=null,d=1e9;for(const n of N){if(!n.on)continue;const q=Math.hypot(sx(n.x)-x,sy(n.y)-y);if(q<d&&q<Math.max(20,n.R*cam.k*1.15)){d=q;b=n}}return b};
+function zoom(f,x,y){const k=Math.max(kmin,Math.min(6,ct.k*f)),oy=ct.oy||H/2;ct.x+=(x-W/2)*(1/ct.k-1/k);ct.y+=(y-oy)*(1/ct.k-1/k);ct.k=k;user=true}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,{x:e.clientX,y:e.clientY});mv=pt.size>1?99:0;pd=0});
+cv.addEventListener('pointermove',e=>{
+  const p=pt.get(e.pointerId);
+  if(!p){if(e.pointerType==='mouse'){mxp={x:e.clientX,y:e.clientY};hov=hit(e.clientX,e.clientY);cv.style.cursor=hov?'pointer':''}return}
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;mv+=Math.abs(dx)+Math.abs(dy);
+  if(pt.size===1&&mv>6){ct.x-=dx/ct.k;ct.y-=dy/ct.k;cam.x-=dx/ct.k;cam.y-=dy/ct.k;user=true}
+  p.x=e.clientX;p.y=e.clientY;
+  if(pt.size===2){const[a,b]=[...pt.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pd)zoom(d/pd,(a.x+b.x)/2,(a.y+b.y)/2);pd=d}
+});
+const up=e=>{if(!pt.has(e.pointerId))return;pt.delete(e.pointerId);pd=0;
+  if(e.type==='pointerup'&&mv<=6){const n=hit(e.clientX,e.clientY);
+    if(n&&mode==='simular'){flip.has(n.id)?flip.delete(n.id):flip.add(n.id);LAY.simular();text()}
+    else if(n)abrir(n);else cerrar()}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{mxp=hov=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
+cv.addEventListener('dblclick',()=>fit());
+
+/* ---------- Textos y controles ---------- */
+const TAB=[['cercania','Cercanía'],['partidos','Partidos'],['regiones','Regiones'],['votos','Votos'],['simular','Simular']];
+$('nav').innerHTML=TAB.map(([k,t])=>`<button data-m="${k}">${t}</button>`).join('');
+$('ley').innerHTML=['opo','pdg','pnl','gob','ind'].map(s=>`<span><i class="hx" style="--c:${SEC[s][1]}"></i>${SEC[s][0]}</span>`).join('');
+const X_='<svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg>';
+const url=v=>'https://www.camara.cl/legislacion/sala_sesiones/votacion_detalle.aspx?prmIdVotacion='+v.id;
+const QU=[['Mitad más uno',78,26],['Reforma constitucional, 4/7',89,29]];
+function text(){
+  let h='';
+  if(mode==='cercania'){const p=deP('PDG'),q=deS('gob'),o=deS('opo');h=`<h2>Mientras más cerca, más parecido votan</h2><p>Los republicanos votan casi en bloque: coinciden ${pct(mean(deP('PREP'),deP('PREP')))} entre ellos. El Partido de la Gente queda al medio: coincide ${pct(mean(p,q))} con el oficialismo y ${pct(mean(p,o))} con la oposición. Toca a alguien para ver sus conexiones.</p>`}
+  if(mode==='partidos')h=`<h2>Ningún sector tiene mayoría solo</h2><p>En la Cámara hacen falta 78 de 155: el oficialismo suma ${DD.filter(n=>n.sec==='gob').length} y la oposición ${DD.filter(n=>n.sec==='opo').length}, sin contar independientes. Los de doble borde son senadores.</p>`;
+  if(mode==='regiones')h=`<h2>De Arica a Magallanes</h2><p>Quién representa a cada región. La Metropolitana tiene ${N.filter(n=>n.r===6).length} de los 205 parlamentarios. Los de doble borde son senadores.</p>`;
+  if(mode==='votos'){const v=VOT[vi];h=`<div class="fila"><button class="ch" id="pv" aria-label="Votación anterior">‹</button><select id="sv" aria-label="Elegir votación">${VOT.map((v,i)=>`<option value="${i}"${i===vi?' selected':''}>${v.f}: ${v.t}</option>`).join('')}</select><button class="ch" id="nv" aria-label="Votación siguiente">›</button></div><h2>${v.t}</h2><p>${v.q} Se ${v.y>v.n?'aprobó':'rechazó'} ${Math.max(v.y,v.n)} a ${Math.min(v.y,v.n)} el ${v.f}. <a href="${url(v)}" target="_blank" rel="noopener">Ver en la Cámara</a></p>`}
+  if(mode==='simular'){const a=N.filter(fav),d=a.filter(n=>n.k==='d').length,s=a.length-d,Q=QU[quo],ok=d>=Q[1]&&s>=Q[2];
+    const bar=(t,x,m,T)=>`<div class="bar${x>=m?'':' no'}"><span>${t}</span><i><b style="width:${x/T*100}%"></b><u style="left:${m/T*100}%"></u></i><span>${x} de ${m}</span></div>`;
+    h=`<h2>${ok?'Pasa en las dos cámaras':d>=Q[1]?'Pasa en la Cámara, no en el Senado':s>=Q[2]?'Pasa en el Senado, no en la Cámara':'No alcanza en ninguna cámara'}</h2>${bar('Cámara',d,Q[1],155)}${bar('Senado',s,Q[2],50)}<div class="chs" id="chs">${ORD.map(p=>`<button class="ch" style="--c:${p==='IND'||p==='PAH'?'#7BD8B0':SEC[PAR[p][2]][1]}" aria-pressed="${siP.has(p)}" data-p="${p}">${PAR[p][1]} ${N.filter(n=>n.p===p).length}</button>`).join('')}</div><div class="fila"><button class="ch" id="qu">${Q[0]}</button><button class="ch" id="vac">Empezar de cero</button></div><p>Toca partidos o personas para cambiar su voto. Supone que votan todos y cada partido unido.</p>`}
+  const sl=$('chs')?$('chs').scrollLeft:0;$('txt').innerHTML=h;if($('chs'))$('chs').scrollLeft=sl;
+}
+$('txt').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.p){const p=b.dataset.p;siP.has(p)?siP.delete(p):siP.add(p);N.forEach(n=>n.p===p&&flip.delete(n.id))}
+  else if(b.id==='qu')quo=1-quo;else if(b.id==='vac'){siP.clear();flip.clear()}
+  else if(b.id==='pv'||b.id==='nv'){vi=(vi+(b.id==='nv'?1:nVot-1))%nVot}
+  const f=b.id?'#'+b.id:`[data-p="${b.dataset.p}"]`;LAY[mode]();text();fit();$('txt').querySelector(f)?.focus({preventScroll:true})});
+$('txt').addEventListener('change',e=>{if(e.target.id==='sv'){vi=+e.target.value;LAY.votos();text();fit();$('sv').focus()}});
+function ir(m){if(!LAY[m])m='cercania';mode=m;cerrar();LAY[m]();text();document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));size();fit()}
+$('nav').addEventListener('click',e=>{const m=e.target.dataset.m;if(m){try{history.replaceState(null,'','#'+m)}catch(_){}ir(m)}});
+addEventListener('hashchange',()=>ir(location.hash.slice(1)));
+
+/* ---------- Ficha, búsqueda y fuentes ---------- */
+const hoja=id=>['ficha','busca','datos'].forEach(k=>$(k).classList.toggle('on',k===id));
+function cerrar(){hoja('');setSel(null);if(!user&&ct.back){fit();ct.back=0}}
+const li=(n,q)=>`<li><button data-n="${n.id}"><i class="hx" style="--c:${n.col}"></i><span>${n.n} <span class="mut">${PAR[n.p][1]}</span></span><span>${q||''}</span></button></li>`;
+function abrir(n){
+  setSel(n);const p=PAR[n.p],ind=n.p==='IND',cu=CUPO[n.id];
+  let h=`<div class="cab"><div class="g" style="--c:${n.col}"><span>${p[1]}</span></div><div><h2>${n.n}</h2><p class="mut">${n.k==='d'?'Cámara, distrito '+n.d:'Senado, '+(n.e?'2026 a 2034':'2022 a 2030')}. ${REG[n.r]}.</p></div><button class="x" data-x aria-label="Cerrar">${X_}</button></div><p>${ind?'Independiente'+(cu?', llegó en un cupo de '+PAR[cu][0]:''):p[0]}${n.sec==='gob'||n.sec==='opo'?'. '+SEC[n.sec][0]:''}.</p>`;
+  if(n.k==='s')h+=`<p>Todavía no hay votos del Senado en este mapa: su sitio de datos no respondió cuando lo armé.</p>`;
+  else{
+    if(n.j===undefined)h+=`<p>Votó en ${n.ok} de las ${nVot} votaciones de la muestra, muy pocas para saber con quién se parece.${n.id>1264?' Asumió el 21 de diciembre.':''}</p>`;
+    else{const c=(f,k)=>close(n,f).slice(0,k).map(b=>li(b,pct(A[n.j][b.j].q))).join('');
+      h+=`<h3>Con quién vota más parecido</h3><ul class="ls">${c(()=>1,n.sec==='ind'?6:4)}</ul>`;if(n.sec!=='ind')h+=`<h3>Fuera de su sector</h3><ul class="ls">${c(b=>b.sec!==n.sec,3)}</ul>`}
+    const E={1:['A favor','#7BD8B0'],0:['En contra','#FF6B4A'],2:['Se abstuvo','#FFB627'],4:['No votó','#fff'],'-':['No asumía','#fff']};
+    h+=`<h3>Sus votos</h3><ul class="ls">${VOT.map((v,i)=>`<li><a class="v" href="${url(v)}" target="_blank" rel="noopener"><span>${v.t}</span><span class="pill" style="--c:${E[n.v[i]][1]}">${E[n.v[i]][0]}</span></a></li>`).join('')}</ul><p class="mut">“No votó” incluye ausencias, permisos y pareos.</p><p><a href="https://www.camara.cl/diputados/detalle/biografia.aspx?prmId=${n.id}" target="_blank" rel="noopener">Su página en la Cámara</a></p>`}
+  $('ficha').innerHTML=h;hoja('ficha');$('ficha').scrollTop=0;
+  if(!n.on)ir2(n);
+  W<900?fit($('ficha').offsetHeight+30):fit(bot,410);ct.back=1
+}
+function ir2(n){mode='regiones';LAY.regiones();text();document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));fit();sel=n}
+const nor=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const BUS=N.map(n=>nor([n.n,n.p,PAR[n.p][0],PAR[n.p][1],REG[n.r],n.k==='d'?'distrito '+n.d+' diputado diputada camara':'senador senadora senado'].join(' ')));
+function buscar(){const q=nor($('q').value.trim()).split(/\s+/).filter(Boolean),r=q.length?N.filter((n,i)=>q.every(t=>/^\d+$/.test(t)?n.d===+t:BUS[i].includes(t))):[];
+  $('res').innerHTML=r.map(n=>li(n,n.k==='d'?'Dist. '+n.d:'Senado')).join('')||(q.length?'<li><p style="display:block">Nadie calza con esa búsqueda.</p></li>':'')}
+$('q').addEventListener('input',buscar);
+$('bq').onclick=()=>{hoja('busca');$('q').focus()};
+$('datos').innerHTML=`<div class="fila"><h2 style="flex:1">De dónde salen los datos</h2><button class="x" data-x aria-label="Cerrar">${X_}</button></div>
+<p><b>Conexiones.</b> Comparo cómo votó cada par de diputados en ${nVot} votaciones de sala, del 16 de noviembre al 22 de diciembre de 2026. El porcentaje es cuántas veces marcaron lo mismo cuando votaron los dos. Es una muestra chica: elegí votaciones divididas, una por proyecto y tres del Presupuesto. No mide amistad, negocios ni ideología.</p>
+<p><b>Líneas.</b> La continua une a cada persona con sus tres más parecidos. La punteada es su mejor puente con otro sector, si coinciden 75% o más.</p>
+<p><b>Lo que falta.</b> Los votos del Senado, porque su sitio no respondió. ${PO.length} diputados votaron en menos de ${MIN} de estas votaciones y van aparte, con borde punteado.</p>
+<p><b>Sectores.</b> Oficialismo y oposición siguen la clasificación de Wikipedia y La Tendencia. Quienes figuran como independientes van en blanco, aunque voten siempre con un sector.</p>
+<h3>Fuentes</h3><ul class="ls">${[['Diputados en ejercicio, Cámara','https://www.camara.cl/diputados/diputados.aspx'],['Votos por diputado, datos abiertos de la Cámara','https://opendata.camara.cl/camaradiputados/WServices/WSLegislativo.asmx/retornarVotacionesXAnno?prmAnno=2026'],['Senadores por partido, La Tendencia, noviembre de 2026','https://latendencia.cl/congreso-de-chile-2026-cuantos-diputados-y-senadores-tiene-cada-partido/'],['Senadores por región, Emol','https://www.emol.com/noticias/Nacional/2025/12/14/1185707/nuevo-senado-congreso-miembros-partidos.html'],['Cupos de independientes, Chilevisión','https://www.chilevision.cl/noticias/nacional/estos-son-todos-los-diputados-y-senadores-electos-en-las-elecciones-2025/amp/'],['Bloques, Wikipedia','https://en.wikipedia.org/wiki/Chilean_Congress']].map(([t,u])=>`<li><a class="v" href="${u}" target="_blank" rel="noopener"><span>${t}</span></a></li>`).join('')}</ul><p class="mut">Datos revisados el 27 de diciembre de 2026.</p>`;
+$('bi').onclick=()=>hoja('datos');
+document.addEventListener('click',e=>{if(e.target.closest('[data-x]'))return cerrar();const b=e.target.closest('[data-n]');if(b)abrir(byId[b.dataset.n])});
+addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+
+ir(location.hash.slice(1));
+N.forEach((n,i)=>{n.x=Math.cos(i*2.4)*(60+i*2.2);n.y=Math.sin(i*2.4)*(60+i*2.2);n.a=RM?n.on:0});Object.assign(cam,ct);
+document.fonts?.ready.then(()=>{size();fit()});
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
