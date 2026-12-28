@@ -68,7 +68,10 @@ const HITOS=[
 [h('12-24',17),'El Tribunal Ambiental ordena medidas','La empresa debe asegurar bombas, cal y avisos rápidos, y medir agua, suelos y campos. La hora es aproximada.','trib','Publicado en prensa','mina'],
 [h('12-25',21),'Autorizan abrir todas las compuertas','Salud ordena abrir las 18 que seguían cerradas. Dice que el agua es segura para regar. Si hay otro derrame, revisarán la medida. La hora es aproximada.','tod','Informado por el Gobierno','riego','riego'],
 [h('12-26',12),'Levantan la restricción a las lechugas','Se pueden vender de nuevo, salvo las de un predio de María Pinto. La hora es aproximada.','lev','Informado por el Gobierno','riego','riego'],
-[h('12-26',19),'Extienden la paralización hasta el 15 de enero','La autorizó el Segundo Tribunal Ambiental. Vencía el 28. La hora es aproximada.','t15','Publicado en prensa','mina']
+[h('12-26',19),'Extienden la paralización hasta el 15 de enero','La autorizó el Segundo Tribunal Ambiental. Vencía el 28. La hora es aproximada.','t15','Publicado en prensa','mina'],
+[h('12-27',7),'El manganeso baja a 0,470 en San Enrique','El Gobierno dice que con ese nivel el agua ya se puede procesar en las plantas.','mn27','Medido por la SISS','plantas'],
+[h('12-27',12),'Empieza a vaciarse el tranque','El bombeo parte con 36 litros por segundo. Podría tardar unos 70 días. La hora es aproximada.','b70','Informado por el Gobierno','mina'],
+[h('12-27',14),'Sigue una filtración de ácido','La empresa informa 1 litro por segundo de líquido sin tratar hacia el estero San Francisco. Dice que son restos del derrame del 19.','df28','Informado por la empresa','mina']
 ];
 // Mediciones de manganeso disuelto o total, mg/L: lugar, [lon,lat], hora, valor, quién, fuente, nota
 const MED=[
@@ -108,6 +111,7 @@ const COMPARA=[
 ['Cuánto salió el 25 de noviembre',['Anglo American, primero','5.600 m³','Estimación citada en prensa.','bbi'],['Anglo American, ante la SMA','6.500 a 8.500 m³','Dos métodos de cálculo.','sma'],'No hay una medición directa: el rebalse no tenía medidor, según Interferencia.'],
 ['Cuánto salía el 19 de diciembre',['Anglo American, por mensaje','340 litros por segundo','Lo dijo a las 6:31 del día 19.','t13b'],['Anglo American, en su informe','608 litros por segundo','Promedio estimado.','t13c'],'No hay un medidor en ese punto. T13 cruzó los balances de la empresa y calcula 71,6 millones de litros en 38 horas, 93% sin neutralizar.'],
 ['Si la descarga terminó',['Anglo American','Sí, el 20 a las 23:51','Declaración del 21 de diciembre.','inf'],['Superintendencia del Medio Ambiente','No, el lunes 21 seguía','Midió 10 litros por segundo en la mañana.','sma3'],'El sensor de la DGA marcó pH 7,07 esa noche. El 22, el ministro Mas dijo que la gran filtración se detuvo y que sale agua neutralizada en mucha menor cantidad.'],
+['Si todavía llega ácido al estero',['Anglo American','Sí, el 27 a las 14:00 seguía','Estima 1 litro por segundo. El ministro Mas lo confirmó.','df28'],['Sernageomin','No desde el último derrame','Lo dijo su director el 28 en la mañana. No descarta aportes bajo la tierra.','co28'],'La empresa y el Gobierno hablan de restos del derrame del 19, no de uno nuevo.'],
 ['Cuánto riego está expuesto',['Gobierno','12 mil hectáreas','Las que cubren los 19 canales cerrados.','col'],['SNA','35 mil hectáreas','Proyección del gremio agrícola.','col'],'T13 publicó una tercera cifra: 30.600 hectáreas de regantes del Mapocho.']
 ];
 
