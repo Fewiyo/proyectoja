@@ -1640,7 +1640,7 @@ regiones(){
 votos(){
   N.forEach(n=>n.on=0);labs=[];
   const of=o=>srt(DD.filter(n=>o.includes(n.v[vi]))),V=VOT[vi],cols=wide?17:14;
-  const a=of('1'),b=of('0'),c=of('2'),d=of('4');
+  const a=of('1'),b=of('0'),c=of('2'),d=of('43');
   const put=(g,x,y,t,co)=>{if(!g.length)return 0;labs.push({x,y:y-24,t:t+' '+g.length,al:'left'});return grid(g,x+4,y,co)+46};
   if(wide){put(a,-470,0,'A favor',cols);put(b,0,0,'En contra',cols);const y=Math.max(Math.ceil(a.length/cols),Math.ceil(b.length/cols))*SP*.95+50;put(d,-470,y,'No votó',cols);put(c,0,y,'Se abstuvo',cols)}
   else{let y=0;y+=put(a,0,y,'A favor',cols);y+=put(b,0,y,'En contra',cols);y+=put(c,0,y,'Se abstuvo',cols);put(d,0,y,'No votó',cols)}
@@ -1846,7 +1846,7 @@ function abrir(n){
     if(n.j===undefined)h+=`<p>Son muy pocas para saber con quién se parece.</p>`;
     else{const c=(f,k)=>close(n,f).slice(0,k).map(b=>li(b,pct(A[n.j][b.j].q))).join('');
       h+=`<h3>Con quién vota más parecido</h3><ul class="ls">${c(()=>1,n.p==='IND'?6:4)}</ul>`;if(n.p!=='IND')h+=`<h3>Fuera de su partido</h3><ul class="ls">${c(b=>b.p!==n.p,3)}</ul>`}
-    const E={1:['A favor','#7BD8B0'],0:['En contra','#FF6B4A'],2:['Se abstuvo','#FFB627'],4:['No votó','#fff'],'-':['Aún no asumía','#fff']};
+    const E={1:['A favor','#7BD8B0'],0:['En contra','#FF6B4A'],2:['Se abstuvo','#FFB627'],3:['Dispensado','#fff'],4:['No votó','#fff'],'-':['Aún no asumía','#fff']};
     h+=`${mode==='firmas'?'':conFirmas(n)}<h3>Sus votos, proyecto por proyecto</h3><ul class="ls">${VOT.map((v,i)=>`<li${i>9?' hidden':''}><a class="v" href="${url(v)}" target="_blank" rel="noopener"><span>${v.t}</span><span class="pill" style="--c:${E[n.v[i]][1]}">${E[n.v[i]][0]}</span></a></li>`).join('')}</ul>${mas(VOT.length,10)}<p><a href="https://www.camara.cl/diputados/detalle/biografia.aspx?prmId=${n.id}" target="_blank" rel="noopener">Su página en la Cámara</a></p>`}
   $('ficha').innerHTML=h;hoja('ficha');$('ficha').scrollTop=0;
   if(!n.on)ir2(n);
