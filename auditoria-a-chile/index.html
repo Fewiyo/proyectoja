@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría a Chile</title>
+<meta name="description" content="El poder en Chile en un solo mapa: el Presidente y sus ministros, los 155 diputados y 50 senadores, y las AFP. Mira qué empresas y gremios se reúnen con ministros y senadores, cuáles reciben plata de tu ahorro y entra al mapa de cada uno.">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:title" content="Auditoría a Chile · Proyecto Ja"><meta property="og:description" content="El poder en Chile en un solo mapa: el Presidente y sus ministros, los 155 diputados y 50 senadores, y las AFP. Mira qué empresas y gremios se reúnen con ministros y senadores, cuáles reciben plata de tu ahorro y entra al mapa de cada uno.">
+<meta property="og:image" content="https://proyectoja.cl/img/auditoria-a-chile.webp"><meta property="og:url" content="https://proyectoja.cl/auditoria-a-chile/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<meta name="claude:search" content="Mapa maestro del poder en Chile: Presidente y ministros, diputados y senadores, las AFP y las organizaciones que los conectan, como hexágonos y círculos unidos por líneas tipo red neuronal. Muestra qué empresas y gremios se reunieron con ministros y senadores, cuáles reciben plata de las AFP y cómo se reparte cada partido entre el gobierno y el Congreso. Fondo papel punteado, estilo sticker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1E2A3A;--papel:#FFF4DD;--mut:#4C5870;--ambar:#FFB627;--coral:#FF6B4A;--menta:#7BD8B0;--lila:#B9A7F2;--azul:#8EC9F5;
+--d:"Bricolage Grotesque",system-ui,sans-serif;--b:Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;color:var(--ink);font:16px/1.45 var(--b);background:var(--papel) radial-gradient(rgba(30,42,58,.17) 1.5px,transparent 1.8px) 0 0/26px 26px}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1.08;letter-spacing:-.015em}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+header{position:fixed;inset:0 0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:8px;background:rgba(255,244,221,.95);border-bottom:3px solid var(--ink);z-index:2}
+header h1{font-size:clamp(20px,5.4vw,28px);flex:1}
+.bt{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:800 15px/1 var(--d);box-shadow:2px 3px 0 var(--ink);cursor:pointer;flex:none}
+.bt:active{transform:translate(1px,2px);box-shadow:1px 1px 0 var(--ink)}
+.bt[aria-pressed=true]{background:var(--menta)}
+#ley{position:fixed;left:0;right:0;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;padding:6px 10px;font:600 13px/1.3 var(--b);pointer-events:none}
+#ley b{flex:0 0 100%;text-align:center;font:800 17px/1.15 var(--d)}
+#ley span{display:inline-flex;align-items:center;gap:5px}
+.hx{width:15px;height:16px;flex:none;background:var(--ink);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:inline-grid;place-items:center}
+.hx::after{content:"";width:11px;height:12px;background:var(--c);clip-path:inherit}
+#pie{position:fixed;inset:auto 0 0;z-index:2;display:grid;justify-items:center;padding:0 12px calc(10px + env(safe-area-inset-bottom));gap:10px;pointer-events:none}
+#pie>*{pointer-events:auto}
+#txt{width:min(640px,100%);background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:4px 5px 0 var(--ink);padding:12px 16px 13px;display:grid;grid-auto-rows:max-content;gap:7px;max-height:48vh;overflow-y:auto}
+#busca{max-height:80vh}#datos{max-height:80vh}#ficha a,#datos a,#txt a{color:var(--ink);font-weight:600}
+#txt h2{font-size:19px}#txt h2.lg{font-size:16px;line-height:1.2}
+#txt p{font-size:15px;color:var(--mut)}
+nav{width:min(640px,100%);display:flex;border:3px solid var(--ink);border-radius:18px;overflow:auto hidden;scrollbar-width:none;background:#fff}
+nav button{flex:1 0 auto;min-height:46px;border:0;border-left:2px solid var(--ink);background:none;font:800 clamp(13px,3.4vw,15px)/1 var(--d);cursor:pointer;padding:0 7px}
+nav button:first-child{border-left:0}
+nav button[aria-pressed=true]{background:var(--ambar)}
+nav button:focus-visible{outline-offset:-4px}
+.fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fila select{flex:1;min-height:44px;border:2px solid var(--ink);border-radius:12px;background:var(--papel);padding:0 8px;font-size:16px;width:100%}
+.ch{min-height:44px;padding:0 11px;border:2px solid var(--ink);border-radius:12px;background:#fff;font:800 14px/1 var(--d);cursor:pointer}
+#pv,#nv{font-size:26px}.ch[aria-pressed=true]{background:var(--c)}
+.chs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px}
+.chs>*{flex:none}
+.bar{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:8px;align-items:center;font-weight:600;font-size:14px}
+.bar i{display:block;height:20px;border:2px solid var(--ink);border-radius:7px;position:relative;background:var(--papel);overflow:hidden}
+.bar i b{position:absolute;inset:0 auto 0 0;background:var(--menta);transition:width .35s}
+.bar i u{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.tres{flex-wrap:nowrap}.tres .ch{padding-left:8px;padding-right:8px;white-space:nowrap}@media(max-width:379px){.tres{gap:5px}.tres .ch{padding-left:5px;padding-right:5px;font-size:13px}}
+.bar.din{grid-template-columns:104px minmax(0,1fr) auto}.bar.din i b{background:var(--ambar)}
+.ls li>.dat{display:flex;justify-content:space-between;gap:10px;margin:0;padding:9px 0}.ls li>.sub{margin:0;padding:7px 0 7px 12px}
+.bar.no i b{background:var(--coral)}
+.sheet{position:fixed;z-index:5;background:#fff;border:3px solid var(--ink);box-shadow:5px 6px 0 var(--ink);border-radius:22px;inset:auto 10px calc(10px + env(safe-area-inset-bottom));max-height:46vh;overflow-y:auto;padding:16px 18px 18px;display:none;gap:12px}
+.sheet.on{display:grid}
+@media(min-width:900px){.sheet{inset:84px 20px auto auto;width:390px;max-height:calc(100vh - 110px)}}
+.cab{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:12px;align-items:center}
+.cab .g{width:52px;height:58px;background:var(--ink);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center}
+.cab .g span{width:45px;height:51px;clip-path:inherit;background:var(--c);display:grid;place-items:center;font:800 13px/1 var(--d);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.cab h2{font-size:22px}
+.x{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.sheet p,.sheet li{font-size:15px}
+.sheet h3{font-size:16px;margin-top:4px}
+.sheet a{font-weight:600;text-underline-offset:3px}
+.mut{color:var(--mut)}
+.ls li[hidden]{display:none}
+.ls{display:grid;margin:0;padding:0;list-style:none}
+.ls li{border-top:1.5px solid rgba(30,42,58,.18)}
+.ls li>*{width:100%;min-height:44px;display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:9px;align-items:center;text-align:left;background:none;border:0;padding:7px 0;color:inherit;text-decoration:none;font-weight:500;line-height:1.25}
+.ls button,.ls a{cursor:pointer}
+.ls .v{grid-template-columns:minmax(0,1fr) auto}
+.ci{width:15px;height:15px;border-radius:50%;border:2px solid var(--ink);background:var(--c);flex:none}
+.cab .g.o{width:52px;height:52px;border-radius:50%;clip-path:none;background:var(--c);border:3px solid var(--ink);font:800 20px/1 var(--d)}
+.ls li>p.mut{color:var(--mut)}
+.ls li>p{display:block;margin:0 0 9px;min-height:0;padding:0}
+.pill{font:700 13px/1 var(--b);border:2px solid var(--ink);border-radius:999px;padding:5px 9px;background:var(--c,#fff);white-space:nowrap}
+#q{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:12px;padding:0 14px;font-size:16px;background:var(--papel)}
+.ver{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}details>.ls{margin-top:2px}.ls li>.dat b{text-align:right;flex:none;max-width:62%}.ls li>.dat>span{flex:1 1 auto}
+.tres .ch{flex:1 1 0;white-space:normal;line-height:1.08;padding:6px!important}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:3px}
+.door{display:grid;grid-template-columns:16px minmax(0,1fr);gap:1px 8px;align-items:center;text-align:left;min-height:54px;padding:7px 11px;border:2px solid var(--ink);border-radius:13px;background:var(--papel);box-shadow:2px 3px 0 var(--ink);color:var(--ink)!important;text-decoration:none;cursor:pointer}
+.door:active{transform:translate(1px,2px);box-shadow:1px 1px 0 var(--ink)}
+.door b{font:800 15px/1.1 var(--d)}.door span{grid-column:1/-1;font-size:13px;line-height:1.2;color:var(--mut);font-weight:500}
+.door.no{background:none;border-style:dashed;box-shadow:none}
+.abre{display:grid;place-items:center;text-align:center;text-decoration:none;background:var(--ambar)!important;margin-top:4px;line-height:1.1!important}
+@media(min-width:700px){.doors{grid-template-columns:repeat(4,1fr)}}
+.brand{display:flex;align-items:center;gap:8px;font:800 20px/1 var(--d);letter-spacing:-.01em;color:var(--ink);text-decoration:none;flex:none}
+.brand svg{width:40px;height:40px;transform:rotate(4deg);flex:none}
+.app{display:flex;align-items:center;gap:10px;flex:1;padding-left:12px;border-left:2px solid var(--ink);color:inherit;text-decoration:none}
+.app svg{width:56px;height:56px;margin:-6px 0;flex:none}
+.tag{display:block;font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+a.app .tag{text-decoration:underline;text-underline-offset:3px}
+header h1{font-size:clamp(17px,2.4vw,24px)}
+@media(max-width:699px){.app svg,div.app .tag{display:none}.app{padding-left:9px}a.app .tag{font-size:11px;letter-spacing:0;text-transform:none;margin-bottom:4px}}
+@media(max-width:519px){.brand span{display:none}.brand svg{width:36px;height:36px}header{padding-inline:10px}header .bt{padding:0 11px}}
+</style>
+
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Mapa de nodos con los poderes del Estado, las AFP y las organizaciones que los conectan. Usa el botón Buscar para llegar a cualquiera con el teclado."></canvas>
+<header><a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a><div class="app"><svg viewBox="2 2 56 56" aria-hidden="true"><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" transform="translate(3 3.5)" fill="#1E2A3A"/><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" fill="#8EC9F5" stroke="#1E2A3A" stroke-width="3.2" stroke-linejoin="round"/><g stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M28 28L18.500 21M28 28l9.500-7M28 28v11"/><circle cx="28" cy="28" r="4.500" fill="#FFB627"/><circle cx="18.500" cy="20.500" r="3.500" fill="#FF6B4A"/><circle cx="37.500" cy="20.500" r="3.500" fill="#FFF4DD"/><circle cx="28" cy="39.500" r="3.500" fill="#7BD8B0"/></g></svg><div><span class="tag">Datos</span><h1>Auditoría a Chile</h1></div></div><button class="bt" id="bq">Buscar</button><button class="bt" id="bi">Datos</button></header>
+<div id="ley"></div>
+<div id="pie"><section id="txt" aria-live="polite"></section>
+<nav id="nav" aria-label="Formas de ver el mapa"></nav></div>
+<aside class="sheet" id="ficha" aria-label="Ficha"></aside>
+<aside class="sheet" id="busca" aria-label="Buscar"><div class="fila"><h2 style="flex:1">Buscar</h2><button class="x" data-x aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div><input id="q" type="search" placeholder="Persona, partido, empresa o AFP" aria-label="Persona, partido, empresa o AFP" autocomplete="off"><ul class="ls" id="res"></ul></aside>
+<aside class="sheet" id="datos" aria-label="De dónde salen los datos"></aside>
+<script>
+{
+/* ---------- Datos ---------- */
+const URLS={"con":"/mapa-politico-de-chile/","gob":"gobierno/","afp":"afp/"},EXT=false;
+// ministros: id, nombre, partido, cargo · senadores: nombre, región, partido · diputados: id, nombre, distrito, partido
+const MIN=[
+["kast","José Antonio Kast","IND","Presidente de la República"],
+["alvarado","Claudio Alvarado","UDI","Interior"],
+["perez","Francisco Pérez Mackenna","IND","Relaciones Exteriores"],
+["barros","Fernando Barros","IND","Defensa"],
+["quiroz","Jorge Quiroz","IND","Hacienda"],
+["garcia","José García Ruminot","RN","Secretaría General de la Presidencia"],
+["arenas","Gonzalo Arenas","IND","Secretaría General de Gobierno"],
+["rincon","Ximena Rincón","DEM","Economía"],
+["mas","Daniel Mas","IND","Minería"],
+["wulf","María Jesús Wulf","PREP","Desarrollo Social"],
+["arzola","María Paz Arzola","IND","Educación"],
+["rabat","Fernando Rabat","IND","Justicia"],
+["schalper","Diego Schalper","RN","Trabajo"],
+["degrange","Louis de Grange","IND","Transportes y Obras Públicas"],
+["chomali","May Chomali","IND","Salud"],
+["rolando","Guillermo Rolando","IND","Vivienda"],
+["campos","Jaime Campos","PR","Agricultura"],
+["ramirez","Guillermo Ramírez","UDI","Energía"],
+["parot","Catalina Parot","IND","Bienes Nacionales"],
+["toledo","Francisca Toledo","IND","Medio Ambiente"],
+["riveros","Francisco Riveros","IND","Deporte"],
+["marin","Judith Marín","PCCH","Mujer y Equidad de Género"],
+["undurraga","Francisco Undurraga","EVOP","Culturas"],
+["lincolao","Ximena Lincolao","IND","Ciencia"],
+["arrau","Martín Arrau","PREP","Seguridad Pública"]
+];
+const SEN=[
+["Paulina Núñez","RN"],
+["Esteban Velásquez","FRVS"],
+["Pedro Araya","PPD"],
+["Sergio Gahona","UDI"],
+["Matías Walker","DEM"],
+["Daniel Núñez","PC"],
+["Rojo Edwards","IND"],
+["Manuel José Ossandón","RN"],
+["Luciano Cruz-Coke","EVOP"],
+["Fabiola Campillai","IND"],
+["Claudia Pascual","PC"],
+["Javier Macaya","UDI"],
+["Alejandra Sepúlveda","IND"],
+["Juan Luis Castro","PS"],
+["Gustavo Sanhueza","UDI"],
+["Loreto Carvajal","PPD"],
+["Enrique van Rysselberghe","UDI"],
+["Sebastián Keitel","EVOP"],
+["Gastón Saavedra","PS"],
+["María José Gatica","RN"],
+["Alfonso de Urresti","PS"],
+["Iván Flores","DC"],
+["Iván Moreira","UDI"],
+["Carlos Kuschel","RN"],
+["Fidel Espinoza","PS"],
+["Alejandro Kusanovic","IND"],
+["Karim Bianchi","IND"],
+["Enrique Lee","IND"],
+["Vlado Mirosevic","PL"],
+["Renzo Trisotti","PREP"],
+["Danisa Astudillo","PS"],
+["Daniella Cicardini","PS"],
+["Yasna Provoste","DC"],
+["Arturo Squella","PREP"],
+["Camila Flores","RN"],
+["Andrés Longton","RN"],
+["Karol Cariola","PC"],
+["Diego Ibáñez","FA"],
+["Ignacio Urrutia","PREP"],
+["Cristian Vial","IND"],
+["Andrea Balladares","RN"],
+["Paulina Vodanovic","PS"],
+["Beatriz Sánchez","FA"],
+["Rodolfo Carter","IND"],
+["Vanessa Kaiser","PNL"],
+["Miguel Ángel Becker","RN"],
+["Ricardo Celis","PPD"],
+["Francisco Huenchumilla","DC"],
+["Miguel Ángel Calisto","IND"],
+["Ximena Órdenes","IND"]
+];
+const DIP=[
+["Jorge Alessandri","10","UDI"],
+["Felipe Camaño","19","IND"],
+["Ximena Ossandón","12","RN"],
+["Ignacio Achurra","14","FA"],
+["René Alinco","27","IND"],
+["Jaime Araya","3","IND"],
+["Cristián Araya","11","PREP"],
+["Carlo Arqueros","3","PREP"],
+["Roberto Arroyo","20","IND"],
+["Chiara Barchiesi","6","PREP"],
+["Marcos Barraza","8","PC"],
+["Boris Barrera","9","PC"],
+["Héctor Barría","25","DC"],
+["Jaime Bassa","7","FA"],
+["Enrique Bassaletti","8","IND"],
+["Valentina Becerra","13","PREP"],
+["María Francisca Bello","6","FA"],
+["Juan Carlos Beltrán","22","RN"],
+["Alejandro Bernales","26","PL"],
+["Lilian Betancurt","21","PDG"],
+["Carlos Bianchi","28","IND"],
+["Sergio Bobadilla","20","UDI"],
+["Patricio Briones","20","PDG"],
+["Jorge Brito","7","FA"],
+["Félix Bugueño","16","FA"],
+["Daniel Bustos","18","PREP"],
+["Valentina Cáceres","15","IND"],
+["Álvaro Carter","12","PREP"],
+["Carlos Carvajal","2","IND"],
+["Priscilla Castillo","17","DC"],
+["Nathalie Castillo","5","PC"],
+["Roberto Celedón","17","IND"],
+["Andrés Celis","7","RN"],
+["Carlos Chandía","19","RN"],
+["Paz Charpentier","20","PREP"],
+["Jaime Coloma","14","UDI"],
+["Sara Concha","19","PCCH"],
+["Cristian Contreras","8","PDG"],
+["Flor Contreras","23","PDG"],
+["Ruggero Cozzi","11","RN"],
+["Eduardo Cretton","22","UDI"],
+["Francisco Crisóstomo","19","PS"],
+["Sebastián Cristoffanini","16","PREP"],
+["Carlos Cuadrado","9","PPD"],
+["Carolina Cucumides","16","IND"],
+["Luis Alberto Cuello","7","PC"],
+["Catalina Del Real","11","PREP"],
+["Jorge Díaz","1","DC"],
+["Eduardo Durán","13","RN"],
+["Matías Fernández","24","FA"],
+["Lorena Fries","10","FA"],
+["René Manuel García","23","RN"],
+["Gustavo Gatica","8","IND"],
+["Ana María Gazmuri","12","PAH"],
+["Sofía González","6","PC"],
+["Mauro González","26","RN"],
+["Erich Grohs","5","PNL"],
+["Jorge Guzmán","17","EVOP"],
+["Irací Hassler","10","PC"],
+["Marcela Hernando","3","PR"],
+["Constanza Hube","11","UDI"],
+["Marcos Ilabaca","24","PS"],
+["Juan Irarrázaval","14","PREP"],
+["Stephanie Jéldrez","1","PREP"],
+["Pamela Jiles","12","PDG"],
+["Álvaro Jofré","2","PNL"],
+["Pier Karlezi","8","PNL"],
+["José Antonio Kast Adriasola","10","PREP"],
+["Tomás Kast","23","EVOP"],
+["Leandro Kunstmann","24","PREP"],
+["Raúl Leiva","14","PS"],
+["Daniel Lilayu","25","UDI"],
+["Benjamín Lorca","6","PREP"],
+["Andrea Macías","27","PS"],
+["Luis Malla","1","PL"],
+["Daniel Manouchehri","5","PS"],
+["Pía Margarit","9","UDI"],
+["Hans Marowski","10","PNL"],
+["Cristóbal Martínez","19","UDI"],
+["Cristian Mella","6","DC"],
+["Cristian Menchaca","18","IND"],
+["José Carlos Meza","9","PREP"],
+["José Montalva","23","IND"],
+["Claudia Mora","11","RN"],
+["Javiera Morales","28","FA"],
+["Benjamín Moreno","17","PREP"],
+["Jaime Mulet","4","FRVS"],
+["Francesca Muñoz","20","PCCH"],
+["Paulina Muñoz","25","PNL"],
+["Javier Muñoz","17","DC"],
+["Alex Nahuelquin","26","PDG"],
+["Ximena Naranjo","2","IND"],
+["Gloria Naveillan","22","PNL"],
+["Cristian Neira","23","PREP"],
+["Ricardo Neumann","16","UDI"],
+["Emilia Nuyado","25","PS"],
+["Coca Ñanco","23","FA"],
+["Mario Olavarría","8","UDI"],
+["Javier Olivares","6","PDG"],
+["Paula Olmos","4","PDG"],
+["Francisco Orrego","10","RN"],
+["Álvaro Ortiz","20","DC"],
+["Fabián Ossandón","3","PDG"],
+["Luis Pardo","6","RN"],
+["Zandra Parisi","12","PDG"],
+["Andrea Parra","22","PPD"],
+["Marlene Pérez","20","IND"],
+["Joanna Pérez","21","DEM"],
+["Patricio Pinilla","21","DC"],
+["Lorena Pizarro","13","PC"],
+["Rodrigo Ramírez","18","IND"],
+["Tamara Ramírez","9","PDG"],
+["Claudia Reyes","26","PREP"],
+["Alejandro Riquelme","28","PREP"],
+["José Antonio Rivas","20","PS"],
+["Javiera Rodríguez","9","PREP"],
+["Agustín Romero","8","PREP"],
+["Natalia Romero","15","IND"],
+["Felipe Ross","13","PREP"],
+["Omar Sabat","24","IND"],
+["Bernardo Salinas","5","PC"],
+["Luis Sánchez","7","PREP"],
+["Juan Santana","4","PS"],
+["Macarena Santelices","12","IND"],
+["Marisela Santibáñez","14","IND"],
+["Emilia Schneider","10","FA"],
+["Constanza Schonhaut","11","FA"],
+["Stephan Schubert","23","PREP"],
+["Daniela Serrano","12","PC"],
+["Raúl Soto","15","PPD"],
+["Marco Antonio Sulantay","5","UDI"],
+["Cristián Tapia","4","IND"],
+["Hotuiti Teao","7","IND"],
+["Carolina Tello","5","FA"],
+["Fernando Ugarte","15","PREP"],
+["Héctor Ulloa","26","IND"],
+["Ignacio Urcullú","4","PREP"],
+["Eileen Urqueta","5","PDG"],
+["Tatiana Urrutia","8","FA"],
+["Cristóbal Urruticoechea","21","PNL"],
+["Alejandra Valdebenito","27","UDI"],
+["Guillermo Valdés","17","PDG"],
+["Juan Marcelo Valenzuela","7","PDG"],
+["César Valenzuela","9","PS"],
+["Daniel Valenzuela","24","IND"],
+["Consuelo Veloso","18","FA"],
+["Nelson Venegas","6","PS"],
+["Germán Verdugo","17","PNL"],
+["Diego Vergara","14","PREP"],
+["Sebastián Videla","3","IND"],
+["Flor Weisse","21","UDI"],
+["Gonzalo Winter","10","FA"],
+["Gael Yeomans","13","FA"],
+["Sebastián Zamora","7","IND"],
+["Fernando Zamorano","15","PPD"]
+];
+// organizaciones que aparecen en dos o más mapas: c sigla, n nombre, t tipo, g {posición del ministro: [reuniones, última]}, s {posición del senador: [[trimestre, materia]]}, a [US$ millones por AFP]
+const ORG=[
+{"c":"CGE","n":"CGE, Compañía General de Electricidad","t":"E","g":{"7":[1,"2026-05-28"]},"s":{"17":[["2025-2","Balance contingencia climática 14 de junio de 2025, robo de conductores y electrodependientes"],["2026-2","Presentación Plan Invierno CGE 2026"]],"2":[["2025-4","Se expuso problemática sobre las tarifas, robo de cables, choque de postes y mesa de robo"]],"7":[["2026-2","Planes preventivos, electrodependientes y robo de cables"]],"32":[["2026-2","Reunión con CGE para conversar sobre la situación de calidad de servicio materia de cortes eléctricos que afectan a familias de Atacama. y Se…"]],"41":[["2026-3","Presentación de los protocolos de emergencia de la empresa CGE en el Maule"]]},"a":[40.4,59.9,130.2,12.1,19.8,49.2,2.8]},
+{"c":"Colbún","n":"Colbún","t":"E","g":{"7":[3,"2026-11-04"],"19":[1,"2026-09-04"],"4":[1,"2026-11-23"],"18":[1,"2026-06-16"]},"s":{"4":[["2026-1","proyectos de ley"]],"2":[["2026-2","Presentación del trabajo de la empresa en la Región de Antofagasta., situación del mercado eléctrico, fortalezas y debilidades de los órganos…"],["2026-2","Presentación del trabajo de la empresa en la Región de Antofagasta, situación del mercado eléctrico, fortalezas y debilidades de los órganos…"]]},"a":[63.1,64.6,123.7,51.7,47.0,62.7,12.6]},
+{"c":"Caja Andes","n":"Caja de Compensación Los Andes","t":"C","g":{"23":[1,"2026-11-02"],"22":[1,"2026-06-04"]},"s":{"7":[["2025-2","Presentar postura de Caja Los Andes respecto al Boletín N° 17375-11"]]},"a":[15.9,9.0,0,0,11.1,0.6,5.1]},
+{"c":"Engie","n":"Engie Energía Chile","t":"E","g":{"7":[1,"2026-11-23"],"18":[1,"2026-05-25"]},"s":{"4":[["2025-2","proyectos de ley"]]},"a":[81.3,74.7,66.8,41.0,27.4,69.3,9.5]},
+{"c":"ENAP","n":"Empresa Nacional del Petróleo, ENAP","t":"E","g":{"19":[1,"2026-08-24"]},"s":{"25":[["2026-3","Antecedentes y alcances sobre ENAP Magallanes"]]},"a":[3.5,56.2,0,1.6,8.2,0,1.9]},
+{"c":"CChC","n":"Cámara Chilena de la Construcción","t":"G","g":{"5":[1,"2026-08-13"],"24":[1,"2026-04-15"],"22":[1,"2026-11-10"],"4":[1,"2026-03-30"],"13":[2,"2026-09-21"]},"s":{"4":[["2025-1","proyectos de ley"],["2026-2","proyecto de ley reconstruccion"]],"7":[["2025-4","Proyectos de ley de interés de la Cámara Chilena de la Construcción"]],"40":[["2026-2","Presentación protocolar, además de presentación y exposición de funcionamiento de la cámara"]],"17":[["2026-2","Ley plan de reconstrucción nacional y desarrollo económico y social, en lo concreto la exención de IVA a la venta de viviendas nuevas y su impacto…"]],"33":[["2026-2","REUNIÓN DE TRABAJO PLAN DE INVERSIÓN REGIONAL"]],"41":[["2026-2","Presentacion de la nueva directiva"]]}},
+{"c":"Copec","n":"Copec","t":"E","g":{"10":[1,"2026-04-14"],"19":[1,"2026-05-25"],"8":[1,"2026-07-23"],"23":[1,"2026-05-26"],"13":[1,"2026-05-18"],"7":[1,"2026-06-15"],"4":[1,"2026-06-26"],"24":[1,"2026-04-20"]},"s":{"32":[["2026-2","Política de electromovilidad"]]}},
+{"c":"C. Comerc.","n":"Cámara Chilena de Centros Comerciales","t":"G","g":{"8":[1,"2026-07-23"],"5":[1,"2026-03-26"]},"s":{"7":[["2025-2","Los representantes gremiales plantean la preocupación respecto al Funcionamiento del Comercio en días de elecciones y otros temas regulatorios que…"]],"23":[["2025-3","Analizar el marco normativo actual que regula al sector del comercio y evaluar oportunidades de perfeccionamiento legislativo para fortalecer el…"]],"2":[["2025-3","Proyecto que permite el funcionamiento de los centros comerciales en días de elecciones"]],"46":[["2026-2","Se conversa sobre el feriado irrenunciable en día de las elecciones. Manifestaron sus posiciones respecto del PDL"]]}},
+{"c":"Ronda","n":"Fundación Ronda","t":"C","g":{"21":[1,"2026-06-12"],"7":[1,"2026-08-05"]},"s":{"4":[["2025-2","proyectos de ley"]],"6":[["2025-2","Reforma a la Ley Nº 20.609 contra la Discriminación: Se abordaron los ejes de la reforma: enfoque preventivo, mayor acceso a la justicia,…"]],"46":[["2026-2","Se abordan materias de interés de la fundación. Principalmente en materia legislativa de temas de inclusión laboral a personas en situación de…"]],"42":[["2026-2","Presentación de Fundación Ronda y su trabajo en torno a ampliar iniciativas de conciliación"]]}},
+{"c":"Google","n":"Google Chile","t":"E","g":{"2":[3,"2026-07-07"],"8":[1,"2026-06-25"],"23":[1,"2026-10-19"],"9":[1,"2026-05-29"],"13":[1,"2026-04-14"]},"s":{"6":[["2026-2","Reunión destinada a intercambiar antecedentes y opiniones sobre el desarrollo de la inteligencia artificial en Chile"]]}},
+{"c":"M. Libre","n":"Mercado Libre Chile","t":"E","g":{"23":[1,"2026-05-14"],"7":[2,"2026-10-01"],"4":[1,"2026-05-27"],"14":[1,"2026-10-15"],"8":[1,"2026-04-28"]},"s":{"22":[["2026-2","1.- Presentar a la empresa y sus planes de inversión en Chile2.- Observaciones generales sobre regulación digital y proyectos de ley en…"]]}},
+{"c":"Desalac.","n":"Asociación Chilena de Desalinización","t":"G","g":{"24":[1,"2026-04-21"],"13":[1,"2026-07-03"],"16":[1,"2026-04-27"],"19":[1,"2026-05-26"]},"s":{"23":[["2025-4","Necesidades de infraestructura hídrica en la Región de Los Lagos"]]}},
+{"c":"CAP","n":"CAP","t":"E","g":{"7":[1,"2026-08-31"],"13":[1,"2026-08-07"],"8":[1,"2026-04-24"],"23":[1,"2026-10-08"],"2":[1,"2026-04-09"]},"s":{},"a":[0,0,19.6,0,1.6,0.2,1.1]},
+{"c":"Org. Solid.","n":"Comunidad de Organizaciones Solidarias","t":"C","g":{"14":[1,"2026-08-13"],"5":[1,"2026-08-24"]},"s":{"23":[["2025-1","Boletín N°15643-06, que modifica normas legales que indica para obligar a las organizaciones no gubernamentales a transparentar sus ingresos y…"]],"7":[["2025-3","Problemas con la Ley de Presupuesto que afecta a las personas"],["2026-2","Modificaciones Ley de Reconstrucción Nacional"]],"25":[["2026-2","Ley de Reconstrucción Nacional"]]}},
+{"c":"C. Minero","n":"Consejo Minero","t":"G","g":{"19":[1,"2026-04-17"],"7":[1,"2026-04-21"],"2":[1,"2026-08-10"],"4":[1,"2026-07-02"]},"s":{"32":[["2025-3","Puesta en marcha del Plan Atacama y próxima invitación al Consejo Minero"],["2026-2","Agenda Minera de Chile"]]}},
+{"c":"CNC","n":"Cámara Nacional de Comercio, Servicios y Turismo","t":"G","g":{"7":[1,"2026-04-04"],"23":[1,"2026-07-22"],"21":[1,"2026-07-10"]},"s":{"7":[["2025-4","Plantear opinión sobre Proyecto de Ley Boletín 17.547 que regula la entrega de plásticos de un solo uso"]],"2":[["2025-4","Proyecto que modifica la ley N°21.368 para autorizar la entregada de productos de un solo uso elaborados con materiales reciclables o…"]]}},
+{"c":"SQM","n":"SQM","t":"E","g":{"7":[1,"2026-04-01"],"18":[1,"2026-07-13"],"2":[1,"2026-05-27"],"4":[1,"2026-05-15"],"8":[1,"2026-04-28"]},"s":{},"a":[585.4,465.5,794.0,246.9,184.3,674.0,69.6]},
+{"c":"Telefónica","n":"Telefónica","t":"E","g":{"13":[1,"2026-04-10"],"10":[1,"2026-04-10"]},"s":{"4":[["2025-1","proyectos de ley"],["2025-3","proyectos de ley"]],"25":[["2025-2","Sostenibilidad de la Industria"]],"7":[["2026-3","Presentar ante la autoridad la nueva compañía"]]}},
+{"c":"ANEF","n":"Agrupación Nacional de Empleados Fiscales, ANEF","t":"T","g":{"5":[1,"2026-04-23"],"11":[1,"2026-09-04"]},"s":{"6":[["2025-3","Dirigentes de la ANEF comentan 'Proyecto de Ley que modifica el período de carencia del subsidio de incapacidad laboral por accidente o enfermedad…"]],"25":[["2026-1","Concursos irregulares al interior de la DT de Magallanes"]]}},
+{"c":"Salm. Magall.","n":"Asociación de Salmonicultores de Magallanes","t":"G","g":{"1":[1,"2026-06-25"],"19":[3,"2026-11-11"],"8":[1,"2026-06-04"]},"s":{"25":[["2026-3","Solicitudes de Concesión de Acuicultura con RCA en trámite"]]}},
+{"c":"CNTC","n":"Confederación Nacional del Transporte de Carga, CNTC","t":"G","g":{"1":[3,"2026-09-03"],"13":[1,"2026-05-04"],"4":[2,"2026-04-08"]},"s":{"25":[["2025-2","Proyecto de Ley de Cabotaje Marítimo"]]}},
+{"c":"CMPC","n":"Empresas CMPC","t":"E","g":{"2":[5,"2026-08-20"],"19":[2,"2026-06-19"],"9":[1,"2026-07-07"],"16":[2,"2026-11-24"]},"s":{},"a":[27.0,34.6,71.8,19.4,16.0,13.0,4.5]},
+{"c":"IFPI","n":"IFPI Chile, industria discográfica","t":"G","g":{"23":[2,"2026-10-23"],"22":[1,"2026-04-07"]},"s":{"40":[["2026-2","Exponer sobre articulo del proyecto de ley de reconstrucción que abordaba modificar la ley de la propiedad intelectual"]],"6":[["2026-3","Proyecto de ley de Reconstrucción Nacional , en específico materias relativas al artículo que buscaba modificar Ley de Propiedad Intelectual"]]}},
+{"c":"LATAM","n":"LATAM Airlines","t":"E","g":{"13":[3,"2026-10-01"],"19":[1,"2026-08-07"],"24":[1,"2026-04-09"],"7":[1,"2026-09-03"]},"s":{},"a":[644.9,635.9,922.0,326.1,230.9,677.9,82.6]},
+{"c":"SK","n":"Sigdo Koppers","t":"E","g":{"13":[1,"2026-10-23"],"1":[1,"2026-09-14"],"10":[1,"2026-03-27"],"4":[1,"2026-10-15"]},"s":{},"a":[51.8,71.1,64.4,39.2,16.8,29.7,7.7]},
+{"c":"Armasur","n":"Armasur","t":"G","g":{"1":[2,"2026-07-23"],"13":[1,"2026-08-14"]},"s":{"25":[["2025-2","Proyecto de ley sobre cabotaje marítimo"]]}},
+{"c":"Generadoras","n":"Asociación Gremial de Generadoras de Chile","t":"G","g":{"7":[4,"2026-08-18"],"19":[1,"2026-06-05"]},"s":{"4":[["2025-1","proyectos de ley"]]}},
+{"c":"CPI","n":"Consejo de Políticas de Infraestructura, CPI","t":"C","g":{"19":[1,"2026-07-10"],"16":[1,"2026-10-19"]},"s":{"19":[["2025-3","En la reunión el CPI entregó su visión PDL Consejo Asesor de Infraestructura Pública (Boletín 16.800-09) y presentó un documento con sus…"]]}},
+{"c":"FIMA","n":"Corporación Fiscalía del Medio Ambiente, FIMA","t":"C","g":{"19":[1,"2026-09-04"]},"s":{"46":[["2026-2","Se reciben minutas y propuestas con respecto a la mega reforma en temática medioambiental"]],"37":[["2026-2","Proyecto de Ley de Reconstrucción Nacional, particularmente en materia ambiental. ONG Fima identificó los riesgos del mismo"]]}},
+{"c":"EnergyX","n":"EnergyX Chile, Black Giant","t":"E","g":{"2":[1,"2026-04-09"],"8":[1,"2026-08-21"]},"s":{"2":[["2025-2","Presentación del proyecto Black Giant - EnergyX"]]}},
+{"c":"Entel","n":"Entel","t":"E","g":{"13":[1,"2026-06-19"],"14":[1,"2026-04-21"],"23":[1,"2026-07-23"]},"s":{},"a":[62.9,103.2,14.9,56.6,16.5,7.6,4.2]},
+{"c":"Deportistas","n":"Fundación Deportistas por un Sueño","t":"C","g":{"1":[1,"2026-08-07"],"20":[1,"2026-10-28"]},"s":{"7":[["2025-3","Glosa presupuestaria 2026, Ministerio de Desarrollo Social"]]}},
+{"c":"MAE","n":"MAE Holding Chile","t":"E","g":{"7":[2,"2026-10-05"],"8":[1,"2026-05-07"]},"s":{"2":[["2025-2","Presentación de la empresa y explicación del proyecto de hidrógeno y amoníaco en la comuna de Mejillones, Región de Antofagasta"]]}},
+{"c":"Freeport","n":"Minera Freeport-McMoRan South America","t":"E","g":{"8":[1,"2026-03-19"],"21":[1,"2026-07-09"]},"s":{"2":[["2025-3","Presentación del gerente de Minera El Abra, presentación de la compañía y presentación de nuevos proyectos a realizar"]]}},
+{"c":"Statkraft","n":"Statkraft Chile","t":"E","g":{"8":[2,"2026-06-02"],"7":[1,"2026-04-21"]},"s":{"19":[["2025-1","Empresa presenta sus proyectos y planes de inversión en energias y su relacionamiento comunitario"]]}},
+{"c":"Transelec","n":"Transelec","t":"E","g":{"7":[3,"2026-11-11"],"16":[1,"2026-04-10"],"18":[1,"2026-05-25"]},"s":{},"a":[91.6,49.0,300.3,77.5,24.6,93.0,8.4]},
+{"c":"WOM","n":"WOM","t":"E","g":{"18":[1,"2026-04-17"],"13":[2,"2026-09-11"]},"s":{"25":[["2025-3","Acuerdos entre WOM y el Consejo de Defensa del Estado, para viabilizar el cumplimiento del despliegue de la red 5G"]]}},
+{"c":"AES Andes","n":"AES Andes","t":"E","g":{"7":[1,"2026-04-02"],"4":[1,"2026-03-31"]},"s":{},"a":[0,10.3,0,0,0,0,0]},
+{"c":"ACTI","n":"Asociación Chilena de Empresas de Tecnologías de Información, ACTI","t":"G","g":{"23":[3,"2026-10-08"]},"s":{"6":[["2026-2","Reunión destinada a intercambiar antecedentes y opiniones sobre el desarrollo de la inteligencia artificial en Chile"]]}},
+{"c":"Solar","n":"Asociación Chilena de Energía Solar","t":"G","g":{"7":[2,"2026-10-19"]},"s":{"4":[["2025-2","proyecto de ley"]]}},
+{"c":"Cooperat.","n":"Asociación Nacional de Cooperativas de Chile","t":"G","g":{"8":[1,"2026-04-09"]},"s":{"7":[["2025-3","Temas cooperativos"],["2025-3","Reunión Protocolar para presentar al nuevo Presidente de la Asociación"]]}},
+{"c":"Cons. Técn.","n":"Asociación de Consejeras y Consejeros Técnicos del Poder Judicial","t":"T","g":{"11":[1,"2026-07-27"]},"s":{"19":[["2025-3","Defensa de derechos, desarrollo y perfeccionamiento del sistema jurídico"]]}},
+{"c":"ATELMO","n":"Asociación de Empresas de Telefonía Móvil, ATELMO","t":"G","g":{"13":[1,"2026-04-17"]},"s":{"7":[["2025-3","Situación de la industria. Boletín 16143-02"]]}},
+{"c":"Santander","n":"Banco Santander Chile","t":"E","g":{"4":[3,"2026-10-28"],"8":[1,"2026-06-04"]},"s":{},"a":[649.5,870.0,740.9,302.9,231.5,949.3,77.3]},
+{"c":"CCU","n":"CCU","t":"E","g":{"19":[1,"2026-06-12"],"22":[1,"2026-07-22"]},"s":{},"a":[110.8,15.8,71.0,21.9,5.3,68.5,2.8]},
+{"c":"Dominador","n":"Cerro Dominador CSP","t":"E","g":{"7":[1,"2026-05-29"]},"s":{"25":[["2025-3","Proyecto de ley de subsidio eléctrico"]]}},
+{"c":"Profesores","n":"Colegio de Profesores de Chile","t":"T","g":{"10":[4,"2026-10-29"]},"s":{"17":[["2025-4","Ley de titularidad docente"]]}},
+{"c":"Tres Valles","n":"Compañía Minera Tres Valles","t":"E","g":{"7":[1,"2026-04-13"]},"s":{"4":[["2025-4","proyectos de ley"]]}},
+{"c":"Ruta 5","n":"Concesionaria Ruta 5 Talca-Chillán","t":"E","g":{"24":[2,"2026-05-06"]},"s":{"40":[["2026-2","Exposición sobre estado actual de la concesión ruta 5 Talca - Chillán"]]}},
+{"c":"Humanas","n":"Corporación Humanas","t":"C","g":{"21":[1,"2026-10-06"]},"s":{"2":[["2025-2","Se reúne con asesora Ignacia Amunátegui para conversar sobre el proyecto sociedad conyugal"]]}},
+{"c":"U. Privadas","n":"Corporación de Universidades Privadas","t":"C","g":{"10":[2,"2026-08-06"]},"s":{"7":[["2025-3","Exponer temas de interés para la Educación Superior"]]}},
+{"c":"Enel","n":"Enel Chile","t":"E","g":{"18":[1,"2026-03-31"],"7":[4,"2026-11-11"]},"s":{},"a":[147.1,101.9,178.0,56.0,36.4,134.1,11.7]},
+{"c":"Greenpeace","n":"Greenpeace","t":"C","g":{"19":[1,"2026-07-02"]},"s":{"46":[["2026-2","Conversar sobre proyectos en tramitación en la Comisión de Medio Ambiente y ofrecer apoyo técnico, aportar antecedentes y análisis que puedan ser…"],["2026-2","Se converso sobre la mega reforma del gobierno en materia medioambiental. Dieron a conocer sus opiniones en materia, se recibieron minutas al respecto"]]}},
+{"c":"Metro","n":"Metro de Santiago","t":"S","g":{"22":[1,"2026-06-09"],"19":[1,"2026-06-19"]},"s":{},"a":[73.4,74.5,124.6,14.9,22.1,80.7,6.1]},
+{"c":"Prime","n":"Prime Energía","t":"E","g":{"7":[1,"2026-06-11"]},"s":{"17":[["2025-2","Proyecto de ley de subsidio eléctrico"]]}},
+{"c":"SCD","n":"Sociedad Chilena de Autores e Intérpretes Musicales, SCD","t":"C","g":{"22":[2,"2026-04-07"]},"s":{"42":[["2026-2","Presentación de la Sociedad de Derechos de Autor y su posición sobre la Ley Conocida como Tommy Rey Boletin N° 17499-24"]]}},
+{"c":"Triple P","n":"Triple P Chile","t":"E","g":{"11":[1,"2026-06-30"]},"s":{"7":[["2025-3","Proyecto de Ley de Cuidados, Boletín 16905-31"]]}},
+{"c":"Cenco Malls","n":"Cencosud Shopping","t":"E","g":{"13":[1,"2026-11-13"]},"s":{},"a":[171.7,193.3,390.1,124.8,98.8,274.1,31.7]},
+{"c":"Lipigas","n":"Empresas Lipigas","t":"E","g":{"7":[1,"2026-10-21"]},"s":{},"a":[0,10.6,25.5,14.9,10.0,0,2.0]},
+{"c":"Fepasa","n":"Ferrocarril del Pacífico, Fepasa","t":"E","g":{"13":[2,"2026-11-09"]},"s":{},"a":[0.8,0.3,1.3,0,0,0,0]},
+{"c":"Metrogas","n":"Metrogas","t":"E","g":{"7":[2,"2026-06-19"]},"s":{},"a":[0,13.1,0,0,0,68.7,2.6]},
+{"c":"Scotiabank","n":"Scotiabank Chile","t":"E","g":{"4":[1,"2026-06-25"]},"s":{},"a":[430.3,174.8,1100.3,300.0,273.8,586.8,44.1]},
+{"c":"Saesa","n":"Sociedad Austral de Electricidad, Saesa","t":"E","g":{"7":[2,"2026-08-13"]},"s":{},"a":[11.5,0,0,0.5,5.9,20.1,0.8]},
+{"c":"V. Norte","n":"Vespucio Norte Express","t":"E","g":{"24":[1,"2026-04-02"]},"s":{},"a":[11.3,11.4,18.1,0,0,0,0]},
+{"c":"Zofri","n":"Zona Franca de Iquique, Zofri","t":"E","g":{"8":[1,"2026-05-20"]},"s":{},"a":[0,0.5,1.0,0,0,0,0]}
+];
+const AFP=[['Capital','CAP','#FFB627'],['Cuprum','CUP','#FF8A6B'],['Habitat','HAB','#7BD8B0'],['Modelo','MOD','#8EC9F5'],['PlanVital','PLV','#F2DE6B'],['Provida','PRO','#B9A7F2'],['Uno','UNO','#F59CC8']];
+const PAR={PC:['Partido Comunista','PC'],FA:['Frente Amplio','FA'],PS:['Partido Socialista','PS'],PPD:['Partido por la Democracia','PPD'],DC:['Democracia Cristiana','DC'],PL:['Partido Liberal','PL'],PR:['Partido Radical','PR'],FRVS:['Regionalista Verde Social','FRVS'],PAH:['Acción Humanista','AH'],IND:['Sin militancia','IND'],PDG:['Partido de la Gente','PDG'],PNL:['Nacional Libertario','PNL'],DEM:['Demócratas','DEM'],EVOP:['Evópoli','EVO'],RN:['Renovación Nacional','RN'],UDI:['Unión Demócrata Independiente','UDI'],PCCH:['Social Cristiano','PSC'],PREP:['Partido Republicano','REP']};
+const COL={PC:'#F0565A',FA:'#3DBE8B',PS:'#FF97AA',PPD:'#FFD43B',DC:'#A5D3FF',PL:'#FF9F43',PR:'#CF9468',FRVS:'#B5E061',PAH:'#FFD3AE',IND:'#FFFFFF',PDG:'#C98BFF',PNL:'#B9BED0',DEM:'#F7A8E4',EVOP:'#7DE2E8',RN:'#5B9DFF',UDI:'#8490F0',PCCH:'#D9C68A',PREP:'#4FA3BD'};
+const ORD=Object.keys(PAR),TIP={E:['Empresa','Empresas','#FFB627'],G:['Gremio','Gremios','#FF8A6B'],T:['Trabajadores','Trabajadores','#7BD8B0'],C:['Sociedad civil y educación','Sociedad civil','#C9BBF7'],S:['Empresa del Estado','Estado','#D5DAE3']};
+const $=i=>document.getElementById(i),nor=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),fc=f=>+f.slice(8)+' '+MES[+f.slice(5,7)-1].slice(0,3),TRI=['','ene a mar','abr a jun','jul a sep','oct a dic'],ft=t=>TRI[+t.slice(5)]+' '+t.slice(0,4);
+const miles=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.'),pl=(n,a,b)=>miles(n)+' '+(n===1?a:b),usd=v=>v<1?'menos de US$1 millón':'US$'+miles(Math.round(v))+(Math.round(v)===1?' millón':' millones');
+/* ---------- Nodos ---------- */
+const base=(n,i)=>Object.assign(n,{x:Math.cos(i*2.4)*150,y:Math.sin(i*2.4)*150,vx:0,vy:0,tx:0,ty:0,a:0,on:0,ph:i*1.7,org:[]});
+const G=MIN.map((m,i)=>base({k:'g',n:m[1],p:m[2],rol:m[3],col:i?COL[m[2]]:'#FFB627',R0:i?9:14,pre:!i},i));
+const S=SEN.map((m,i)=>base({k:'s',n:m[0],p:m[1],rol:'Senador o senadora',col:COL[m[1]],R0:6.5},i+30));
+const D=DIP.map((m,i)=>base({k:'d',n:m[0],p:m[2],rol:'Cámara de Diputados, distrito '+m[1],col:COL[m[2]],R0:4.6},i+90));
+const A=AFP.map((m,i)=>base({k:'a',i,n:'AFP '+m[0],c:m[1],col:m[2],R0:15},i+250));
+const AF=base({k:'a',i:-1,n:'Las 7 AFP',c:'AFP',col:'#FFB627',R0:24},260);
+const J=base({k:'j',n:'Poder Judicial',col:'#FFF4DD',R0:20},262);
+const O=ORG.map((o,i)=>{const m=[...Object.entries(o.g).map(([k,v])=>({p:G[k],q:v[0],f:v[1]})).sort((a,b)=>b.q-a.q||(a.f<b.f?1:-1)),...Object.entries(o.s).map(([k,v])=>({p:S[k],q:v.length,v})).sort((a,b)=>b.q-a.q)],
+  tot=o.a?o.a.reduce((s,x)=>s+x,0):0;return base({k:'o',i,c:o.c,n:o.n,t:o.t,m,g:m.filter(x=>x.p.k==='g'),s:m.filter(x=>x.p.k==='s'),af:o.a,tot,cl:(Object.keys(o.s).length?1:0)+(o.a?2:0),col:TIP[o.t][2],R0:9},i+300)});
+O.forEach(o=>o.m.forEach(m=>m.p.org.push({o,...m})));[...G,...S].forEach(n=>n.org.sort((a,b)=>b.q-a.q||a.o.n.localeCompare(b.o.n)));
+const P=[...G,...S,...D],TODO=[J,...D,...S,...G,...O,...A,AF];TODO.forEach((n,i)=>{n.id=i;n.R=n.r=n.R0});
+/* ---------- Conexiones ---------- */
+const E1=O.flatMap(o=>o.m.map(m=>({a:m.p,b:o,q:m.q}))),E2=O.filter(o=>o.af).flatMap(o=>o.af.map((v,i)=>({a:A[i],b:o,q:v,d:1})).filter(e=>e.q>=1)),E3=O.filter(o=>o.af).map(o=>({a:AF,b:o,q:o.tot,d:1}));
+const ED={todo:[...E1,...E2],cruces:[...E1,...E3],partidos:[]};
+/* ---------- Disposiciones ---------- */
+let W=0,H=0,top=0,bot=0,wide=false,labs=[],mode='',sel=null,near=null,gr=3,pp=null;
+const spiral=n=>{const o=[[0,0]];for(let r=1;o.length<n;r++){let q=0,s=-r;for(const[dq,ds]of[[1,0],[0,1],[-1,1],[-1,0],[0,-1],[1,-1]])for(let j=0;j<r;j++){o.push([q,s]);q+=dq;s+=ds}}return o.slice(0,n)};
+// bloque de hexágonos en filas alternadas, centrado en x, desde y hacia abajo
+const panal=(V,x,y,cols,s)=>{V.forEach((n,i)=>{const r=Math.floor(i/cols),c=i%cols,k=Math.min(cols,V.length-r*cols);n.tx=x+(c-(k-1)/2)*s+(k===cols&&r%2?s/2:0)-(cols>1?s/4:0);n.ty=y+r*s*.87;n.on=1});return y+Math.ceil(V.length/cols)*s*.87};
+function relax(P,rad,it){for(let k=0;k<it;k++){let mv=0;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,m=rad(a)+rad(b);if(Math.abs(dx)>=m||Math.abs(dy)>=m)continue;const d=Math.hypot(dx,dy)||.01;if(d<m){const f=(m-d)/d/2;a.x-=dx*f;a.y-=dy*f;b.x+=dx*f;b.y+=dy*f;mv++}}if(!mv)break}}
+function red(V,es,L,fx,fy,sep){
+  V.forEach((n,i)=>{const r=16*Math.sqrt(i+1);n.lx=Math.cos(i*2.4)*r;n.ly=Math.sin(i*2.4)*r;n.w=0});es.forEach(e=>{e.a.w++;e.b.w++});
+  for(let k=0;k<340;k++){const c=1-k/350;V.forEach(n=>{n.fx=-n.lx*.03*fx;n.fy=-n.ly*.03*fy});
+    for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){const a=V[i],b=V[j],dx=a.lx-b.lx,dy=a.ly-b.ly,d=dx*dx+dy*dy+1;if(d>62500)continue;const f=420/d;a.fx+=dx*f;a.fy+=dy*f;b.fx-=dx*f;b.fy-=dy*f}
+    es.forEach(({a,b})=>{const dx=b.lx-a.lx,dy=b.ly-a.ly,d=Math.hypot(dx,dy)||1,f=(d-L)/d*.35/Math.sqrt(Math.min(a.w,b.w));a.fx+=dx*f/Math.max(1,a.w/3);a.fy+=dy*f/Math.max(1,a.w/3);b.fx-=dx*f/Math.max(1,b.w/3);b.fy-=dy*f/Math.max(1,b.w/3)});
+    V.forEach(n=>{const m=Math.hypot(n.fx,n.fy)||1,z=Math.min(m,16*c)/m;n.lx+=n.fx*z;n.ly+=n.fy*z})}
+  const Q=V.map(n=>({n,x:n.lx,y:n.ly}));relax(Q,sep,400);Q.forEach(p=>{p.n.tx=p.x;p.n.ty=p.y;p.n.on=1})}
+const porCaso=(a,b)=>ORD.indexOf(a.p)-ORD.indexOf(b.p);
+const LAY={
+todo(){ // arriba los tres poderes, al medio las organizaciones que los cruzan, abajo las AFP
+  const w=wide?1.75:1,xe=-136*w,xl=10*w,xj=146*w;TODO.forEach(n=>n.R=n.R0);
+  labs.push({x:xe,y:-26,t:'Ejecutivo',al:'center',go:'gob'},{x:xl,y:-26,t:'Legislativo',al:'center',go:'con'},{x:xj,y:-26,t:'Judicial',al:'center',go:'jud'});
+  G[0].tx=xe;G[0].ty=2;G[0].on=1;panal(G.slice(1).sort((a,b)=>b.org.length-a.org.length).reverse(),xe,29,5,20);
+  const y=panal([...D].sort(porCaso),xl,-6,wide?21:15,10.4);panal([...S].sort((a,b)=>a.org.length-b.org.length),xl,y+9,wide?17:12,14);
+  J.tx=xj;J.ty=26;J.on=1;labs.push({x:xj,y:60,t:'sin mapa aún',al:'center',ch:1});
+  // cada organización se ubica cerca de quienes la conectan
+  const y0=Math.max(...S.map(n=>n.ty))+38,cx=o=>o.m.reduce((s,m)=>s+m.p.tx,0)/o.m.length,fila=[...O].sort((a,b)=>cx(a)-cx(b)),Q=O.map((o,i)=>{o.R=4.6+Math.sqrt(o.m.length)*2;return{n:o,x:(fila.indexOf(o)/(O.length-1)*330-165)*w,y:y0+(o.cl&2?72:24)+Math.cos(i*1.7)*22}});
+  for(let k=0;k<9;k++){relax(Q,p=>p.n.R+4.2,60);Q.forEach(p=>{p.x=Math.max(-172*w,Math.min(172*w,p.x));p.y=Math.max(y0,p.y)})}relax(Q,p=>p.n.R+2.5,200);let ym=0;Q.forEach(p=>{p.n.tx=p.x;p.n.ty=p.y;p.n.on=1;ym=Math.max(ym,p.y+p.n.R)});
+  A.forEach((n,i)=>{n.tx=(i-3)*46*w+18;n.ty=ym+(i%2?48:38);n.on=1});labs.push({x:-172*w,y:ym+42,t:'AFP',al:'center',go:'afp'})},
+cruces(){const os=O.filter(o=>o.cl===gr),I=new Set(os),es=ED.cruces.filter(e=>I.has(e.b)),ps=[...new Set(es.map(e=>e.a))];O.forEach(o=>o.R=gr===3?21:9+Math.sqrt(o.m.length)*3.2);[...G,...S].forEach(n=>n.R=n.pre?16:gr===3?14:12);
+  red([...os,...ps],es,gr===3?64:58,wide?.55:1.15,wide?1.25:.8,p=>p.n.k==='o'?p.n.R+8:p.n===AF?34:gr===1?22:26)},
+partidos(){const B=ORD.map(p=>[p,[...G.slice(1).filter(n=>n.p===p),...S.filter(n=>n.p===p),...D.filter(n=>n.p===p)]]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length);
+  P.forEach(n=>n.R=n.k==='g'?8.6:n.k==='s'?7:5);const cols=wide?6:3,cw=wide?130:124;let y=0;
+  for(let i=0;i<B.length;i+=cols){const f=B.slice(i,i+cols),C=f.map(([p,V])=>{const s=spiral(V.length),Q=V.map((n,j)=>({n,x:(s[j][0]+s[j][1]/2)*12.6,y:s[j][1]*10.9}));for(let k=0;k<40;k++){Q.forEach(q=>{q.x*=.97;q.y*=.97});relax(Q,q=>q.n.R+.9,12)}relax(Q,q=>q.n.R+.8,120);return Q}),h=Math.max(...C.map(Q=>Math.max(...Q.map(q=>Math.abs(q.y)+q.n.R))));
+    C.forEach((Q,j)=>{const cx=(j-(f.length-1)/2)*cw;Q.forEach(q=>{q.n.tx=cx+q.x;q.n.ty=y+h+q.y;q.n.on=1});labs.push({x:cx,y:y+h+Math.max(...Q.map(q=>q.y+q.n.R))+13,t:PAR[f[j][0]][1]==='IND'?'Sin militancia '+Q.length:PAR[f[j][0]][1]+' '+Q.length,al:'center',p:f[j][0]})});y+=2*h+36}}
+};
+/* ---------- Cámara (vista) y dibujo ---------- */
+const cv=$('c'),g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,cam={x:0,y:0,k:1},ct={x:0,y:0,k:1};let kmin=.4;
+function fit(b=bot,rx=0){
+  const V=sel&&near&&near.size&&mode==='cruces'?[sel,...near].filter(n=>n.on):TODO.filter(n=>n.on);if(!V.length||!W)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;g.font='800 13px "Bricolage Grotesque",system-ui';
+  V.forEach(n=>{const r=mode==='cruces'?Math.max(28,n.R+6):n.R+3;x0=Math.min(x0,n.tx-r);x1=Math.max(x1,n.tx+r);y0=Math.min(y0,n.ty-n.R-4);y1=Math.max(y1,n.ty+n.R+(mode==='cruces'?16:5))});
+  if(!(sel&&mode==='cruces'))labs.forEach(l=>{const w=g.measureText(l.t).width*(l.al==='center'?.5:1);x0=Math.min(x0,l.al==='center'?l.x-w:l.x);x1=Math.max(x1,l.x+w);y0=Math.min(y0,l.y-14);y1=Math.max(y1,l.y+6)});
+  const aw=W-16-rx,ah=Math.max(120,H-top-b-14);kmin=Math.min(aw/(x1-x0),ah/(y1-y0));ct.k=Math.min(kmin,wide?1.9:1.7);kmin*=.6;ct.x=(x0+x1)/2+rx/2/ct.k;ct.y=(y0+y1)/2;ct.oy=top+7+ah/2}
+const sx=x=>(x-cam.x)*cam.k+W/2,sy=y=>(y-cam.y)*cam.k+(cam.oy||H/2),FT='"Bricolage Grotesque",system-ui,sans-serif',FB='Figtree,system-ui,sans-serif',INK='#1E2A3A',PAP='#FFF4DD';
+const HX=[...Array(6)].map((_,i)=>[Math.cos(Math.PI/3*i-Math.PI/6),Math.sin(Math.PI/3*i-Math.PI/6)]),hex=(x,y,r)=>{g.beginPath();HX.forEach(([a,b],i)=>i?g.lineTo(x+a*r,y+b*r):g.moveTo(x+a*r,y+b*r));g.closePath()};
+let mxp=null,T=0,DP=1,hov=null,LA={};
+const setSel=n=>{sel=n;near=n&&mode!=='partidos'?new Set(ED[mode].filter(e=>(e.a===n||e.b===n)&&e.a.on&&e.b.on).map(e=>e.a===n?e.b:e.a)):null;if(n&&n.k==='j')near=null;if(near&&!near.size)near=null};
+const apell=n=>n.n==='Francisco Pérez Mackenna'?'Pérez M.':n.n==='Louis de Grange'?'De Grange':n.n==='José García Ruminot'?'García R.':n.n.split(' ').pop();
+function frame(ts){
+  T=ts/1000;const e=RM?1:.13;for(const k of['x','y','k'])cam[k]+=(ct[k]-cam[k])*e;cam.oy=(cam.oy||ct.oy)+((ct.oy||H/2)-(cam.oy||ct.oy))*e;
+  g.setTransform(DP,0,0,DP,0,0);g.clearRect(0,0,W,H);g.lineJoin=g.lineCap='round';
+  for(const n of TODO){const tx=n.tx,ty=n.ty;n.r+=(n.R-n.r)*(RM?1:.15);
+    if(RM){n.x=tx;n.y=ty;n.a=n.on}else{let ax=(tx-n.x)*.035,ay=(ty-n.y)*.035;if(mxp&&n.a>.1){const dx=sx(n.x)-mxp.x,dy=sy(n.y)-mxp.y,d=Math.hypot(dx,dy);if(d<50&&d>.1){const f=(1-d/50)**2/cam.k;ax+=dx/d*f;ay+=dy/d*f}}n.vx=(n.vx+ax)*.8;n.vy=(n.vy+ay)*.8;n.x+=n.vx;n.y+=n.vy;n.a+=(n.on-n.a)*.09}}
+  const dim=n=>(!pp||n.p===pp)&&(!sel||n===sel||!near||near.has(n))?1:.2;
+  for(const m in ED){LA[m]=(LA[m]||0)+((m===mode?1:0)-(LA[m]||0))*(RM?1:.08);if(LA[m]<.01)continue;
+    ED[m].forEach((l,i)=>{const al=Math.min(l.a.a,l.b.a);if(al<.05)return;const act=sel&&(l.a===sel||l.b===sel),x1=sx(l.a.x),y1=sy(l.a.y),x2=sx(l.b.x),y2=sy(l.b.y),c=m==='cruces';
+      let o=c?.6:.2;if(sel&&near)o=act?.95:.04;g.globalAlpha=LA[m]*al*o;g.strokeStyle=l.d&&(c||act)?'#B06A00':INK;
+      g.lineWidth=l.d?(c?Math.min(9,1+Math.sqrt(l.q)*.13):act?Math.min(7,1+Math.sqrt(l.q)*.2):.8):c?1+l.q*.8:act?1.2+l.q*.6:.8;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+      if(!RM&&(act||(!sel&&(c?i%3===0:i%7===0)))){const t=(T*.3+i*.37)%1;g.globalAlpha=LA[m]*al*Math.sin(Math.PI*t);g.fillStyle=l.d?'#FFB627':l.a.col;g.lineWidth=1.2;g.strokeStyle=INK;g.beginPath();g.arc(x1+(x2-x1)*t,y1+(y2-y1)*t,3,0,7);g.fill();g.stroke()}})}
+  g.textAlign='center';g.textBaseline='middle';
+  for(const n of TODO){if(n.a<.02)continue;const ci=n.k==='o',r=n.r*cam.k*(n===sel?1.2:1),x=sx(n.x),y=sy(n.y);if(x<-60||x>W+60||y<-60||y>H+60)continue;g.globalAlpha=n.a*dim(n);const bw=Math.max(1,Math.min(3.5,r*(ci?.1:.13)));g.lineWidth=bw;n.dentro=false;
+    if(n.k==='j'){hex(x,y,r);g.fillStyle='rgba(255,255,255,.7)';g.fill();g.setLineDash([4,5]);g.lineWidth=2;g.strokeStyle=INK;g.stroke();g.setLineDash([]);continue}
+    if(ci){g.beginPath();g.arc(x+r*.1,y+r*.15,r,0,7);g.fillStyle=INK;g.fill();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=n.col;g.fill();g.strokeStyle=INK;g.stroke();const f=Math.min(r*.75,r*3/n.c.length);n.dentro=f>=8.5;if(n.dentro){g.fillStyle=INK;g.font='800 '+f+'px '+FT;g.fillText(n.c,x,y+r*.04)}}
+    else{hex(x+r*.14,y+r*.2,r);g.fillStyle=INK;g.fill();hex(x,y,r);g.fillStyle=n.col;g.fill();g.strokeStyle=INK;g.stroke();if(n.pre){hex(x,y,r*.78);g.lineWidth=bw*.5;g.stroke()}
+      const t=n.pre?'Kast':n.k==='a'?n.c:PAR[n.p][1],f=r*(t.length>3?.58:.64);if(f>=7.5){g.fillStyle=INK;g.font='800 '+f+'px '+FT;g.fillText(t,x,y+r*.05)}}}
+  g.textBaseline='alphabetic';g.lineWidth=5;g.strokeStyle=PAP;g.fillStyle=INK;
+  for(const l of labs){g.globalAlpha=(sel&&near)||(pp&&l.p!==pp)?.35:1;g.font=l.ch?'600 12.5px '+FB:'800 '+Math.max(mode==='todo'?15:13,Math.min(19,14*cam.k))+'px '+FT;g.textAlign=l.al;g.strokeText(l.t,sx(l.x),sy(l.y)+4);g.fillText(l.t,sx(l.x),sy(l.y)+4)}
+  g.globalAlpha=1;g.textAlign='center';
+  const cj=[],cab=(x,y,w,h)=>cj.every(b=>Math.abs(b[0]-x)>(b[2]+w)/2||Math.abs(b[1]-y)>(b[3]+h)/2);
+  // nombres, sin pisarse: en Cruces todos los que quepan; en las otras vistas, al elegir o acercarse
+  TODO.filter(n=>n.on&&n.a>.6&&n.k!=='j'&&!n.dentro).sort((a,b)=>(b===sel)-(a===sel)||(b===hov)-(a===hov)||(b.k==='o')-(a.k==='o')||(b.org.length||0)-(a.org.length||0)).forEach(n=>{
+    const z=n===sel||n===hov,v=sel&&near&&near.has(n);if(sel&&near&&!z&&!v)return;if(!z&&!v&&mode!=='cruces'&&n.r*cam.k<(n.k==='o'?13:19))return;if(pp&&n.p!==pp)return;if((n.k==='a'||n.pre)&&!z)return;
+    const x=sx(n.x),y=sy(n.y)+n.r*cam.k*(n===sel?1.2:1)+13;if(x<0||x>W||y<top||y>H-bot+10)return;const t=z?n.n:n.k==='o'?n.c:apell(n);g.font=(n.k==='o'?'700 ':'800 ')+(z?15:12.5)+'px '+(n.k==='o'?FB:FT);const w=g.measureText(t).width+4;if(!z&&!cab(x,y-4,w,13))return;cj.push([x,y-4,w,13]);const q=Math.max(w/2+3,Math.min(W-w/2-3,x));g.lineWidth=4;g.strokeText(t,q,y);g.fillText(t,q,y)});
+  requestAnimationFrame(frame)}
+function size(){W=innerWidth;H=innerHeight;DP=Math.min(2,devicePixelRatio||1);cv.width=W*DP;cv.height=H*DP;const hh=document.querySelector('header').offsetHeight;$('ley').style.top=hh+'px';top=hh+$('ley').offsetHeight;bot=$('pie').offsetHeight+4;const w=W>700&&W/(H-top-bot)>1.15;if(w!==wide){wide=w;if(mode)coloca()}}
+const coloca=()=>{TODO.forEach(n=>n.on=0);labs=[];LAY[mode]()};
+const ro=new ResizeObserver(()=>{size();fit()});ro.observe($('pie'));ro.observe(document.body);
+/* ---------- Gestos ---------- */
+const pt=new Map();let mv=0,pd=0;
+const hit=(x,y)=>{let b=null,d=1e9;for(const n of TODO){if(!n.on)continue;const q=Math.hypot(sx(n.x)-x,sy(n.y)-y);if(q<d&&q<Math.max(18,n.r*cam.k*1.15)){d=q;b=n}}return b};
+const lab=(x,y)=>labs.find(l=>(l.go||l.p)&&Math.abs(sy(l.y)-y)<20&&(l.al==='center'?Math.abs(sx(l.x)-x)<52:x>sx(l.x)-8&&x<sx(l.x)+60));
+function zoom(f,x,y){const k=Math.max(kmin,Math.min(7,ct.k*f)),oy=ct.oy||H/2;ct.x+=(x-W/2)*(1/ct.k-1/k);ct.y+=(y-oy)*(1/ct.k-1/k);ct.k=k}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,{x:e.clientX,y:e.clientY});mv=pt.size>1?99:0;pd=0});
+cv.addEventListener('pointermove',e=>{const p=pt.get(e.pointerId);if(!p){if(e.pointerType==='mouse'){mxp={x:e.clientX,y:e.clientY};hov=hit(e.clientX,e.clientY);cv.style.cursor=hov||lab(e.clientX,e.clientY)?'pointer':''}return}
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;mv+=Math.abs(dx)+Math.abs(dy);if(pt.size===1&&mv>6){ct.x-=dx/ct.k;ct.y-=dy/ct.k;cam.x-=dx/ct.k;cam.y-=dy/ct.k}p.x=e.clientX;p.y=e.clientY;
+  if(pt.size===2){const[a,b]=[...pt.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pd)zoom(d/pd,(a.x+b.x)/2,(a.y+b.y)/2);pd=d}});
+const up=e=>{if(!pt.has(e.pointerId))return;pt.delete(e.pointerId);pd=0;if(e.type==='pointerup'&&mv<=6){const l=lab(e.clientX,e.clientY),n=l?null:hit(e.clientX,e.clientY);l?(l.go?poder(l.go):partido(l.p)):n?abrir(n):cerrar()}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{mxp=hov=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});cv.addEventListener('dblclick',()=>fit());
+/* ---------- Textos y controles ---------- */
+const TAB=[['todo','Todo'],['cruces','Cruces'],['partidos','Partidos']];
+$('nav').innerHTML=TAB.map(([k,t])=>`<button data-m="${k}">${t}</button>`).join('');
+const nav=()=>document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===mode));
+const hx=(c,t)=>`<span><i class="hx" style="--c:${c}"></i>${t}</span>`,ci=(c,t)=>`<span><i class="ci" style="--c:${c}"></i>${t}</span>`;
+const leyenda=()=>{const q=new Set(O.filter(o=>mode==='todo'||o.cl===gr).map(o=>o.t));$('ley').innerHTML=mode==='partidos'?'<span><i class="hx" style="--c:#fff;transform:scale(1.25)"></i>Ministros</span><span><i class="hx" style="--c:#fff"></i>Senadores</span><span><i class="hx" style="--c:#fff;transform:scale(.7)"></i>Diputados</span>':Object.entries(TIP).filter(([k])=>q.has(k)).map(([,t])=>ci(t[2],t[1])).join('')};
+const ab=k=>`href="${URLS[k]}"${EXT?' target="_blank" rel="noopener"':''}`;
+const MAPAS={gob:['Ejecutivo','El Presidente y sus ministros','#FFB627','Gabinete, lobby, viajes, regalos y patrimonio.'],con:['Legislativo','Diputados y senadores','#8EC9F5','Cómo votan, quiénes firman juntos y el lobby del Senado.'],jud:['Judicial','Todavía sin mapa','#FFF4DD',''],afp:['AFP','Dónde está tu ahorro','#7BD8B0','No son un poder del Estado: son empresas privadas que administran los ahorros para la jubilación.']};
+const CG={3:['Los tres','con ministros, con senadores y con plata de las AFP'],2:['Ministros y AFP','con ministros y con plata de las AFP'],1:['Ministros y Senado','con ministros y con senadores']};
+function text(){let h='';const nc=k=>O.filter(o=>o.cl===k).length;
+  if(mode==='todo')h=`<h2>${O.length} organizaciones cruzan los mapas</h2><p>Se reunieron con ministros y además con senadores, o reciben plata de las AFP. Entra a cada mapa:</p><div class="doors">${Object.entries(MAPAS).map(([k,m])=>k==='jud'?`<button class="door no" data-go="jud"><i class="hx" style="--c:${m[2]}"></i><b>${m[0]}</b><span>${m[1]}</span></button>`:`<a class="door" ${ab(k)}><i class="hx" style="--c:${m[2]}"></i><b>${m[0]}</b><span>${m[1]}</span></a>`).join('')}</div>`;
+  if(mode==='cruces'){const V=O.filter(o=>o.cl===gr),b=[...V].sort((a,b)=>gr===2?b.tot-a.tot:b.m.length-a.m.length)[0];
+    h=`<div class="fila tres">${[3,2,1].map(k=>`<button class="ch" data-gr="${k}" aria-pressed="${k===gr}" style="--c:#FFB627">${CG[k][0]}</button>`).join('')}</div><h2>${V.length} organizaciones ${gr===3?'están en los tres lados':CG[gr][1]}</h2><p>${gr===3?'Se reunieron con ministros, con senadores y además reciben plata de las AFP. ':''}${gr===2?`${b.n} es donde las AFP tienen más: ${usd(b.tot)}.`:`${b.n} es la que se reunió con más personas: ${pl(b.g.length,'ministro','ministros')} y ${pl(b.s.length,'senador','senadores')}.`} ${gr>1?'La línea café es plata; la oscura, reuniones. ':''}Reunirse no prueba influencia.</p>`}
+  if(mode==='partidos'){const c=p=>[G.slice(1),S,D].map(V=>V.filter(n=>n.p===p).length),am=ORD.filter(p=>p!=='IND'&&c(p)[0]&&c(p)[1]+c(p)[2]),so=ORD.filter(p=>p!=='IND'&&!c(p)[0]&&c(p)[1]+c(p)[2]);
+    if(pp){const q=c(pp);h=`<h2>${PAR[pp][0]}</h2><p>${pl(q[0],'ministro','ministros')}, ${pl(q[1],'senador','senadores')} y ${pl(q[2],'diputado','diputados')}.</p>`}
+    else h=`<h2>${am.length} partidos están en el gabinete y en el Congreso</h2><p>Otros ${so.length} solo tienen parlamentarios. De los ${G.length-1} ministros, ${c('IND')[0]} no militan. Toca el nombre de un partido para ver su reparto.</p>`}
+  $('txt').innerHTML=h}
+$('txt').addEventListener('click',e=>{const b=e.target.closest('[data-gr],[data-go]');if(!b)return;if(b.dataset.go)return poder(b.dataset.go);gr=+b.dataset.gr;setSel(null);coloca();leyenda();text();size();fit();$('txt').querySelector(`[data-gr="${gr}"]`).focus({preventScroll:true})});
+function partido(p){hoja('');setSel(null);pp=pp===p?null:p;text()}
+function ir(m){if(!LAY[m])m='todo';mode=m;pp=null;hoja('');setSel(null);coloca();leyenda();text();nav();size();fit()}
+$('nav').addEventListener('click',e=>{const m=e.target.dataset.m;if(m){try{history.replaceState(null,'','#'+m)}catch(_){}ir(m)}});addEventListener('hashchange',()=>ir(location.hash.slice(1)));
+/* ---------- Ficha, búsqueda y fuentes ---------- */
+const X_='<svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg>';
+function hoja(id){for(const k of['ficha','busca','datos'])$(k).classList.toggle('on',k===id);if(id)$(id).scrollTop=0}
+function cerrar(){const h=!!sel||pp||document.querySelector('.sheet.on');hoja('');setSel(null);if(pp){pp=null;text()}if(h)fit()}
+const ver=()=>{if(innerWidth>=900)fit(bot,410);else fit(Math.min(H*.46,$('ficha').offsetHeight)+14)};
+const cab=(s,o,t,c)=>`<div class="cab"><div class="g${o?' o':''}" style="--c:${c}">${o?'':'<span>'+s+'</span>'}</div><div><h2>${t[0]}</h2><p class="mut">${t[1]}</p></div><button class="x" data-x aria-label="Cerrar">${X_}</button></div>`;
+const bto=(n,t,v)=>`<li><button data-n="${n.id}"><i class="${n.k==='o'?'ci':'hx'}" style="--c:${n.col}"></i><span>${t}</span><span class="mut">${v}</span></button></li>`;
+const mas=(l,k)=>l.length<=k?`<ul class="ls">${l.join('')}</ul>`:`<ul class="ls">${l.slice(0,k).join('')}</ul><details><summary class="ver">Ver ${l.length-k} más</summary><ul class="ls">${l.slice(k).join('')}</ul></details>`;
+const dat=(a,b)=>`<li><p class="dat"><span>${a}</span><b>${b}</b></p></li>`;
+const boton=(k,t)=>`<a class="bt abre" ${ab(k)}>${t}</a>`;
+function poder(k){setSel(null);const m=MAPAS[k];let h=cab('',0,[k==='afp'?'Las AFP':'Poder '+m[0],m[1]],m[2]);
+  h+=k==='jud'?'<p>La Corte Suprema, las cortes de apelaciones y los tribunales todavía no tienen un mapa aquí. Se deja vacío a propósito: no se rellena con supuestos.</p>':`<p>${m[3]}</p>`+boton(k,'Abrir el mapa');$('ficha').innerHTML=h;hoja('ficha');$('ficha').querySelector('[data-x]').focus({preventScroll:true})}
+function abrir(n){
+  if(n.k==='j')return poder('jud');if(pp){pp=null;text()}setSel(n.on?n:null);let h;
+  if(n.k==='o'){h=cab('',1,[esc(n.n),TIP[n.t][0]],n.col);
+    if(n.g.length)h+=`<h3>Con ministros</h3><ul class="ls">${n.g.map(m=>bto(m.p,m.p.n+'<br><span class="mut">'+m.p.rol+'</span>',pl(m.q,'reunión','reuniones')+'<br>'+(m.q>1?'última ':'')+fc(m.f))).join('')}</ul>`;
+    if(n.s.length)h+=`<h3>En el Senado</h3>`+mas(n.s.map(m=>bto(m.p,m.p.n+'<br><span class="mut">'+esc(m.v[m.v.length-1][1]||'Sin materia informada')+'</span>',(m.q>1?m.q+' reuniones<br>':'')+ft(m.v[m.v.length-1][0]))),6);
+    if(n.af)h+=`<h3>Plata de las AFP</h3><p>${usd(n.tot)} invertidos en julio de 2026, entre acciones, bonos y depósitos.</p><ul class="ls">${n.af.map((v,i)=>[v,A[i]]).filter(x=>x[0]>=1).sort((a,b)=>b[0]-a[0]).map(([v,a])=>bto(a,a.n,'US$'+miles(Math.round(v))+' M')).join('')}</ul>`;
+    h+='<p class="mut">Reunirse no prueba influencia, y las AFP invierten por su cuenta: los dos datos juntos no muestran un vínculo entre ellos.</p>'}
+  else if(n.k==='a'){const V=O.filter(o=>o.af).map(o=>[n.i<0?o.tot:o.af[n.i],o]).filter(x=>x[0]>=1).sort((a,b)=>b[0]-a[0]);h=cab(n.c,0,[n.n,'Administra ahorros para la jubilación'],n.col)+`<p>De las organizaciones de este mapa, ${n.i<0?'las AFP invierten':'invierte'} en ${V.length}:</p>`+mas(V.map(([v,o])=>bto(o,esc(o.n),'US$'+miles(Math.round(v))+' M')),8)+'<p class="mut">M es millones, a julio de 2026. El resto de sus inversiones está en su mapa.</p>'+boton('afp','Abrir el mapa de las AFP')}
+  else{h=cab(n.pre?'JAK':PAR[n.p][1],0,[n.n,n.rol],n.col)+`<ul class="ls">${dat('Partido',PAR[n.p][0])}</ul>`;
+    if(n.org.length)h+='<h3>Reuniones con organizaciones que cruzan los mapas</h3>'+mas(n.org.map(m=>bto(m.o,esc(m.o.n),m.q>1?m.q+' veces':'')),8);
+    else h+=`<p class="mut">${n.pre?'El Presidente no aparece en el registro oficial de audiencias.':n.k==='d'?'Las reuniones de los diputados todavía no están en este mapa.':'No aparecen reuniones con las organizaciones que cruzan los mapas.'}</p>`;
+    h+=n.k==='g'?boton('gob','Ver su ficha en el mapa del Gobierno'):boton('con','Ver su ficha en el mapa del Congreso')}
+  $('ficha').innerHTML=h;hoja('ficha');ver()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x],[data-n]');if(!b)return;if('x'in b.dataset)return cerrar();abrir(TODO[b.dataset.n]);$('ficha').querySelector('[data-x]').focus({preventScroll:true})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+const BUS=[...G,...O,...A,...S,...D].map(n=>[nor([n.n,n.c||'',n.p?PAR[n.p].join(' '):'',n.rol||'',n.t?TIP[n.t][0]:''].join(' ')),bto(n,esc(n.n),n.k==='o'?TIP[n.t][0].split(' ')[0]:n.k==='a'?'AFP':n.k==='g'?(n.pre?'Presidente':'Ministerio'):n.k==='s'?'Senado':'Cámara')]);
+function buscar(){const q=nor($('q').value.trim()).split(/\s+/).filter(Boolean),r=q.length?BUS.filter(b=>q.every(t=>b[0].includes(t))):BUS.slice(0,G.length);$('res').innerHTML=r.slice(0,60).map(b=>b[1]).join('')||'<li><p class="mut">Nada con ese nombre. Aquí solo están las organizaciones que cruzan dos mapas; las demás están en cada mapa.</p></li>'}
+$('q').addEventListener('input',buscar);$('bq').onclick=()=>{setSel(null);buscar();hoja('busca');$('q').focus()};
+$('bi').onclick=()=>{setSel(null);$('datos').innerHTML=`<div class="fila"><h2 style="flex:1">De dónde salen los datos</h2><button class="x" data-x aria-label="Cerrar">${X_}</button></div>
+<p>Este mapa no agrega datos nuevos: junta los de los otros tres. Todo es público, y lo que falta se deja como faltante.</p>
+<h3>Estado y gobierno no son lo mismo</h3><p>El Estado tiene tres poderes: Ejecutivo, Legislativo y Judicial. El gobierno es solo el Ejecutivo: el Presidente y sus ministros. Las AFP van aparte porque son empresas privadas.</p>
+<h3>Reuniones</h3><p><a href="https://www.infolobby.cl" target="_blank" rel="noopener">InfoLobby</a>, del Consejo para la Transparencia (CC BY 4.0). Ministros: de marzo a fines de noviembre de 2026. Senadores: de 2025 a septiembre de 2026, solo las reuniones en que se pudo identificar a la organización. Las reuniones de los diputados todavía no están.</p>
+<h3>Plata de las AFP</h3><p><a href="https://www.spensiones.cl" target="_blank" rel="noopener">Superintendencia de Pensiones</a>, cartera de julio de 2026, la última con detalle por empresa.</p>
+<h3>Cómo se cruzaron</h3><p>Las organizaciones de ministros y senadores se unieron por su RUT. Con las inversiones de las AFP se unió solo cuando es la misma empresa, no su matriz ni sus filiales. Por eso Copec, que se reunió con ministros, no se une a Empresas Copec, su matriz, que es donde invierten las AFP.</p>
+<p>Los tipos de organización, las siglas y los colores los puse yo.</p>
+<h3>Personas y partidos</h3><p>Diputados: Cámara de Diputados. Ministros y senadores: prensa y registros oficiales, citados en cada mapa. Armado el 30 de diciembre de 2026.</p>`;hoja('datos')};
+ir(location.hash.slice(1));requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

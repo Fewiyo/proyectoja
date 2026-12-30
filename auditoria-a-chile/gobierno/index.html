@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa del Gobierno de Chile</title>
+<meta name="description" content="El Presidente de Chile y sus 24 ministros en un mapa de nodos: con qué empresas y gremios se reunieron, a dónde viajaron, qué regalos recibieron y qué patrimonio declararon. Cita sus fuentes.">
+<link rel="icon" href="/favicon.svg">
+<meta property="og:title" content="Mapa del Gobierno · Proyecto Ja"><meta property="og:description" content="El Presidente de Chile y sus 24 ministros en un mapa de nodos: con qué empresas y gremios se reunieron, a dónde viajaron, qué regalos recibieron y qué patrimonio declararon. Cita sus fuentes.">
+<meta property="og:image" content="https://proyectoja.cl/img/auditoria-a-chile.webp"><meta property="og:url" content="https://proyectoja.cl/auditoria-a-chile/gobierno/">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="8321dd79-9a8b-412e-aacc-312e3fe86c40" data-domains="proyectoja.cl,www.proyectoja.cl"></script><script defer src="/js/metricas.js"></script>
+<meta name="claude:search" content="Mapa interactivo del Presidente de Chile y sus 24 ministros como hexágonos conectados tipo red neuronal. Las líneas unen a ministros que recibieron a las mismas empresas, gremios y fundaciones. Se puede ver con quién se reunió cada uno, a qué países viajó, qué regalos recibió, qué patrimonio declaró, de qué partido es y qué ministerios cambiaron de mano. Fondo papel punteado, estilo sticker. Grafo del gabinete, red de lobby.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1E2A3A;--papel:#FFF4DD;--mut:#4C5870;--ambar:#FFB627;--coral:#FF6B4A;--menta:#7BD8B0;--lila:#B9A7F2;--azul:#8EC9F5;
+--d:"Bricolage Grotesque",system-ui,sans-serif;--b:Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;color:var(--ink);font:16px/1.45 var(--b);background:var(--papel) radial-gradient(rgba(30,42,58,.17) 1.5px,transparent 1.8px) 0 0/26px 26px}
+button,input,select{font:inherit;color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1.08;letter-spacing:-.015em}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+header{position:fixed;inset:0 0 auto;padding:10px 14px 8px;display:flex;align-items:center;gap:8px;background:rgba(255,244,221,.95);border-bottom:3px solid var(--ink);z-index:2}
+header h1{font-size:clamp(20px,5.4vw,28px);flex:1}
+.bt{min-height:44px;padding:0 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font:800 15px/1 var(--d);box-shadow:2px 3px 0 var(--ink);cursor:pointer;flex:none}
+.bt:active{transform:translate(1px,2px);box-shadow:1px 1px 0 var(--ink)}
+.bt[aria-pressed=true]{background:var(--menta)}
+#ley{position:fixed;left:0;right:0;z-index:1;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;padding:6px 10px;font:600 13px/1.3 var(--b);pointer-events:none}
+#ley b{flex:0 0 100%;text-align:center;font:800 17px/1.15 var(--d)}
+#ley span{display:inline-flex;align-items:center;gap:5px}
+.hx{width:15px;height:16px;flex:none;background:var(--ink);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:inline-grid;place-items:center}
+.hx::after{content:"";width:11px;height:12px;background:var(--c);clip-path:inherit}
+#pie{position:fixed;inset:auto 0 0;z-index:2;display:grid;justify-items:center;padding:0 12px calc(10px + env(safe-area-inset-bottom));gap:10px;pointer-events:none}
+#pie>*{pointer-events:auto}
+#txt{width:min(640px,100%);background:#fff;border:3px solid var(--ink);border-radius:20px;box-shadow:4px 5px 0 var(--ink);padding:12px 16px 13px;display:grid;grid-auto-rows:max-content;gap:7px;max-height:48vh;overflow-y:auto}
+#busca{max-height:80vh}#datos{max-height:80vh}#ficha a,#datos a,#txt a{color:var(--ink);font-weight:600}
+#txt h2{font-size:19px}#txt h2.lg{font-size:16px;line-height:1.2}
+#txt p{font-size:15px;color:var(--mut)}
+nav{width:min(640px,100%);display:flex;border:3px solid var(--ink);border-radius:18px;overflow:auto hidden;scrollbar-width:none;background:#fff}
+nav button{flex:1 0 auto;min-height:46px;border:0;border-left:2px solid var(--ink);background:none;font:800 clamp(13px,3.4vw,15px)/1 var(--d);cursor:pointer;padding:0 7px}
+nav button:first-child{border-left:0}
+nav button[aria-pressed=true]{background:var(--ambar)}
+nav button:focus-visible{outline-offset:-4px}
+.fila{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.fila select{flex:1;min-height:44px;border:2px solid var(--ink);border-radius:12px;background:var(--papel);padding:0 8px;font-size:16px;width:100%}
+.ch{min-height:44px;padding:0 11px;border:2px solid var(--ink);border-radius:12px;background:#fff;font:800 14px/1 var(--d);cursor:pointer}
+#pv,#nv{font-size:26px}.ch[aria-pressed=true]{background:var(--c)}
+.chs{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px}
+.chs>*{flex:none}
+.bar{display:grid;grid-template-columns:66px minmax(0,1fr) auto;gap:8px;align-items:center;font-weight:600;font-size:14px}
+.bar i{display:block;height:20px;border:2px solid var(--ink);border-radius:7px;position:relative;background:var(--papel);overflow:hidden}
+.bar i b{position:absolute;inset:0 auto 0 0;background:var(--menta);transition:width .35s}
+.bar i u{position:absolute;top:0;bottom:0;width:3px;background:var(--ink)}
+.tres{flex-wrap:nowrap}.tres .ch{padding-left:8px;padding-right:8px;white-space:nowrap}@media(max-width:379px){.tres{gap:5px}.tres .ch{padding-left:5px;padding-right:5px;font-size:13px}}
+.bar.din{grid-template-columns:104px minmax(0,1fr) auto}.bar.din i b{background:var(--ambar)}
+.ls li>.dat{display:flex;justify-content:space-between;gap:10px;margin:0;padding:9px 0}.ls li>.sub{margin:0;padding:7px 0 7px 12px}
+.bar.no i b{background:var(--coral)}
+.sheet{position:fixed;z-index:5;background:#fff;border:3px solid var(--ink);box-shadow:5px 6px 0 var(--ink);border-radius:22px;inset:auto 10px calc(10px + env(safe-area-inset-bottom));max-height:46vh;overflow-y:auto;padding:16px 18px 18px;display:none;gap:12px}
+.sheet.on{display:grid}
+@media(min-width:900px){.sheet{inset:84px 20px auto auto;width:390px;max-height:calc(100vh - 110px)}}
+.cab{display:grid;grid-template-columns:52px minmax(0,1fr) 44px;gap:12px;align-items:center}
+.cab .g{width:52px;height:58px;background:var(--ink);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:grid;place-items:center}
+.cab .g span{width:45px;height:51px;clip-path:inherit;background:var(--c);display:grid;place-items:center;font:800 13px/1 var(--d);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.cab h2{font-size:22px}
+.x{width:44px;height:44px;border:2px solid var(--ink);border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center;padding:0}
+.sheet p,.sheet li{font-size:15px}
+.sheet h3{font-size:16px;margin-top:4px}
+.sheet a{font-weight:600;text-underline-offset:3px}
+.mut{color:var(--mut)}
+.ls li[hidden]{display:none}
+.ls{display:grid;margin:0;padding:0;list-style:none}
+.ls li{border-top:1.5px solid rgba(30,42,58,.18)}
+.ls li>*{width:100%;min-height:44px;display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:9px;align-items:center;text-align:left;background:none;border:0;padding:7px 0;color:inherit;text-decoration:none;font-weight:500;line-height:1.25}
+.ls button,.ls a{cursor:pointer}
+.ls .v{grid-template-columns:minmax(0,1fr) auto}
+.ci{width:15px;height:15px;border-radius:50%;border:2px solid var(--ink);background:var(--c);flex:none}
+.cab .g.o{width:52px;height:52px;border-radius:50%;clip-path:none;background:var(--c);border:3px solid var(--ink);font:800 20px/1 var(--d)}
+.ls li>p.mut{color:var(--mut)}
+.ls li>p{display:block;margin:0 0 9px;min-height:0;padding:0}
+.pill{font:700 13px/1 var(--b);border:2px solid var(--ink);border-radius:999px;padding:5px 9px;background:var(--c,#fff);white-space:nowrap}
+#q{width:100%;min-height:48px;border:2px solid var(--ink);border-radius:12px;padding:0 14px;font-size:16px;background:var(--papel)}
+.ver{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}details>.ls{margin-top:2px}.ls li>.dat b{text-align:right;flex:none;max-width:58%}.ls li>.dat>span{flex:1 1 auto}.ls li>.dat>.mut{flex:none}
+.brand{display:flex;align-items:center;gap:8px;font:800 20px/1 var(--d);letter-spacing:-.01em;color:var(--ink);text-decoration:none;flex:none}
+.brand svg{width:40px;height:40px;transform:rotate(4deg);flex:none}
+.app{display:flex;align-items:center;gap:10px;flex:1;padding-left:12px;border-left:2px solid var(--ink);color:inherit;text-decoration:none}
+.app svg{width:56px;height:56px;margin:-6px 0;flex:none}
+.tag{display:block;font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:3px}
+a.app .tag{text-decoration:underline;text-underline-offset:3px}
+header h1{font-size:clamp(17px,2.4vw,24px)}
+@media(max-width:699px){.app svg,div.app .tag{display:none}.app{padding-left:9px}a.app .tag{font-size:11px;letter-spacing:0;text-transform:none;margin-bottom:4px}}
+@media(max-width:519px){.brand span{display:none}.brand svg{width:36px;height:36px}header{padding-inline:10px}header .bt{padding:0 11px}}
+</style>
+
+</head>
+<body>
+<canvas id="c" role="img" aria-label="Mapa de nodos con el Presidente y los ministros de Chile. Usa el botón Buscar para llegar a una persona con el teclado."></canvas>
+<header><a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a><a class="app" href="/auditoria-a-chile/"><svg viewBox="2 2 56 56" aria-hidden="true"><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" transform="translate(3 3.5)" fill="#1E2A3A"/><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" fill="#FFB627" stroke="#1E2A3A" stroke-width="3.2" stroke-linejoin="round"/><g stroke="#1E2A3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17 37h22M19 24l9-6 9 6zM21 25v11M28 25v11M35 25v11" fill="#FFF4DD"/></g></svg><div><span class="tag">Auditoría a Chile</span><h1>Mapa del Gobierno</h1></div></a><button class="bt" id="bq">Buscar</button><button class="bt" id="bi">Datos</button></header>
+<div id="ley"></div>
+<div id="pie"><section id="txt" aria-live="polite"></section>
+<nav id="nav" aria-label="Formas de ver el mapa"></nav></div>
+<aside class="sheet" id="ficha" aria-label="Ficha"></aside>
+<aside class="sheet" id="busca" aria-label="Buscar"><div class="fila"><h2 style="flex:1">Buscar</h2><button class="x" data-x aria-label="Cerrar"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg></button></div><input id="q" type="search" placeholder="Persona, ministerio, empresa o país" aria-label="Persona, ministerio, empresa o país" autocomplete="off"><ul class="ls" id="res"></ul></aside>
+<aside class="sheet" id="datos" aria-label="De dónde salen los datos"></aside>
+<script>
+{
+/* ---------- Datos ---------- */
+// personas: id, n nombre, p partido, m [[ministerio, desde]], ant [cargos anteriores en este gobierno], aud [audiencias, primera, última], via viajes, reg regalos, pat patrimonio declarado
+const G=[
+{"id":"kast","n":"José Antonio Kast","p":"IND","pat":{"id":"1726471","f":"2026-04-10","prof":"Abogado","prop":2,"soc":["Banco de Chile","Inmobiliaria e Inversiones Padua Limitada"],"veh":2,"deu":0,"inv":1,"act":[]}},
+{"id":"alvarado","n":"Claudio Alvarado","p":"UDI","m":[["Interior","2026-03-11"]],"mc":"Interior","ant":[["Secretaría General de Gobierno","2026-05-19","2026-12-09"]],"aud":[47,"2026-03-20","2026-10-22"],"via":{"n":115,"cong":79,"ext":[],"costo":125182,"cero":114},"reg":[["2026-11-23","Libro HUACHIPATO,la épica"],["2026-11-23","Libro Bio Bio Gran Concepción hacia un proyecto futuro 2050"],["2026-11-23","Libro Bío Bío Gran Concepción , hacia un proyecto Futuro"],["2026-11-23","Libro HUACHIPATO , la épica"],["2026-11-19","Libro Conversación con la Universidad Adolfo Ibáñez"],["2026-11-17","Libro EK PODER DIGITAL de Kenneth Pugh"],["2026-11-17","Libro EL PODER DIGITAL"],["2026-11-04","Alfombra"],["2026-11-04","Alfombra"],["2026-10-22","libro El Capitán del Pueblo, P.Prieto"],["2026-10-22","libro El Capitán del Pueblo, P.Prieto"],["2026-10-08","Una manta de lana tejida, un galvano de la Ilustre Municipalidad de Curaco de Vélez y un galvano de madera…"],["2026-10-08","Galvano Escultura artesanal"],["2026-10-05","Libro Casas antiguas de Coyhaique , testigos del pasado"],["2026-10-05","Galvano Madera 50 años Carretera Austral"],["2026-10-05","Libro Casas Antiguas de Coyhaique, testigos del pasado"],["2026-10-05","Galvano de madera 50 años carretera Austral"],["2026-09-21","Galvano Madera con placa con reconocimiento al Ministro del Interior y Segegob por su trayectoria de…"],["2026-09-21","Galvano Madera con placa con reconocimiento al Ministro del Interior y Segegob por su trayectoria de…"],["2026-09-21","Galvano Madera con placa por Construcción Plaza Cívica Barrio Archipiélago de Chiloé"],["2026-09-21","Bandera de Escritorio con base de Madera de la Región de Magallanes"],["2026-09-21","Bandera de Escritorio con base de Madera de la Región de Magallanes"],["2026-09-19","Mate y bolso de cuero recuerdo de Palena"],["2026-09-19","Telar recuerdo artesano Palena"],["2026-09-19","Telar regalo artesano de Palena"],["2026-09-19","Mate y bolso de cuero recuerdo de Palena"],["2026-09-08","Barco Tallado en Madera"],["2026-08-15","Cuadro Telar"],["2026-08-15","Cuadro Telar"],["2026-07-24","Un pareo, Loción Monoi Tiki Tahiti, Colgante con figura de moai"],["2026-07-24","Galvano de Madera FENSITRAMBICH CHILE"],["2026-07-24","Galvano de Madera FENSITRAMBICH CHILE"],["2026-07-24","Un pareo, Loción Monoi Tiki Tahiti, Colgante con figura de moai"],["2026-07-23","Lupa con inscripción de la Cámara de Comercio de Santiago y sus 107 años"],["2026-07-23","Lupa con inscripción de la Cámara de Comercio de Santiago y sus 107 años"],["2026-07-23","Dos libretas Institucionales"],["2026-07-23","Dos libretas Institucionales"],["2026-07-09","Libro 'POR UN CHILE SIN ECONOMÍA ILÍCITA'"],["2026-07-09","Libro 'POR UN CHILE SIN ECONOMÍA ILÍCITA'"],["2026-07-08","Guía Esencial Chile y Palestina. Historia y lazos entre naciones hermanas"],["2026-06-29","Bandera"],["2026-06-10","Memoria 2025 Hacia mejores políticas públicas en Chile y las Americas"],["2026-05-08","Libro 'Jurisprudencia Destacada Acciones Constitucionales. Instituto Nacional de Derechos Humanos 2019-2025'"],["2026-05-08","Juego Mapuche Ancestral"],["2026-04-30","Libro 'El Tahuantinsuyo de los Incas' de Juan Ossio Acuña"],["2026-04-28","Una figura de Bendición para el Hogar y 2 libros (El hombre que nunca escapó de Auschwitz y Antisemitismo:…"],["2026-04-10","Agenda Interactiva Cracoviana 2026"],["2026-04-10","Agenda"],["2026-04-06","4 Libros. Radiografía de la violencia y el terrorismo en la macrozona sur. Inmigración en democracias sin…"],["2026-04-06","Libro 'Prevaricato'"],["2026-03-31","25 libros 'La Jefatura con sentido y propósito'"],["2026-03-26","Galardón de Bomberos"],["2026-03-19","Set de cremas coreanas"]],"pat":{"id":"1799149","f":"2026-06-12","prof":"Ingeniero comercial","prop":14,"soc":["Sociedad de Inversiones Castro Ltda.","Sociedad de Inversiones el Alba Ltda.","Sociedad Inversiones Oelckers Ltda."],"veh":2,"deu":0,"inv":2,"act":[["partido politico",1],["comercio",1],["centro de pensamiento",1]]}},
+{"id":"perez","n":"Francisco Pérez Mackenna","p":"IND","m":[["Relaciones Exteriores","2026-03-11"]],"mc":"RR. EE.","aud":[64,"2026-03-18","2026-08-28"],"via":{"n":34,"cong":14,"ext":[["2026-04-05","2026-04-06","Buenos Aires, ARGENTINA",346070,["Argentina"]],["2026-04-22","2026-04-25","Arica (CHILE) - La Paz - Santa Cruz de la Sierra (BOLIVIA)",1850210,["Bolivia"]],["2026-05-01","2026-05-16","Los Ángeles, San Francisco (EEUU); San José de Costa Rica; Nueva Delhi y Bangalore (India)",22792907,["Costa Rica","Estados Unidos","India"]],["2026-06-10","2026-06-10","Provincia de Neuquén VACA MUERTA ARGENTINA",84865,["Argentina"]],["2026-06-21","2026-06-25","Ciudad de Panamá",3311517,["Panamá"]],["2026-06-29","2026-07-02","Asunción, PARAGUAY, y Montevideo, URUGUAY",694,["Paraguay","Uruguay"]],["2026-07-02","2026-07-09","Nueva York, Washington DC y Ciudad de México",16718376,["México","Estados Unidos"]],["2026-07-18","2026-07-26","Jakarta, INDONESIA, Singapur, SINGAPUR, Manila, FILIPINAS",17229179,["Indonesia","Singapur","Filipinas"]],["2026-07-27","2026-07-28","Lima, Perú.",350125,["Perú"]],["2026-08-03","2026-08-05","Brasilia y Sao Paulo",3324137,["Brasil"]],["2026-08-06","2026-08-08","Cali, COLOMBIA",314761,["Colombia"]],["2026-08-16","2026-08-30","Beijing, Shanghai, CHINA, Hanoi, VIETNAM y Tokio, JAPÓN.",26765645,["China","Japón","Vietnam"]],["2026-09-20","2026-09-25","Nueva York, Estados Unidos",868980,["Estados Unidos"]],["2026-10-16","2026-10-16","La Paz, BOLIVIA",88002,["Bolivia"]],["2026-10-18","2026-10-24","Londres, REINO UNIDO, y Bruselas, BÉLGICA",17777379,["Reino Unido","Bélgica"]],["2026-11-01","2026-11-06","Madrid, ESPAÑA, Roma y Santa Sede, ITALIA",728940,["España","Italia","Santa Sede"]]],"costo":113908440,"cero":5},"reg":[["2026-11-24","Mancuernas metálicas con diseño del Monumento Sibelius, marca Tarkkanen"],["2026-11-19","Libro EL PODER DIGITAL, del autor Keneth Pugh"],["2026-10-30","Fuente pequeña bañada en plata con grabado de la Cruz de Malta"],["2026-10-14","Medalla conmemorativa del Bicentenario de la Presidencia de la República"],["2026-10-02","1 fuente mediana de concha de capiz"],["2026-10-01","1 cuadro de planta de loto elaborada con hebras de plata"],["2026-10-01","1 'Chocolate gift box', marca Pipiltin cocoa (4 barras de 35 gr c/u) y 1 caja de café Tubruk (440 gr.),…"],["2026-09-30","1 acuarela de la ciudad de Jericó"],["2026-09-17","1 vela aromática; 1 xilografía 'Alfa' de Jean-Michel Othoniel; 1libro 'Nested in Modernity'; 1 libro 'The…"],["2026-09-14","2 cajas de dátiles (8 kilos c/u)"],["2026-08-28","2 vasos pequeños de peltre (hechos a mano)"],["2026-08-13","1 botella de vino tinto TeMata Coleraine 2021"],["2026-08-12","250 rg de café 'Terroir'; una barra de chocolate 82% cacao; 2 cajas pequeñas de chocolate 72% cacao; y, 3…"],["2026-08-12","1 libro de recetas y cuadro pequeño con dibujo de templo de Camboya"],["2026-08-12","500 g de café 'TOMOCA'"],["2026-08-11","Cuadro con foto de ranas toro de Bangladesh"],["2026-08-05","Placa conmemorativa de la visita del Ministro a la ciudad de Sao Paulo (Palácio dos Bandeirantes) (placa…"],["2026-08-05","1 corbata con motivos geométricos plateados y negros. Marca Via Veneto (100% poliester)"],["2026-08-05","Miniatura del Edificio de la FIESP"],["2026-07-31","Libro 'Trazar huella en el mundo' y mouse pad de cuero"],["2026-07-15","Libro 'The infitty machine. Demis Hassabis, Deepmind and the quest for superintelligence'"],["2026-07-14","1 botella de pisco 'Montura'. Gran Pisco 46°"],["2026-07-09","Adorno esférico de cerámica"],["2026-07-06","Fuente de plata con la inscripción del Secretario de Estado, Sr. Marco Rubio y del sello de Estados Unidos y"],["2026-07-01","Pack con sustrato orgánico, semillas de zanahoria, pequeño macetero reciclado y artículos de jardinería…"],["2026-07-01","Caja con una botella de vino blanco 'Atlántico Sur' y una botella de vino tinto 'Bouza'"],["2026-06-30","3 platillos de cerámica con motivos de palmeras y camellos"],["2026-06-26","1 lápiz, 1 botella de agua y 1 agenda corporativas de la Municipalidad de los Andes"],["2026-06-25","Libro 'Diálogo sobre el Derecho Internacional, la Constitución y el Derecho Interno. Una visión nacional…"],["2026-06-22","Libro 'Bolívar, Presente y Futuro' y 2 medallas conmemorativas del Congreso Anfictiónico"],["2026-06-16","Dos marcos con la gacetilla conmemorativa de relaciones diplomáticas entre Chile y Guatemala"],["2026-06-16","Bolsa de café Huehuetenango Todos los Santos. 1kg"],["2026-06-15","Libro 'Grandes Artistas Latinoamericanos' Colección FEMSA"],["2026-06-05","1 Libro 'Daniel Scioli. Mil Imágenes, Testimonios de un Hombre, Un Sueño: La Gran Argentina'"],["2026-06-04","1 libro 'Carabineros de Chile. Camino al Centenario'; 1 medalla conmemorativa de Carabineros; 1 par de…"],["2026-06-04","Paquete de Café Geisha 'Gran del Val' y sombrero pequeño de madera 'Panama hat'"],["2026-06-04","Libro 'Memoria 2025' Hacia Mejores políticas públicas en Chile y las Américas"],["2026-05-31","3 ejemplares del libro 'José Miguel Carrera en el Exilio'; 1 ejemplar del libro 'José Miguel Carrera.…"],["2026-05-25","Libros 'Pública para la República' y 'Una Visión Abierta para Chile'"],["2026-05-11","Bandeja metálica dorada pequeña con inscripción de la Confederación India de Comercio"],["2026-05-11","Cuadro pequeño con fondo rojo y motivos geométricos blancos"],["2026-05-05","Libro 'Stanford´s Wallace Sterling'"],["2026-04-24","2 Libros. Volumen I y II de la Guía de Campo Hongos de Chile"],["2026-04-23","Adorno de mesa de madera"],["2026-04-23","Tabla para cortar carne"],["2026-04-23","Tabla para cortar carne"],["2026-04-17","Fuente de cristal de Bohemia rojo con motivos decorativos (marca Egermann)"],["2026-04-17","Cubo de cristal con imagen del Observatorio ELT de la ESO"],["2026-04-16","Agenda Interactiva Cracoviana 2026"],["2026-04-08","Polera, cortaviento (con nombre inscrito) y saco/mochila de la “Corrida más grande de Chile”"],["2026-04-08","Cubo rectangular de cristal con puente e inscripción “Sofofa” en su interior"],["2026-04-03","Libro “Fernando González. La mejor derecha de la historia”"],["2026-04-01","Invitación para el Sr. Ministro, más un acompañante, para el Concierto de otoño (23 de abril, 2026)"],["2026-04-01","Libro “La Jefatura con sentido y propósito”"],["2026-04-01","1) cuadro pequeño con bendición para el hogar; 2) Libro “El hombre que nunca escapó de Auschwitz”; y, 3)…"],["2026-04-01","Libro “Palestina. Dolorosamente Bella”"],["2026-04-01","5 libros de ediciones USS: 1) “Por qué fracasan las democracias. Partidos Políticos y Supervivencia…"],["2026-03-31","Libro '150 años de Política Exterior de Chile. 1871-2021'"],["2026-03-27","Libro 'La democracia en América Latina. Entre la esperanza y la desesperanza'"],["2026-03-21","Hamaca tejida color crudo con flores azules"],["2026-03-20","Set de 3 libros 'La Hoja que nos une'"],["2026-03-13","Copas ceremoniales de Vidrio - Diseño del monte Fuji"],["2026-03-12","Libro de Fotografía del Ex Presidente Sr. Sebastián Piñera Echeñique (QEPD) junto a un block de notas y…"],["2026-03-12","Cuentos Irlandeses Contemporáneos"]],"pat":{"id":"1805626","f":"2026-07-21","prof":"Ingeniero comercial","prop":10,"soc":["Pinturas Tajamar S.A.","Bilbao, Moreno y Pérez Limitada","Inversiones Llanquihue SpA","Inversiones Manantiales SpA","Agricola Manantiales Limitada","Club de Polo y Equitacion San Cristobal S.A.","Prince Of Wales Country Club Sociedad Anonima Inmobiliaria","Sociedad Anonima de Deportes Cachagua","Golf y Deportes Lomas de la Dehesa S.A.","Inmobiliaria Club de Golf y Deportes las Brisas S.A.","Banco de Chile","Invernova S.A.","Compañia Sud Americana de Vapores S.A.","Maritima de Inversiones S.A.","Adare Capital S.A.","Adare Real State Llc","Adare Corp","Adare Ii Real State Llc","Adare Iii Real State Llc"],"veh":14,"deu":0,"inv":4,"act":[["director",31],["ingeniero comercial",1]]}},
+{"id":"barros","n":"Fernando Barros","p":"IND","m":[["Defensa","2026-03-11"]],"mc":"Defensa","via":{"n":58,"cong":30,"ext":[["2026-07-02","2026-07-06","Nueva York",1886275,["Estados Unidos"]],["2026-07-07","2026-07-11","El Cusco, Perú",1026889,["Perú"]],["2026-07-15","2026-07-20","Hawai, USA",8905018,["Estados Unidos"]],["2026-08-10","2026-08-12","Panamá",0,["Panamá"]],["2026-11-14","2026-11-22","Australia y Japón",0,["Japón","Australia"]],["2026-11-25","2026-11-26","Brasilia, Brasil",0,["Brasil"]]],"costo":13079014,"cero":43},"reg":[["2026-11-25","Maqueta Carro de Combate VBTP-MR 6x6 Guaraní"],["2026-11-25","Maqueta Misiles MAN SUP - MAN SUP ER"],["2026-11-24","Maqueta Avión KC-390 Millenium"],["2026-10-19","Cuadro con una Cerámica del Imperio Otomano, siglo 14 a 16 - caja azul"],["2026-10-01","5 monedas, caja azul y libro de Guillermo García Burr"],["2026-09-08","caja con frascos varios"],["2026-06-11","marco de foto, marca MIKIMOTO"],["2026-06-07","Polera en caja de madera"],["2026-04-23","Libro El Palacio de Torre Tagle y Las Casonas de Lima"],["2026-04-23","Libro Palestina Dolorosamente bella, Patricio Hales Dib"],["2026-04-22","Libro 'Valor y Honor, Medio Siglo de la Mujer en el Ejército de Chile' Autora María Isabel Alegría Cruz"],["2026-04-13","colleras, The White House, Historical Association"],["2026-04-13","Libro 'Dialogo Ciudadano, Apologética de Valores II', autor Francisco Javier Rivera Mardones"],["2026-04-06","Libro"],["2026-04-02","Libros (4)"],["2026-04-01","Libro"],["2026-03-31","Colleras - Caja House of Commons"],["2026-03-27","Medalla, Israel Ministry of Tourism, Jerusalen"],["2026-03-13","Revistas (9)"]],"pat":{"id":"1809352","f":"2026-07-22","prof":"Abogado","prop":13,"soc":["Inversiones Familiares Bv","La Hoyada Inversiones SpA","Agricola Puerto Coihue","Agrícola Santa Teresa de Naltagua Limitada","Inmobiliaria Macul S.A. (nve)","Rentas Quilin S.A. (nve)","Unión el Golf S.A."],"veh":3,"deu":0,"inv":23,"act":[["director",13],["abogado",2],["consultor",1]]}},
+{"id":"quiroz","n":"Jorge Quiroz","p":"IND","m":[["Hacienda","2026-03-11"]],"mc":"Hacienda","aud":[54,"2026-03-17","2026-11-23"],"via":{"n":58,"cong":53,"ext":[["2026-05-07","2026-05-12","Nueva York, Estados Unidos y Toronto, Canadá",8859455,["Estados Unidos","Canadá"]],["2026-09-12","2026-09-17","Madrid, España Londres, Reino Unido",10491123,["España","Reino Unido"]]],"costo":19829160,"cero":52},"reg":[["2026-10-02","Botella de vino"],["2026-08-27","Camión de colección Scania a escala"],["2026-08-07","Caja de Chocolates La Fête"],["2026-07-09","2 Frascos con Frutos Secos"],["2026-06-26","Libro '90 años al servicio de Chile'"],["2026-05-29","Tazón"],["2026-03-31","Frascos con Especias"],["2026-03-27","Libros 'La oportunidad de las Algas: motor para un liderazgo sostenible'"]],"pat":{"id":"1867589","f":"2026-09-30","prof":"Ingeniero comercial","prop":3,"soc":["Macro Capital Partners SpA","Qa Consultores Limitada","Papeles Prudens Limitada","Desarrollo e Infraestrectuctura Q&r SpA"],"veh":2,"deu":674566175,"inv":0,"act":[["ingeniero comercial",7]]}},
+{"id":"garcia","n":"José García Ruminot","p":"RN","m":[["Secretaría General de la Presidencia","2026-03-11"]],"mc":"Segpres","aud":[18,"2026-03-26","2026-09-03"],"via":{"n":79,"cong":66,"ext":[["2026-11-01","2026-11-06","España e Italia, Europa",765167,["España","Italia"]]],"costo":2646994,"cero":63},"reg":[["2026-11-12","Libro Chile Puede Volver a Crecer, el crecimiento depende de decisiones, del autor Jorge Claro Mimica"],["2026-11-11","Estudio sobre El Miedo al Delito en Chile, elaborado por el PNUD"],["2026-11-08","Cuadro de marco de madera con manos pintadas junto con dibujo de una familia"],["2026-10-30","Revista Reporte Anual 2025 de European Organisation for Astronomical Research in the Southern Hemisphere"],["2026-10-26","Libro Historias de claroscuro, relatos y leyendas de los valles de Aconcagua y Putaendo"],["2026-10-08","Regalo: Placa de madera Premio de Interculturalidad 2026 Fundación Aitue"],["2026-09-25","2 libros sobre la Primera Infancia : Bienestar, brechas y propuestas para fortalecer la política pública…"],["2026-09-15","Libro: Derecho a De la Información Personal. Estudio del Derecho a la Protección de Datos Personales y de…"],["2026-09-03","Vino Carmenere Santa Ema año 2025 del Valle de Cachapoal con una copa de vidrio de la municiplidad"],["2026-08-14","Portaretrato marca Mikimoto"],["2026-07-29","telar de artesanía de la comuna de Ercilla"],["2026-07-23","Cuadro de Telar, Telares de Juanita Becerra"],["2026-07-23","Lupa"],["2026-07-09","estuche con regla, Lápiz y post-it de la Municipalidad de Villarrica"],["2026-07-06","Mapa de Chile de madera de la Universidad de Antofagasta , con dedicatoria a Ministro José García Ruminot"],["2026-07-06","Guía Esencial Chile y Palestina, Historia y lazos entre naciones hermanas"],["2026-07-02","Revista: Motores para impulsar el crecimiento sostenible de Chile, Julio 2025"],["2026-06-11","Libro: El Palacio de la Torre Tagle y las Casonas de Lima, Asociación de Funcionarios del Servicio…"],["2026-06-09","Memoria 2025: Hacia mejores políticas públicas en Chile y las Américas del Centro Latinoamericano de…"],["2026-06-05","Figura de cuarzo de Faro de La Serena"],["2026-06-05","Libro: Chile en Poesía,selección de poesía del libto poema de Chile de Gabriela Mistral, interpretado por…"],["2026-06-05","Jarabe de papaya, frasco de papaya y papaya deshidratada"],["2026-06-05","Caja con marca de caja compensación Los Andres con Lápiz, Botella metálica y libreta"],["2026-06-05","Libro: La Serena, Calles con Historia de Vladimir Romero"],["2026-06-05","Libro: Campesina del Valle del Elqui de Gabriela Mistral"],["2026-05-31","Libro: Vivencias Bomberiles, 160 relatos de 'Peñeros' del Cuerpo de Bomberos de Santiago"],["2026-05-21","medalla armada de chile, Segunda zona Naval"],["2026-05-14","Libro: Propuestas para Chile 2025, Pontificia Universidad Católica de Chile"],["2026-05-14","Revista: Informe de Resultados 20256 Sistema de las Naciones Unidas en Chile y Libreta de Notas 2026 de la…"],["2026-05-07","Libro de Carabineros de Chile: Camino al Centenario"],["2026-05-07","Revista PNUD: 10 Lineas de acción del PNUD en Chile"],["2026-05-06","Reporte de sustentabilidad 2025 de Chilealimentos"],["2026-04-28","Medalla del Gobierno Regional de los Rios"],["2026-04-28","Libro: Por qué estamos en política"],["2026-04-27","Libro: Las 21 Leyes irrefutables del liderazgo, autor John Maxwell"],["2026-04-24","Constituciones Políticas de la República de Chile 1810-2024"],["2026-04-24","Libro: Edificio de la ex caja de Crédito Hipotecario"],["2026-04-24","Libro: Palestina dolorosamente bella, croquis de arquitectura de Patricio Hales Dib"],["2026-04-24","Libro: Compendio Jurídico y normativo sobre transparencia y y medalla de aniversario del Consejo"],["2026-04-20","Fotografía de madera"],["2026-04-17","Porta celular y figura de madera del Geoparque Kütralkura"],["2026-04-16","Fotografía de estrella de david, Libro: El hombre que nunca esapó de Auschwitz, autor: Gabriel Salinger y…"],["2026-04-08","Libro y Caja de Confitería Artesanal"],["2026-04-08","Lomo ahumado y Jamón Crudo"],["2026-04-01","Libro"],["2026-04-01","Biblia devocional y libro de recetas saludables"],["2026-04-01","Libros"],["2026-04-01","Libreta"],["2026-03-26","Medalla"],["2026-03-20","Revista Estilo Araucanía noviembre 2025 de Corparaucanía"],["2026-03-20","Virgen Artesania"],["2026-03-19","Cuadro"],["2026-03-18","Libro Manual de Auditoria"]],"pat":{"id":"1809209","f":"2026-07-22","prof":"Contador auditor","prop":4,"soc":[],"veh":1,"deu":9777848,"inv":2,"act":[["contador auditor",1]]}},
+{"id":"arenas","n":"Gonzalo Arenas","p":"IND","m":[["Secretaría General de Gobierno","2026-12-09"]],"mc":"Segegob","nota":"Llegó en octubre como subsecretario de la misma cartera. Renunció a la UDI en 2022.","sa":"Asumió en diciembre y el registro oficial llega hasta fines de noviembre."},
+{"id":"rincon","n":"Ximena Rincón","p":"DEM","m":[["Economía","2026-12-18"]],"mc":"Economía","ant":[["Energía","2026-03-11","2026-12-18"]],"aud":[219,"2026-03-12","2026-11-23"],"via":{"n":48,"cong":27,"ext":[["2026-05-13","2026-05-15","Buenos Aires",1348504,["Argentina"]],["2026-06-01","2026-06-07","Santander y Bilbao, España",871369,["España"]],["2026-06-10","2026-06-10","Neuquén, Argentina",103753,["Argentina"]],["2026-08-11","2026-08-12","Buenos Aires, Argentina",41331,["Argentina"]],["2026-09-08","2026-09-16","Madrid, España",5113188,["España"]],["2026-10-16","2026-10-16","Bolivia - La Paz",33437,["Bolivia"]],["2026-11-17","2026-11-23","Miami. EE.UU.",64227,["Estados Unidos"]]],"costo":11671266,"cero":6},"reg":[["2026-11-17","cuadro de escritorio"],["2026-10-27","Bufanda de lana mujer"],["2026-10-09","Fragancia para la casa"],["2026-10-06","Escultura de réplica Oleoducto Trasandino Chile. Regalo Institucional"],["2026-09-25","Piecera de lana"],["2026-09-25","reloj de piedra combarbalita"],["2026-09-24","Productos artesanales: ají de maracuyá, mermelada de maracuyá 1cajita de té de hierbas"],["2026-09-24","1 botella de vino"],["2026-09-23","Pañuelo de cuello"],["2026-07-02","Dátiles"],["2026-05-29","Mug"],["2026-05-28","Plato decorativo Chino"],["2026-05-18","Juego de tazas chinas"],["2026-04-24","Dulces de la ligua"],["2026-04-16","Libro sobre los cerros de Valparaíso"],["2026-04-15","Ramo de Orquídeas"],["2026-04-07","Collar"],["2026-04-07","Arreglo floral de madera"],["2026-04-02","Botella de Vino"],["2026-04-02","Frascos con mermelada, miel y sal"],["2026-04-01","Libreta personal"],["2026-03-25","Café en grano"]],"pat":{"id":"1810274","f":"2026-09-19","prof":"Abogado","prop":2,"soc":["Latam Airlines","Sociedad Quimica y Minera de Chile S.A."],"veh":2,"deu":427000000,"inv":1,"act":[]}},
+{"id":"mas","n":"Daniel Mas","p":"IND","m":[["Minería","2026-03-11"]],"mc":"Minería","ant":[["Economía","2026-03-11","2026-12-18"]],"aud":[96,"2026-03-12","2026-11-23"],"via":{"n":57,"cong":24,"ext":[["2026-09-11","2026-09-17","Madrid, España y Londres, Reino Unido",5869778,["España","Reino Unido"]],["2026-10-12","2026-10-12","Lima - Perú",0,["Perú"]],["2026-10-17","2026-10-22","Londres- Reino Unido",2688344,["Reino Unido"]],["2026-11-13","2026-11-22","Vietnam, Japón y China",1586975,["China","Japón","Vietnam"]]],"costo":13763688,"cero":29},"reg":[["2026-10-26","Muestra de brecha Hidrometal de cobre y libro Mantoverde una mirada al pasado, presente y futuro de la…"],["2026-10-16","Recuerdo en madera ENAPE, CONAPYME"],["2026-10-16","Vino Viu Manent Gran Reserva"],["2026-10-15","Estuche de cuero con juego de salón - dominó"],["2026-10-15","Tazón de metal Hub Met"],["2026-10-12","Piedra de mina del Perú y retablo mina"],["2026-10-09","kit de cargador y audifonos"],["2026-10-09","Adorno escritorio de muestra de Litio y figura de llama de Novandino"],["2026-10-05","Caja con frutas"],["2026-10-05","Chocolates Varsovienne"],["2026-09-24","Caja de regalo Coreana, contiene accesorios como llavero, saquito aromático, bolsa ecológica y 2 kit de…"],["2026-09-03","LIBRO CHILE LUCES Y SOMBRAS , DULCE DE MANJAR"],["2026-09-02","Libreta, lápiz y botella de agua"],["2026-09-02","Bateria Externa -Power Bank para móvil + Libreta de Notas + Botella de agua"],["2026-09-02","Libro 'María Elena 100 maneras de contar un siglo"],["2026-09-02","kit de libros con registro de 'Reparación de la iglesia Santa Lucia de Parca: Aporte al patrimonio y a la…"],["2026-09-01","2 porta vasos"],["2026-08-28","1 LIBRO ANIVERSARIO N° 14"],["2026-08-26","ADORNO EN FORMA DE HOJA"],["2026-08-18","libro Valparaíso y la vinculación con el Medio Ambiente"],["2026-07-29","tazón, lapiz y libro"],["2026-07-28","Caja con Chocolates, galletas y alfajores de papaya"],["2026-07-15","libro Pisco Chileno / pisco"],["2026-07-07","VINO"],["2026-06-19","LIBRO BIOGRAFÍA DE NICOLÁS PINO"],["2026-06-08","Lápiz"],["2026-06-08","Porta celular con catodo de cobre - 31 aniversario de Minera Zaldivar"],["2026-06-08","Libro Mural patrimonial e Histórico Sierra Gorda SCM/lápiz y libreta de apuntes"],["2026-06-08","Libro 'La Reinvención de la industria del Salitre'"],["2026-06-05","DELANTAL DE COCINA Y JOCKEY"],["2026-06-04","Plato decorativo de Cobre"],["2026-05-27","caja de conservas"],["2026-05-27","caja con productos (aceite de oliva, oregano, conservas)"],["2026-05-20","Pc Mat"],["2026-05-20","2 libros de fotografías 'Cerro Colorado'"],["2026-05-20","libro voces de Tarapacá"],["2026-05-20","llavero, jockey, agenda"],["2026-05-15","Muestrario testigo del proyecto Lobo-Marte de Minera Kinross"],["2026-04-17","2 VASOS REUTILIZABLES PARA CAFÉ + 8 CHAPITAS"],["2026-04-16","1 libro, tazón, tarjetero, 1 foto de un pajaro"],["2026-04-16","figura de cobre"],["2026-04-09","SET DE VASOS"],["2026-04-09","AGENDA"],["2026-04-01","llavero, naranjas secas, mini Gin"],["2026-03-23","SET FIRST CARE ACTIVATING SERUM VI SET"],["2026-03-12","FIGURA DE VIDRIO JAPAN TRADITIONAL CRAFTS"]],"pat":{"id":"1809725","f":"2026-07-23","prof":"Ingeniero agricola","prop":6,"soc":["2m Inmobiliaria SpA","Administradora Ecomac S.A.","Concreces Capital S.A.","Concreces Servicios Ltda.","Agrícola San Carlos Ltda.","Concreces Factoring S.A.","Concreces Leasing S.A.","Consorcio Inmobiliario Ecomac Ii S.A.","Consorcio Inmobiliario Ecomac S.A.","Constructora e Inmobiliaria 2m SpA","Constructora Ecomac S.A.","Inmobiliaria Cerro Grande SpA","Inmobiliaria Ecomac Ltda.","Ecoingenieria S.A.","Gestion y Desarrollo S.A.","Grupo 2m S.A.","Hipotecaria Concreces S.A.","Inmobiliaria Bosque San Carlos Dos S.A.","Inmobiliaria Ecomac Norte 10 SpA","Inmobiliaria Ecomac Norte 11 SpA","Inmobiliaria Ecomac Norte 12 SpA","Inmobiliaria Ecomac Norte 13 SpA","Inmobiliaria Ecomac Norte 14 SpA","Inmobiliaria Ecomac Norte 15 SpA","Inmobiliaria Ecomac Norte 17 SpA","Inmobiliaria Ecomac Norte 19 SpA","Inmobiliaria Ecomac Norte 20 SpA","Inmobiliaria Ecomac Santiago S.A.","Inmobiliaria Tu Casa - Tu Norte S.A.","Inmobiliaria y Constructora Ecomac Sur 1 SpA","Inmobiliaria y Constructora Ecomac Sur 2 SpA","Inversiones Ecomac Tres SpA","Inversiones San Carlos Ltda.","Mlf Maquinaria y Equipos SpA","Nsl Aeronavegación Ltda.","Servicios Ecoser Ltda.","Servicios Inmobiliarios Ecomac 2 SpA","Sie Inmobiliario SpA","Inmobiliaria y Constructora Punta Teatinos SpA","Inversiones Aledan Ii S.A.","Inversiones Buca Ltda.","Inversiones Compas Dos S.A.","Inversiones Compas SpA","Inversiones Dmd Ltda.","Inversiones Eco Rentas SpA","Kawen Inversion y Creacion de Valor Ltda.","Servicios Financieros Concreces S.A.","Servicios Inmobiliarios Ecomac S.A.","Inmobiliaria y Constructora Ecomac Sur 5 SpA","Inmobiliaria y Constructora Ecomac Sur 6 SpA","Sistemas Constructivos Azembla Rbs Chile Ltda.","Inmobiliaria y Constructora Ecomac Sur 8 SpA","Inmobiliaria y Constructora Ecomac Sur 9 SpA","Tu Norte Tu Diseño SpA","Inmobiliaria Ecomac Norte 22 SpA","Inmobiliaria y Constructora Ecomac Sur 7 SpA","Inmobiliaria Ecomac Norte 18 SpA","Inmobiliaria Ecomac Norte 21 SpA","Inversiones Buca 2","Fondo de Inversión Privado Ecomac Deuda","Gpi","Golf y Deportes Lomas la Dehesa S.A.","Ecomac Bilbao","Buca Usa Cw Roscoe Llc","Buca Usa Llc","Buca Usa Real Estate Llc","Vida Trade, Inc"],"veh":3,"deu":26877238,"inv":1,"act":[["director",3],["consultor",1]]}},
+{"id":"wulf","n":"María Jesús Wulf","p":"PREP","m":[["Desarrollo Social","2026-03-11"]],"mc":"Des. Social","aud":[27,"2026-03-12","2026-11-09"],"via":{"n":36,"cong":26,"ext":[],"costo":3701439,"cero":27},"reg":[["2026-11-17","Libro Rumbo Emprender El Modelo EtM"],["2026-11-12","Libro Chile, puede volver a crecer"],["2026-11-10","Porta Fotografía"],["2026-11-04","Artesania en Greda, diseño Iglesias"],["2026-11-04","Producto Artesanal Charki de Alpaca"],["2026-11-04","Stickers Inclusivos Lengua de Señas Chilena"],["2026-11-04","Medallas 1. Delegación Presidencial, 2. Republica de Chile, 3. Lago Chungara"],["2026-11-04","Pastas, Sal, Te y Mermeladas Artesanales"],["2026-11-04","Artesania en lana de alpaca, diseño llama"],["2026-11-03","Producto Artesanal Chumbeque"],["2026-11-02","Libro, Carta a los Políticos"],["2026-11-02","Libro, Cielos sustentables y espacios urbanos seguros en Chile"],["2026-10-06","Bufanda"],["2026-10-06","Iglesia hecha en piedra pequeña más Medalla de la comuna"],["2026-09-16","Conoce tus derechos niños, niñas y adolescentes en contexto migratorio internacional"],["2026-09-16","Libros series de reflexiones numeros 6 y 7"],["2026-09-03","Estuche artesanal y cafe en grano"],["2026-08-25","Botella de Vino"],["2026-08-25","Libros: 'Memoria 2025' y '85 años de Compromiso'"],["2026-07-29","Vino Artesanal"],["2026-07-29","Aceites escenciales artesanales"],["2026-07-28","Libro 'Amor en Tiempos de Colera' de Gabriel García Márquez"],["2026-07-24","Bufanda"],["2026-07-06","Libro ' NENA, manual de cuidado para el fin de vida' y chocolastes artesanales"],["2026-07-06","Libros 'Reflejos, Santiago en el espejo del tiempo'"],["2026-06-08","Placa de madera tallada Ministerio de desarrollo social y familia y nombre de la ministra"],["2026-06-08","Colgante artesanal con campanas"],["2026-06-02","Bolsa de género con logotipo de la municipalidad , Tejido artesanal para colgar, Frasco con piñones…"],["2026-05-20","Denario tejido con técnica amigurumi"],["2026-05-20","Libro 'La Casa Flores de Viña del Mar'"],["2026-05-20","Fotografía"],["2026-05-20","Libro 'Chile hacia el futuro, diez miradas sobre el país'"],["2026-05-19","Artesania en madera de Guatemala"],["2026-05-19","Libro 'punto y coma 20 años'"],["2026-05-15","Libro 'Cuentéanos'"],["2026-05-15","Collar artesanal y muñecas en tejido amigurumi más canasta artesanal, delantal de cocina y bolsa de género"],["2026-05-14","Propuestas para Chile"],["2026-05-06","Jarra Artesanal, Confeccionada en Greda"],["2026-04-29","Juego memorice y libreta de apuntes"],["2026-04-23","Mascara de madera Selknam"],["2026-04-22","Libro 'El Director Libre'"],["2026-04-16","Artesania en madera (barco y canastos con esencias)"],["2026-04-08","Libro 'Desde el Corazón de la Iglesia'"],["2026-04-02","Libro 'La Jefatura con sentido y propósito'"],["2026-04-01","Libro 'Presencia y expectativa, fundamentos antropológicos de la vida social'"],["2026-04-01","Set de Folletos, Calendario y Agenda UNICEF"],["2026-04-01","Libros 'Todos para uno y uno para todos; Inmigración en democracia sin memoria; Por qué fracasan los…"],["2026-04-01","Libro 'Proyecto 4270, una mirada a Chile desde lo alto'"],["2026-04-01","Set de 5 libros 'Familia y vida crisitna: Don y Esperanza; Educación y conquista de la libertad; El…"],["2026-04-01","Chocolates"],["2026-03-26","Libreta de apuntes, lápiz y semillas"],["2026-03-24","Libros 'Reportajes de las Urgencias', 'Cartografía social de Chile 2024' (2 copias), 'Del dicho al…"],["2026-03-16","Libro “El lugar de lo sagrado - religión y vida pública en el Chile actual”"]],"pat":{"id":"1883806","f":"2026-09-30","prof":"Sociologo","prop":1,"soc":["Arriendos San Jose Limitada"],"veh":1,"deu":467107763,"inv":1,"act":[["sociologo",1]]}},
+{"id":"arzola","n":"María Paz Arzola","p":"IND","m":[["Educación","2026-03-11"]],"mc":"Educación","aud":[113,"2026-03-16","2026-11-16"],"via":{"n":53,"cong":44,"ext":[],"costo":1830009,"cero":43},"reg":[["2026-11-02","Cuadro con marco dorado con imagen de manos de niños marcadas en tempera"],["2026-10-15","Cuadro pequeño con marco azul y dorado con tarjeta de saludo Escuela Básica Rural San Francisco de Chiu…"],["2026-09-10","Bolsa de tela que contiene botella para agua, libreta, llavero, prendrive"],["2026-09-02","Bolso de Tela con bloques Torre de Emociones"],["2026-08-27","Bolsa de tela con libros y un pendrive"],["2026-08-12","Obsequio de un Cuadro de Flores amarillas pintado en Tela"],["2026-07-29","una réplica de una casa en madera de 30 cms. aprox"],["2026-07-28","cuadro en madera con frase grabada +Mujeres +Futuro"],["2026-07-28","Plato en loza dibujado y pintado a mano"],["2026-06-22","Libro Antología Gastronómica de la Patagonia Costa"],["2026-06-19","Biblia devocional con tapa de gruesa dorada"],["2026-06-19","Obsequio Medalla Educación Adventista de los 120 años"],["2026-06-19","Libro tapa dura La Educación de Elena G. de White"],["2026-06-13","Obsequio de Bufanda en lana de Alpaca"],["2026-06-11","Libro Colección Perez Stephens El Arte un bien público"],["2026-06-11","Set de Revistas del G9 y libreta de apuntes negra con logo G9 todo en una bolsa de Genero"],["2026-06-04","Regalo Una Araucaria en macetero"],["2026-06-04","Canasta con frascos de mermeladas de regalo"],["2026-05-27","Set de 3 libros Voces de Farellones relatos de estudiantes"],["2026-05-27","Libro Patrimonio Natural Hídrico de Lo Barnechea"],["2026-05-27","libro Refugios en Farellones Experimentos de Apropiación Modernidad vernácula y prefabricación"],["2026-04-23","caja de Madera Tallada y contiene una figura de un Los Selknam"],["2026-04-21","Un libro 'El director Libre'"],["2026-04-17","Una Caja de Chocolates La Fete"],["2026-04-09","Caja de Madera con tapa y dentro un frasco de vidrio con cerezas al jugo"],["2026-04-07","Un Libro empastado. Sembrando Bienestar en el Valle"],["2026-04-06","Una Botella de Vino Tinto Reserva"],["2026-03-30","Un set de 7 Libros de la editorial de la Universidad de San Sebastian"],["2026-03-27","set de 4 Revistas de Eligeeducar"],["2026-03-26","Pintura en tela para enmarcar"],["2026-03-26","Escultura guitarrera de greda negra de Quinchamalí"],["2026-03-25","Obsequio de un macetero de greda verde"],["2026-03-25","un retablo en Madera con el grabado de la escuela San Miguel de Melipilla"],["2026-03-23","Un Rosario en estuche de cuero"]],"pat":{"id":"1803522","f":"2026-07-17","prof":"Ingeniero comercial","prop":5,"soc":["Cruzados S.a.d.p"],"veh":1,"deu":408736995,"inv":0,"act":[["ingeniero comercial",2]]}},
+{"id":"rabat","n":"Fernando Rabat","p":"IND","m":[["Justicia","2026-03-11"]],"mc":"Justicia","aud":[42,"2026-03-16","2026-11-12"],"via":{"n":69,"cong":63,"ext":[],"costo":5765617,"cero":3},"reg":[["2026-11-17","1 Libro Quiénes somos chilenos - Identificación, nacionalidad y territorio en los orígenes del Registro Civil"],["2026-11-16","3 libros - Comentarios al Código de Procedimiento Civil - tomos 1, 2 y 3"],["2026-11-12","Cajita con calugas marca Moulie"],["2026-10-19","1 Medalla conmemorativa de los 200 años desde que Manuel Blanco Encalada asumiera como el primer…"],["2026-10-16","1 Lápiz y 2 tazas sin asa personalizada con logro de la UCSC"],["2026-10-16","1 Galvano de vidrio"],["2026-10-15","1 libro ilustrado de la Cámara de Comercio Servicios y Turismo de Temuco A.G.100 años 1925-2025"],["2026-09-25","1 Libro Asignaciones Forzosas y Libertad de Testar"],["2026-09-25","Reproducción en Lienzo impreso del mural Presencia de América Latina y una caja de madera con una medalla…"],["2026-09-25","1 Libro ' Proceso Civil - El Juicio Ordinario de Mayor Cuantía Procedimiento Sumario y Tutela Cautelar'"],["2026-09-25","1 Libro 'Grandes Juristas de la Tradición Romana e Hispánica'"],["2026-09-11","1 Libro Actualidad Jurídica - Revista de Derecho de Universidad del Desarrollo N° 54"],["2026-09-10","1 lapicera, 1 libro Andrés Bello 'La Curiosidad Sin Límites'"],["2026-09-10","1 Libro Ilustrado con fotografías 'Francia - Chile Un Encuentro'"],["2026-09-08","Figura de casa en Valparaíso a Escala"],["2026-09-04","1 libro Never Give An Inch"],["2026-09-03","1 par de colleras para camisa"],["2026-09-02","1 libro 'Biobío Crisol de Culturas Una Breve Historia Regional"],["2026-08-27","1 Galvano de vidrio"],["2026-08-27","1 lapicero color negro y libro Estudios de Derecho Inmobiliario"],["2026-08-26","libreta color negro, botella metálica color negro y bolsa aspillera UDP"],["2026-08-20","2 libretas color azul, 2 lapiceros, 1libreta para notas metálico plateado de mesa con patrón estriado y un…"],["2026-08-14","pin de sópala de la bandera de la provincia de Santa Fe, torta rogel argentina y poncho tradicional…"],["2026-08-14","1 Caja bombones La Féte y una agenda corporativa radio agricultura"],["2026-08-12","1 botella vino marca Concha y Toro, 1 caja chocolates marca Bozzo, 1 agenda y bolígrafo alumni uandes"],["2026-08-10","1 bolsa de té negro (english breakfast) marca Adagio Teas"],["2026-08-06","Libro 'Bitácora de un Viejo Lobo' La jerga naval y marinera al Bicentenario de la Armada de Chile. Juana…"],["2026-07-30","1 libro 'El edificio de la ex Caja de Crédito Hipotecario' nueva sede del Tribunal Constitucional de Chile"],["2026-07-29","1 Libro 'Ejército de Chile' Un recorrido por su historia"],["2026-07-29","1 libro 'Diagnóstico, Desafíos y Propuestas Frente a la Criminalidad organizada y Violenta Junio 2026, 1…"],["2026-07-28","Chocolates Varsovienne"],["2026-07-17","1 libro cuentos breves del Norte de Chile, libro ilustrado de la región de Atacama y un Bolígrafo Puntero…"],["2026-07-02","1 Libro Casas Alemanas Frutillar"],["2026-07-01","1 Libro 'Salir del infierno' Historias de Mujeres y Cárcel"],["2026-06-19","1 Mug, 1 Libreta y 1 estuche lápices pasta"],["2026-06-19","1 libro 'Delitos sexuales contra niños, niñas y adolescentes'"],["2026-06-18","1 artesanía en greda 'Guitarrera' - Quinchamalí"],["2026-06-15","sachet de Jamón Serrano, Salame, Jamón Planchado y longanizas marca Staub"],["2026-06-11","1 agenda Fundación Amparo y Justicia, Reporte anual 2024, revista Desafíos para la prevención e…"],["2026-06-10","1 Memoria 2025 - Hacia mejores políticas públicas en Chile y las Américas"],["2026-05-29","Cerámica símbolo de protección y tradición 'Torito de Pucará'"],["2026-05-29","Caja de madera 10 x 10 con placa dorada en su interior de la República del Ecuador"],["2026-05-27","1 libro 'Andrés Bello - Homero Americano'"],["2026-05-27","Bombones"],["2026-05-15","1 canasto artesanal, angel y una flor hecho en amigurumi y 1 libro 'cuentéanos' todas/os tenemos algo que…"],["2026-05-14","Bombones de chocolate - Chocolatería Caramel"],["2026-05-13","1 libro 'Impacto de las TICS en el acceso a la justicia civil en Chile'"],["2026-05-13","1 libro ' Andrés Bello' - Obras Completas"],["2026-05-11","1 libro empastado de Carabineros de Chile ' Camino al Centenario'"],["2026-05-08","1 porta celular de madera, llavero confeccionado en impresora 3D, Frasco de miel de abeja 500 gr.…"],["2026-04-24","1 libro 'Del Maule a Bolonia'"],["2026-04-21","Agenda escolar"],["2026-04-09","1 Libro, Prevaricato Editorial Conservadora"],["2026-04-02","1 libro 'NEURODERECHOS SUBSTANCIALES' La Protección del Continuo Humano: Identidad, Libertad e Intimidad"],["2026-04-02","1 Libro 'DESAFÍOS DEL SISTEMA DE JUSTICIA - Brechas y nuevos paradigmas"],["2026-04-01","1 Libro Colección y Actualidad ' Inmigración en democracias sin memoria' El gran desafío globral"],["2026-04-01","1 libro 'Por qué fracasan los presidentes' Ediciones USS"],["2026-04-01","1 Libro 'Legislando con toga' Justicia y Política en el foro judicial"],["2026-04-01","1 libro 'LA JEFATURA con sentido y propósito'"],["2026-04-01","5 PUBLICACIONES DE SERIES FUNDAMENTALES : 'Educación y Conquista de la Libertad'; 'Familia y Vida…"],["2026-04-01","1 Libro ' Benedicto XVI y la cultura contemporánea'"],["2026-03-27","1 Libro, Informes en Derecho - Doctrina Procesal Penal 2024"],["2026-03-27","1 libro, Cuenta Publica 2025 de la Presidenta del Tribunal Constitucional - Ministra Daniela Marzi Muñoz"],["2026-03-27","1 Libro, Avances y Desafíos de la Justicia Constitucional a 20 años de la Reforma, Ministras Catalina…"],["2026-03-26","1 Libro, Actualidad Jurídica Revista de Derecho de la Universidad del Desarrollo N°53 - Tema Central:…"],["2026-03-26","Portavelas Bijou de Latón Pulido"],["2026-03-26","1 Libro 'Código Modelo de Obligaciones para América Latina' Universidad del Desarrollo"],["2026-03-23","1 libro Guía para la conducción de la audiencia de juicio oral"],["2026-03-20","1 Libro El Edificio de la Ex Caja de Crédito Hipotecario - Nueva sede del Tribunal Constitucional de Chile"],["2026-03-20","1 libro 'Constituciones Políticas de la República de Chile 1810 - 2024' Tercera Edición incluye texto…"],["2026-03-18","1 libro 100 años Servicio Médico Legal"]],"pat":{"id":"1892281","f":"2026-09-30","prof":"Abogado","prop":3,"soc":["Club de Polo y Equitacion San Cristobal","Marbella Country Club"],"veh":1,"deu":81000000,"inv":2,"act":[["abogado",1],["academica",1]]}},
+{"id":"schalper","n":"Diego Schalper","p":"RN","m":[["Trabajo","2026-12-18"]],"mc":"Trabajo","nota":"Era diputado de Renovación Nacional.","sa":"Asumió en diciembre y el registro oficial llega hasta fines de noviembre.","pat":{"id":"1803179","f":"2026-07-05","prof":"Abogado","prop":1,"soc":["Asesorias Gadofa Compañía Limitada"],"veh":1,"deu":562781216,"inv":0,"act":[["academica",1]],"otro":"La hizo como directivo de Renovación Nacional; aún no aparece la de ministro. "}},
+{"id":"degrange","n":"Louis de Grange","p":"IND","m":[["Transportes","2026-03-11"],["Obras Públicas","2026-05-19"]],"mc":"MOP y Transp.","aud":[140,"2026-03-18","2026-11-27"],"via":{"n":50,"cong":30,"ext":[["2026-06-29","2026-07-02","Paraguay y uruguay",112000,["Paraguay","Uruguay"]],["2026-09-12","2026-09-17","España",5519480,["España"]]],"costo":9429627,"cero":31},"reg":[["2026-10-22","Libro Newenche"],["2026-10-19","Libro de Iconografía Patrimonial de La Serena"],["2026-10-01","Libro Gabriela Mistral"],["2026-10-01","Juego de tazas de greda"],["2026-09-25","Jarro de agua 'En Chile TOMAMOS AGUA de la LLAVE'"],["2026-09-24","Maqueta estadio Lusail"],["2026-09-10","Regalos Aysén (Botella, cuaderno y llavero)"],["2026-08-31","Frasco de locos"],["2026-08-28","Camión a escala"],["2026-08-27","Papayas"],["2026-07-31","Modelo a escala de bus"],["2026-06-24","Cuaderno"],["2026-05-28","Libro sobre Historia de China y juego de té"],["2026-05-08","Modelo a escala de avión SKY"],["2026-05-05","Barco a escala"],["2026-04-27","Botella de aceite de oliva"]],"pat":{"id":"1805109","f":"2026-07-08","prof":"Ingeniero civil industrial","prop":9,"soc":[],"veh":1,"deu":124327442,"inv":0,"act":[["ingeniero civil",2],["academica",1]]}},
+{"id":"chomali","n":"May Chomali","p":"IND","m":[["Salud","2026-03-11"]],"mc":"Salud","aud":[60,"2026-03-23","2026-11-27"],"via":{"n":38,"cong":21,"ext":[["2026-05-13","2026-05-19","España- Madrid - Ginebra-Suiza",4170507,["España","Suiza"]],["2026-06-11","2026-06-13","Lima Perú",0,["Perú"]],["2026-09-26","2026-10-02","Estados Unidos Washington D.C.",4991099,["Estados Unidos"]]],"costo":15129319,"cero":22},"reg":[["2026-10-22","Chocolates"],["2026-10-21","Cajita de chocolates Volka"],["2026-10-21","Pañuelo"],["2026-10-09","pintura"],["2026-10-09","1 libro de Memorias"],["2026-10-08","libros 140 personajes en 140 años"],["2026-10-08","Lapiz - Separador de Libro - carpeta"],["2026-10-06","Bufanda"],["2026-10-05","Botella de vino"],["2026-10-05","Adorno de Elefantes"],["2026-09-26","Tela del Representante de Indonesia"],["2026-09-26","Martillo como Presidenta 63° Sesión del Consejo Directivo de la Organización Panamericana de la Salud y la…"],["2026-09-25","Martillo como Presidenta 63 Sesión del Consejo Directivo de la Organización Panamericana de la Salud y la…"],["2026-09-07","1 botella de vino"],["2026-09-02","1 botella de vino"],["2026-08-19","Cesta de paltas y ramo de flores"],["2026-08-19","Grupo de ayuda a pacientes oncológicos:Libreta Valente por la Vida y Cadenita de fantasía"],["2026-08-19","Botella de agua"],["2026-07-28","1 libro 'Colección Pérez-Stephens. El arte, un bien público'"],["2026-07-28","1 torta curicana"],["2026-07-28","artesanía en telar"],["2026-07-24","ramo de flores - cuadro con fotografía de la ciudad de Calera"],["2026-07-22","Bufanda"],["2026-07-13","LIBRO HISTORIA DE LA FARMACIA EN CHILE- Y CHOCOLATES"],["2026-07-08","PRODUCTOS DE LA PATAGONIA"],["2026-06-24","Botella agua -libreta de apuntes- lápices"],["2026-06-18","Caja de Chocolates"],["2026-06-12","1 bufanda"],["2026-05-27","Libros 'LA SERENA CALLES CON HISTORIA'- ' CONTANDO SU HISTORIA'"],["2026-05-27","PISCO y PAPAYA"],["2026-05-27","UNA BOTELLA DE ACEITE DE OLIVA Y UN FRASCO DE PAPAYA"],["2026-05-18","1 caja de madera con 1 par de aros"],["2026-05-18","1 pañuelo"],["2026-05-18","1 pañuelo"],["2026-05-18","1 llavero, 1 pañuelo, 1 porta tarjetas"],["2026-05-12","Un botiquín primeros auxilios, 1base para mouse, 1agenda, un lápiz"],["2026-05-11","LIBRO CON INFORMACION DE REGION DE ATACAMA"],["2026-05-08","Bolígrafo dorado marca Carandache"],["2026-04-29","CAMINO DE MESA ARTESANIA"],["2026-04-29","COJIN"],["2026-04-29","MANUAL ALIMENTACION MAPUCHE"],["2026-04-29","Globo"],["2026-04-24","Botella térmica"],["2026-04-24","Artesanía y bufanda de la SEREMI de Arica"],["2026-04-24","Mermeladas y figura en artesanía"],["2026-04-24","Canasto con productos de Arica"],["2026-04-23","Regalo centro integral Ariel standen de Iquique"],["2026-04-17","Libro 'Vive la Región de Atacama' y Botella de Aceite"],["2026-04-17","Botella de Pisco de la Región de Atacama"],["2026-04-17","Plato de cobre"],["2026-04-17","Estuche para Tablet, con lápiz y cable para conexión USB"],["2026-04-17","Libros: LibroSeminario Internacional Derecho Médico - Seminario Medicina Privada- Responsabilidad…"],["2026-04-17","Libro Región de Atacama Desierto Vivo_Living Desert"],["2026-04-17","Lápiz de Pasta de cobre"],["2026-04-14","Botella de Vino"],["2026-04-07","mascota Santi de COANIQUEM"],["2026-04-06","2 mermeladas, 1 pasta de ají, 1sobre de charqui, 1 sobre de semillas"],["2026-04-01","Libros: Benedicto XVI y la Cultura Contemporánea - Por qué fracasan los presidentes"],["2026-03-30","libros: libro, Recomendaciones para Potenciar una Acuicultura Sustentable con Enfasis en Especies Nativas…"],["2026-03-25","LIBROS: El Barroco en Hispanoamérica- El Cristo de Renca-Constitución y Reconstitución"],["2026-03-19","obsequio: 1 bufanda artesanal y 1 imán decorativo"],["2026-03-18","1 cacharrito de greda"],["2026-03-11","Ejemplar 'El Arte en la Sanación: 70 años de la Falp"]],"pat":{"id":"1892786","f":"2026-09-30","prof":"Medico","prop":2,"soc":["Hitega SpA"],"veh":2,"deu":16481894,"inv":1,"act":[["asesor",2],["director",1]]}},
+{"id":"rolando","n":"Guillermo Rolando","p":"IND","m":[["Vivienda","2026-12-09"]],"mc":"Vivienda","nota":"Fue subsecretario de Vivienda en el segundo gobierno de Sebastián Piñera.","sa":"Asumió en diciembre y el registro oficial llega hasta fines de noviembre."},
+{"id":"campos","n":"Jaime Campos","p":"PR","m":[["Agricultura","2026-03-11"]],"mc":"Agricultura","nota":"El Partido Radical está en proceso de disolución, según Emol.","aud":[106,"2026-03-16","2026-11-24"],"via":{"n":37,"cong":17,"ext":[["2026-06-29","2026-07-02","PARAGUAY Y URUGUAY",345578,["Paraguay","Uruguay"]],["2026-07-08","2026-07-11","Santa Cruz de la Sierra, Bolivia",1912767,["Bolivia"]],["2026-11-13","2026-11-22","VIETNAM, CHINA Y JAPÓN",164345,["China","Japón","Vietnam"]]],"costo":3798212,"cero":15},"reg":[["2026-11-27","1 cuadro"],["2026-10-23","1 galvano con uva en lapislázuli"],["2026-10-15","Espárragos"],["2026-10-13","1 frasco de miel"],["2026-09-29","1kg. arroz y 1kg. harina Santa Marta / 1 café grano de Guatemala"],["2026-09-25","1 porta lápiz de piedra, 1 tortilla, 1 queso cabra"],["2026-09-21","1 aceite de oliva, 3 frascos de miel (pequeños)"],["2026-08-13","1 canastillo hecho a mano por artesanos de Bostwana"],["2026-08-13","1 Túnica"],["2026-06-18","1 locomotora de yeso 'Ramal' y 1 galvano de reconocimiento Ciudadano Destacado"],["2026-05-07","1 canastillo con huevos y 1 miel"],["2026-05-07","Uvas"],["2026-04-20","1 estatuilla de potro chileno y Anuario 2026"],["2026-04-17","1 botella de licor destilado de caña"],["2026-04-16","1 canasto de frutas, productos secos, mermelada, memoria y block de notas"],["2026-04-16","1 canasto de frutas, productos alimenticios, memoria anual y artículos de escritorio"],["2026-04-14","Miel de abeja"],["2026-04-14","Flores"],["2026-04-13","1 libro Molineros del Sur"],["2026-04-08","1 botella de vino, 1 galvano de vidrio"],["2026-04-07","1 tetera de plata para el té, 1 cajita de té"],["2026-04-06","3 tomos de las Actas del Grupo de Estudios Constitucionales 'Grupo de los 24',"],["2026-04-01","1 ramillete de flores en madera (9 tulipanes)"],["2026-04-01","1 botella de licor, Cachaza Remedin Alambique"],["2026-03-31","Libros"]],"pat":{"id":"1860557","f":"2026-09-24","prof":"Abogado","prop":9,"soc":[],"veh":1,"deu":0,"inv":3,"act":[["abogado",1],["director",1]]}},
+{"id":"ramirez","n":"Guillermo Ramírez","p":"UDI","m":[["Energía","2026-12-18"]],"mc":"Energía","nota":"Era diputado y presidente de la UDI.","sa":"Asumió en diciembre y el registro oficial llega hasta fines de noviembre.","pat":{"id":"1831459","f":"2026-09-08","prof":"Abogado","prop":1,"soc":["Grou S.A."],"veh":0,"deu":572181208,"inv":0,"act":[],"otro":"La hizo como diputado; aún no aparece la de ministro. "}},
+{"id":"parot","n":"Catalina Parot","p":"IND","m":[["Bienes Nacionales","2026-03-11"]],"mc":"B. Nacionales","nota":"La prensa la ubica cerca de Evópoli, sin militancia.","aud":[49,"2026-03-25","2026-11-12"],"via":{"n":21,"cong":11,"ext":[],"costo":5270107,"cero":0},"reg":[["2026-11-23","ARREGLO FLORAL"],["2026-11-20","ADORNOS EN GREDA, COLECCION DE CAMPANARIOS DE IGLESIAS, UN GORRO"],["2026-10-29","MEDALLA, CONMEMORACION DOSCIENTOS AÑOS PRESIDENCIA DE LA REPÚBLICA"],["2026-10-27","Bufanda de alpaca"],["2026-10-27","ARTESANIA EN GREDA, MATE, PLANTA INTERIOR"],["2026-10-27","ARTESANIA EN GREDA, MATE, PLANTA INTERIOR, LIBRO DEDICADO AL PATRIMONIO BOTANICO Y CULTURAL DE LA…"],["2026-10-27","BUFANDA DE ALPACA"],["2026-09-24","DOS LIBROS, CAPILLA DEL SAGRADO CORAZON DE JESUS / CATALOGO COLECCION MUSEO DE BELLAS ARTES DE VALPARAISO"],["2026-08-19","UN LIBRO, ATACAMA DESIERTO VIVO + PENDRIVE"],["2026-07-29","ADORNO TEXTIL"],["2026-07-28","ECHARPE DE LANA ALPACA"],["2026-07-22","BUFAN DE ALPACA"],["2026-06-25","UN ECHARPE A TELAR (COLOR CRUDO)"],["2026-06-18","UN LIBRO, 100 AÑOS DE ROTARISMO EN CHILE / 1923-2023"],["2026-06-16","DOS LIBROS: HACE MILLONES DE AÑOS EN ATACAMA; PLAN MAESTRO, INFRAESTRUCTURA HABILITANTE DEL PATRIMONIO…"],["2026-04-27","DOS LIBROS: 1) PARQUE NACIONAL PUMALIN, DOUGLAS TOMPKINS, 2) IMPULSANDO EL REWILDING HACIA EL CORREDOR…"],["2026-04-21","UN JUEGO DE LAPICES, LIBRETA DE APUNTES"],["2026-04-21","UN LIBRO, EL CLUB NAVAL Y SU SEDE CENTENARIA EN VALPARAISO, 1918-2018"],["2026-04-21","UN CUADRO, UN LIBRO, UN CALENDARIO"],["2026-04-14","RELOJ MURAL"],["2026-04-02","UN LIBRO, LA JEFATURA CON SENTIDO Y PROPOSITO"],["2026-04-01","TRES LIBROS, POR QUE FRACASAN LOS PRESIDENTES, CARTAS A UNA PRIMERA DAMA, EL CULTO MARIANO Y EL…"]],"pat":{"id":"1892894","f":"2026-09-30","prof":"Abogado","prop":5,"soc":["Productora y Comercializadora Maria Catalalina Parot Donoso Eirl","Fundacion Fecunda"],"veh":2,"deu":59656807,"inv":0,"act":[["agronomo",1]]}},
+{"id":"toledo","n":"Francisca Toledo","p":"IND","m":[["Medio Ambiente","2026-03-11"]],"mc":"M. Ambiente","aud":[84,"2026-03-18","2026-11-25"],"via":{"n":36,"cong":27,"ext":[["2026-10-24","2026-10-30","Erevan, Armenia",6120658,["Armenia"]]],"costo":7824537,"cero":29},"reg":[["2026-11-26","Set de taza de café con base de cobre y bolsa de genero"],["2026-11-25","Globo metálico y bolsa de genero con motivo a los 15 años de Paris Parade"],["2026-11-18","Abanico de decoración para escritorio"],["2026-11-18","jarrón de cerámica turco"],["2026-11-18","Canasta de fibras de acai"],["2026-11-13","Libro Río Róbalo, Comunidad de vida, Libro Antumapu Patrimonio, Cs y Naturaleza y cuadernillo con…"],["2026-11-13","Peluches corporativos del BCI"],["2026-11-09","Libro La Arboleda de Isidora Zegers de Huneeus, cuaderno, bolígrafo, chapita y bolsa"],["2026-11-06","Porta vasos reutilizable, botella de agua y tazón metálico pequeño"],["2026-10-28","Set de especies y 2 librillos de Desierto de Atacama"],["2026-10-28","Libro Línea de base de la diversidad genética de la papa peruana con fines de bioseguridad, Barra de…"],["2026-10-28","Botella de agua y cuaderno de la COP17"],["2026-10-28","Botella de agua"],["2026-10-28","Boligrafo"],["2026-10-14","Libro un territorio en equilibrio"],["2026-10-14","Libro Patagonia Chilena"],["2026-10-13","Libro Antología Gastronómica de la Patagonia Verde y calendarios murales 2026-2027"],["2026-10-08","Libro Dibujos del Siglo XIX (Colección del Museo Nacional de Bellas Artes)"],["2026-10-02","Libro Wanaku Parque Nacional Pan de azúcar"],["2026-10-02","Libro Biodiversidad Marina y Terrestre de la Región de Atacama"],["2026-10-02","Libro Expresiones del Desierto Florido"],["2026-10-02","Canasta con mermelada, aceituna, snack de frutos, dulce de alcayota y vinagre orgánico y lienzo"],["2026-10-02","Libro Hace Millones de años en Atacama"],["2026-10-02","set de productos cosmeticos100 % Naturales"],["2026-10-01","Aceite de oliva, snack frutos secos, aceitunas y vino"],["2026-09-10","Bolsas de Compostalca"],["2026-09-10","Llavero, piocha, cuaderno, porta celular ecológico y lápiz"],["2026-09-08","Sobre con Compost"],["2026-09-04","Libro Proyecta Chile 2025 'Ventajas y Oportunidades de desarrollo para el pais mas largo del Mundo'"],["2026-09-03","anuario de jurisprudencia ambientes 3er Tribunal ambiental"],["2026-09-03","4 muestras de Fertilizantes orgánicos en un cajón pequeño de madera"],["2026-08-27","bolígrafo"],["2026-08-27","Libreta de cartera, bolsa de género y vaso térmico"],["2026-08-17","Libro 'La Ruta de Darwin en Cabo de Hornos', Cuadernillo y lápiz de material reciclado y bolsa de genero"],["2026-08-13","Manta de lana"],["2026-08-10","Reporte de sustentabilidad 2025"],["2026-08-07","Marco de fotos internacional MIKIMOTO de acero inoxidable con perla Akoya"],["2026-08-07","cosmetiquero de cartera, adaptador universal, bolsa de género y avión de miniatura"],["2026-08-05","Libro 'Newenche El Huemul valiente', otro llamado 'El libro Secreto de la Selva Patagónica', 4…"],["2026-08-04","Lupa de lectura por los 107 Años y Chocolate La Fete"],["2026-07-24","Libros Reúso de Aguas Residuales tratadas en Chile y Sequias en Chile"],["2026-07-24","Libros 'Conservación en la Patagonia Chilena' y 'Estrategia Marco (Comunidades portal de las areas…"],["2026-07-17","libro"],["2026-07-14","Edición 2025 del Reporte de Sostenibilidad"],["2026-07-13","Estudio 'Por un Chile Sin Economía Ilícita'"],["2026-07-10","Reporte anual 2025, documento Estratégico y Guia para la Acción 2026-2030 (resumen Ejecutivo) y el…"],["2026-07-06","Libro 'Preparación, Elaboración y Tramitación de Estudios de Impacto Ambiental en Chile'"],["2026-07-06","Dossier Titulado 'Guía Esencial: Chile y Palestina, Historia y Lazos entres Naciones Hermanas'"],["2026-07-02","Libro 'Una Obra Emblemática de Josué Smith Solar'"],["2026-06-19","Bolsa de género, Guacamayo con material reciclado, set de bolígrafos y un cuaderno de nota"],["2026-06-15","Kit de libros de ocde, llavero y bolsa de genero"],["2026-06-12","Obsequio"],["2026-05-29","Libro Mitos y realidades del cambio climático (Bjorn Lomborg 2025) y Publicación revista Átomo N°16…"],["2026-05-27","Libro Compendio de normas ambientales de Chile"],["2026-05-18","Patito de bronce pisa papel"],["2026-05-18","Tazón, llavero, lápiz pasta, porta celular de madera y jarro de agua (corporativo pack reciclable)"],["2026-04-21","Camino de pasillo"],["2026-04-16","Libro El lado Salvaje de Chiloé, Revista para docente N°204, Recopilación Reflexiones sobre el legado del…"],["2026-04-10","Libro ¿ Por qué parques nacionales? Tomo I Patagonia -Chile y un set de afiches"],["2026-04-06","Libros 1)El Gran debate ausente: Dignidad y Trnscendencia en el Mundo de hoy y 2) Cartas a la una primera…"],["2026-04-01","Libro La Jefatura con Sentido y Propósito"],["2026-03-25","Bolígrafo"],["2026-03-24","Libro Patrimonio Natural Hídrico, Lo Barnechea"]],"pat":{"id":"1805024","f":"2026-07-14","prof":"Ingeniero civil industrial","prop":3,"soc":["Blanco Invierno Limitada"],"veh":0,"deu":778525613,"inv":1,"act":[["ingeniero civil industrial",1]]}},
+{"id":"riveros","n":"Francisco Riveros","p":"IND","m":[["Deporte","2026-08-14"]],"mc":"Deporte","aud":[36,"2026-09-08","2026-11-25"],"via":{"n":23,"cong":12,"ext":[["2026-09-11","2026-09-14","Rosario, Argentina",967920,["Argentina"]]],"costo":2394565,"cero":9},"reg":[["2026-11-24","Morral, jokey y botella de agua con logo Promesas Chile-Solo para ellas"],["2026-11-24","Polerón con logo Promesas Chile"],["2026-11-14","Trofeo Olimpiadas Carozzi"],["2026-11-13","Libro Descubriendo Talca, recorrido visual por la capital del Maule"],["2026-11-12","Libro Historia de Barrio, Villa Francia Barrio de Emblemas, Maule 1991 - 2022, caja con atril y plato con…"],["2026-11-12","Libro Patrimonio Alimentario del Chile, productos y preparaciones de la Región del Maule"],["2026-11-11","Balón logo Special Olympics - Play Unified"],["2026-11-08","Libro Viaje sin Plan de Teresita Balboa"],["2026-11-07","Guantes"],["2026-11-07","3 Discos"],["2026-11-07","Camiseta"],["2026-11-07","Camiseta"],["2026-11-07","Camiseta"],["2026-11-07","1 Balón, 2 camisetas y 3 jockey"],["2026-11-07","Raqueta más Camiseta"],["2026-11-07","Clavas"],["2026-11-07","Camiseta"],["2026-11-07","Camiseta"],["2026-11-07","Polerón"],["2026-11-07","Karategui"],["2026-11-07","Drive"],["2026-11-07","Camiseta"],["2026-11-07","Camiseta y guantes"],["2026-11-07","Raqueta"],["2026-11-07","Zapatillas"],["2026-11-05","Libro Facultad de Derecho Universidad de Chile"],["2026-10-17","Caja con cuadro logo Ilustre Municipalidad de Antofagasta y dibujo portada de Antofagasta"],["2026-10-13","Figura decorativa de bote, llavero tejido, caja con medalla aniversario conmemorativo (70 años) de la I.…"],["2026-10-09","Cuadro decorativo"],["2026-09-16","2 poleras con estampados de agrupaciones de rock"],["2026-09-15","Camiseta Oficial de la Federación de Fútbol de Chile más cuadro con camiseta autografiada de los…"],["2026-09-15","Camiseta de Federación de Rugby (Los Cóndores)"],["2026-09-11","Camiseta y Libro Club Deportivo Cocón National 1914"],["2026-08-27","Galvano"],["2026-08-26","2 poleras y moral con estampado Montain Bike"],["2026-08-18","Gorro natación"],["2026-08-18","Mochila con Pantalón, Chaqueta Team Chile"],["2026-08-17","Chaqueta Copachi"],["2026-08-15","Polerón rojo Campeonato Sub17 Voleibol"],["2026-08-15","Buzo (chaqueta, pantalón) polera"]],"pat":{"id":"1865330","f":"2026-09-27","prof":"Abogado","prop":1,"soc":["Club Deportivo Palestino Sadp","Rilo Startups SpA","Asesorias e Inversiones Laiker SpA"],"veh":1,"deu":183000000,"inv":7,"act":[["abogado",2],["director",1],["consultor",1],["asesor",1]]}},
+{"id":"marin","n":"Judith Marín","p":"PCCH","m":[["Mujer y Equidad de Género","2026-03-11"]],"mc":"Mujer","aud":[34,"2026-03-23","2026-11-10"],"via":{"n":46,"cong":28,"ext":[["2026-05-26","2026-05-29","Washington",1842828,["Estados Unidos"]]],"costo":3847161,"cero":33},"reg":[["2026-11-26","Libro Una obra emblemática de Josué Smith Solar"],["2026-11-19","Libro Rumbo Emprender El modelo EtM"],["2026-11-19","Libro 27 Historias de Amor"],["2026-10-27","Libro Constructoras de Sueños"],["2026-10-02","Libro: 'Villa Rica Primera Ciudad Lacustre'"],["2026-09-06","Libro '25 años pastoreando la Iglesia del Señor' y Caja con diseño de Catedral Evangélica de Maipú"],["2026-08-20","Libro 'Constructoras de Sueños', Libro 'Informe de Gestión Social y Ambiental Minera el Abra' y Bolsa de…"],["2026-08-19","Libro 'Nueva Comunicación Estratégica'"],["2026-06-01","Libro 'Feminismo', de Ana María Stuven"],["2026-05-11","Libro 'El Lugar de lo Sagrado'"],["2026-04-28","Libro: 'Iglesia y Sociedad' , libro 'El Poder de su Liderazgo' y libro 'Dignas'"],["2026-04-24","Arreglo maceta de cactus"],["2026-04-14","Vela de Soja en forma de Flor"],["2026-04-14","Libro 'Otra Educación'"],["2026-04-09","Ramo de Flores"],["2026-04-09","Cajita negra con tres jabones"],["2026-04-09","Libro 'La Vida Vencedora', Libro 'A un sólo Latido de Distancia', Lápiz + Pad Mousse"],["2026-04-08","Llavero y Agenda 'Pirque 100 años'"],["2026-04-07","Reconocimiento en vidrio con imagen de la Escuela de Carabineros"],["2026-04-02","Libros 'Cartas a una Primera Dama', 'Familia y Vida Cristiana', 'Matrimonio: Reto y Oportunidad', El…"],["2026-04-02","Bandeja con frutas de la zona"],["2026-03-23","Muggs ACHM + 'Agenda 346 Comunas un sólo Chile' + Libro 'zapallar: una comuna, seis localidades' +…"],["2026-03-16","'Hitos en la Conquista de Derechos de las Mujeres'"]],"pat":{"id":"1874237","f":"2026-09-29","prof":"Pedagogia en castellano y filosofia","prop":1,"soc":[],"veh":0,"deu":0,"inv":0,"act":[["secretaria general partido",1]]}},
+{"id":"undurraga","n":"Francisco Undurraga","p":"EVOP","m":[["Culturas","2026-03-11"]],"mc":"Culturas","aud":[87,"2026-03-30","2026-11-17"],"via":{"n":8,"cong":0,"ext":[["2026-03-19","2026-03-20","Buenos Aires, Argentina",1464452,["Argentina"]]],"costo":4692853,"cero":0},"reg":[["2026-11-25","Globo foil metálico"],["2026-10-05","Libros Santiago en 100 palabras, 20 años; Santiago en 100 palabras, Buenos Aires en 100 palabras;…"],["2026-08-12","Libros Matta Universo/ El Quijote de Matta en Diálogo con Gonzalo Rojas/Libro Matta este lado del…"],["2026-07-22","Libros Arte en CCU 26 años 1993-2019 / 175 años CCU Juntos por un mejor vivir"],["2026-04-06","Libro Humanidades Digitales miradas, experiencias y proyecciones desde América Latina"],["2026-04-06","Libro Campus Los Leones Universidad San Sebastián 'Una obra emblemática de Josué Smith Solar'"],["2026-04-06","Libro"],["2026-03-31","Libro Centro Cultural La Moneda Veinte Años"],["2026-03-24","Libro"],["2026-03-24","Libro Temporada cultural 2026 Universidad Andrés Bello"],["2026-03-18","Boletín 30 años"],["2026-03-11","Revista Estilo Araucanía N°21 Noviembre 2025"]],"pat":{"id":"1803817","f":"2026-07-09","prof":"Tecnico en publicidad","prop":4,"soc":["Via Directa Publicidad Limitada"],"veh":1,"deu":49667423,"inv":0,"act":[["diputado de la republica",1]]}},
+{"id":"lincolao","n":"Ximena Lincolao","p":"IND","m":[["Ciencia","2026-03-11"]],"mc":"Ciencia","aud":[115,"2026-03-17","2026-11-23"],"via":{"n":29,"cong":13,"ext":[["2026-04-30","2026-05-11","San Francisco - Washington DC / USA",2123384,["Estados Unidos"]],["2026-07-04","2026-07-12","Ginebra Suiza Munich Alemania",6443969,["Suiza","Alemania"]],["2026-10-10","2026-10-19","Thailandia y Washington",377000,["Estados Unidos","Tailandia"]]],"costo":13062551,"cero":11},"reg":[["2026-11-19","Libro -El Modelo EtM"],["2026-11-19","Chocolates La Fete"],["2026-09-17","Galvano de madera"],["2026-09-15","Pañuelo 'Pineda Covalin' México"],["2026-09-15","Libro Chile 'Mi Patria Surreal'"],["2026-09-10","Postales y Mapa de América"],["2026-09-02","Juego de mesa de Cacho Eco cuero"],["2026-09-02","Cuaderno, Jackie y medalla conmemorativa ASMAR"],["2026-09-01","Cuaderno y lápiz"],["2026-08-26","Colección O'Higgins 4 tomos"],["2026-08-26","Botella para agua"],["2026-08-26","dispositivo de luz de emergencia, 2 lápices de tinta, cuaderno"],["2026-08-19","Chocolates La Fete"],["2026-08-17","Espumante Pinot Noir"],["2026-08-06","agenda"],["2026-07-29","Imagen de observatorio enmarcada"],["2026-07-14","Libro de DUOC Uc. Valparaíso y Vinculación con el Medio"],["2026-07-03","Libro"],["2026-06-16","Caja con 2 tazas de vidrio"],["2026-06-12","Libro 'La Curiosidad sin límites'"],["2026-06-12","Libro Hub Metropolitano 'Centros de innovación para nuevas economías, territorios y ecosistemas' y caja de…"],["2026-06-10","caja de cremas"],["2026-06-04","Cafetera (prensa Francesa) 2 tazas de vidrio y caja de chocolates"],["2026-05-27","Libro Chile 15 años Google"],["2026-05-27","Marco de foto"],["2026-05-27","Libro de XI JINPING y artículo decorativo"],["2026-05-27","libreta y lápiz"],["2026-05-25","Libro Fuerza Área - Memorias"],["2026-05-22","Libro Veinte años Concurso Políticas Públicas/2025 Propuestas para Chile"],["2026-05-14","cargador doble"],["2026-05-13","Libros Átomo, Fernando claro"],["2026-05-13","Libro Innovar en Clave Pública"],["2026-04-27","Echarpe, artesanía color verde - productos de cosmetología Okami"],["2026-04-23","Libros 'Guía de Campo Hongos de Chile volumen 1 y 2"],["2026-04-23","Libros ' Mitos y realidades del cambio climático' y 'Falsa Alarma'"],["2026-04-17","Libros, galvano, Catálogos dibujos de artistas chilenos y extranjeros sigo XIX"],["2026-04-09","Ramo de flores"],["2026-03-24","caja de Chocolates"],["2026-03-21","Libros 'Habitantes de las profundidades: Una Exploración a los montes submarinos de Pacífico Sudeste'…"],["2026-03-16","Libro Planetario Usach 1985 - 2025"],["2026-03-14","Libro Azar y Destino de una Fortuna Porteña"],["2026-03-13","Libro Recuerdos de Violeta Parra Poesía Popular"],["2026-03-13","arreglo floral"],["2026-03-12","Libro 70 años de la Fundación Arturo López Pérez"]],"pat":{"id":"1808441","f":"2026-07-20","prof":"Administrador publico","prop":5,"soc":["Innova Nehuen SpA","Buildwithin"],"veh":0,"deu":0,"inv":2,"act":[]}},
+{"id":"arrau","n":"Martín Arrau","p":"PREP","m":[["Seguridad Pública","2026-05-19"]],"mc":"Seguridad","ant":[["Obras Públicas","2026-03-11","2026-05-19"]],"aud":[40,"2026-03-15","2026-11-18"],"via":{"n":14,"cong":4,"ext":[],"costo":125185,"cero":13},"reg":[["2026-11-27","Gorro OS7 y Estatuilla de escuela de Formación de Ovalle"],["2026-11-27","cuadro de la ciudad de coquimbo"],["2026-10-13","Libro La Historia Bicentenaria de Famae"],["2026-10-01","libo ollagüe gente y paisaje de tierras altas editorial fundación cultural y municipalidad de ollagüe,…"],["2026-09-04","VINO"],["2026-09-04","Caja Salvadoreña con ron tipico de El Salvador"],["2026-09-03","JOCKEY FUERZA ARMADA el salvador, lapicera Cross y moneda representativa de l DEFENSA NACIONAL"],["2026-09-03","Adorno Representativo y Moneda Representativa del Ministerio de Seguridad Pública y Justicia Ministro…"],["2026-09-03","jockey"],["2026-07-21","moneda corporativa de regalo del Senado"],["2026-07-14","Cuaderno y lapicera Fundación Amparo y Justicia"],["2026-07-02","caja con dátiles"],["2026-07-02","3 platitos de adorno emiratos árabe"],["2026-06-25","gorros, delantal, cajita de fruta de cortesía"],["2026-05-25","Libro conmemorativo “Carabineros de Chile – Camino al Centenario” (100 años), con cinta decorativa verde y…"],["2026-05-25","Medalla conmemorativa institucional en metal dorado con borde esmaltado verde, con figura de carabinero a…"],["2026-05-23","Medalla conmemorativa institucional en metal dorado con escudo de la PDI, presentada en estuche de…"],["2026-05-19","bolsa de calugas"],["2026-05-18","Libro"],["2026-05-12","mermelada casera, salsa picante y una botella de vino"],["2026-05-07","Libro"],["2026-04-21","Navaja multifuncional marca Victorinox, modelo “Camper” (referencia 1.3613), de origen suizo (“Swiss…"],["2026-04-09","Maqueta decorativa de aeronave comercial, correspondiente a un modelo a escala del avión Boeing 787-9, con…"],["2026-04-09","5 libros acompañados por una crat de la universidad San Sebastian"],["2026-04-02","Libro"]],"pat":{"id":"1893415","f":"2026-09-30","prof":"Ingeniero civil","prop":2,"soc":["Picton Explotacion Agricola SpA"],"veh":2,"deu":0,"inv":0,"act":[["partido político",1]]}}
+];
+// organizaciones: [sigla, nombre, tipo, {posición de la persona en G: [reuniones, última fecha]}]; tipo E empresa, G gremio, T trabajadores, C sociedad civil y educación, S Estado y organismos
+const ORG=[
+["CPC","Confederación de la Producción y del Comercio, CPC","G",{"11":[1,"2026-09-24"],"10":[1,"2026-04-29"],"13":[1,"2026-07-08"],"2":[1,"2026-04-02"],"8":[1,"2026-03-18"],"4":[2,"2026-04-02"],"5":[1,"2026-07-02"],"14":[1,"2026-06-03"],"1":[1,"2026-04-10"],"19":[1,"2026-04-06"],"7":[1,"2026-05-18"]}],
+["SOFOFA","Sociedad de Fomento Fabril, SOFOFA","G",{"2":[7,"2026-07-07"],"8":[1,"2026-04-27"],"4":[2,"2026-04-09"],"23":[1,"2026-06-10"],"10":[1,"2026-08-03"],"7":[1,"2026-08-19"],"5":[1,"2026-04-16"],"19":[3,"2026-11-03"],"1":[1,"2026-03-20"]}],
+["SNA","Sociedad Nacional de Agricultura","G",{"8":[2,"2026-05-05"],"16":[3,"2026-08-10"],"19":[1,"2026-05-19"],"4":[1,"2026-08-25"],"10":[1,"2026-05-18"],"1":[1,"2026-04-09"],"2":[1,"2026-04-10"],"24":[1,"2026-04-02"]}],
+["Copec","Copec","E",{"10":[1,"2026-04-14"],"19":[1,"2026-05-25"],"8":[1,"2026-07-23"],"23":[1,"2026-05-26"],"13":[1,"2026-05-18"],"7":[1,"2026-06-15"],"4":[1,"2026-06-26"],"24":[1,"2026-04-20"]}],
+["AMUCH","Asociación de Municipalidades de Chile, AMUCH","S",{"7":[1,"2026-06-18"],"10":[1,"2026-04-09"],"1":[1,"2026-03-31"],"16":[1,"2026-05-06"],"9":[1,"2026-07-08"],"24":[1,"2026-07-08"],"19":[1,"2026-10-22"]}],
+["CORMA","Corporación Chilena de la Madera, CORMA","G",{"7":[2,"2026-11-03"],"24":[1,"2026-10-22"],"16":[3,"2026-10-27"],"13":[1,"2026-10-09"],"8":[1,"2026-05-07"],"1":[1,"2026-03-26"]}],
+["Isla de Maipo","Municipalidad de Isla de Maipo","S",{"14":[1,"2026-08-24"],"22":[1,"2026-06-19"],"7":[1,"2026-09-24"],"13":[1,"2026-07-08"],"19":[1,"2026-08-24"],"5":[1,"2026-09-03"]}],
+["Google","Google Chile","E",{"2":[3,"2026-07-07"],"8":[1,"2026-06-25"],"23":[1,"2026-10-19"],"9":[1,"2026-05-29"],"13":[1,"2026-04-14"]}],
+["U. de Chile","Universidad de Chile","C",{"14":[2,"2026-04-15"],"22":[1,"2026-10-05"],"23":[2,"2026-06-04"],"11":[1,"2026-08-24"],"10":[1,"2026-04-02"]}],
+["AWS","Amazon Web Services Chile","E",{"2":[2,"2026-07-07"],"8":[1,"2026-04-21"],"4":[1,"2026-04-20"],"13":[1,"2026-04-21"],"23":[1,"2026-04-21"]}],
+["COPSA","COPSA A.G.","G",{"11":[1,"2026-06-05"],"8":[1,"2026-08-19"],"13":[2,"2026-08-10"],"22":[1,"2026-07-02"],"24":[1,"2026-03-23"]}],
+["ENAMA","Corporación de Profesionales Mapuche, ENAMA","C",{"16":[1,"2026-05-28"],"5":[1,"2026-08-14"],"1":[2,"2026-08-07"],"22":[1,"2026-08-13"],"23":[1,"2026-05-27"]}],
+["CChC","Cámara Chilena de la Construcción","G",{"5":[1,"2026-08-13"],"24":[1,"2026-04-15"],"22":[1,"2026-11-10"],"4":[1,"2026-03-30"],"13":[2,"2026-09-21"]}],
+["M. Libre","Mercado Libre Chile","E",{"23":[1,"2026-05-14"],"7":[2,"2026-10-01"],"4":[1,"2026-05-27"],"14":[1,"2026-10-15"],"8":[1,"2026-04-28"]}],
+["UC","Pontificia Universidad Católica de Chile","C",{"16":[1,"2026-05-18"],"10":[2,"2026-05-14"],"23":[1,"2026-06-05"],"11":[1,"2026-08-27"],"22":[1,"2026-06-16"]}],
+["CAP","CAP","E",{"7":[1,"2026-08-31"],"13":[1,"2026-08-07"],"8":[1,"2026-04-24"],"23":[1,"2026-10-08"],"2":[1,"2026-04-09"]}],
+["SQM","SQM","E",{"7":[1,"2026-04-01"],"18":[1,"2026-07-13"],"2":[1,"2026-05-27"],"4":[1,"2026-05-15"],"8":[1,"2026-04-28"]}],
+["CMPC","Empresas CMPC","E",{"2":[5,"2026-08-20"],"19":[2,"2026-06-19"],"9":[1,"2026-07-07"],"16":[2,"2026-11-24"]}],
+["Chilealim.","Chilealimentos","G",{"7":[1,"2026-10-21"],"2":[4,"2026-05-14"],"19":[1,"2026-06-18"],"16":[2,"2026-05-26"]}],
+["C. Salmón","Consejo del Salmón","G",{"19":[3,"2026-11-03"],"16":[1,"2026-06-09"],"8":[2,"2026-06-02"],"23":[1,"2026-06-11"]}],
+["Colbún","Colbún","E",{"7":[3,"2026-11-04"],"19":[1,"2026-09-04"],"4":[1,"2026-11-23"],"18":[1,"2026-06-16"]}],
+["Kimal","Conexión Kimal Lo Aguirre","E",{"7":[3,"2026-11-02"],"19":[1,"2026-08-21"],"18":[1,"2026-11-12"],"8":[1,"2026-03-25"]}],
+["LATAM","LATAM Airlines","E",{"13":[3,"2026-10-01"],"19":[1,"2026-08-07"],"24":[1,"2026-04-09"],"7":[1,"2026-09-03"]}],
+["Meta","Meta","E",{"23":[2,"2026-09-21"],"9":[2,"2026-09-22"],"2":[1,"2026-05-06"],"7":[1,"2026-04-09"]}],
+["Ree Uno","Ree Uno","E",{"1":[2,"2026-08-26"],"16":[1,"2026-05-11"],"8":[1,"2026-03-25"],"13":[1,"2026-09-04"]}],
+["SONAMI","Sociedad Nacional de Minería, SONAMI","G",{"7":[1,"2026-09-03"],"2":[1,"2026-05-20"],"18":[2,"2026-08-03"],"13":[1,"2026-08-14"]}],
+["AMSA","Antofagasta Minerals","E",{"24":[1,"2026-04-13"],"8":[1,"2026-03-25"],"19":[1,"2026-04-09"],"13":[1,"2026-07-10"]}],
+["Desalac.","Asociación Chilena de Desalinización","G",{"24":[1,"2026-04-21"],"13":[1,"2026-07-03"],"16":[1,"2026-04-27"],"19":[1,"2026-05-26"]}],
+["BHP","BHP Chile","E",{"9":[1,"2026-09-03"],"22":[1,"2026-06-03"],"18":[1,"2026-04-15"],"7":[1,"2026-11-06"]}],
+["BID","Banco Interamericano de Desarrollo","S",{"21":[1,"2026-06-17"],"24":[1,"2026-04-27"],"23":[1,"2026-09-30"],"19":[1,"2026-06-30"]}],
+["Coca-Cola","Coca-Cola de Chile","E",{"22":[1,"2026-08-31"],"19":[1,"2026-06-03"],"16":[1,"2026-08-25"],"5":[1,"2026-08-17"]}],
+["C. Minero","Consejo Minero","G",{"19":[1,"2026-04-17"],"7":[1,"2026-04-21"],"2":[1,"2026-08-10"],"4":[1,"2026-07-02"]}],
+["Nestlé","Nestlé Chile","E",{"8":[1,"2026-07-23"],"19":[1,"2026-11-23"],"10":[1,"2026-07-31"],"16":[1,"2026-11-12"]}],
+["SK","Sigdo Koppers","E",{"13":[1,"2026-10-23"],"1":[1,"2026-09-14"],"10":[1,"2026-03-27"],"4":[1,"2026-10-15"]}],
+["CNTC","Confederación Nacional del Transporte de Carga, CNTC","G",{"1":[3,"2026-09-03"],"13":[1,"2026-05-04"],"4":[2,"2026-04-08"]}],
+["Sacyr","Sacyr Chile","E",{"13":[3,"2026-09-28"],"24":[2,"2026-04-22"],"4":[1,"2026-09-14"]}],
+["AB Chile","Asociación Gremial de Alimentos y Bebidas de Chile","G",{"16":[3,"2026-09-21"],"20":[1,"2026-11-02"],"19":[1,"2026-05-15"]}],
+["Salm. Magall.","Asociación de Salmonicultores de Magallanes","G",{"1":[1,"2026-06-25"],"19":[3,"2026-11-11"],"8":[1,"2026-06-04"]}],
+["C. Médico","Colegio Médico de Chile","G",{"14":[3,"2026-08-26"],"19":[1,"2026-10-16"],"11":[1,"2026-07-03"]}],
+["Transelec","Transelec","E",{"7":[3,"2026-11-11"],"16":[1,"2026-04-10"],"18":[1,"2026-05-25"]}],
+["CCS","Cámara de Comercio de Santiago","G",{"19":[1,"2026-10-13"],"13":[2,"2026-11-12"],"23":[1,"2026-05-15"]}],
+["FENABUS","FENABUS","G",{"5":[1,"2026-05-26"],"13":[2,"2026-10-30"],"4":[1,"2026-03-26"]}],
+["FEDETUR","Federación de Empresas de Turismo de Chile","G",{"13":[2,"2026-07-17"],"8":[1,"2026-03-31"],"16":[1,"2026-05-05"]}],
+["Grenergy","Grenergy Renovables","E",{"7":[2,"2026-06-12"],"4":[1,"2026-09-14"],"8":[1,"2026-03-18"]}],
+["H. de Cristo","Hogar de Cristo","C",{"5":[1,"2026-04-16"],"10":[2,"2026-05-26"],"9":[1,"2026-03-24"]}],
+["N. Pudahuel","Sociedad Concesionaria Nuevo Pudahuel","E",{"8":[1,"2026-08-27"],"13":[2,"2026-09-09"],"24":[1,"2026-05-07"]}],
+["Teck","Teck Resources Chile","E",{"8":[2,"2026-04-16"],"19":[1,"2026-05-15"],"4":[1,"2026-05-11"]}],
+["USS","Universidad San Sebastián","C",{"11":[1,"2026-06-26"],"24":[2,"2026-10-15"],"10":[1,"2026-06-26"]}],
+["Andescan","Andescan","E",{"24":[1,"2026-04-24"],"4":[1,"2026-05-11"],"13":[1,"2026-09-14"]}],
+["ASILFA","Asociación Industrial de Laboratorios Farmacéuticos, ASILFA","G",{"2":[1,"2026-08-10"],"8":[1,"2026-06-04"],"14":[1,"2026-04-20"]}],
+["ANDESS","Asociación Nacional de Empresas de Servicios Sanitarios, ANDESS","G",{"13":[1,"2026-09-25"],"24":[1,"2026-04-09"],"19":[1,"2026-07-24"]}],
+["CREJ","Comité Representativo de las Entidades Judías de Chile","C",{"2":[1,"2026-04-01"],"24":[1,"2026-10-16"],"1":[1,"2026-04-28"]}],
+["CONAPACH","Confederación Nacional de Pescadores Artesanales de Chile, CONAPACH","G",{"8":[1,"2026-05-13"],"13":[1,"2026-08-31"],"1":[1,"2026-04-09"]}],
+["CNC","Cámara Nacional de Comercio, Servicios y Turismo","G",{"7":[1,"2026-04-04"],"23":[1,"2026-07-22"],"21":[1,"2026-07-10"]}],
+["Entel","Entel","E",{"13":[1,"2026-06-19"],"14":[1,"2026-04-21"],"23":[1,"2026-07-23"]}],
+["A. y Justicia","Fundación Amparo y Justicia","C",{"11":[1,"2026-06-11"],"14":[1,"2026-09-23"],"24":[1,"2026-07-14"]}],
+["ChileMujeres","Fundación ChileMujeres","C",{"21":[1,"2026-04-23"],"5":[1,"2026-04-16"],"11":[1,"2026-05-25"]}],
+["HIF","HIF Chile","E",{"2":[1,"2026-03-18"],"8":[1,"2026-04-24"],"7":[1,"2026-04-24"]}],
+["Lundin","Lundin Mining Chile","E",{"4":[1,"2026-04-14"],"10":[1,"2026-07-08"],"8":[1,"2026-04-14"]}],
+["xAI","SpaceXAI, X.AI LLC","E",{"13":[1,"2026-07-06"],"14":[1,"2026-08-11"],"7":[1,"2026-10-05"]}],
+["Vinos","Vinos de Chile","G",{"2":[5,"2026-05-14"],"16":[1,"2026-03-25"]}],
+["Generadoras","Asociación Gremial de Generadoras de Chile","G",{"7":[4,"2026-08-18"],"19":[1,"2026-06-05"]}],
+["Transmis.","Asociación de Transmisoras de Chile","G",{"7":[4,"2026-07-27"],"19":[1,"2026-04-24"]}],
+["CONTTRAMEN","Confederación de Taxis Colectivos y Transporte Menor, CONTTRAMEN","G",{"13":[4,"2026-10-19"],"1":[1,"2026-10-08"]}],
+["Enel","Enel Chile","E",{"18":[1,"2026-03-31"],"7":[4,"2026-11-11"]}],
+["Santander","Banco Santander Chile","E",{"4":[3,"2026-10-28"],"8":[1,"2026-06-04"]}],
+["GAM","Centro Cultural Gabriela Mistral, GAM","C",{"18":[2,"2026-10-22"],"23":[2,"2026-09-16"]}],
+["FENACOPEL","Federación Nacional de Cooperativas Eléctricas","G",{"1":[1,"2026-04-09"],"7":[3,"2026-11-11"]}],
+["SalmonChile","SalmonChile","G",{"19":[2,"2026-10-05"],"8":[2,"2026-06-02"]}],
+["Albemarle","Albemarle","E",{"13":[1,"2026-08-17"],"8":[2,"2026-08-11"]}],
+["Armasur","Armasur","G",{"1":[2,"2026-07-23"],"13":[1,"2026-08-14"]}],
+["ACHILA","Asociación Chilena de Líneas Aéreas","G",{"13":[2,"2026-11-05"],"8":[1,"2026-05-14"]}],
+["IATA","Asociación Internacional de Transporte Aéreo, IATA","G",{"13":[2,"2026-11-05"],"8":[1,"2026-05-14"]}],
+["ARCHI","Asociación de Radiodifusores de Chile, ARCHI","G",{"1":[2,"2026-10-22"],"21":[1,"2026-09-03"]}],
+["CENIA","Centro Nacional de Inteligencia Artificial","C",{"23":[2,"2026-08-05"],"2":[1,"2026-07-13"]}],
+["CNDC","Confederación Nacional de Dueños de Camiones de Chile, CNDC","G",{"4":[2,"2026-08-11"],"13":[1,"2026-05-15"]}],
+["GNL Quint.","GNL Quintero","E",{"7":[2,"2026-08-11"],"4":[1,"2026-08-12"]}],
+["IFPI","IFPI Chile, industria discográfica","G",{"23":[2,"2026-10-23"],"22":[1,"2026-04-07"]}],
+["MAE","MAE Holding Chile","E",{"7":[2,"2026-10-05"],"8":[1,"2026-05-07"]}],
+["Teleférico","Sociedad Concesionaria Teleférico Bicentenario","E",{"13":[2,"2026-10-09"],"24":[1,"2026-05-05"]}],
+["Statkraft","Statkraft Chile","E",{"8":[2,"2026-06-02"],"7":[1,"2026-04-21"]}],
+["WOM","WOM","E",{"18":[1,"2026-04-17"],"13":[2,"2026-09-11"]}],
+["WWF","World Wildlife Fund, WWF","C",{"19":[2,"2026-06-05"],"16":[1,"2026-06-08"]}],
+["AES Andes","AES Andes","E",{"7":[1,"2026-04-02"],"4":[1,"2026-03-31"]}],
+["ANEF","Agrupación Nacional de Empleados Fiscales, ANEF","T",{"5":[1,"2026-04-23"],"11":[1,"2026-09-04"]}],
+["Anglo Am.","Anglo American Sur","E",{"8":[1,"2026-03-26"],"24":[1,"2026-05-04"]}],
+["Asimet","Asimet","G",{"2":[1,"2026-07-29"],"8":[1,"2026-04-28"]}],
+["Biomasa","Asociación Chilena de Biomasa","G",{"16":[1,"2026-10-27"],"7":[1,"2026-06-25"]}],
+["AChM","Asociación Chilena de Municipalidades","S",{"10":[1,"2026-03-25"],"19":[1,"2026-06-08"]}],
+["Data Centers","Asociación Gremial Chilena de Data Centers","G",{"7":[1,"2026-04-23"],"18":[1,"2026-07-14"]}],
+["ANAC","Asociación Nacional Automotriz de Chile, ANAC","G",{"7":[1,"2026-03-27"],"19":[1,"2026-05-25"]}],
+["Agr. Malleco","Asociación de Agricultores de Malleco","G",{"16":[1,"2026-03-27"],"9":[1,"2026-03-26"]}],
+["Asegurad.","Asociación de Aseguradores de Chile","G",{"8":[1,"2026-07-31"],"5":[1,"2026-08-20"]}],
+["ABIF","Asociación de Bancos e Instituciones Financieras, ABIF","G",{"4":[1,"2026-08-21"],"11":[1,"2026-11-12"]}],
+["AOA","Asociación de Oficinas de Arquitectos","G",{"16":[1,"2026-06-18"],"13":[1,"2026-05-05"]}],
+["Bomberos","Bomberos de Chile","C",{"18":[1,"2026-04-14"],"20":[1,"2026-09-23"]}],
+["CCU","CCU","E",{"19":[1,"2026-06-12"],"22":[1,"2026-07-22"]}],
+["Caja Andes","Caja de Compensación Los Andes","C",{"23":[1,"2026-11-02"],"22":[1,"2026-06-04"]}],
+["CUT","Central Unitaria de Trabajadores, CUT","T",{"4":[1,"2026-04-17"],"10":[1,"2026-04-24"]}],
+["AB InBev","Cervecería Chile","E",{"19":[1,"2026-04-16"],"20":[1,"2026-11-04"]}],
+["ChileTransp.","ChileTransportes","G",{"13":[1,"2026-04-09"],"4":[1,"2026-03-23"]}],
+["Claro","Claro Chile","E",{"23":[1,"2026-06-11"],"13":[1,"2026-07-13"]}],
+["Nevada","Compañía Minera Nevada","E",{"4":[1,"2026-05-09"],"8":[1,"2026-04-15"]}],
+["C. Palestina","Comunidad Palestina de Chile","C",{"2":[1,"2026-04-01"],"1":[1,"2026-08-07"]}],
+["Org. Solid.","Comunidad de Organizaciones Solidarias","C",{"14":[1,"2026-08-13"],"5":[1,"2026-08-24"]}],
+["CPI","Consejo de Políticas de Infraestructura, CPI","C",{"19":[1,"2026-07-10"],"16":[1,"2026-10-19"]}],
+["Copelec","Cooperativa Eléctrica de Chillán","E",{"7":[1,"2026-06-12"],"16":[1,"2026-04-16"]}],
+["CIP","Copenhagen Infrastructure Partners","E",{"7":[1,"2026-06-23"],"18":[1,"2026-07-08"]}],
+["E. Mapocho","Corporación Cultural de la Estación Mapocho","C",{"18":[1,"2026-04-17"],"22":[1,"2026-08-04"]}],
+["E. tu Mente","Corporación Emprende Tu Mente","C",{"18":[1,"2026-08-24"],"22":[1,"2026-08-25"]}],
+["La Esperanza","Corporación La Esperanza","C",{"1":[1,"2026-03-30"],"18":[1,"2026-11-09"]}],
+["C. Comerc.","Cámara Chilena de Centros Comerciales","G",{"8":[1,"2026-07-23"],"5":[1,"2026-03-26"]}],
+["CAMPORT","Cámara Marítima y Portuaria de Chile","G",{"13":[1,"2026-04-01"],"16":[1,"2026-06-25"]}],
+["CAMACOES","Cámara Oficial Española de Comercio en Chile","G",{"5":[1,"2026-07-01"],"13":[1,"2026-08-19"]}],
+["EIG","EIG Global Energy Partners","E",{"4":[1,"2026-08-12"],"7":[1,"2026-08-11"]}],
+["EnergyX","EnergyX Chile, Black Giant","E",{"2":[1,"2026-04-09"],"8":[1,"2026-08-21"]}],
+["Engie","Engie Energía Chile","E",{"7":[1,"2026-11-23"],"18":[1,"2026-05-25"]}],
+["Agrichile","Frutícola Agrichile","E",{"8":[1,"2026-05-05"],"16":[1,"2026-05-05"]}],
+["Aitué","Fundación Aitué","C",{"1":[1,"2026-05-08"],"18":[1,"2026-03-27"]}],
+["A. y Solid.","Fundación Arte y Solidaridad","C",{"18":[1,"2026-05-18"],"22":[1,"2026-06-03"]}],
+["Discapac.","Fundación Chilena para la Discapacidad","C",{"23":[1,"2026-04-21"],"18":[1,"2026-04-14"]}],
+["Data Obs.","Fundación Data Observatory","C",{"8":[1,"2026-05-07"],"23":[1,"2026-05-15"]}],
+["Deportistas","Fundación Deportistas por un Sueño","C",{"1":[1,"2026-08-07"],"20":[1,"2026-10-28"]}],
+["C. Futuro","Fundación Encuentros del Futuro, Congreso Futuro","C",{"2":[1,"2026-07-13"],"4":[1,"2026-03-27"]}],
+["Ronda","Fundación Ronda","C",{"21":[1,"2026-06-12"],"7":[1,"2026-08-05"]}],
+["T. a Mil","Fundación Teatro a Mil","C",{"10":[1,"2026-04-02"],"22":[1,"2026-09-23"]}],
+["Gold Fields","Gold Fields Salares Norte","E",{"10":[1,"2026-09-10"],"8":[1,"2026-03-12"]}],
+["ITI","Information Technology Industry Council, ITI","G",{"13":[1,"2026-04-21"],"23":[1,"2026-04-21"]}],
+["Interexpo","Interexpo Exposiciones","E",{"19":[1,"2026-06-08"],"13":[1,"2026-06-19"]}],
+["Metro","Metro de Santiago","S",{"22":[1,"2026-06-09"],"19":[1,"2026-06-19"]}],
+["Freeport","Minera Freeport-McMoRan South America","E",{"8":[1,"2026-03-19"],"21":[1,"2026-07-09"]}],
+["Mitsui","Mitsui Chile","E",{"13":[1,"2026-09-04"],"8":[1,"2026-11-12"]}],
+["El Carmen","Municipalidad de El Carmen","S",{"11":[1,"2026-07-09"],"16":[1,"2026-05-14"]}],
+["S. Bernardo","Municipalidad de San Bernardo","S",{"14":[1,"2026-08-06"],"10":[1,"2026-04-27"]}],
+["Novandino","Novandino Litio","E",{"16":[1,"2026-07-24"],"13":[1,"2026-08-24"]}],
+["Nvidia","Nvidia","E",{"2":[1,"2026-05-05"],"23":[1,"2026-05-05"]}],
+["N. Buscamos","ONG Nos Buscamos","C",{"9":[1,"2026-06-24"],"11":[1,"2026-09-15"]}],
+["Samsung","Samsung Electronics Chile","E",{"23":[1,"2026-03-30"],"7":[1,"2026-04-10"]}],
+["Sonnedix","Sonnedix Chile","E",{"1":[1,"2026-06-11"],"7":[1,"2026-04-10"]}],
+["Telefónica","Telefónica","E",{"13":[1,"2026-04-10"],"10":[1,"2026-04-10"]}],
+["Toyota","Toyota Chile","E",{"7":[1,"2026-04-02"],"19":[1,"2026-04-29"]}],
+["U. G. Mistral","Universidad Gabriela Mistral","C",{"10":[1,"2026-03-30"],"22":[1,"2026-06-25"]}],
+["U. de Talca","Universidad de Talca","C",{"16":[1,"2026-06-26"],"10":[1,"2026-06-11"]}],
+["Viento Azul","Viento Azul Biobío","E",{"7":[1,"2026-04-15"],"8":[1,"2026-04-16"]}],
+["AquaChile","AquaChile","E",{"2":[7,"2026-08-05"]}],
+["Frutas","Frutas de Chile","G",{"2":[6,"2026-07-09"]}],
+["Asociación de Empresas Eléctricas AG","Asociación de Empresas Eléctricas AG","",{"7":[5,"2026-09-07"]}],
+["Colegio de Profesoras y Profesores de Chile","Colegio de Profesoras y Profesores de Chile","",{"10":[4,"2026-10-29"]}],
+["Cta","Cta","",{"23":[4,"2026-09-09"]}],
+["Agorechi","Agorechi","",{"1":[3,"2026-06-09"]}],
+["Asoc. Nac. de Fabricantes e Importadores de Productos Fitosanitarios Agrícolas Afipa AG","Asoc. Nac. de Fabricantes e Importadores de Productos Fitosanitarios Agrícolas Afipa AG","",{"16":[3,"2026-09-10"]}],
+["Asociación Chilena de Empresas de Tecnologías de Información A.G. - Acti A.G.","Asociación Chilena de Empresas de Tecnologías de Información A.G. - Acti A.G.","",{"23":[3,"2026-10-08"]}],
+["Buses del Gran Valparaiso S.A.","Buses del Gran Valparaiso S.A.","",{"13":[3,"2026-05-18"]}],
+["Fundación Inversión Cultural","Fundación Inversión Cultural","",{"22":[3,"2026-05-12"]}],
+["MetLife","MetLife","E",{"2":[3,"2026-07-09"]}],
+["Mitsubishi","Mitsubishi","E",{"2":[3,"2026-08-28"]}],
+["Viña Bus S.A","Viña Bus S.A","",{"13":[3,"2026-05-18"]}],
+["ABI A.G. Asociación de Buses Interprovinciales, Internacionales e Industriales","ABI A.G. Asociación de Buses Interprovinciales, Internacionales e Industriales","",{"13":[2,"2026-10-22"]}],
+["Agro Corteva Chile S.A","Agro Corteva Chile S.A","",{"16":[2,"2026-05-26"]}],
+["Anpros A.G.","Anpros A.G.","",{"16":[2,"2026-04-29"]}],
+["Asesorias y servicios Kyklos Spa","Asesorias y servicios Kyklos Spa","",{"19":[2,"2026-11-23"]}],
+["Asociacion Nacional de Magistrados del Poder Judicial de Chile","Asociacion Nacional de Magistrados del Poder Judicial de Chile","",{"11":[2,"2026-08-12"]}],
+["Asociación Chilena de Energía Solar AG","Asociación Chilena de Energía Solar AG","",{"7":[2,"2026-10-19"]}],
+["Asociación Gremial de Clientes Eléctricos No Regulados AG","Asociación Gremial de Clientes Eléctricos No Regulados AG","",{"7":[2,"2026-07-27"]}],
+["Asociación Gremial de Productores de Huevos de Chile – Chilehuevos","Asociación Gremial de Productores de Huevos de Chile – Chilehuevos","",{"16":[2,"2026-07-31"]}],
+["Asociación de Empresas Consultoras de Ingeniería de Chile A.G","Asociación de Empresas Consultoras de Ingeniería de Chile A.G","",{"13":[2,"2026-05-07"]}],
+["Asociación de Isapres de Chile","Asociación de Isapres de Chile","",{"14":[2,"2026-08-05"]}],
+["Asociación de Librerías Interdependientes de Chile","Asociación de Librerías Interdependientes de Chile","",{"22":[2,"2026-10-05"]}],
+["BYD Chile SpA","BYD Chile SpA","",{"7":[2,"2026-08-03"]}],
+["ARCATEL","Canales Regionales de Televisión, ARCATEL","G",{"1":[2,"2026-07-07"]}],
+["Chile Arte Contemporaneo","Chile Arte Contemporaneo","",{"22":[2,"2026-09-09"]}],
+["ChileBio","ChileBio","",{"16":[2,"2026-03-26"]}],
+["Colegio de Químico- Farmacéuticos de Chile","Colegio de Químico- Farmacéuticos de Chile","",{"14":[2,"2026-11-03"]}],
+["Consejo de Rectores","Consejo de Rectores","",{"23":[2,"2026-04-10"]}],
+["Consorcio de Salud Santiago Oriente S.A","Consorcio de Salud Santiago Oriente S.A","",{"24":[2,"2026-05-19"]}],
+["Corporación de Universidades Privadas","Corporación de Universidades Privadas","",{"10":[2,"2026-08-06"]}],
+["Cámara de la Innovación Farmacéutica de Chile","Cámara de la Innovación Farmacéutica de Chile","",{"14":[2,"2026-11-10"]}],
+["Editoriales de Chile","Editoriales de Chile","",{"22":[2,"2026-10-05"]}],
+["ElevenLabs","ElevenLabs","",{"23":[2,"2026-11-11"]}],
+["EnorChile S.A","EnorChile S.A","",{"7":[2,"2026-06-18"]}],
+["Ferrocarril del Pacífico S.A","Ferrocarril del Pacífico S.A","",{"13":[2,"2026-11-09"]}],
+["Fide","Fide","",{"10":[2,"2026-09-10"]}],
+["Fundación Colunga","Fundación Colunga","",{"9":[2,"2026-10-20"]}],
+["Fundación Educacional Oportunidad","Fundación Educacional Oportunidad","",{"10":[2,"2026-05-08"]}],
+["Fundación Educacional Súmate","Fundación Educacional Súmate","",{"10":[2,"2026-05-26"]}],
+["Fundación Fondo Naturaleza Chile","Fundación Fondo Naturaleza Chile","",{"19":[2,"2026-10-14"]}],
+["Grupo Costanera SpA","Grupo Costanera SpA","",{"13":[2,"2026-09-14"]}],
+["Grupo Evans","Grupo Evans","",{"7":[2,"2026-08-25"]}],
+["Methanex Chile SpA","Methanex Chile SpA","",{"7":[2,"2026-10-20"]}],
+["Metrogas S.A","Metrogas S.A","",{"7":[2,"2026-06-19"]}],
+["Municipalidad de San Nicolas","Municipalidad de San Nicolas","",{"10":[2,"2026-11-09"]}],
+["Quintero Energía SpA","Quintero Energía SpA","",{"7":[2,"2026-11-02"]}],
+["Sociedad Austral de Electricidad S.A","Sociedad Austral de Electricidad S.A","",{"7":[2,"2026-08-13"]}],
+["Sociedad Chilena de Autores e Interpretes Musicales","Sociedad Chilena de Autores e Interpretes Musicales","",{"22":[2,"2026-04-07"]}],
+["Survias S.A.","Survias S.A.","",{"24":[2,"2026-05-06"]}],
+["The Nature Conservancy","The Nature Conservancy","",{"19":[2,"2026-06-05"]}],
+["The Pew Charitable Trusts","The Pew Charitable Trusts","",{"19":[2,"2026-07-24"]}],
+["Táctica Abogados Consultores Limitada","Táctica Abogados Consultores Limitada","",{"7":[2,"2026-08-11"]}],
+["ADG Chile","ADG Chile","",{"22":[1,"2026-05-12"]}],
+["AG Cuesta cardone","AG Cuesta cardone","",{"18":[1,"2026-08-19"]}],
+["ASOE Chile Diez SpA","ASOE Chile Diez SpA","",{"8":[1,"2026-05-07"]}],
+["Abastible S.A","Abastible S.A","",{"7":[1,"2026-04-01"]}],
+["Academia Divino Maestro","Academia Divino Maestro","",{"10":[1,"2026-07-14"]}],
+["Academia de Cine de Chile","Academia de Cine de Chile","",{"22":[1,"2026-08-12"]}],
+["Acciona Construcción S.A. Agencia Chile","Acciona Construcción S.A. Agencia Chile","",{"13":[1,"2026-06-22"]}],
+["Acciona Energía Chile Holdings S.A","Acciona Energía Chile Holdings S.A","",{"7":[1,"2026-03-30"]}],
+["Aceros AZA S.A","Aceros AZA S.A","",{"19":[1,"2026-08-10"]}],
+["Adiac","Adiac","",{"16":[1,"2026-05-19"]}],
+["Adimech","Adimech","",{"14":[1,"2026-06-17"]}],
+["Aefen","Aefen","",{"10":[1,"2026-04-27"]}],
+["Aerovias Dap S.A.","Aerovias Dap S.A.","",{"2":[1,"2026-03-18"]}],
+["Agrupacion Cultural Festival de Cine Caverna Benavides","Agrupacion Cultural Festival de Cine Caverna Benavides","",{"22":[1,"2026-04-13"]}],
+["Aguas Nuevas S.A","Aguas Nuevas S.A","",{"8":[1,"2026-06-04"]}],
+["Air Liquide Chile S.A","Air Liquide Chile S.A","",{"14":[1,"2026-10-07"]}],
+["Airbus Chile SpA","Airbus Chile SpA","",{"23":[1,"2026-05-27"]}],
+["Almasport Chile","Almasport Chile","",{"20":[1,"2026-10-29"]}],
+["Alstom Chile S.A.","Alstom Chile S.A.","",{"13":[1,"2026-08-27"]}],
+["Amazon Kuiper Chile SpA","Amazon Kuiper Chile SpA","",{"22":[1,"2026-10-29"]}],
+["Andes Mainstream SpA","Andes Mainstream SpA","",{"7":[1,"2026-04-21"]}],
+["Andex Minerals Chile SPA","Andex Minerals Chile SPA","",{"16":[1,"2026-05-08"]}],
+["Anesco Chile","Anesco Chile","",{"7":[1,"2026-06-23"]}],
+["Anir A. G","Anir A. G","",{"19":[1,"2026-06-08"]}],
+["Aprimin","Aprimin","",{"8":[1,"2026-04-14"]}],
+["Aprobosque A.G.","Aprobosque A.G.","",{"16":[1,"2026-10-27"]}],
+["Aprojunji","Aprojunji","",{"10":[1,"2026-03-24"]}],
+["Arroyo Energy Investment Partners Chile Limitada","Arroyo Energy Investment Partners Chile Limitada","",{"7":[1,"2026-07-06"]}],
+["Asesorías Colliers Prosin","Asesorías Colliers Prosin","",{"18":[1,"2026-07-01"]}],
+["Asociacion Chilena de Ganaderia Regenerativa","Asociacion Chilena de Ganaderia Regenerativa","",{"16":[1,"2026-05-13"]}],
+["Asociacion Gremial Antarctic - Punta Arenas - Logistics, Apal A.G.","Asociacion Gremial Antarctic - Punta Arenas - Logistics, Apal A.G.","",{"2":[1,"2026-03-18"]}],
+["Asociacion Gremial de Mujeres del Agro","Asociacion Gremial de Mujeres del Agro","",{"16":[1,"2026-04-14"]}],
+["Asociacion Gremial de Viveros Frutales de Chile","Asociacion Gremial de Viveros Frutales de Chile","",{"16":[1,"2026-03-19"]}],
+["Asociacion Movimiento Nacional Recicladores de Chile","Asociacion Movimiento Nacional Recicladores de Chile","",{"19":[1,"2026-08-24"]}],
+["Asociacion Nacional De Receptores","Asociacion Nacional De Receptores","",{"11":[1,"2026-06-18"]}],
+["Asociacion Nacional de Mujeres Periodistas de Chile A.G.","Asociacion Nacional de Mujeres Periodistas de Chile A.G.","",{"22":[1,"2026-04-29"]}],
+["Asociacion de Educadores de Chile A.G","Asociacion de Educadores de Chile A.G","",{"10":[1,"2026-04-01"]}],
+["Asociacion de Procesadores de Avena","Asociacion de Procesadores de Avena","",{"16":[1,"2026-06-15"]}],
+["Asociacion de educadores de Chile A. G","Asociacion de educadores de Chile A. G","",{"10":[1,"2026-10-22"]}],
+["Asociacion gremial comite del avellano europeo","Asociacion gremial comite del avellano europeo","",{"16":[1,"2026-06-11"]}],
+["Asociación Chilena de Comercializadores de Energía, ACEN","Asociación Chilena de Comercializadores de Energía, ACEN","",{"7":[1,"2026-04-23"]}],
+["Asociación Chilena de Energías Renovables y Almacenamiento","Asociación Chilena de Energías Renovables y Almacenamiento","",{"7":[1,"2026-03-31"]}],
+["Asociación Chilena de Hidrógeno AG.- H2Chile","Asociación Chilena de Hidrógeno AG.- H2Chile","",{"7":[1,"2026-04-10"]}],
+["Asociación Chilena de Venture Capital","Asociación Chilena de Venture Capital","",{"23":[1,"2026-06-10"]}],
+["Asociación Chilena del Espacio A.G","Asociación Chilena del Espacio A.G","",{"23":[1,"2026-04-15"]}],
+["Asociación Gremial Pyme Camionera","Asociación Gremial Pyme Camionera","",{"4":[1,"2026-06-17"]}],
+["Asociación Gremial de Dueños de Camiones de Punta Arenas","Asociación Gremial de Dueños de Camiones de Punta Arenas","",{"1":[1,"2026-07-23"]}],
+["Asociación Gremial de Empresas Productoras de Entretenimiento y cultura (AGEPEC)","Asociación Gremial de Empresas Productoras de Entretenimiento y cultura (AGEPEC)","",{"20":[1,"2026-09-30"]}],
+["Asociación Gremial de Fabricantes y Distribuidores de Licores y Bebidas Espirituosas de Chile A.G","Asociación Gremial de Fabricantes y Distribuidores de Licores y Bebidas Espirituosas de Chile A.G","",{"16":[1,"2026-05-08"]}],
+["Asociación Gremial de Industriales del Plástico","Asociación Gremial de Industriales del Plástico","",{"19":[1,"2026-04-28"]}],
+["Asociación Gremial de Molineros del Centro AG","Asociación Gremial de Molineros del Centro AG","",{"16":[1,"2026-05-20"]}],
+["Asociación Gremial de Mujeres en Energía de Chile","Asociación Gremial de Mujeres en Energía de Chile","",{"7":[1,"2026-06-15"]}],
+["Asociación Gremial de Productores de Aceite de Oliva CHILEOLIVA","Asociación Gremial de Productores de Aceite de Oliva CHILEOLIVA","",{"16":[1,"2026-09-25"]}],
+["Asociación Gremial de Productores y Exportadores de Hortalizas de Chile","Asociación Gremial de Productores y Exportadores de Hortalizas de Chile","",{"16":[1,"2026-03-19"]}],
+["Asociación Gremial de Sostenedores Mapuche ASOMA","Asociación Gremial de Sostenedores Mapuche ASOMA","",{"10":[1,"2026-05-25"]}],
+["Asociación Logística de Chile A.G","Asociación Logística de Chile A.G","",{"13":[1,"2026-07-03"]}],
+["Asociación Nacional de Consejeros Regionales","Asociación Nacional de Consejeros Regionales","",{"1":[1,"2026-05-07"]}],
+["Asociación Nacional de Consejeros Técnicos del Poder Judicial de Chile","Asociación Nacional de Consejeros Técnicos del Poder Judicial de Chile","",{"11":[1,"2026-07-27"]}],
+["Asociación Nacional de Cooperativas de Chile","Asociación Nacional de Cooperativas de Chile","",{"8":[1,"2026-04-09"]}],
+["Asociación Nacional de Fiscales","Asociación Nacional de Fiscales","",{"11":[1,"2026-04-29"]}],
+["Asociación Nacional de Funcionarios de la Junta Nacional de Jardines Infantiles AJUNJI","Asociación Nacional de Funcionarios de la Junta Nacional de Jardines Infantiles AJUNJI","",{"10":[1,"2026-04-02"]}],
+["Asociación Nacional de Industriales de Cecinas","Asociación Nacional de Industriales de Cecinas","",{"16":[1,"2026-08-03"]}],
+["Asociación Nacional de Mujeres Rurales e Indigenas, Anamuri","Asociación Nacional de Mujeres Rurales e Indigenas, Anamuri","",{"16":[1,"2026-09-16"]}],
+["Asociación Nacional de Profesionales Administración del Poder Judicial APRAJUD","Asociación Nacional de Profesionales Administración del Poder Judicial APRAJUD","",{"11":[1,"2026-05-14"]}],
+["Asociación Padres Acondroplasia Chile","Asociación Padres Acondroplasia Chile","",{"14":[1,"2026-09-25"]}],
+["Asociación Red por un Chile Que Lee","Asociación Red por un Chile Que Lee","",{"10":[1,"2026-04-20"]}],
+["Asociación chilena de empresas de telecomunicaciones","Asociación chilena de empresas de telecomunicaciones","",{"13":[1,"2026-04-17"]}],
+["Asociación de Canalistas Sociedad del Canal de Maipo","Asociación de Canalistas Sociedad del Canal de Maipo","",{"16":[1,"2026-05-07"]}],
+["ADVS","Asociación de Desarrolladores de Viviendas Sociales, ADVS","G",{"8":[1,"2026-07-07"]}],
+["Asociación de Empresas de Gas Natural A.G","Asociación de Empresas de Gas Natural A.G","",{"7":[1,"2026-03-26"]}],
+["Asociación de Empresas de Innovación Financiera de Chile A.G","Asociación de Empresas de Innovación Financiera de Chile A.G","",{"23":[1,"2026-06-03"]}],
+["Asociación de Empresas y Profesionales para el Medio Ambiente","Asociación de Empresas y Profesionales para el Medio Ambiente","",{"19":[1,"2026-07-10"]}],
+["Asociación de Exportadores de Carne de Chile CHILECARNE","Asociación de Exportadores de Carne de Chile CHILECARNE","",{"16":[1,"2026-03-23"]}],
+["Asociación de Funcionarios de la Agencia de Calidad de la Educación","Asociación de Funcionarios de la Agencia de Calidad de la Educación","",{"10":[1,"2026-05-26"]}],
+["Asociación de Guías y Scouts de Chile","Asociación de Guías y Scouts de Chile","",{"10":[1,"2026-10-13"]}],
+["Asociación de Municipalidades de la Provincia del Choapa","Asociación de Municipalidades de la Provincia del Choapa","",{"10":[1,"2026-11-02"]}],
+["Asociación de Productores de Cine y Televisión","Asociación de Productores de Cine y Televisión","",{"22":[1,"2026-07-02"]}],
+["Asociación de Productores de Pisco AG","Asociación de Productores de Pisco AG","",{"16":[1,"2026-05-14"]}],
+["Asociación de Productores de envases y embalajes de sustancias peligrosas yo agroindustriales CampoLimpio","Asociación de Productores de envases y embalajes de sustancias peligrosas yo agroindustriales CampoLimpio","",{"16":[1,"2026-05-26"]}],
+["Asociación gremial H2 Antofagasta A.G","Asociación gremial H2 Antofagasta A.G","",{"7":[1,"2026-03-23"]}],
+["Asociación sin fines de lucro Epistemonikos","Asociación sin fines de lucro Epistemonikos","",{"14":[1,"2026-08-14"]}],
+["Asodibiobio","Asodibiobio","",{"14":[1,"2026-07-13"]}],
+["Automotores Gildemeister SpA","Automotores Gildemeister SpA","",{"7":[1,"2026-11-03"]}],
+["Avenir Solar Energy Chile SpA","Avenir Solar Energy Chile SpA","",{"7":[1,"2026-07-28"]}],
+["Banco Bilbao Vizcaya Argentaria Chile","Banco Bilbao Vizcaya Argentaria Chile","",{"4":[1,"2026-09-15"]}],
+["Beler S.A.","Beler S.A.","",{"7":[1,"2026-04-24"]}],
+["Besalco Energía Renovable S.A","Besalco Energía Renovable S.A","",{"7":[1,"2026-06-19"]}],
+["Betterfly Chile SpA","Betterfly Chile SpA","",{"23":[1,"2026-05-13"]}],
+["Brisa Auto","Brisa Auto","",{"13":[1,"2026-11-18"]}],
+["British American Tobacco Chile Operaciones S.A","British American Tobacco Chile Operaciones S.A","",{"8":[1,"2026-05-25"]}],
+["CGE","CGE, Compañía General de Electricidad","E",{"7":[1,"2026-05-28"]}],
+["CLAPES UC","CLAPES UC","C",{"11":[1,"2026-08-25"]}],
+["CMPC Pulp SpA","CMPC Pulp SpA","",{"16":[1,"2026-10-27"]}],
+["Cencosud Shopping S.A","Cencosud Shopping S.A","",{"13":[1,"2026-11-13"]}],
+["Central Bombeo Atacama SpA","Central Bombeo Atacama SpA","",{"7":[1,"2026-08-03"]}],
+["Centro Cristiano Servicio Evangelico","Centro Cristiano Servicio Evangelico","",{"18":[1,"2026-03-25"]}],
+["Centro Cultural Gran Circo Teatro","Centro Cultural Gran Circo Teatro","",{"22":[1,"2026-10-27"]}],
+["Centro Nacional en Sistemas de Información en Salud – CENS","Centro Nacional en Sistemas de Información en Salud – CENS","",{"14":[1,"2026-08-14"]}],
+["Centro de Servicios Compartidos Reserva Cerro Paine Limitada","Centro de Servicios Compartidos Reserva Cerro Paine Limitada","",{"18":[1,"2026-10-09"]}],
+["Cerro Blanco SpA","Cerro Blanco SpA","",{"8":[1,"2026-08-21"]}],
+["Cerro Dominador CSP S.A","Cerro Dominador CSP S.A","",{"7":[1,"2026-05-29"]}],
+["Chile Ships Services SpA","Chile Ships Services SpA","",{"2":[1,"2026-03-18"]}],
+["Chilenut AG","Chilenut AG","",{"16":[1,"2026-04-30"]}],
+["China Harbour Engineering Company Limited Agencia en Chile","China Harbour Engineering Company Limited Agencia en Chile","",{"13":[1,"2026-05-05"]}],
+["Cigre S.A.","Cigre S.A.","",{"7":[1,"2026-09-22"]}],
+["Club de Ajedrez de Chile","Club de Ajedrez de Chile","",{"22":[1,"2026-10-06"]}],
+["Coaniquem","Coaniquem","",{"5":[1,"2026-03-31"]}],
+["Colegio De Secretarios Abogados De Policia Local","Colegio De Secretarios Abogados De Policia Local","",{"11":[1,"2026-07-28"]}],
+["Colegio Ingenieros Alimentos de Chile CIACH A.G","Colegio Ingenieros Alimentos de Chile CIACH A.G","",{"18":[1,"2026-05-04"]}],
+["Colegio de Arquitectos de Chile A.G","Colegio de Arquitectos de Chile A.G","",{"22":[1,"2026-10-15"]}],
+["Colegio de Cirujano Dentistas de Chile A.G","Colegio de Cirujano Dentistas de Chile A.G","",{"14":[1,"2026-05-07"]}],
+["Colegio de Ingenieros Agronomos de Chile","Colegio de Ingenieros Agronomos de Chile","",{"16":[1,"2026-03-17"]}],
+["Colegio de Ingenieros de Chile A.G","Colegio de Ingenieros de Chile A.G","",{"13":[1,"2026-10-09"]}],
+["Colegio de Kinesiólogos de Chile","Colegio de Kinesiólogos de Chile","",{"14":[1,"2026-04-20"]}],
+["Colegio de Mediadores de Chile A.G","Colegio de Mediadores de Chile A.G","",{"11":[1,"2026-06-05"]}],
+["Colegio de Tecnicos Paramedicos de Chile A.G.","Colegio de Tecnicos Paramedicos de Chile A.G.","",{"14":[1,"2026-05-28"]}],
+["Colegio de Tecnólogos Médicos de Chile A.G","Colegio de Tecnólogos Médicos de Chile A.G","",{"14":[1,"2026-04-16"]}],
+["Colegio de Traductores e Intérpretes de Chile A. G","Colegio de Traductores e Intérpretes de Chile A. G","",{"22":[1,"2026-08-13"]}],
+["Comercializadora y Servicios de Locomoción Colectiva San Pedro S.A","Comercializadora y Servicios de Locomoción Colectiva San Pedro S.A","",{"13":[1,"2026-10-06"]}],
+["Comisión para el Intercambio Educativo entre Chile y los Estados Unidos de América","Comisión para el Intercambio Educativo entre Chile y los Estados Unidos de América","",{"23":[1,"2026-08-18"]}],
+["Comite de Paltas de Chile A.G","Comite de Paltas de Chile A.G","",{"16":[1,"2026-04-07"]}],
+["Compañía Minera Doña Inés de Collahuasi SCM","Compañía Minera Doña Inés de Collahuasi SCM","",{"8":[1,"2026-08-03"]}],
+["Compañía Minera Tres Valles","Compañía Minera Tres Valles","",{"7":[1,"2026-04-13"]}],
+["Compañía Minera del Pacífico S.A","Compañía Minera del Pacífico S.A","",{"19":[1,"2026-07-02"]}],
+["C. Mujer","Comunidad Mujer","C",{"21":[1,"2026-04-29"]}],
+["Conacem","Conacem","",{"14":[1,"2026-06-24"]}],
+["Conductividad Austral Ltda","Conductividad Austral Ltda","",{"13":[1,"2026-11-27"]}],
+["Conecta 17 S.A","Conecta 17 S.A","",{"13":[1,"2026-08-07"]}],
+["Confederacion Nacional de la Agricultura Familiar Campesina La Voz del Campo A.G","Confederacion Nacional de la Agricultura Familiar Campesina La Voz del Campo A.G","",{"16":[1,"2026-04-14"]}],
+["Confederación de Canalistas de Chile","Confederación de Canalistas de Chile","",{"16":[1,"2026-05-25"]}],
+["Consejo de Inst. Profesionales y Centros de Formacion Tecnica Acred. A.G.","Consejo de Inst. Profesionales y Centros de Formacion Tecnica Acred. A.G.","",{"23":[1,"2026-09-11"]}],
+["Consorcio Puente Chacao S.A","Consorcio Puente Chacao S.A","",{"24":[1,"2026-03-15"]}],
+["Constructora Asfalcura SpA","Constructora Asfalcura SpA","",{"13":[1,"2026-09-10"]}],
+["Constructora Pyl SpA","Constructora Pyl SpA","",{"7":[1,"2026-05-18"]}],
+["Constructora San José S.A. Agencia en Chile","Constructora San José S.A. Agencia en Chile","",{"24":[1,"2026-05-15"]}],
+["Consulting And Energy Ltda.","Consulting And Energy Ltda.","",{"7":[1,"2026-10-13"]}],
+["Cooperativa Eléctrica de San Pedro de Atacama","Cooperativa Eléctrica de San Pedro de Atacama","",{"7":[1,"2026-04-01"]}],
+["Coordinadora Nacional de Colegios Particulares y Particulares Subvencionados de Chile","Coordinadora Nacional de Colegios Particulares y Particulares Subvencionados de Chile","",{"20":[1,"2026-09-23"]}],
+["Coprad","Coprad","",{"14":[1,"2026-08-20"]}],
+["Corinto Solar SpA","Corinto Solar SpA","",{"7":[1,"2026-08-25"]}],
+["Corporacion Cultural y de Extensión de la Ilustre Municipalidad de Constitucion","Corporacion Cultural y de Extensión de la Ilustre Municipalidad de Constitucion","",{"22":[1,"2026-06-04"]}],
+["Corporacion de Facultades de Ingeniería de Chile","Corporacion de Facultades de Ingeniería de Chile","",{"10":[1,"2026-04-13"]}],
+["Corporación Consorcio Lechero","Corporación Consorcio Lechero","",{"16":[1,"2026-03-24"]}],
+["Corporación Cultiva","Corporación Cultiva","",{"19":[1,"2026-09-14"]}],
+["Corporación Cultural Filarmónica Lago Llanquihue","Corporación Cultural Filarmónica Lago Llanquihue","",{"22":[1,"2026-11-12"]}],
+["Corporación Cultural MetroArte","Corporación Cultural MetroArte","",{"22":[1,"2026-06-09"]}],
+["Corporación FAME Chile","Corporación FAME Chile","",{"14":[1,"2026-05-11"]}],
+["Corporación Familia Miastenia Gravis Chile","Corporación Familia Miastenia Gravis Chile","",{"14":[1,"2026-08-27"]}],
+["Corporación Giro Todos Reciclamos","Corporación Giro Todos Reciclamos","",{"19":[1,"2026-09-14"]}],
+["Corporación Humanas","Corporación Humanas","",{"21":[1,"2026-10-06"]}],
+["Corporación Movimiento Unitario Campesino y Etnias de Chile MUCECH","Corporación Movimiento Unitario Campesino y Etnias de Chile MUCECH","",{"16":[1,"2026-05-19"]}],
+["Corporación Nacional de Colegios Particulares de Chile","Corporación Nacional de Colegios Particulares de Chile","",{"10":[1,"2026-06-23"]}],
+["Corporación Pro Basílica Santuario Nacional de Maipú","Corporación Pro Basílica Santuario Nacional de Maipú","",{"22":[1,"2026-11-03"]}],
+["Corporación Red de Alimentos","Corporación Red de Alimentos","",{"9":[1,"2026-07-28"]}],
+["Corporación Red de Observadores de Aves de Chile","Corporación Red de Observadores de Aves de Chile","",{"19":[1,"2026-06-11"]}],
+["Corporación Sistema Colectivo de Gestion de Envases y Embalajes Resimple","Corporación Sistema Colectivo de Gestion de Envases y Embalajes Resimple","",{"19":[1,"2026-08-27"]}],
+["Corporación Teatro Popular Ictus","Corporación Teatro Popular Ictus","",{"22":[1,"2026-05-13"]}],
+["Corporación de Beneficencia Pública Científica, Educacional y Cultural 3xi","Corporación de Beneficencia Pública Científica, Educacional y Cultural 3xi","",{"9":[1,"2026-04-29"]}],
+["Corporación del Libro y la Lectura","Corporación del Libro y la Lectura","",{"22":[1,"2026-10-05"]}],
+["Corporación para el Desarrollo Productivo de la Araucanía","Corporación para el Desarrollo Productivo de la Araucanía","",{"23":[1,"2026-06-04"]}],
+["Corporación para el Desarrollo de Santiago","Corporación para el Desarrollo de Santiago","",{"22":[1,"2026-09-15"]}],
+["Creaimagen","Creaimagen","",{"22":[1,"2026-03-30"]}],
+["Cruz Roja Chilena","Cruz Roja Chilena","",{"14":[1,"2026-05-08"]}],
+["Cuerpo de Bomberos de Santiago","Cuerpo de Bomberos de Santiago","",{"5":[1,"2026-06-12"]}],
+["Cámara Chilena del Libro A.G","Cámara Chilena del Libro A.G","",{"22":[1,"2026-05-15"]}],
+["Cámara Chileno Canadiense de Comercio","Cámara Chileno Canadiense de Comercio","",{"4":[1,"2026-06-19"]}],
+["Cámara Minera de Chile","Cámara Minera de Chile","",{"23":[1,"2026-08-26"]}],
+["Cámara Nacional de Laboratorios Farmacéuticos CANALAB A.G","Cámara Nacional de Laboratorios Farmacéuticos CANALAB A.G","",{"14":[1,"2026-06-18"]}],
+["Círculo de Periodistas Deportivos de Chile","Círculo de Periodistas Deportivos de Chile","",{"20":[1,"2026-09-21"]}],
+["DPP Holding Chile SpA","DPP Holding Chile SpA","",{"7":[1,"2026-04-28"]}],
+["Delegacion del Pais Vasco en Chile","Delegacion del Pais Vasco en Chile","",{"7":[1,"2026-11-10"]}],
+["Delta Air Lines Inc. Agencia en Chile","Delta Air Lines Inc. Agencia en Chile","",{"13":[1,"2026-10-01"]}],
+["Departamento de Educacion","Departamento de Educacion","",{"10":[1,"2026-05-07"]}],
+["Desarrollo y Trabajo Consultores","Desarrollo y Trabajo Consultores","",{"7":[1,"2026-05-05"]}],
+["Dinámica Plataforma","Dinámica Plataforma","",{"23":[1,"2026-11-18"]}],
+["Distribuidora de Libros y Revistas Lakomuna LTDA","Distribuidora de Libros y Revistas Lakomuna LTDA","",{"22":[1,"2026-10-05"]}],
+["Dominion SpA","Dominion SpA","",{"24":[1,"2026-04-13"]}],
+["Dvs Tecnologia S.A.","Dvs Tecnologia S.A.","",{"7":[1,"2026-04-24"]}],
+["Eco Santiago SpA","Eco Santiago SpA","",{"7":[1,"2026-07-01"]}],
+["Ecológica","Ecológica","",{"19":[1,"2026-11-25"]}],
+["Editorial Entre Zorros y Erizos","Editorial Entre Zorros y Erizos","",{"22":[1,"2026-10-27"]}],
+["Electro Chile SpA","Electro Chile SpA","",{"7":[1,"2026-05-19"]}],
+["Eletrans III S.A","Eletrans III S.A","",{"7":[1,"2026-04-06"]}],
+["Embajada de Alemania","Embajada de Alemania","",{"23":[1,"2026-06-05"]}],
+["Empresa Nacional del Petróleo","Empresa Nacional del Petróleo","",{"19":[1,"2026-08-24"]}],
+["Empresa Portuaria San Antonio","Empresa Portuaria San Antonio","",{"13":[1,"2026-04-15"]}],
+["Empresa Portuaria Talcahuano San Vicente","Empresa Portuaria Talcahuano San Vicente","",{"13":[1,"2026-07-03"]}],
+["Empresa Portuaria Valparaiso","Empresa Portuaria Valparaiso","",{"13":[1,"2026-04-08"]}],
+["Empresa de Transporte Ferroviario S.A","Empresa de Transporte Ferroviario S.A","",{"13":[1,"2026-05-07"]}],
+["Empresas Lipigas S.A","Empresas Lipigas S.A","",{"7":[1,"2026-10-21"]}],
+["Empresas de Factoring Chile A.G","Empresas de Factoring Chile A.G","",{"8":[1,"2026-04-23"]}],
+["Enel Green Power","Enel Green Power","",{"18":[1,"2026-03-31"]}],
+["Environ","Environ","",{"23":[1,"2026-09-16"]}],
+["Esri Chile S.A","Esri Chile S.A","",{"13":[1,"2026-04-27"]}],
+["Everis Chile S.A.","Everis Chile S.A.","",{"13":[1,"2026-04-17"]}],
+["Explora Chile S.A","Explora Chile S.A","",{"19":[1,"2026-06-09"]}],
+["Exportadora Baika S.A","Exportadora Baika S.A","",{"4":[1,"2026-10-15"]}],
+["Faenacar AG","Faenacar AG","",{"16":[1,"2026-04-09"]}],
+["Fanor Vtf","Fanor Vtf","",{"10":[1,"2026-05-07"]}],
+["Fedecarne A.G.","Fedecarne A.G.","",{"16":[1,"2026-04-02"]}],
+["Fedeleche","Fedeleche","",{"16":[1,"2026-03-17"]}],
+["Federacion Chilena de Pelota Vasca","Federacion Chilena de Pelota Vasca","",{"20":[1,"2026-09-30"]}],
+["Federacion Criadores de Caballos Raza Chilena","Federacion Criadores de Caballos Raza Chilena","",{"16":[1,"2026-04-20"]}],
+["Federacion Deportiva Nacional Chilena de Fútbol Americano","Federacion Deportiva Nacional Chilena de Fútbol Americano","",{"20":[1,"2026-10-21"]}],
+["Federacion Deportiva Nacional de Karate de Chile","Federacion Deportiva Nacional de Karate de Chile","",{"20":[1,"2026-10-29"]}],
+["Federacion Gremial Nacional de Productores de Fruta Fedefruta F.G.","Federacion Gremial Nacional de Productores de Fruta Fedefruta F.G.","",{"16":[1,"2026-05-25"]}],
+["Federacion Provincial de Taxis Colectivos y Ramos Similares Nueva Esperanza de Chiloe","Federacion Provincial de Taxis Colectivos y Ramos Similares Nueva Esperanza de Chiloe","",{"1":[1,"2026-10-08"]}],
+["Federacion Regional de Dueños de Camiones V Region","Federacion Regional de Dueños de Camiones V Region","",{"13":[1,"2026-07-27"]}],
+["Federacion de Asociaciones de Funcionarios No Docentes de los Departamentos de Educacion Municipal de la Region del Maule","Federacion de Asociaciones de Funcionarios No Docentes de los Departamentos de Educacion Municipal de la Region del Maule","",{"10":[1,"2026-07-27"]}],
+["Federacion de Asociaciones de Funcionarios de la Administración Educacional de Chile","Federacion de Asociaciones de Funcionarios de la Administración Educacional de Chile","",{"10":[1,"2026-07-27"]}],
+["Federacion de Colegios de Abogados de Chile F.G.","Federacion de Colegios de Abogados de Chile F.G.","",{"11":[1,"2026-05-06"]}],
+["Federacion de Enfermedades Poco Frecuentes FENPOF Chile","Federacion de Enfermedades Poco Frecuentes FENPOF Chile","",{"14":[1,"2026-08-27"]}],
+["Federación Deportiva de Motociclismo de Chile","Federación Deportiva de Motociclismo de Chile","",{"20":[1,"2026-10-28"]}],
+["Federación Médica de Chile","Federación Médica de Chile","",{"14":[1,"2026-05-29"]}],
+["Federación Nacional Agrícola de Trabajadores Transitorios F.N.A.T.T","Federación Nacional Agrícola de Trabajadores Transitorios F.N.A.T.T","",{"21":[1,"2026-07-30"]}],
+["Federación de Futbol de Chile","Federación de Futbol de Chile","",{"20":[1,"2026-09-08"]}],
+["Federación de Tenis de Chile","Federación de Tenis de Chile","",{"20":[1,"2026-10-30"]}],
+["Federación de Trabajadores de la Educación Pública","Federación de Trabajadores de la Educación Pública","",{"10":[1,"2026-05-29"]}],
+["Femsa Salud SpA","Femsa Salud SpA","",{"14":[1,"2026-10-21"]}],
+["Fenasuper","Fenasuper","",{"7":[1,"2026-09-04"]}],
+["Fidelitas Entertainment SpA","Fidelitas Entertainment SpA","",{"13":[1,"2026-08-03"]}],
+["Flix Chile SpA","Flix Chile SpA","",{"13":[1,"2026-06-22"]}],
+["Fondo Esperanza","Fondo Esperanza","",{"8":[1,"2026-04-28"]}],
+["Fondo de inversión privado Cehta Capital","Fondo de inversión privado Cehta Capital","",{"7":[1,"2026-05-29"]}],
+["Forestal Arauco S.A.","Forestal Arauco S.A.","",{"16":[1,"2026-07-22"]}],
+["Full Funnel Consultores Limitada","Full Funnel Consultores Limitada","",{"23":[1,"2026-11-18"]}],
+["Fundacion 99","Fundacion 99","",{"10":[1,"2026-04-02"]}],
+["Fundacion Amor y Fuerza","Fundacion Amor y Fuerza","",{"7":[1,"2026-05-12"]}],
+["Fundacion Cultura Humanitaria","Fundacion Cultura Humanitaria","",{"9":[1,"2026-04-02"]}],
+["Fundacion Don Bosco","Fundacion Don Bosco","",{"18":[1,"2026-06-24"]}],
+["Fundacion Familias Primero","Fundacion Familias Primero","",{"10":[1,"2026-04-17"]}],
+["Fundacion GTT","Fundacion GTT","",{"16":[1,"2026-03-30"]}],
+["Fundacion Instituto Milenio de Fisica Subatomica en la Frontera de Altas Energías Saphir","Fundacion Instituto Milenio de Fisica Subatomica en la Frontera de Altas Energías Saphir","",{"23":[1,"2026-09-10"]}],
+["Fundacion Patagonia Azul","Fundacion Patagonia Azul","",{"19":[1,"2026-09-14"]}],
+["Fundacion Plagio","Fundacion Plagio","",{"22":[1,"2026-10-05"]}],
+["Fundacion Reimagina","Fundacion Reimagina","",{"10":[1,"2026-04-02"]}],
+["Fundacion Soymas","Fundacion Soymas","",{"10":[1,"2026-06-15"]}],
+["Fundacion Tomi","Fundacion Tomi","",{"11":[1,"2026-07-30"]}],
+["Fundación Acción Colectiva","Fundación Acción Colectiva","",{"9":[1,"2026-09-14"]}],
+["Fundación Arturo López Pérez","Fundación Arturo López Pérez","",{"14":[1,"2026-04-28"]}],
+["Fundación Belén Educa","Fundación Belén Educa","",{"10":[1,"2026-05-08"]}],
+["Fundación Chile Unido","Fundación Chile Unido","",{"21":[1,"2026-07-23"]}],
+["Fundación Ciudad del Niño","Fundación Ciudad del Niño","",{"9":[1,"2026-08-25"]}],
+["Fundación Collahuasi","Fundación Collahuasi","",{"10":[1,"2026-04-27"]}],
+["Fundación Conecta Mayor","Fundación Conecta Mayor","",{"9":[1,"2026-08-10"]}],
+["Fundación Conectando en Femenino","Fundación Conectando en Femenino","",{"21":[1,"2026-10-09"]}],
+["Fundación Conexium","Fundación Conexium","",{"10":[1,"2026-09-10"]}],
+["Fundación Coscoroba","Fundación Coscoroba","",{"10":[1,"2026-05-26"]}],
+["Fundación Creciendo con Alergias","Fundación Creciendo con Alergias","",{"14":[1,"2026-10-14"]}],
+["Fundación Cristo Vive","Fundación Cristo Vive","",{"21":[1,"2026-08-12"]}],
+["Fundación Desafío Levantemos Chile","Fundación Desafío Levantemos Chile","",{"10":[1,"2026-03-23"]}],
+["Fundación Educacional Arauco","Fundación Educacional Arauco","",{"10":[1,"2026-05-08"]}],
+["Fundación Educacional Chile Dual","Fundación Educacional Chile Dual","",{"10":[1,"2026-05-26"]}],
+["Fundación Educacional Docere","Fundación Educacional Docere","",{"10":[1,"2026-10-14"]}],
+["Fundación Educacional Phaway","Fundación Educacional Phaway","",{"10":[1,"2026-10-13"]}],
+["Fundación Educacional Programa Presente","Fundación Educacional Programa Presente","",{"10":[1,"2026-04-21"]}],
+["Fundación Educación 2020","Fundación Educación 2020","",{"10":[1,"2026-04-29"]}],
+["Fundación El Nombre","Fundación El Nombre","",{"1":[1,"2026-08-25"]}],
+["Fundación Enseña Chile","Fundación Enseña Chile","",{"10":[1,"2026-10-13"]}],
+["Fundación Fraunhofer Chile Research","Fundación Fraunhofer Chile Research","",{"7":[1,"2026-05-11"]}],
+["Fundación Fuera Acosadores","Fundación Fuera Acosadores","",{"21":[1,"2026-10-06"]}],
+["Fundación Generation Chile","Fundación Generation Chile","",{"9":[1,"2026-04-14"]}],
+["Fundación Greenpeace Pacífico Sur","Fundación Greenpeace Pacífico Sur","",{"19":[1,"2026-07-02"]}],
+["Fundación Inria Chile","Fundación Inria Chile","",{"23":[1,"2026-06-04"]}],
+["Fundación Instituto Natura","Fundación Instituto Natura","",{"21":[1,"2026-07-01"]}],
+["Fundación Kiri","Fundación Kiri","",{"10":[1,"2026-04-02"]}],
+["Fundación Las Rosas de Ayuda Fraterna","Fundación Las Rosas de Ayuda Fraterna","",{"14":[1,"2026-10-19"]}],
+["Fundación Padre Hurtado","Fundación Padre Hurtado","",{"22":[1,"2026-07-23"]}],
+["Fundación Parque Tantauco","Fundación Parque Tantauco","",{"19":[1,"2026-04-16"]}],
+["Fundación Paz Ciudadana","Fundación Paz Ciudadana","",{"24":[1,"2026-06-19"]}],
+["Fundación Planetario","Fundación Planetario","",{"22":[1,"2026-11-17"]}],
+["Fundación Proacogida","Fundación Proacogida","",{"9":[1,"2026-10-07"]}],
+["Fundación Respuestas","Fundación Respuestas","",{"14":[1,"2026-11-27"]}],
+["Fundación Rio","Fundación Rio","",{"22":[1,"2026-11-17"]}],
+["Fundación SOFAN","Fundación SOFAN","",{"22":[1,"2026-06-24"]}],
+["Fundación San José para la Adopción","Fundación San José para la Adopción","",{"21":[1,"2026-06-18"]}],
+["Fundación Social Astoreca","Fundación Social Astoreca","",{"10":[1,"2026-04-02"]}],
+["Fundación Sociedades Sustentables","Fundación Sociedades Sustentables","",{"7":[1,"2026-06-23"]}],
+["Fundación Summer","Fundación Summer","",{"10":[1,"2026-05-25"]}],
+["Fundación TECFEM","Fundación TECFEM","",{"23":[1,"2026-10-28"]}],
+["Fundación Te Cuido","Fundación Te Cuido","",{"7":[1,"2026-05-12"]}],
+["Fundación Trabün","Fundación Trabün","",{"10":[1,"2026-04-02"]}],
+["Fundación UC Davis Chile Life Sciences Innovation Center","Fundación UC Davis Chile Life Sciences Innovation Center","",{"16":[1,"2026-09-07"]}],
+["Fundación Vicente Huidobro UC","Fundación Vicente Huidobro UC","",{"22":[1,"2026-06-16"]}],
+["Fundación Viento Sur","Fundación Viento Sur","",{"11":[1,"2026-06-05"]}],
+["Fundación para la inclusión tecnológica Kodea","Fundación para la inclusión tecnológica Kodea","",{"21":[1,"2026-08-19"]}],
+["Futuregg SpA","Futuregg SpA","",{"23":[1,"2026-10-26"]}],
+["GL events Exhibitions Chile SpA","GL events Exhibitions Chile SpA","",{"22":[1,"2026-09-03"]}],
+["GM Projects SpA","GM Projects SpA","",{"7":[1,"2026-10-06"]}],
+["Gasmar SpA","Gasmar SpA","",{"7":[1,"2026-07-06"]}],
+["Green Fuels SpA","Green Fuels SpA","",{"7":[1,"2026-11-03"]}],
+["H2 Green Mining SpA","H2 Green Mining SpA","",{"7":[1,"2026-11-23"]}],
+["Hospital Clínico UC Red Salud UC Christus","Hospital Clínico UC Red Salud UC Christus","",{"14":[1,"2026-06-03"]}],
+["I. Municipalidad de Corral","I. Municipalidad de Corral","",{"10":[1,"2026-04-20"]}],
+["I. Municipalidad de Santa Cruz","I. Municipalidad de Santa Cruz","",{"23":[1,"2026-08-21"]}],
+["IBM de Chile SAC","IBM de Chile SAC","",{"4":[1,"2026-10-15"]}],
+["Iafis Chile SpA","Iafis Chile SpA","",{"24":[1,"2026-09-10"]}],
+["Idem","Idem","",{"23":[1,"2026-06-04"]}],
+["Idicam","Idicam","",{"7":[1,"2026-06-26"]}],
+["Ilustre Municipalidad de Curacautin","Ilustre Municipalidad de Curacautin","",{"18":[1,"2026-05-28"]}],
+["Ilustre Municipalidad de Juan Fernandez","Ilustre Municipalidad de Juan Fernandez","",{"19":[1,"2026-08-14"]}],
+["Ilustre Municipalidad de Lautaro","Ilustre Municipalidad de Lautaro","",{"10":[1,"2026-04-09"]}],
+["Ilustre Municipalidad de María Pinto","Ilustre Municipalidad de María Pinto","",{"18":[1,"2026-04-23"]}],
+["Ilustre Municipalidad de Natales","Ilustre Municipalidad de Natales","",{"10":[1,"2026-04-23"]}],
+["Imppa A.G.","Imppa A.G.","",{"16":[1,"2026-05-08"]}],
+["Indra Sistemas Chile S.A","Indra Sistemas Chile S.A","",{"23":[1,"2026-11-19"]}],
+["Inmobiliaria Las Salinas","Inmobiliaria Las Salinas","",{"13":[1,"2026-05-08"]}],
+["Inmobiliaria Parque Andalien S.A","Inmobiliaria Parque Andalien S.A","",{"19":[1,"2026-04-02"]}],
+["Instituto Libertad","Instituto Libertad","",{"19":[1,"2026-03-18"]}],
+["Instituto Milenio de Fundamentos de los Datos","Instituto Milenio de Fundamentos de los Datos","",{"23":[1,"2026-08-05"]}],
+["Instituto Radio Oncológico Santiago S.A","Instituto Radio Oncológico Santiago S.A","",{"14":[1,"2026-08-21"]}],
+["Instituto de Chile","Instituto de Chile","",{"10":[1,"2026-05-18"]}],
+["Interchile S.A","Interchile S.A","",{"7":[1,"2026-05-28"]}],
+["Intergas S.A","Intergas S.A","",{"7":[1,"2026-06-18"]}],
+["Interpro SpA","Interpro SpA","",{"22":[1,"2026-06-03"]}],
+["Inversiones La Construcción S.A","Inversiones La Construcción S.A","",{"14":[1,"2026-10-21"]}],
+["Inversiones Ultramar Ltda.","Inversiones Ultramar Ltda.","",{"13":[1,"2026-11-18"]}],
+["JX Metals Chile SpA","JX Metals Chile SpA","",{"8":[1,"2026-11-05"]}],
+["JetSMART AIRLINES SpA","JetSMART AIRLINES SpA","",{"13":[1,"2026-04-02"]}],
+["Junta de Vigilancia Rio Lontue","Junta de Vigilancia Rio Lontue","",{"16":[1,"2026-04-06"]}],
+["Junta de Vigilancia del Rio Chillan","Junta de Vigilancia del Rio Chillan","",{"16":[1,"2026-05-12"]}],
+["Kinross Minera Chile","Kinross Minera Chile","",{"19":[1,"2026-10-16"]}],
+["Korea Mine Rehabilitation and Mineral Resources Corp., Agencia en Chile","Korea Mine Rehabilitation and Mineral Resources Corp., Agencia en Chile","",{"8":[1,"2026-04-13"]}],
+["LNB","Liga Deportiva Nacional de Básquetbol","C",{"20":[1,"2026-09-23"]}],
+["Los Arrayanes SpA","Los Arrayanes SpA","",{"22":[1,"2026-08-18"]}],
+["Lotus Producciones","Lotus Producciones","",{"22":[1,"2026-05-14"]}],
+["Lyon Servicios ltda","Lyon Servicios ltda","",{"11":[1,"2026-10-29"]}],
+["Mahel Cia Ltda.","Mahel Cia Ltda.","",{"7":[1,"2026-06-19"]}],
+["Mantos Copper S.A","Mantos Copper S.A","",{"4":[1,"2026-07-31"]}],
+["Mapfre Companía de Seguros Generales de Chile S.A.","Mapfre Companía de Seguros Generales de Chile S.A.","",{"4":[1,"2026-09-15"]}],
+["Maria Ayuda Corporacion de Beneficencia","Maria Ayuda Corporacion de Beneficencia","",{"9":[1,"2026-11-02"]}],
+["Marina del Sol S.A","Marina del Sol S.A","",{"10":[1,"2026-11-02"]}],
+["Mastercard International","Mastercard International","",{"13":[1,"2026-03-25"]}],
+["Mataquito Transmisora de Energía S.A","Mataquito Transmisora de Energía S.A","",{"7":[1,"2026-04-14"]}],
+["Microsoft Chile S.A","Microsoft Chile S.A","",{"23":[1,"2026-10-19"]}],
+["Movimiento nacional de gestores del reciclaje en Chile MONGERCH AG","Movimiento nacional de gestores del reciclaje en Chile MONGERCH AG","",{"19":[1,"2026-05-27"]}],
+["Mundo Telecomunicaciones","Mundo Telecomunicaciones","",{"13":[1,"2026-07-27"]}],
+["Municipalidad San Pedro de Atacama","Municipalidad San Pedro de Atacama","",{"18":[1,"2026-06-23"]}],
+["Municipalidad de Collipulli","Municipalidad de Collipulli","",{"10":[1,"2026-05-04"]}],
+["Municipalidad de Gorbea","Municipalidad de Gorbea","",{"10":[1,"2026-04-09"]}],
+["Municipalidad de Hualaihué","Municipalidad de Hualaihué","",{"11":[1,"2026-05-26"]}],
+["Municipalidad de Hualpén","Municipalidad de Hualpén","",{"10":[1,"2026-07-06"]}],
+["Municipalidad de Lebu","Municipalidad de Lebu","",{"10":[1,"2026-08-24"]}],
+["Municipalidad de Lo Barnechea","Municipalidad de Lo Barnechea","",{"10":[1,"2026-04-02"]}],
+["Municipalidad de Marchigue","Municipalidad de Marchigue","",{"16":[1,"2026-04-27"]}],
+["Municipalidad de Pichidegua","Municipalidad de Pichidegua","",{"10":[1,"2026-04-27"]}],
+["Municipalidad de Puerto Montt","Municipalidad de Puerto Montt","",{"10":[1,"2026-08-20"]}],
+["Municipalidad de San Carlos","Municipalidad de San Carlos","",{"23":[1,"2026-03-19"]}],
+["Municipalidad de Temuco","Municipalidad de Temuco","",{"9":[1,"2026-03-12"]}],
+["National Audubon Society INC","National Audubon Society INC","",{"19":[1,"2026-06-11"]}],
+["Natura Cosméticos S.A","Natura Cosméticos S.A","",{"19":[1,"2026-11-23"]}],
+["Natural Bee SpA","Natural Bee SpA","",{"16":[1,"2026-04-16"]}],
+["Naturgy Chile Gas Natural","Naturgy Chile Gas Natural","",{"7":[1,"2026-03-12"]}],
+["Nokia Solutions & Network Chile Ltda.","Nokia Solutions & Network Chile Ltda.","",{"23":[1,"2026-11-23"]}],
+["ONG Fima","ONG Fima","",{"19":[1,"2026-09-04"]}],
+["ONG Redpe","ONG Redpe","",{"7":[1,"2026-04-15"]}],
+["ONG de Desarrollo Corporación de Educación y Salud para el Síndrome de Down Edudown","ONG de Desarrollo Corporación de Educación y Salud para el Síndrome de Down Edudown","",{"18":[1,"2026-04-17"]}],
+["Ocamaq Servicios SpA","Ocamaq Servicios SpA","",{"7":[1,"2026-03-27"]}],
+["Odata Chile SpA","Odata Chile SpA","",{"23":[1,"2026-04-06"]}],
+["Oleoducto Trasandino Chile","Oleoducto Trasandino Chile","",{"7":[1,"2026-10-06"]}],
+["PRICESMART CHILE SpA","PRICESMART CHILE SpA","",{"8":[1,"2026-04-21"]}],
+["Parque Safari Chile SAC","Parque Safari Chile SAC","",{"16":[1,"2026-08-14"]}],
+["Pequenos y Medianos Generadores Asociacion Gremial","Pequenos y Medianos Generadores Asociacion Gremial","",{"7":[1,"2026-04-09"]}],
+["Petroprix Chile SpA","Petroprix Chile SpA","",{"7":[1,"2026-11-06"]}],
+["Pivotes","Pivotes","",{"10":[1,"2026-04-27"]}],
+["Porsche Chile SpA","Porsche Chile SpA","",{"8":[1,"2026-05-13"]}],
+["Prime Energía SpA","Prime Energía SpA","",{"7":[1,"2026-06-11"]}],
+["Prochile","Prochile","",{"2":[1,"2026-07-29"]}],
+["Prokart","Prokart","E",{"20":[1,"2026-11-23"]}],
+["Puerto Viluco S.A","Puerto Viluco S.A","",{"24":[1,"2026-05-06"]}],
+["Qualitas Energy","Qualitas Energy","",{"4":[1,"2026-05-04"]}],
+["Red Electrica del Norte 2 S.A.","Red Electrica del Norte 2 S.A.","",{"18":[1,"2026-08-18"]}],
+["Red de Acción Carcelaria","Red de Acción Carcelaria","",{"21":[1,"2026-05-12"]}],
+["Redinter Chile","Redinter Chile","",{"7":[1,"2026-05-06"]}],
+["Rerco Spa","Rerco Spa","",{"7":[1,"2026-03-18"]}],
+["Rimu S.A.","Rimu S.A.","",{"16":[1,"2026-09-28"]}],
+["Rio Tinto","Rio Tinto","",{"8":[1,"2026-11-04"]}],
+["Rio Tinto Chile SpA","Rio Tinto Chile SpA","",{"8":[1,"2026-05-15"]}],
+["Riverambiente Consultores","Riverambiente Consultores","",{"23":[1,"2026-09-16"]}],
+["Rucalhue Energia SpA","Rucalhue Energia SpA","",{"7":[1,"2026-06-23"]}],
+["Runway","Runway","",{"23":[1,"2026-10-15"]}],
+["Runway","Runway","",{"23":[1,"2026-08-24"]}],
+["SKEMOAI SpA","SKEMOAI SpA","",{"23":[1,"2026-10-08"]}],
+["Safetymind","Safetymind","",{"23":[1,"2026-05-29"]}],
+["San Jose Tecno Control","San Jose Tecno Control","",{"13":[1,"2026-09-14"]}],
+["Scotiabank Chile","Scotiabank Chile","",{"4":[1,"2026-06-25"]}],
+["Semillas SZ S.A","Semillas SZ S.A","",{"16":[1,"2026-04-24"]}],
+["Sice Agencia Chile S.A.","Sice Agencia Chile S.A.","",{"13":[1,"2026-08-12"]}],
+["Sierra Gorda SCM","Sierra Gorda SCM","",{"19":[1,"2026-06-15"]}],
+["Sigo Koppers Ingeniería y Construcción","Sigo Koppers Ingeniería y Construcción","",{"4":[1,"2026-10-15"]}],
+["Sindicato Nacional de Músicos y Artistas de Chile","Sindicato Nacional de Músicos y Artistas de Chile","",{"22":[1,"2026-10-13"]}],
+["Sindicato N° 2 de Empresas Yadran","Sindicato N° 2 de Empresas Yadran","",{"1":[1,"2026-10-15"]}],
+["Sindicato de las y los Trabajadores de la Agencia Se","Sindicato de las y los Trabajadores de la Agencia Se","",{"7":[1,"2026-07-31"]}],
+["Sistemas Oracle de Chile S.A","Sistemas Oracle de Chile S.A","",{"23":[1,"2026-04-14"]}],
+["Sitrach","Sitrach","",{"7":[1,"2026-09-02"]}],
+["Sky Airline S.A","Sky Airline S.A","",{"13":[1,"2026-05-08"]}],
+["Sociedad Chilena de Ciencia de la Computación","Sociedad Chilena de Ciencia de la Computación","",{"23":[1,"2026-08-05"]}],
+["Sociedad Chilena de Ingeniería de Transporte","Sociedad Chilena de Ingeniería de Transporte","",{"13":[1,"2026-04-10"]}],
+["Sociedad Chilena de Nefrologia","Sociedad Chilena de Nefrologia","",{"14":[1,"2026-07-13"]}],
+["Sociedad Concesionaria Arena Bicentenario S.A","Sociedad Concesionaria Arena Bicentenario S.A","",{"13":[1,"2026-08-03"]}],
+["Sociedad Concesionaria Embalse Convento Viejo S.A","Sociedad Concesionaria Embalse Convento Viejo S.A","",{"16":[1,"2026-06-12"]}],
+["Sociedad Concesionaria Metropolitana de Salud S.A","Sociedad Concesionaria Metropolitana de Salud S.A","",{"24":[1,"2026-04-28"]}],
+["Sociedad Concesionaria Región Sur S.A","Sociedad Concesionaria Región Sur S.A","",{"24":[1,"2026-04-07"]}],
+["Sociedad Concesionaria Vespucio Norte Express S.A","Sociedad Concesionaria Vespucio Norte Express S.A","",{"24":[1,"2026-04-02"]}],
+["Sociedad Internacional de Investigadores de Chile Sich","Sociedad Internacional de Investigadores de Chile Sich","",{"23":[1,"2026-06-17"]}],
+["Sofo","Sofo","",{"16":[1,"2026-03-27"]}],
+["Solar Uno SpA","Solar Uno SpA","",{"7":[1,"2026-04-29"]}],
+["Solarpack Chile Limitada","Solarpack Chile Limitada","",{"7":[1,"2026-06-11"]}],
+["Solvay Peróxidos de Los Andes Industrial y Comercial Ltda","Solvay Peróxidos de Los Andes Industrial y Comercial Ltda","",{"7":[1,"2026-04-13"]}],
+["T Power SpA","T Power SpA","",{"7":[1,"2026-09-04"]}],
+["TRENDS Industrial","TRENDS Industrial","",{"13":[1,"2026-07-06"]}],
+["Techint Chile S.A","Techint Chile S.A","",{"8":[1,"2026-06-18"]}],
+["Techsteelpods SpA","Techsteelpods SpA","",{"11":[1,"2026-10-30"]}],
+["Tokosova Hydrovalv SpA","Tokosova Hydrovalv SpA","",{"16":[1,"2026-04-02"]}],
+["Transal SpA","Transal SpA","",{"1":[1,"2026-08-27"]}],
+["Triple P Latam Limitada","Triple P Latam Limitada","",{"11":[1,"2026-06-30"]}],
+["Trivium Energia","Trivium Energia","",{"7":[1,"2026-04-29"]}],
+["Trolebuses de Chile S.A.","Trolebuses de Chile S.A.","",{"13":[1,"2026-03-27"]}],
+["Twins Chile Ltda","Twins Chile Ltda","",{"7":[1,"2026-10-28"]}],
+["Ultramar Agencia Marítima Limitada","Ultramar Agencia Marítima Limitada","",{"2":[1,"2026-03-18"]}],
+["Ummia SPA","Ummia SPA","",{"23":[1,"2026-09-15"]}],
+["Universidad Adolfo Ibáñez","Universidad Adolfo Ibáñez","",{"23":[1,"2026-08-04"]}],
+["Universidad Alberto Hurtado","Universidad Alberto Hurtado","",{"22":[1,"2026-10-05"]}],
+["Universidad Andrés Bello","Universidad Andrés Bello","",{"16":[1,"2026-06-26"]}],
+["Universidad Austral de Chile","Universidad Austral de Chile","",{"10":[1,"2026-03-16"]}],
+["Universidad Autónoma de Chile","Universidad Autónoma de Chile","",{"23":[1,"2026-03-17"]}],
+["Universidad Católica de la Santísima Concepción","Universidad Católica de la Santísima Concepción","",{"7":[1,"2026-10-28"]}],
+["Universidad Católica del Norte","Universidad Católica del Norte","",{"18":[1,"2026-06-11"]}],
+["Universidad de Concepción","Universidad de Concepción","",{"10":[1,"2026-07-27"]}],
+["Universidad del Desarrollo","Universidad del Desarrollo","",{"10":[1,"2026-08-28"]}],
+["Veolia Chile","Veolia Chile","",{"13":[1,"2026-10-16"]}],
+["Via Marina","Via Marina","",{"7":[1,"2026-04-14"]}],
+["Vicuña Chile SPA","Vicuña Chile SPA","",{"2":[1,"2026-04-15"]}],
+["Volta spa","Volta spa","",{"16":[1,"2026-05-08"]}],
+["Wartsila","Wartsila","",{"7":[1,"2026-06-15"]}],
+["Wildlife Conservation Society","Wildlife Conservation Society","",{"19":[1,"2026-04-29"]}],
+["Zona Franca de Iquique S.A","Zona Franca de Iquique S.A","",{"8":[1,"2026-05-20"]}],
+["confederacion Campocoop","confederacion Campocoop","",{"16":[1,"2026-04-07"]}],
+["fundacion oncologica la voz de los pacientes Chile","fundacion oncologica la voz de los pacientes Chile","",{"14":[1,"2026-03-25"]}]
+];
+// ministerios que cambiaron de mano: [ministerio, [[nombre, id si sigue en el gabinete, desde]]]
+const CAM=[
+["Gobierno (vocería)",[["Mara Sedini","","2026-03-11"],["Claudio Alvarado","alvarado","2026-05-19"],["Gonzalo Arenas","arenas","2026-12-09"]]],
+["Seguridad",[["Trinidad Steinert","","2026-03-11"],["Martín Arrau","arrau","2026-05-19"]]],
+["Obras Públicas",[["Martín Arrau","arrau","2026-03-11"],["Louis de Grange","degrange","2026-05-19"]]],
+["Deporte",[["Natalia Duco","","2026-03-11"],["Francisco Riveros","riveros","2026-08-14"]]],
+["Vivienda",[["Iván Poduje","","2026-03-11"],["Guillermo Rolando","rolando","2026-12-09"]]],
+["Trabajo",[["Tomás Rau","","2026-03-11"],["Diego Schalper","schalper","2026-12-18"]]],
+["Energía",[["Ximena Rincón","rincon","2026-03-11"],["Guillermo Ramírez","ramirez","2026-12-18"]]],
+["Economía",[["Daniel Mas","mas","2026-03-11"],["Ximena Rincón","rincon","2026-12-18"]]]
+];
+const PAR={PREP:['Partido Republicano','REP'],UDI:['Unión Demócrata Independiente','UDI'],RN:['Renovación Nacional','RN'],EVOP:['Evópoli','EVO'],DEM:['Demócratas','DEM'],PCCH:['Partido Social Cristiano','PSC'],PR:['Partido Radical','PR'],IND:['Sin militancia','IND']};
+const COL={PR:'#CF9468',IND:'#FFFFFF',DEM:'#F7A8E4',EVOP:'#7DE2E8',RN:'#5B9DFF',UDI:'#8490F0',PCCH:'#D9C68A',PREP:'#4FA3BD'};
+const ORD=Object.keys(PAR),TIP={E:['Empresa','Empresas','#FFB627'],G:['Gremio','Gremios','#FF8A6B'],T:['Trabajadores','Trabajadores','#7BD8B0'],C:['Sociedad civil y educación','Sociedad civil y educación','#C9BBF7'],S:['Estado y organismos','Estado','#D5DAE3']};
+const $=i=>document.getElementById(i),nor=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MES='enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre'.split(' '),fe=f=>+f.slice(8)+' de '+MES[+f.slice(5,7)-1],fc=f=>+f.slice(8)+' '+MES[+f.slice(5,7)-1].slice(0,3);
+const miles=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.'),MM=1e6,plata=v=>v>=MM?'$'+miles(+(v/MM).toFixed(v<10*MM?1:0)).replace(/(\d)\.(\d)$/,'$1,$2')+(v/MM>=.95&&v/MM<1.05?' millón':' millones'):'$'+miles(v);
+const pl=(n,a,b)=>miles(n)+' '+(n===1?a:b);
+/* ---------- Nodos ---------- */
+const base=(n,i)=>Object.assign(n,{x:Math.cos(i*2.4)*160,y:Math.sin(i*2.4)*160,vx:0,vy:0,tx:0,ty:0,a:0,on:0,ph:i*1.7});
+const N=G.map((n,i)=>base({...n,k:'p',i,col:COL[n.p],R:i?15:23,c:i?n.m.map(m=>m[0]).join(' y '):'Presidente'},i));
+const O=ORG.map((o,i)=>{const m=Object.entries(o[3]).map(([k,v])=>({p:N[k],q:v[0],f:v[1]})).sort((a,b)=>b.q-a.q||(a.f<b.f?1:-1)),q=m.reduce((s,x)=>s+x.q,0);return base({k:'o',i,c:o[0],n:o[1],t:o[2],m,q,col:TIP[o[2]]?.[2]||'#fff',R:7+Math.sqrt(q)*2.6},i+30)});
+const OG=O.filter(o=>o.m.length>1);
+N.forEach(n=>n.org=[]);O.forEach(o=>o.m.forEach(m=>m.p.org.push({o,q:m.q,f:m.f})));N.forEach(n=>n.org.sort((a,b)=>b.q-a.q||b.o.m.length-a.o.m.length||a.o.n.localeCompare(b.o.n)));
+const PX={};N.forEach(n=>(n.via?.ext||[]).forEach(v=>v[4].forEach(p=>{((PX[p]??={}).m??=new Map).set(n,(PX[p].m.get(n)||0)+1)})));
+const X=Object.entries(PX).map(([p,o],i)=>{const m=[...o.m].map(([p,q])=>({p,q})).sort((a,b)=>b.q-a.q),q=m.reduce((s,x)=>s+x.q,0);return base({k:'x',i,c:p==='Estados Unidos'?'EE. UU.':p,n:p,m,q,col:'#8FD6C0',R:8+Math.sqrt(q)*3},i+60)});
+const C=[];CAM.forEach(([mi,h],r)=>h.forEach(([nm,id,d],j)=>{const g=N.find(n=>n.id===id);C.push(base({k:'c',n:nm,g,mi,r,j,d,ult:j===h.length-1,col:g?g.col:'#E9DFC6',R:14,p:g?.p,c:nm.split(' ').slice(nm==='Louis de Grange'?1:-1).join(' ')},C.length+90))}));
+const TODO=[...O,...X,...N,...C];
+/* ---------- Conexiones ---------- */
+const PS=[];for(let i=1;i<N.length;i++)for(let j=i+1;j<N.length;j++){const s=O.filter(o=>o.m.some(m=>m.p===N[i])&&o.m.some(m=>m.p===N[j]));if(s.length)PS.push({a:N[i],b:N[j],q:s.length,s})}
+PS.sort((a,b)=>b.q-a.q);
+const comun=n=>PS.filter(e=>e.a===n||e.b===n).map(e=>({n:e.a===n?e.b:e.a,q:e.q,s:e.s}));
+const ED={gabinete:[...N.slice(1).map(n=>({a:N[0],b:n,q:0})),...PS.filter(e=>e.q>2)],partidos:[],comparar:[],lobby:OG.flatMap(o=>o.m.map(m=>({a:m.p,b:o,q:m.q}))),viajes:X.flatMap(x=>x.m.map(m=>({a:m.p,b:x,q:m.q}))),cambios:[]};
+C.forEach((c,i)=>{if(c.j)ED.cambios.push({a:C[i-1],b:c,q:2,fl:1});const o=C.slice(0,i).find(z=>c.g&&z.g===c.g);if(o)ED.cambios.push({a:o,b:c,q:0})});
+/* ---------- Disposiciones ---------- */
+let W=0,H=0,top=0,bot=0,wide=false,labs=[],mode='',sel=null,near=null,todas=false,med='aud';
+const SP=30;
+function relax(P,rad,it){for(let k=0;k<it;k++){let mv=0;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],dx=b.x-a.x,dy=b.y-a.y,m=rad(a)+rad(b);if(Math.abs(dx)>=m||Math.abs(dy)>=m)continue;const d=Math.hypot(dx,dy)||.01;if(d<m){const f=(m-d)/d/2;a.x-=dx*f;a.y-=dy*f;b.x+=dx*f;b.y+=dy*f;mv++}}if(!mv)break}}
+function red(V,es,L,fx,fy,sep){ // red de fuerzas: L largo de la línea
+  V.forEach((n,i)=>{const r=16*Math.sqrt(i+1);n.lx=Math.cos(i*2.4)*r;n.ly=Math.sin(i*2.4)*r;n.w=0});es.forEach(e=>{e.a.w++;e.b.w++});
+  for(let k=0;k<320;k++){const c=1-k/330;V.forEach(n=>{n.fx=-n.lx*.03*fx;n.fy=-n.ly*.03*fy});
+    for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){const a=V[i],b=V[j],dx=a.lx-b.lx,dy=a.ly-b.ly,d=dx*dx+dy*dy+1;if(d>62500)continue;const f=(a.k==='p'&&b.k==='p'?620:260)/d;a.fx+=dx*f;a.fy+=dy*f;b.fx-=dx*f;b.fy-=dy*f}
+    es.forEach(({a,b})=>{const dx=b.lx-a.lx,dy=b.ly-a.ly,d=Math.hypot(dx,dy)||1,f=(d-L)/d*.35/Math.sqrt(Math.min(a.w,b.w));a.fx+=dx*f/Math.max(1,a.w/3);a.fy+=dy*f/Math.max(1,a.w/3);b.fx-=dx*f/Math.max(1,b.w/3);b.fy-=dy*f/Math.max(1,b.w/3)});
+    V.forEach(n=>{const m=Math.hypot(n.fx,n.fy)||1,z=Math.min(m,16*c)/m;n.lx+=n.fx*z;n.ly+=n.fy*z})}
+  const P=V.map(n=>({n,x:n.lx,y:n.ly}));relax(P,sep,400);P.forEach(p=>{p.n.tx=p.x;p.n.ty=p.y;p.n.on=1});
+}
+// Gabinete: 25 casillas con el Presidente al centro; cada ministro queda cerca de aquellos con quienes comparte más organizaciones
+const CAS=(()=>{const s=[];for(let r=0;r<5;r++)for(let c=0;c<5;c++)if(r!==2||c!==2)s.push([c-2,r-2]);const at=N.slice(1).map((n,i)=>i),w=(i,j)=>PSW[Math.min(i,j)+'-'+Math.max(i,j)]||0,PSW={};PS.forEach(e=>PSW[(e.a.i-1)+'-'+(e.b.i-1)]=e.q);
+  const D=(a,b)=>Math.hypot(s[a][0]-s[b][0],s[a][1]-s[b][1]),co=i=>{let t=0;for(let j=0;j<24;j++)if(j!==i)t+=w(i,j)*D(at[i],at[j]);return t+Math.hypot(...s[at[i]])*.4*N[i+1].org.length**.5};let z=7;const rnd=()=>(z=(z*16807)%2147483647)/2147483647;
+  for(let k=0,T=30;k<16000;k++,T*=.9995){const i=Math.floor(rnd()*24),j=Math.floor(rnd()*24);if(i===j)continue;const b=co(i)+co(j);[at[i],at[j]]=[at[j],at[i]];const d=co(i)+co(j)-b;if(d>0&&rnd()>Math.exp(-d/T))[at[i],at[j]]=[at[j],at[i]]}
+  return at.map(a=>s[a])})();
+const LAY={
+gabinete(){const dx=wide?125:74,dy=wide?74:80;N[0].tx=N[0].ty=0;N[0].on=1;N.slice(1).forEach((n,i)=>{const[c,r]=CAS[i];n.tx=c*dx+(r%2?(wide?20:0):0)+Math.sin(i*4.1)*(wide?9:4);n.ty=r*dy+(c%2?(wide?14:16):0)+Math.cos(i*3.3)*4;n.on=1})},
+partidos(){const G_=ORD.map(p=>[p,N.slice(1).filter(n=>n.p===p)]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length);let y=0;
+  const T=wide?620:330;N[0].tx=T/2-15;N[0].ty=-70;N[0].on=1;let x=0,h=0;
+  G_.forEach(([p,g])=>{const cols=p==='IND'?(wide?8:5):Math.max(1,g.length),cw=62,w=Math.max(cols*cw,96);if(x&&x+w>T){x=0;y+=h;h=0}labs.push({x:x-14,y:y-24,t:PAR[p][1]==='IND'?'Sin militancia: '+g.length:PAR[p][1]+': '+g.length,al:'left'});
+    g.forEach((n,i)=>{n.tx=x+(i%cols)*cw+4;n.ty=y+Math.floor(i/cols)*56;n.on=1});x+=w+14;h=Math.max(h,Math.ceil(g.length/cols)*56+40)})},
+lobby(){const os=OG.filter(o=>todas||o.m.length>2),I=new Set(os),es=ED.lobby.filter(e=>I.has(e.b)),ps=[...new Set(es.map(e=>e.a))];red([...os,...ps],es,60,wide?.55:1.15,wide?1.25:.8,p=>p.n.k==='p'?27:p.n.R+7)},
+viajes(){const ps=N.filter(n=>n.via?.ext.length);red([...X,...ps],ED.viajes,56,wide?.5:1.2,wide?1.3:.75,p=>p.n.k==='p'?29:p.n.R+13)},
+comparar(){const M=MED[med],V=N.filter(n=>n.i||M[5]),cols=wide?10:5,cw=wide?70:66;let y=0,lo=-1;
+  const put=(g,t)=>{if(!g.length)return;labs.push({x:-14,y:y-24,t:t+': '+g.length,al:'left'});g.forEach((n,i)=>{n.tx=(i%cols)*cw+4;n.ty=y+Math.floor(i/cols)*54;n.on=1});y+=Math.ceil(g.length/cols)*54+30};
+  M[2].forEach(([hi,t])=>{const l=lo;lo=hi;put(V.filter(n=>{const v=M[1](n);return v!==null&&v>l&&v<=hi}).sort((a,b)=>M[1](b)-M[1](a)),t)});put(V.filter(n=>M[1](n)===null),'Sin dato en el registro')},
+cambios(){C.forEach(c=>{const x=wide?(c.r>3?430:0):0,r=wide?c.r%4:c.r;c.tx=x+c.j*(wide?105:88);c.ty=r*62;c.on=1});CAM.forEach(([m],r)=>{const x=wide?(r>3?430:0):0;labs.push({x:x-24,y:(wide?r%4:r)*62,t:m,al:'right'})})}
+};
+const MED={
+ aud:['Audiencias de lobby',n=>n.aud?n.aud[0]:null,[[20,'Hasta 20'],[50,'21 a 50'],[100,'51 a 100'],[1e9,'Más de 100']],v=>pl(v,'audiencia','audiencias'),'Reuniones que cada uno registró como ministro.'],
+ ext:['Viajes al extranjero',n=>n.via?n.via.ext.length:null,[[0,'Ninguno'],[2,'1 o 2'],[5,'3 a 5'],[1e9,'6 o más']],v=>pl(v,'viaje','viajes'),'Viajes fuera de Chile informados en el registro oficial.'],
+ cos:['Costo de los viajes',n=>n.via?n.via.costo:null,[[3*MM,'Hasta $3 millones'],[8*MM,'$3 a $8 millones'],[15*MM,'$8 a $15 millones'],[1e15,'Más de $15 millones']],v=>plata(v),'Suma de lo informado, dentro y fuera de Chile. Muchos viajes figuran con costo cero, así que el total real puede ser mayor.'],
+ reg:['Regalos recibidos',n=>n.reg?n.reg.length:null,[[20,'Hasta 20'],[40,'21 a 40'],[60,'41 a 60'],[1e9,'Más de 60']],v=>pl(v,'regalo','regalos'),'La ley obliga a informar los regalos oficiales y protocolares.'],
+ pro:['Propiedades declaradas',n=>n.pat?n.pat.prop:null,[[1,'Hasta una'],[3,'2 o 3'],[6,'4 a 6'],[1e9,'7 o más']],v=>pl(v,'propiedad','propiedades'),'Inmuebles que cada uno declaró como suyos, completos o en parte, sin los del cónyuge.',1],
+ soc:['Empresas y sociedades',n=>n.pat?n.pat.soc.length:null,[[0,'Ninguna'],[1,'Una'],[4,'2 a 4'],[1e9,'5 o más']],v=>pl(v,'sociedad','sociedades'),'Sociedades y acciones en que declaró tener parte, sin las del cónyuge.',1],
+ deu:['Deudas declaradas',n=>n.pat?n.pat.deu:null,[[0,'No declara deudas'],[100*MM,'Hasta $100 millones'],[500*MM,'$100 a $500 millones'],[1e15,'Más de $500 millones']],v=>plata(v),'Lo que declaró deber a su nombre, como créditos hipotecarios.',1]};
+/* ---------- Cámara (vista) y dibujo ---------- */
+const cv=$('c'),g=cv.getContext('2d'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches,cam={x:0,y:0,k:1},ct={x:0,y:0,k:1};let user=false,kmin=.4;
+const pie=n=>n.k==='p'?mode==='gabinete'?26:15:n.k==='c'?17:mode==='viajes'?14:12;
+function fit(b=bot,rx=0){
+  const V=sel&&near&&near.size&&mode!=='cambios'?[sel,...near.keys()].filter(n=>n.on):TODO.filter(n=>n.on);if(!V.length||!W)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;g.font='800 13px "Bricolage Grotesque",system-ui';
+  V.forEach(n=>{const r=n.k==='p'&&n.R<20?30:n.R+6;x0=Math.min(x0,n.tx-r);x1=Math.max(x1,n.tx+r);y0=Math.min(y0,n.ty-n.R-4);y1=Math.max(y1,n.ty+n.R+pie(n))});
+  if(!sel)labs.forEach(l=>{const w=g.measureText(l.t).width*1.1;x0=Math.min(x0,l.al==='right'?l.x-w:l.x);x1=Math.max(x1,l.al==='right'?l.x:l.x+w);y0=Math.min(y0,l.y-14)});
+  const aw=W-16-rx,ah=Math.max(120,H-top-b-14);kmin=Math.min(aw/(x1-x0),ah/(y1-y0));ct.k=Math.min(kmin,wide?1.7:1.6);kmin*=.6;ct.x=(x0+x1)/2+rx/2/ct.k;ct.y=(y0+y1)/2;ct.oy=top+7+ah/2;user=false;
+}
+const sx=x=>(x-cam.x)*cam.k+W/2,sy=y=>(y-cam.y)*cam.k+(cam.oy||H/2),FT='"Bricolage Grotesque",system-ui,sans-serif',FB='Figtree,system-ui,sans-serif',INK='#1E2A3A',PAP='#FFF4DD';
+const HX=[...Array(6)].map((_,i)=>[Math.cos(Math.PI/3*i-Math.PI/6),Math.sin(Math.PI/3*i-Math.PI/6)]),hex=(x,y,r)=>{g.beginPath();HX.forEach(([a,b],i)=>i?g.lineTo(x+a*r,y+b*r):g.moveTo(x+a*r,y+b*r));g.closePath()};
+let mxp=null,T=0,DP=1,hov=null,LA={};
+const vec=n=>new Map((mode==='gabinete'&&n.i===0?[]:ED[mode]).filter(e=>(e.a===n||e.b===n)&&(mode!=='gabinete'||e.q)).filter(e=>e.a.on&&e.b.on).map(e=>[e.a===n?e.b:e.a,e.q]));
+function setSel(n){sel=n;near=n&&['gabinete','lobby','viajes'].includes(mode)&&!(mode==='gabinete'&&!n.i)?vec(n):null}
+const apell=n=>n.id==='perez'?'Pérez M.':n.id==='garcia'?'García R.':n.id==='degrange'?'De Grange':n.n.split(' ').pop();
+function frame(ts){
+  T=ts/1000;const e=RM?1:.13;for(const k of['x','y','k'])cam[k]+=(ct[k]-cam[k])*e;cam.oy=(cam.oy||ct.oy)+((ct.oy||H/2)-(cam.oy||ct.oy))*e;
+  g.setTransform(DP,0,0,DP,0,0);g.clearRect(0,0,W,H);g.lineJoin=g.lineCap='round';
+  for(const n of TODO){const br=RM||mode!=='gabinete'?0:2,tx=n.tx+Math.sin(T*.8+n.ph)*br,ty=n.ty+Math.cos(T*.65+n.ph*1.3)*br;
+    if(RM){n.x=tx;n.y=ty;n.a=n.on}else{let ax=(tx-n.x)*.035,ay=(ty-n.y)*.035;if(mxp){const dx=sx(n.x)-mxp.x,dy=sy(n.y)-mxp.y,d=Math.hypot(dx,dy);if(d<60&&d>.1){const f=(1-d/60)**2*1.2/cam.k;ax+=dx/d*f;ay+=dy/d*f}}n.vx=(n.vx+ax)*.8;n.vy=(n.vy+ay)*.8;n.x+=n.vx;n.y+=n.vy;n.a+=(n.on-n.a)*.09}}
+  const dim=n=>!sel||n===sel||!near||near.has(n)?1:.2;
+  for(const m in ED){LA[m]=(LA[m]||0)+((m===mode?1:0)-(LA[m]||0))*(RM?1:.08);if(LA[m]<.01)continue;
+    ED[m].forEach((l,i)=>{const al=Math.min(l.a.a,l.b.a);if(al<.05)return;const act=sel&&(l.a===sel||l.b===sel),x1=sx(l.a.x),y1=sy(l.a.y),x2=sx(l.b.x),y2=sy(l.b.y),s=Math.max(.8,Math.min(1.6,cam.k)),pr=m==='gabinete'&&!l.q;
+      let o=pr?.45:m==='gabinete'?.16+l.q*.035:m==='cambios'?.9:.5;if(sel&&near)o=act?.95:.06;g.globalAlpha=LA[m]*al*Math.min(1,o);g.strokeStyle=INK;
+      g.lineWidth=pr?1.2:m==='gabinete'?(.6+l.q*.32)*s:m==='cambios'?(l.fl?3:1.4):(.5+l.q*.75)*s;g.setLineDash(pr||(m==='cambios'&&!l.fl)?[2,6]:[]);g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);
+      if(!RM&&(pr||l.fl||(m==='gabinete'&&i%3===0))&&!(sel&&near&&!act)){const t=(T*(pr?.22:.35)+i*.37)%1;g.globalAlpha=LA[m]*Math.sin(Math.PI*t);g.fillStyle=l.fl?'#FFB627':l.b.col;g.lineWidth=1.3;g.beginPath();g.arc(x1+(x2-x1)*t,y1+(y2-y1)*t,l.fl?4.5:3.2,0,7);g.fill();g.stroke()}})}
+  g.textAlign='center';g.textBaseline='middle';
+  for(const n of TODO){if(n.a<.02)continue;const ci=n.k==='o'||n.k==='x',r=n.R*cam.k*(n===sel?1.2:1),x=sx(n.x),y=sy(n.y);if(x<-60||x>W+60||y<-60||y>H+60)continue;g.globalAlpha=n.a*dim(n);const bw=Math.max(1.3,r*(ci?.1:.13));g.lineWidth=bw;
+    if(ci){g.beginPath();g.arc(x+r*.1,y+r*.15,r,0,7);g.fillStyle=INK;g.fill();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=n.col;g.fill();g.strokeStyle=INK;g.stroke();const f=Math.min(r*.75,r*3/n.c.length);n.dentro=f>=9;if(n.dentro){g.fillStyle=INK;g.font='800 '+f+'px '+FT;g.fillText(n.c,x,y+r*.04)}}
+    else{hex(x+r*.14,y+r*.2,r);g.fillStyle=INK;g.fill();hex(x,y,r);g.fillStyle=n.k==='p'&&!n.i?'#FFB627':n.col;g.fill();g.strokeStyle=INK;g.stroke();if(n.k==='p'&&!n.i){hex(x,y,r*.78);g.lineWidth=bw*.5;g.stroke()}
+      if(r>10&&(n.p||!n.i)){g.fillStyle=INK;const t=n.k==='p'&&!n.i?'Kast':n.p?PAR[n.p][1]:'';if(t){g.font='800 '+r*(t.length>3?.6:.66)+'px '+FT;g.fillText(t,x,y+r*.05)}}}}
+  g.textBaseline='alphabetic';g.lineWidth=5;g.strokeStyle=PAP;g.fillStyle=INK;g.globalAlpha=sel&&near?.4:1;
+  const fs=Math.max(12,Math.min(17,13*cam.k));g.font='800 '+fs+'px '+FT;for(const l of labs){g.textAlign=l.al;g.strokeText(l.t,sx(l.x),sy(l.y)+4);g.fillText(l.t,sx(l.x),sy(l.y)+4)}
+  g.globalAlpha=1;g.textAlign='center';
+  const cj=[],cab=(x,y,w,h)=>cj.every(b=>Math.abs(b[0]-x)>(b[2]+w)/2||Math.abs(b[1]-y)>(b[3]+h)/2);
+  const tx=(t,x,y,f,fz)=>{g.font=fz;g.lineWidth=4;g.strokeText(t,x,y);g.fillText(t,x,y)};
+  // nombres: primero las personas, después los más conectados, sin pisarse
+  TODO.filter(n=>n.on&&n.a>.6&&!((n.k==='o'||n.k==='x')&&n.dentro)).sort((a,b)=>(b===sel)-(a===sel)||(b===hov)-(a===hov)||(b.k==='p')-(a.k==='p')||(b.m?.length||0)-(a.m?.length||0)).forEach(n=>{
+    if(sel&&near&&n!==sel&&!near.has(n))return;const per=n.k==='p'||n.k==='c',z=n===sel||n===hov,x=sx(n.x),y=sy(n.y)+n.R*cam.k*(n===sel?1.2:1)+13;if(x<0||x>W||y<top||y>H-bot+10)return;
+    const big=mode==='gabinete',l1=per?(n.k==='c'?n.c:z?n.n:apell(n)):n.c,l2=n.k==='p'&&big?(n.i?n.mc:'Presidente'):'';g.font='800 '+(z?15:12.5)+'px '+FT;let w=g.measureText(l1).width+4;if(l2){g.font='600 11.5px '+FB;w=Math.max(w,g.measureText(l2).width+2)}
+    const h=l2?26:13,cy=y+(l2?5:-4);if(!z&&!cab(x,cy,w,h)&&!big&&!(per&&!ED[mode].length)&&n.k!=='c')return;cj.push([x,cy,w,h]);const q=Math.max(w/2+3,Math.min(W-w/2-3,x));tx(l1,q,y,0,(per?'800 ':'700 ')+(z?15:12.5)+'px '+(per?FT:FB));if(l2)tx(l2,q,y+12.5,0,'600 11.5px '+FB)});
+  requestAnimationFrame(frame);
+}
+function size(){W=innerWidth;H=innerHeight;DP=Math.min(2,devicePixelRatio||1);cv.width=W*DP;cv.height=H*DP;const hh=document.querySelector('header').offsetHeight;$('ley').style.top=hh+'px';top=hh+$('ley').offsetHeight;bot=$('pie').offsetHeight+4;const w=W>700&&W/(H-top-bot)>1.15;if(w!==wide){wide=w;if(mode)coloca()}}
+const coloca=()=>{TODO.forEach(n=>n.on=0);labs=[];LAY[mode]()};
+const ro=new ResizeObserver(()=>{size();fit()});ro.observe($('pie'));ro.observe(document.body);
+/* ---------- Gestos ---------- */
+const pt=new Map();let mv=0,pd=0;
+const hit=(x,y)=>{let b=null,d=1e9;for(const n of TODO){if(!n.on)continue;const q=Math.hypot(sx(n.x)-x,sy(n.y)-y);if(q<d&&q<Math.max(22,n.R*cam.k*1.15)){d=q;b=n}}return b};
+function zoom(f,x,y){const k=Math.max(kmin,Math.min(6,ct.k*f)),oy=ct.oy||H/2;ct.x+=(x-W/2)*(1/ct.k-1/k);ct.y+=(y-oy)*(1/ct.k-1/k);ct.k=k;user=true}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,{x:e.clientX,y:e.clientY});mv=pt.size>1?99:0;pd=0});
+cv.addEventListener('pointermove',e=>{const p=pt.get(e.pointerId);if(!p){if(e.pointerType==='mouse'){mxp={x:e.clientX,y:e.clientY};hov=hit(e.clientX,e.clientY);cv.style.cursor=hov?'pointer':''}return}
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;mv+=Math.abs(dx)+Math.abs(dy);if(pt.size===1&&mv>6){ct.x-=dx/ct.k;ct.y-=dy/ct.k;cam.x-=dx/ct.k;cam.y-=dy/ct.k;user=true}p.x=e.clientX;p.y=e.clientY;
+  if(pt.size===2){const[a,b]=[...pt.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pd)zoom(d/pd,(a.x+b.x)/2,(a.y+b.y)/2);pd=d}});
+const up=e=>{if(!pt.has(e.pointerId))return;pt.delete(e.pointerId);pd=0;if(e.type==='pointerup'&&mv<=6){const n=hit(e.clientX,e.clientY);n?abrir(n):cerrar()}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);cv.addEventListener('pointerleave',()=>{mxp=hov=null});
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});cv.addEventListener('dblclick',()=>fit());
+/* ---------- Textos y controles ---------- */
+const TAB=[['gabinete','Gabinete'],['lobby','Lobby'],['viajes','Viajes'],['comparar','Comparar'],['partidos','Partidos'],['cambios','Cambios']];
+$('nav').innerHTML=TAB.map(([k,t])=>`<button data-m="${k}">${t}</button>`).join('');
+const nav=()=>document.querySelectorAll('nav button').forEach(b=>{const s=b.dataset.m===mode;b.setAttribute('aria-pressed',s);if(s){const v=$('nav');v.scrollLeft=b.offsetLeft-v.offsetLeft-(v.clientWidth-b.offsetWidth)/2}});
+const leyenda=()=>{$('ley').innerHTML=mode==='lobby'?Object.values(TIP).map(t=>`<span><i class="ci" style="--c:${t[2]}"></i>${t[1]}</span>`).join(''):mode==='viajes'?'<span><i class="ci" style="--c:#8FD6C0"></i>Países</span><span><i class="hx" style="--c:#fff"></i>Ministros, con el color de su partido</span>':mode==='cambios'?'<span><i class="hx" style="--c:#E9DFC6"></i>Dejó el gabinete</span><span><i class="hx" style="--c:#fff"></i>Sigue, con el color de su partido</span>':ORD.map(p=>`<span><i class="hx" style="--c:${COL[p]}"></i>${p==='IND'?'Sin militancia':PAR[p][1]}</span>`).join('')};
+const TOT=[1431,1005];
+function text(){let h='';
+  if(mode==='gabinete'){const e=PS[0];h=`<h2>El Presidente y sus ${N.length-1} ministros</h2><p>Las líneas gruesas unen a ministros que recibieron a las mismas organizaciones. ${e.a.n} y ${e.b.n} comparten más: ${e.q}. Toca a cualquiera para ver su ficha.</p>`}
+  if(mode==='lobby'){const o=O[0],v=OG.filter(o=>o.m.length>2).length;h=`<h2>Quién llega a más ministros</h2><p>La ${o.c} se reunió con ${o.m.length} ministros distintos, más que nadie. ${todas?`Aquí están las ${OG.length} organizaciones que vieron al menos a dos.`:`Aquí están las ${v} que vieron al menos a tres.`} Una reunión no prueba influencia.</p><div class="fila"><button class="ch" id="tod" aria-pressed="${todas}" style="--c:#FFB627">${todas?'Ver solo las de tres o más':'Ver las '+OG.length+' de dos o más'}</button></div>`}
+  if(mode==='viajes'){const s=N.filter(n=>n.via).sort((a,b)=>b.via.ext.length-a.via.ext.length)[0],x=[...X].sort((a,b)=>b.m.length-a.m.length)[0];h=`<h2>A qué países han viajado</h2><p>${x.n} es el destino de más ministros: ${x.m.length}. Quien más ha salido es ${s.n}, de Relaciones Exteriores, con ${s.via.ext.length} viajes. Línea más gruesa, más viajes.</p>`}
+  if(mode==='comparar'){const M=MED[med],q=N.filter(n=>(n.i||M[5])&&M[1](n)!==null).sort((a,b)=>M[1](b)-M[1](a));h=`<div class="fila"><select id="smed" aria-label="Qué dato comparar">${Object.entries(MED).map(([k,m])=>`<option value="${k}"${k===med?' selected':''}>${m[0]}</option>`).join('')}</select></div><p>${M[4]} El número más alto es de ${q[0].n}: ${M[3](M[1](q[0]))}. Tener más no es una falta.</p>`}
+  if(mode==='partidos'){const i=N.slice(1).filter(n=>n.p==='IND').length;h=`<h2>${i} de ${N.length-1} ministros no militan</h2><p>Los demás se reparten entre ${ORD.length-1} partidos. José Antonio Kast renunció al Partido Republicano el 11 de marzo, antes de asumir.</p>`}
+  if(mode==='cambios')h=`<h2>${CAM.length} de 25 ministerios cambiaron de mano</h2><p>De izquierda a derecha, quién ha estado en cada uno desde el 11 de marzo. La línea punteada marca a la misma persona en dos ministerios.</p>`;
+  $('txt').innerHTML=h}
+$('txt').addEventListener('click',e=>{if(e.target.id==='tod'){todas=!todas;coloca();text();fit();$('tod').focus({preventScroll:true})}});
+$('txt').addEventListener('change',e=>{if(e.target.id==='smed'){med=e.target.value;coloca();text();size();fit();$('smed').focus()}});
+function ir(m){if(!LAY[m])m='gabinete';mode=m;leyenda();hoja('');setSel(null);coloca();text();nav();size();fit()}
+$('nav').addEventListener('click',e=>{const m=e.target.dataset.m;if(m){try{history.replaceState(null,'','#'+m)}catch(_){}ir(m)}});addEventListener('hashchange',()=>ir(location.hash.slice(1)));
+/* ---------- Ficha, búsqueda y fuentes ---------- */
+const X_='<svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 2l12 12M14 2L2 14"/></svg>';
+function hoja(id){for(const k of['ficha','busca','datos'])$(k).classList.toggle('on',k===id);if(id)$(id).scrollTop=0}
+function cerrar(){const h=!!sel||document.querySelector('.sheet.on');hoja('');setSel(null);if(h)fit()}
+const ver=()=>{if(innerWidth>=900)fit(bot,410);else fit(Math.min(H*.46,$('ficha').offsetHeight)+14)};
+const cab=(s,o,t,c)=>`<div class="cab"><div class="g${o?' o':''}" style="--c:${c}">${o?'':'<span>'+s+'</span>'}</div><div><h2>${t[0]}</h2><p class="mut">${t[1]}</p></div><button class="x" data-x aria-label="Cerrar">${X_}</button></div>`;
+const bto=(col,ci,t,v,d)=>`<li><button ${d}><i class="${ci?'ci':'hx'}" style="--c:${col}"></i><span>${t}</span><span class="mut">${v}</span></button></li>`;
+const mas=(l,k)=>l.length<=k?`<ul class="ls">${l.join('')}</ul>`:`<ul class="ls">${l.slice(0,k).join('')}</ul><details><summary class="ver">Ver ${l.length-k} más</summary><ul class="ls">${l.slice(k).join('')}</ul></details>`;
+const dat=(a,b)=>`<li><p class="dat"><span>${a}</span><b>${b}</b></p></li>`;
+function abrir(n){
+  if(n.k==='c'){if(n.g)return abrir2(n.g,n);setSel(null);const s=CAM[n.r][1][n.j+1];$('ficha').innerHTML=cab('',0,[n.n,'Dejó el gabinete'],n.col)+`<p>Estuvo en ${n.mi} desde el ${fe(n.d)} hasta el ${fe(s[2])}. Lo siguió ${s[0]}.</p>`.replace('Lo siguió','Después asumió');hoja('ficha');sel=n;return ver()}
+  if(n.k==='p')return abrir2(n,n);
+  setSel(n.on?n:null);
+  if(n.k==='x'){const v=N.flatMap(p=>(p.via?.ext||[]).filter(v=>v[4].includes(n.n)).map(v=>[p,v])).sort((a,b)=>a[1][0]<b[1][0]?1:-1);$('ficha').innerHTML=cab('',1,[n.n,pl(v.length,'viaje','viajes')+' de '+pl(n.m.length,'ministro','ministros')],n.col)+mas(v.map(([p,w])=>bto(p.col,0,p.n+'<br><span class="mut">'+esc(w[2])+'</span>',fc(w[0]),`data-p="${p.i}"`)),12)}
+  else $('ficha').innerHTML=cab('',1,[esc(n.n),(TIP[n.t]?TIP[n.t][0]+'. ':'')+pl(n.q,'reunión','reuniones')+' con '+pl(n.m.length,'ministro','ministros')],n.col)+`<ul class="ls">${n.m.map(m=>bto(m.p.col,0,m.p.n+'<br><span class="mut">'+m.p.mc+'</span>',pl(m.q,'reunión','reuniones')+'<br>'+(m.q>1?'última ':'')+fc(m.f),`data-p="${m.p.i}"`)).join('')}</ul><p class="mut">El detalle de cada reunión está en <a href="https://www.infolobby.cl" target="_blank" rel="noopener">InfoLobby</a>. Reunirse no prueba influencia.</p>`;
+  hoja('ficha');ver()}
+function abrir2(n,nodo){
+  setSel(nodo.on?nodo:null);let h=cab(n.i?PAR[n.p][1]:'JAK',0,[n.n,n.i?n.m.map(m=>m[0]).join(' y '):'Presidente de la República'],n.i?n.col:'#FFB627');
+  h+='<ul class="ls">'+(n.i?n.m.map(m=>dat(m[0],'desde el '+fe(m[1]))).join('')+(n.ant||[]).map(a=>dat('Antes: '+a[0],fc(a[1])+' a '+fc(a[2]))).join('')+dat('Partido',PAR[n.p][0]):dat('En el cargo','desde el 11 de marzo')+dat('Partido','Sin militancia'))+(n.pat?.prof?dat('Profesión declarada',esc(n.pat.prof)):'')+'</ul>';
+  if(n.nota)h+=`<p>${n.nota}</p>`;
+  if(n.i){const c=comun(n).slice(0,5);
+    h+='<h3>Con quién se ha reunido</h3>';
+    if(n.aud){h+=`<p>${pl(n.aud[0],'audiencia','audiencias')} como ministro, del ${fe(n.aud[1])} al ${fe(n.aud[2])}.${n.org.length?' Con estas organizaciones:':''}</p>`+mas(n.org.map(({o,q})=>bto(o.col,1,esc(o.n),q>1?q+' veces':'',`data-o="${o.i}"`)),8)}
+    else h+=`<p class="mut">${n.sa||'No aparece ninguna audiencia suya como ministro en el registro oficial.'}</p>`;
+    if(c.length)h+='<h3>Recibió a las mismas organizaciones que</h3><ul class="ls">'+c.map(x=>bto(x.n.col,0,x.n.n,x.q+' en común',`data-p="${x.n.i}"`)).join('')+'</ul>';
+    h+='<h3>Viajes</h3>';
+    if(n.via){const v=n.via;h+=`<ul class="ls">${dat('Al extranjero',v.ext.length)+dat('A Valparaíso, Viña o el Congreso',v.cong)+dat('Al resto de Chile',v.n-v.cong-v.ext.length)+dat('Costo informado',plata(v.costo))}</ul>`+(v.cero?`<p class="mut">${v.cero} de ${v.n} viajes figuran con costo cero.</p>`:'')+(v.ext.length?mas(v.ext.map(e=>`<li><p class="dat"><span>${esc(e[2])}<br><span class="mut">${e[0]===e[1]?fc(e[0]):fc(e[0])+' a '+fc(e[1])}</span></span><b>${e[3]?plata(e[3]):'costo cero'}</b></p></li>`).reverse(),6):'')}
+    else h+='<p class="mut">No aparecen viajes suyos como ministro en el registro oficial.</p>';
+    h+='<h3>Regalos</h3>'+(n.reg?`<p>${pl(n.reg.length,'regalo informado','regalos informados')}. Los más recientes:</p>`+mas(n.reg.map(r=>`<li><p class="dat"><span>${esc(r[1]||'Sin descripción')}</span><span class="mut">${fc(r[0])}</span></p></li>`),5):'<p class="mut">No aparecen regalos suyos como ministro en el registro oficial.</p>')}
+  else h+='<h3>Lobby, viajes y regalos</h3><p class="mut">El Presidente no aparece en el registro oficial de audiencias, viajes y regalos. Sus ministros sí.</p><h3>Plata de campaña 2025</h3><ul class="ls">'+dat('Créditos',plata(1500000000))+dat('551 donaciones con nombre público',plata(183679786))+dat('2.347 donaciones menores',plata(42730580))+dat('Aporte de su partido',plata(30000000))+'</ul><p class="mut">Traspasado hasta el 28 de noviembre de 2025, antes de la segunda vuelta, según <a href="https://www.servel.cl" target="_blank" rel="noopener">Servel</a>.</p>';
+  const p=n.pat;h+='<h3>Patrimonio declarado</h3>';
+  if(p){h+=`<ul class="ls">${dat('Propiedades',p.prop)+dat('Vehículos',p.veh)+dat('Fondos, acciones en bolsa y similares',p.inv)+dat('Deudas',p.deu?plata(p.deu):'no declara')+dat('Empresas y sociedades',p.soc.length||'ninguna')}</ul>`+(p.soc.length?mas(p.soc.map(s=>`<li><p class="sub">${esc(s)}</p></li>`),6):'')+`<p class="mut">${p.act?.length?`En los 12 meses previos declaró actividades como: ${p.act.map(a=>esc(a[0])+(a[1]>1?' ('+a[1]+')':'')).join(', ')}. `:''}Solo lo suyo, sin lo del cónyuge. ${p.otro||''}<a href="https://www.infoprobidad.cl/Declaracion/Declaracion?ID=${p.id}" target="_blank" rel="noopener">Declaración del ${fe(p.f)}</a>.</p>`}
+  else h+='<p class="mut">Todavía no aparece una declaración suya como ministro en InfoProbidad.</p>';
+  $('ficha').innerHTML=h;hoja('ficha');ver()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-x],[data-p],[data-o],[data-y]');if(!b||b.closest('nav'))return;if('x'in b.dataset)return cerrar();const n=b.dataset.p?N[b.dataset.p]:b.dataset.o?O[b.dataset.o]:X[b.dataset.y];abrir(n);$('ficha').querySelector('[data-x]').focus({preventScroll:true})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar()});
+const BUS=[...N.map(n=>[n,nor([n.n,n.c,PAR[n.p][0],n.i?'ministro ministra':'presidente'].join(' ')),bto(n.i?n.col:'#FFB627',0,n.n,n.i?n.mc:'Presidente',`data-p="${n.i}"`)]),...X.map(x=>[x,nor(x.n+' '+x.c),bto(x.col,1,x.n,'País',`data-y="${x.i}"`)]),...O.map(o=>[o,nor(o.c+' '+o.n),bto(o.col,1,esc(o.n),pl(o.m.length,'ministro','ministros'),`data-o="${o.i}"`)])];
+function buscar(){const q=nor($('q').value.trim()).split(/\s+/).filter(Boolean),r=q.length?BUS.filter(b=>q.every(t=>b[1].includes(t))):BUS.slice(0,N.length);$('res').innerHTML=r.slice(0,60).map(b=>b[2]).join('')||'<li><p class="mut">Nadie con ese nombre. Prueba con un apellido, un ministerio o una empresa.</p></li>'}
+$('q').addEventListener('input',buscar);$('bq').onclick=()=>{setSel(null);buscar();hoja('busca');$('q').focus()};
+$('bi').onclick=()=>{setSel(null);$('datos').innerHTML=`<div class="fila"><h2 style="flex:1">De dónde salen los datos</h2><button class="x" data-x aria-label="Cerrar">${X_}</button></div>
+<p>Todo es público. Lo que falta se deja como faltante, no se estima.</p>
+<h3>Quién está en cada cargo</h3><p>Revisado el 30 de diciembre de 2026 con el <a href="https://www.interior.gob.cl/sin-categoria/2026/12/18/ministro-del-interior-encabezo-cambio-de-gabinete-en-las-carteras-de-energia-trabajo-y-economia/" target="_blank" rel="noopener">Ministerio del Interior</a> y el <a href="https://www.minvu.gob.cl/noticia/presidente-jose-antonio-kast-nombra-ministro-de-vivienda-y-urbanismo-a-guillermo-rolando/" target="_blank" rel="noopener">Ministerio de Vivienda</a> para los cambios de diciembre, y los registros oficiales de abajo para el resto. Son 25 ministerios y 24 ministros, porque Louis de Grange tiene dos.</p>
+<h3>Partidos</h3><p>De la prensa: <a href="https://www.ex-ante.cl/politica/mensaje-kast-republicanos-gabinete/" target="_blank" rel="noopener">Ex-Ante</a> y <a href="https://www.emol.com/noticias/Nacional/2026/12/18/1220336/gabinete-kast-ministros-fichas-graficos.html" target="_blank" rel="noopener">Emol</a>, diciembre de 2026. Los colores son de este mapa, no los oficiales.</p>
+<h3>Reuniones, viajes y regalos</h3><p><a href="https://www.infolobby.cl" target="_blank" rel="noopener">InfoLobby</a>, del Consejo para la Transparencia (CC BY 4.0), archivo del 28 de diciembre de 2026. Los datos llegan hasta fines de noviembre: por eso no hay nada aún de quienes asumieron en diciembre. Son ${miles(TOT[0])} audiencias de ministros actuales; en ${miles(TOT[1])} se pudo identificar a una organización por su RUT o su nombre. No se muestran los nombres de personas particulares. Los tipos de organización y las siglas los puse yo.</p>
+<p>Una misma audiencia puede tener varias organizaciones. Fernando Barros, de Defensa, no tiene ninguna audiencia como ministro en ese archivo.</p>
+<h3>Patrimonio</h3><p><a href="https://www.infoprobidad.cl" target="_blank" rel="noopener">InfoProbidad</a>, de la Contraloría y el Consejo para la Transparencia. Es la última declaración de cada uno y solo cuenta lo propio, no lo del cónyuge. No se muestran direcciones, patentes ni familiares.</p>
+<h3>Campaña</h3><p><a href="https://www.servel.cl" target="_blank" rel="noopener">Servel</a>, aportes traspasados hasta el 28 de noviembre de 2025.</p>`;hoja('datos')};
+ir(location.hash.slice(1));requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
