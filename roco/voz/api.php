@@ -17,7 +17,8 @@ try {
   }
 
   if ($que === 'enviar') {
-    if (($_POST['mayor'] ?? '') !== '1' || ($_POST['acepto'] ?? '') !== VERSION_PERMISO) fin(400, ['error' => 'Falta tu permiso. Recarga la página y marca la casilla.']);
+    $quien = $_POST['quien'] ?? '';
+    if (!in_array($quien, ['adulto', 'menor'], true) || ($_POST['acepto'] ?? '') !== VERSION_PERMISO) fin(400, ['error' => 'Falta tu permiso. Recarga la página y vuelve a marcarlo.']);
     if (!limite('enviar', 30)) fin(429, ['error' => 'Llegaron muchos audios desde tu conexión. Prueba de nuevo en una hora.']);
     $b = [];
     foreach (array_slice((array)($_FILES['audio']['tmp_name'] ?? []), 0, MAX_AUDIOS) as $i => $t) {
@@ -32,7 +33,7 @@ try {
     for ($i = 0; $i < 12; $i++) $c .= $L[random_int(0, strlen($L) - 1)];
     $id = id_de($c); $d = base() . "/voces/$id"; $tmp = base() . "/tmp-$id";
     if (!mkdir($tmp, 0700)) throw new RuntimeException('tmp');
-    $ok = file_put_contents("$tmp/datos.json", json_encode(['fecha' => gmdate('c'), 'permiso' => VERSION_PERMISO, 'mayor_de_18' => true])) !== false;
+    $ok = file_put_contents("$tmp/datos.json", json_encode(['fecha' => gmdate('c'), 'permiso' => VERSION_PERMISO, 'voz' => $quien, 'autoriza' => $quien === 'menor' ? 'madre, padre o representante legal' : 'la misma persona'])) !== false;
     $n = 0;
     foreach ($b as $w) { $n++; $ok = file_put_contents("$tmp/hola_roco." . substr($id, 0, 10) . "_$n.wav", $w) === LARGO && $ok; }
     if (!$ok || !rename($tmp, $d)) { array_map('unlink', glob("$tmp/*") ?: []); @rmdir($tmp); throw new RuntimeException('guardar'); }

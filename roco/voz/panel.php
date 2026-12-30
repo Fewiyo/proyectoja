@@ -61,7 +61,7 @@ input{font:inherit;padding:9px 12px;border:2.5px solid #1E2A3A;border-radius:10p
 <div class="box">Escucha los audios antes de entrenar y borra los que no digan «Hola, Roco». En Edge Impulse usa un proyecto privado, sube los WAV y ponles la etiqueta <code>hola_roco</code>.</div>
 <h2>Envíos</h2>
 <?php foreach (array_slice($v, 0, 100) as $id): $w = wavs($id); ?>
-<div class="box"><p style="margin-top:0"><b><?= gmdate('d-m-Y', filemtime(base() . "/voces/$id/datos.json")) ?></b> <code>hola_roco.<?= substr($id, 0, 10) ?></code></p><div class="fila"><?php foreach ($w as $i => $_): ?><audio controls preload="none" src="panel.php?oir=<?= $id ?>&amp;n=<?= $i ?>"></audio><?php endforeach ?></div>
+<div class="box"><p style="margin-top:0"><b><?= gmdate('d-m-Y', filemtime(base() . "/voces/$id/datos.json")) ?></b> <code>hola_roco.<?= substr($id, 0, 10) ?></code><?= str_contains((string)@file_get_contents(base() . "/voces/$id/datos.json"), '"voz":"menor"') ? ', voz de menor de 18' : '' ?></p><div class="fila"><?php foreach ($w as $i => $_): ?><audio controls preload="none" src="panel.php?oir=<?= $id ?>&amp;n=<?= $i ?>"></audio><?php endforeach ?></div>
 <form method="post" style="margin-top:12px"><input type="hidden" name="t" value="<?= $t ?>"><button class="btn b" name="borrar" value="<?= $id ?>">Borrar este envío</button></form></div>
 <?php endforeach; if (!$v) echo '<p>Todavía no llega ninguno.</p>'; if (count($v) > 100) echo '<p>Se muestran los 100 más nuevos. El ZIP los trae todos.</p>';
 $b = is_file(base() . '/borrados.txt') ? file_get_contents(base() . '/borrados.txt') : ''; if ($b): ?>

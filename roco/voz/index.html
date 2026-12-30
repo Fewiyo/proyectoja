@@ -83,7 +83,7 @@ main h1{font-size:clamp(36px,6vw,58px);letter-spacing:-.02em}main h2{font-size:2
 #av{min-height:1.5em;font-weight:600}.sub{color:var(--mute);font-size:16px}
 #lista{display:grid;gap:10px;margin-top:16px}#lista li{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid var(--line);border-radius:10px;text-align:left}#lista span{flex:1;font-weight:600}
 .sm{min-height:44px;padding:6px 14px;font-size:16px;box-shadow:none}
-.chk{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:10px 0;cursor:pointer}.chk input{width:26px;height:26px;margin:1px 0 0;accent-color:#FF6B4A}
+fieldset{border:0;margin:0 0 6px;padding:0}legend{font-weight:700;padding:0}.chk{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;padding:10px 0;cursor:pointer}.chk input{width:26px;height:26px;margin:1px 0 0;accent-color:#FF6B4A}
 #env{margin-top:12px;width:100%}input[type=text]{font:500 18px "JetBrains Mono",monospace;padding:9px 12px;min-height:48px;border:2.5px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;width:100%;text-transform:uppercase}
 .cod{font:500 clamp(21px,6vw,30px)/1.2 "JetBrains Mono",monospace;margin:14px 0;padding:14px;text-align:center;border:2.5px dashed var(--line);border-radius:10px;overflow-wrap:anywhere;user-select:all}
 dl{margin:0}dt{font-weight:700;margin-top:12px}dd{margin:2px 0 0}details summary{font:800 22px/1.2 "Bricolage Grotesque",sans-serif;cursor:pointer;min-height:32px}details[open] summary{margin-bottom:8px}
@@ -112,7 +112,9 @@ dl{margin:0}dt{font-weight:700;margin-top:12px}dd{margin:2px 0 0}details summary
 
 <section class="carta box" id="permiso" hidden>
 <h2>Antes de enviar</h2>
-<label class="chk"><input type="checkbox" id="mayor"><span>Tengo 18 años o más y la voz es mía.</span></label>
+<fieldset id="quien"><legend>¿De quién es la voz?</legend>
+<label class="chk"><input type="radio" name="quien" value="adulto"><span>Es mía y tengo 18 años o más.</span></label>
+<label class="chk"><input type="radio" name="quien" value="menor"><span>Es de una niña, niño o adolescente. Soy su madre, padre o representante legal, y le pregunté si quiere participar.</span></label></fieldset>
 <label class="chk"><input type="checkbox" id="acepto"><span>Acepto que Proyecto Ja guarde estos audios y los use para entrenar el reconocimiento de voz de Roco, como se explica en <a href="#datos">qué pasa con tu voz</a>.</span></label>
 <button class="btn" id="env" type="button">Enviar mis audios</button>
 <p id="err" role="alert" style="margin-top:10px;font-weight:700"></p>
@@ -128,10 +130,11 @@ dl{margin:0}dt{font-weight:700;margin-top:12px}dd{margin:2px 0 0}details summary
 
 <section class="carta box" id="datos"><h2>Qué pasa con tu voz</h2>
 <dl>
-<dt>Qué guardamos</dt><dd>El segundo de cada audio donde dices «Hola, Roco», la fecha y tu permiso. No pedimos nombre ni correo. Para frenar abusos contamos los envíos de cada conexión con un resumen anónimo que se borra a los pocos días.</dd>
+<dt>Qué guardamos</dt><dd>El segundo de cada audio donde dices «Hola, Roco», la fecha, tu permiso y si la voz es de una persona adulta o menor de 18. No pedimos nombre ni correo. Para frenar abusos contamos los envíos de cada conexión con un resumen anónimo que se borra a los pocos días.</dd>
 <dt>Para qué</dt><dd>Solo para entrenar y probar el reconocimiento de voz de Roco. No publicamos ni vendemos los audios.</dd>
 <dt>Dónde</dt><dd>En una carpeta privada del servidor de Proyecto Ja. Para entrenar los subimos a un proyecto privado en Edge Impulse, un servicio externo.</dd>
 <dt>Hasta cuándo</dt><dd>Los borramos a más tardar un año después de que los envías. Puedes borrarlos antes con tu código.</dd>
+<dt>Voces de niñas y niños</dt><dd>Las recibimos solo si su madre, padre o representante legal lo autoriza. Esa persona puede borrar los audios cuando quiera.</dd>
 <dt>Qué no se puede deshacer</dt><dd>Si Roco ya se entrenó con tu voz, borrar el audio no cambia ese modelo. Sí deja de usarse en los siguientes.</dd>
 <dt>Quién responde</dt><dd>Proyecto Ja. Escribe por <a href="https://wa.me/56988291250?text=Hola%2C%20tengo%20una%20pregunta%20sobre%20los%20audios%20de%20Roco.">WhatsApp</a> para preguntar, pedir tus audios o borrarlos.</dd>
 </dl><p class="sub" style="margin-top:14px">Versión del 30 de diciembre de 2026.</p></section>
@@ -198,8 +201,9 @@ $('rec').onclick=async function(){
 $('arch').onchange=async function(){var f=this.files[0];this.value='';if(!f||ocupado)return;if(f.size>15e6)return aviso('Ese archivo es muy pesado. Elige un audio corto.');ocupado=true;pintar();aviso('Revisando el audio…');await sumar(await f.arrayBuffer());ocupado=false;pintar()};
 async function pedir(fd){var r=await fetch('api.php',{method:'POST',body:fd}),d=null;try{d=await r.json()}catch(e){}if(!r.ok||!d)throw new Error(d&&d.error||'No pudimos conectar. Tus grabaciones siguen aquí: prueba de nuevo.');return d}
 $('env').onclick=async function(){
-  if(!$('mayor').checked||!$('acepto').checked){$('err').textContent='Marca las dos casillas para poder enviar.';(!$('mayor').checked?$('mayor'):$('acepto')).focus();return}
-  var fd=new FormData(),b=this;fd.append('que','enviar');fd.append('mayor','1');fd.append('acepto',PERMISO);tomas.forEach(function(t,i){fd.append('audio[]',t.b,(i+1)+'.wav')});
+  var q=document.querySelector('[name=quien]:checked');
+  if(!q||!$('acepto').checked){$('err').textContent=q?'Marca la casilla de permiso para poder enviar.':'Elige de quién es la voz.';(q?$('acepto'):document.querySelector('[name=quien]')).focus();return}
+  var fd=new FormData(),b=this;fd.append('que','enviar');fd.append('quien',q.value);fd.append('acepto',PERMISO);tomas.forEach(function(t,i){fd.append('audio[]',t.b,(i+1)+'.wav')});
   b.disabled=true;$('err').textContent='';b.textContent='Enviando…';
   try{var d=await pedir(fd);$('cod').textContent=d.codigo;$('nenv').textContent=d.guardados===1?'Recibimos 1 audio.':'Recibimos '+d.guardados+' audios.';$('flujo').hidden=true;$('gracias').hidden=false;$('gracias').focus();$('gracias').scrollIntoView({block:'center'});avance(d);tomas=[];if(window.umami&&umami.track)umami.track('voz-enviada')}
   catch(e){$('err').textContent=e instanceof TypeError?'No pudimos conectar. Tus grabaciones siguen aquí: prueba de nuevo.':e.message;pintar()}
