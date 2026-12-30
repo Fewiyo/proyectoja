@@ -184,6 +184,7 @@ var I={
  trazando:[['M4 21C6 13 6 8 5 3','s'],['M10 21C12 13 12 9 11 5','s'],['M16 21C18 14 18 11 17 7','s'],[C(5,3,1.600),'f'],[C(11,5,1.600),'c'],[C(17,7,1.600),'f']],
  adivina:[['M9 18V5l11-2v13','s'],[C(6,18,3),'f'],[C(17.500,16,3),'c']],
  identidad:[['M4 4h16v11l-6 6H4z','f'],['M14 21v-6h6','s'],['M8 9h8M8 12.500h4','s']],
+ roco:[['M17 6V2.5','s'],['M4.5 6h15v12h-15z','f'],['M7 8.5h10v6H7z','c'],['M10.2 10.8v1.4M13.8 10.8v1.4M2 10.5v4M22 10.5v4','s'],['M5.5 18H10v3H5.5zM14 18h4.5v3H14z','c']],
  iot:[['M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3','s'],['M6 6h12v12H6z','f'],['M10 10h4v4h-4z','c']]
 };
 var ST={
@@ -256,6 +257,7 @@ const APPS=[
  {id:'laboratorio',t:'Laboratorio de sonidos',k:'edu',k2:['web'],s:'ok',d:'Grabas con el micrófono capas en bucle y sonidos en 16 pads para armar beats, les pones poderes (reverb, eco, distorsión) y arreglas la canción en una pista maestra. Exporta en WAV.',img:'laboratorio-de-sonidos',l:'/laboratorio-de-sonidos/'},
  {id:'trazando',t:'Trazando sonidos',k:'edu',k2:['web'],s:'ok',d:'Dibujas cuerdas en el aire con la mano frente a la cámara (o con el dedo) y las rasgas: cada una suena con su nota e instrumento, con bucles, ritmo y efectos.',img:'trazando-sonidos',l:'/trazando-sonidos/'},
  {id:'adivina',t:'Adivina la canción',k:'edu',k2:['web'],s:'idea',d:'Adivinar canciones por niveles, primero digital y después en cartas.'},
+ {id:'roco',t:'Roco, robot compañero',k:'elec',k2:['fab'],s:'dev',d:'Un robot de escritorio con ESP32 que escucha su nombre y te saluda. Descargas los STL, los imprimes y lo armas con una guía en 3D, paso a paso.',img:'roco',l:'/roco/'},
  {id:'iot',t:'Proyecto IOT 01',k:'elec',k2:[],s:'dev',d:'Diez microcontroladores distintos hablando un mismo idioma, para que sumar uno nuevo no rompa nada.',l:'/proyecto-iot-01/'}
 ];
 const ESTADO={ok:'¡Listo!',dev:'En el horno',idea:'Idea suelta'};
@@ -827,6 +829,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     {t:'Laboratorio de sonidos',c:'Juego',e:'ok',d:'Grabas con el micrófono capas en bucle y sonidos en 16 pads para armar beats, les pones poderes (reverb, eco, distorsión) y arreglas la canción en una pista maestra. Exporta en WAV.',s:'laboratorio-de-sonidos',l:'laboratorio-de-sonidos/'},
     {t:'Trazando sonidos',c:'Juego',e:'ok',d:'Dibujas cuerdas en el aire con la mano frente a la cámara (o con el dedo) y las rasgas: cada una suena con su nota e instrumento, con bucles, ritmo y efectos.',s:'trazando-sonidos',l:'trazando-sonidos/'},
     {t:'Medir con una foto',c:'App',e:'ok',d:'Tomas una foto con una tarjeta o una hoja al lado, marcas sus esquinas y tocas dos puntos para saber cuánto mide algo, con la perspectiva corregida y su margen de error.',s:'medir-con-una-foto',l:'medir-con-una-foto/'},
+    {t:'Roco, robot compañero',c:'Robótica y electrónica',e:'dev',d:'Un robot de escritorio con ESP32 que escucha su nombre y te saluda. Descargas los STL, los imprimes y lo armas con una guía en 3D, paso a paso.',s:'roco',l:'roco/'},
     {t:'Gasto público en Chile',c:'Datos',e:'dev',d:'Dos miradas al gasto del Estado con datos abiertos: hacia dónde va el presupuesto y qué compras se salen de lo normal.',s:'gasto-publico',l:'https://gasto.proyectoja.cl/'},
     {t:'Plataforma desde Grasshopper',c:'Diseño paramétrico',e:'dev',d:'Subes una definición de Grasshopper y sus parámetros se vuelven una plataforma web donde la pieza se redibuja en 3D.',s:'plataforma-grasshopper',l:'plataforma-grasshopper/'},
     {t:'Nesting para corte láser',c:'Fabricación digital',e:'dev',d:'Subes piezas en SVG o DXF y se acomodan en la plancha para gastar el menor material posible.',s:'nesting-laser',l:'nesting-laser/'},
@@ -860,7 +863,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   var COLABS=[{n:'Ideo Maker'},{n:'Universidad de O’Higgins'},{n:'Universidad de Talca'}];
 
   var repo=document.getElementById('repo'),chips=document.getElementById('chips'),sel='Todos';
-  var ICOS={'simuladores-educativos':'simuladores','mapa-politico-de-chile':'politico','mapocho-en-3d':'mapocho','medir-con-una-foto':'medir','revista':'revista','identidad':'identidad','gasto-publico':'gasto','plataforma-grasshopper':'grasshopper','nesting-laser':'nesting','construye-tu-idea':'construye','uniones-para-impresion-3d':'uniones','agarres-escalada':'agarres','app-escalada':'escalada','carta-astral':'carta-astral','ansiosos':'ansiosos','estudiar-futuro':'estudiar','granada':'granada','sku':'sku','mirada-activa':'mirada','maker-lab':'maker-lab','mercado-publico':'mercado','reporte-diseno':'reporte','proyecto-iot-01':'iot','ticketera':'ticketera','cartas':'cartas','adivina-cancion':'adivina','trazando-sonidos':'trazando','laboratorio-de-sonidos':'laboratorio'},CATC={'Simuladores educativos':'#F59CC8','Identidad':'#FFE08A','Datos':'#8EC9F5','Diseño paramétrico':'#B9A7F2','Fabricación digital':'#FF6B4A','App':'#7BD8B0','Juego':'#F59CC8','Robótica y electrónica':'#FFB627'};
+  var ICOS={'roco':'roco','simuladores-educativos':'simuladores','mapa-politico-de-chile':'politico','mapocho-en-3d':'mapocho','medir-con-una-foto':'medir','revista':'revista','identidad':'identidad','gasto-publico':'gasto','plataforma-grasshopper':'grasshopper','nesting-laser':'nesting','construye-tu-idea':'construye','uniones-para-impresion-3d':'uniones','agarres-escalada':'agarres','app-escalada':'escalada','carta-astral':'carta-astral','ansiosos':'ansiosos','estudiar-futuro':'estudiar','granada':'granada','sku':'sku','mirada-activa':'mirada','maker-lab':'maker-lab','mercado-publico':'mercado','reporte-diseno':'reporte','proyecto-iot-01':'iot','ticketera':'ticketera','cartas':'cartas','adivina-cancion':'adivina','trazando-sonidos':'trazando','laboratorio-de-sonidos':'laboratorio'},CATC={'Simuladores educativos':'#F59CC8','Identidad':'#FFE08A','Datos':'#8EC9F5','Diseño paramétrico':'#B9A7F2','Fabricación digital':'#FF6B4A','App':'#7BD8B0','Juego':'#F59CC8','Robótica y electrónica':'#FFB627'};
   (window.SIMULADORES||[]).forEach(function(s){ICOS[s.id]=s.id;JAI.I[s.id]=s.ic});
   var cats=['Todos'];PROYECTOS.forEach(function(x){if(cats.indexOf(x.c)<0)cats.push(x.c)});
   function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
