@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Imagen a letras</title>
+<meta name="claude:search" content="Herramienta que convierte una imagen en una animación de partículas 3D hechas de letras de código, sobre fondo negro, con el script escribiéndose abajo. Se sube una foto, se ajustan color, relieve, giro y duración, y se descarga el video y el script de Python. Vista previa vertical y perillas en tarjetas tipo sticker de Proyecto Ja. También: generador de video de partículas, ASCII art animado, image to particles.">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Sistema de diseño Proyecto Ja: sticker (papel, tinta, borde grueso, sombra dura) */
+:root{--papel:#FFF4DD;--calido:#FFE9B8;--blanco:#FFFFFF;--tinta:#1E2A3A;--suave:#55627A;--ambar:#FFB627;--coral:#FF6B4A;--menta:#7BD8B0;
+--fd:"Bricolage Grotesque",system-ui,sans-serif;--fb:Figtree,system-ui,sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace;
+--sh-sm:2px 3px 0 var(--tinta);--sh:5px 6px 0 var(--tinta);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 var(--fb);overflow-x:clip}
+button,.btn{min-height:44px;padding:0 20px;border:2px solid var(--tinta);border-radius:999px;background:var(--blanco);color:var(--tinta);box-shadow:var(--sh-sm);font:800 16px/1 var(--fd);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .15s,box-shadow .15s}
+button:hover:not(:disabled),.btn:hover{transform:translate(-1px,-2px);box-shadow:3px 5px 0 var(--tinta)}
+button:active:not(:disabled),.btn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--tinta)}
+button:disabled,input:disabled{opacity:.45;cursor:not-allowed}
+.go{background:var(--ambar)}
+:focus-visible,.btn:focus-within,.seg label:has(:focus-visible){outline:3px solid var(--coral);outline-offset:3px}
+.card{background:var(--blanco);border:3px solid var(--tinta);border-radius:26px;box-shadow:var(--sh)}
+.sr{position:absolute;opacity:0;width:1px;height:1px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{display:flex;align-items:center;gap:12px;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));padding-top:calc(8px + env(safe-area-inset-top,0px));background:var(--papel);border-bottom:3px solid var(--tinta);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:8px;font:800 20px/1 var(--fd);letter-spacing:-.01em;color:var(--tinta);text-decoration:none}
+.brand svg{width:40px;height:40px;transform:rotate(4deg);flex:none}
+.app{display:flex;align-items:center;gap:10px;padding-left:14px;border-left:2px solid var(--tinta)}
+.app svg{width:56px;height:56px;flex:none;margin:-4px 0}
+.app h1{font:800 20px/1.05 var(--fd);letter-spacing:-.01em;margin:3px 0 0}
+.tag{display:block;font:500 12px/1 var(--fm);letter-spacing:.08em;text-transform:uppercase;color:var(--suave)}
+@media(max-width:519px){.brand span{display:none}}
+</style>
+<div class="top"><a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="#1E2A3A" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#1E2A3A" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a>
+<div class="app"><svg viewBox="2 2 56 56" aria-hidden="true"><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" transform="translate(3 3.5)" fill="#1E2A3A"/><polygon points="28,6 47.1,17 47.1,39 28,50 8.9,39 8.9,17" fill="#7BD8B0" stroke="#1E2A3A" stroke-width="3.2" stroke-linejoin="round"/><g transform="translate(15.4 15.6) scale(1.05)" fill="none" stroke="#1E2A3A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h10v14H3z" fill="#FFB627"/><path d="M5 16l3-5 3 5z" fill="#FFF4DD"/><path d="M15.500 19l2.700-7 2.800 7M16.500 16.800h3.500M15.500 5h5.500M18.200 5v4"/></g></svg><div><span class="tag">App</span><h1>Imagen a letras</h1></div></div></div>
+<style>
+main{max-width:1120px;margin:auto;padding:24px 22px 44px 16px;display:grid;grid-template-columns:minmax(0,1fr);gap:24px clamp(24px,4vw,44px)}
+header .big{font:800 clamp(28px,4.4vw,42px)/1.05 var(--fd);letter-spacing:-.02em;margin:0 0 16px;max-width:17ch;text-wrap:balance}
+header .btn{font-size:18px;min-height:52px;padding:0 26px}
+#src{margin-left:16px;color:var(--suave);font-size:15px;overflow-wrap:anywhere}
+#msg{margin:12px 0 0;font-weight:600}#msg:empty{display:none}
+.stage{padding:14px}
+.stage canvas{display:block;margin:auto;max-width:100%;max-height:68vh;background:#000;border:2px solid var(--tinta);border-radius:14px}
+.play{display:flex;gap:14px;align-items:center;margin-top:12px}
+.play input{flex:1}
+@media(max-width:659px){header{order:-1}}
+@media(min-width:660px){main{grid-template-columns:minmax(0,1fr) minmax(290px,1fr);grid-template-rows:auto 1fr}.stage{grid-row:1/3;position:sticky;top:92px;align-self:start}.stage canvas{max-height:calc(100vh - 214px)}}
+body.drop .stage{background:var(--ambar)}
+</style>
+<main>
+<div class="stage card" id="stage"><canvas id="view" width="1080" height="1920" role="img" aria-label="Vista previa de la animación"></canvas>
+<div class="play"><button id="play" type="button">Pausar</button><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Momento de la animación"></div></div>
+<header><p class="big">Sube una imagen y se arma con las letras de su propio código</p>
+<label class="btn go" id="up">Subir imagen<input class="sr" type="file" id="file" accept="image/*"></label><span id="src">Ejemplo: copihue</span>
+<p id="msg" role="status"></p></header>
+<style>
+form{display:grid;gap:18px;align-content:start;padding:18px 20px 20px;align-self:start}
+fieldset{border:0;padding:0;margin:0}
+legend,.r span:first-child,.n{font:700 16px/1.2 var(--fd);padding:0;margin-bottom:8px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg label{min-height:44px;display:grid;place-items:center;text-align:center;font:800 14px/1.1 var(--fd);padding:4px 15px;cursor:pointer;position:relative;border:2px solid var(--tinta);border-radius:999px;background:var(--blanco);box-shadow:var(--sh-sm);transition:transform .15s}
+.seg label:hover{transform:translate(-1px,-2px)}
+.seg label:has(:checked){background:var(--menta);transform:rotate(-1.5deg)}
+#rs{display:grid;gap:10px}
+.r{display:grid;grid-template-columns:1fr auto;align-items:baseline}
+.r span:first-child{margin:0}
+.r input{grid-column:1/3;width:100%;height:30px;margin:0}
+.r output{font:500 14px var(--fm);color:var(--suave)}
+input[type=range]{accent-color:var(--tinta)}
+.c{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.c input{width:22px;height:22px;accent-color:var(--tinta)}
+#tinta{width:100%;height:46px;border:2px solid var(--tinta);border-radius:14px;background:var(--blanco);padding:5px}
+#nombre{width:100%;height:46px;background:var(--papel);color:var(--tinta);border:2px solid var(--tinta);border-radius:14px;padding:0 14px;font:500 16px var(--fm)}
+.out{display:flex;flex-wrap:wrap;gap:12px}.out button{flex:1 1 130px;min-height:50px}
+progress{appearance:none;width:100%;height:16px;border:2px solid var(--tinta);border-radius:999px;background:var(--papel);overflow:hidden}
+progress::-webkit-progress-bar{background:var(--papel)}progress::-webkit-progress-value{background:var(--ambar)}progress::-moz-progress-bar{background:var(--ambar)}
+</style>
+<form id="f" class="card">
+<div class="out"><button id="video" type="button">Crear video</button><button id="py" type="button">Bajar script</button></div>
+<progress id="prog" max="1" value="0" hidden aria-label="Avance del video"></progress>
+<div id="segs1"></div>
+<input type="color" id="tinta" value="#ff4f86" aria-label="Color de las letras" hidden>
+<div id="rs"></div>
+<div id="segs2"></div>
+<div><label class="c"><input type="checkbox" id="codigo" checked>Mostrar el código abajo</label>
+<label class="c"><input type="checkbox" id="deshace">Se deshace al final</label></div>
+<label><span class="n">Nombre del archivo</span><input id="nombre" value="copihue" maxlength="24" autocomplete="off" spellcheck="false"></label>
+</form>
+</main>
+<style>
+#code{background:var(--ambar);border-block:3px solid var(--tinta);padding:32px 22px 44px 16px}
+#code>div{max-width:1088px;margin:auto}
+#code h2{margin:0;font:800 30px/1.1 var(--fd);letter-spacing:-.01em}.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+#code p{margin:0 0 18px;max-width:64ch}#code code{font:500 14px var(--fm);overflow-wrap:anywhere}
+#code pre{margin:0;overflow:auto;max-height:60vh;font:13px/1.6 var(--fm);color:var(--papel);background:var(--tinta);padding:18px 20px}
+footer{background:var(--tinta);color:var(--papel);padding:26px 16px;font:500 14px/1.5 var(--fm)}
+footer .brand{color:var(--papel);display:inline-flex;min-height:44px}footer .brand span{display:inline!important}
+</style>
+<section id="code"><div><div class="hd"><h2>El script</h2><button id="copy" type="button">Copiar</button></div>
+<p>Hace el mismo video en tu computador, con la imagen ya incluida. Necesitas Python y <code>pip install numpy pillow imageio-ffmpeg</code></p>
+<pre id="pre" class="card" tabindex="0"></pre></div></section>
+<footer><a class="brand" href="https://proyectoja.cl/" aria-label="Proyecto Ja"><span>Proyecto</span><svg viewBox="4 4 196 196" aria-hidden="true"><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" transform="translate(7 8)" fill="none" stroke="none" stroke-width="8" stroke-linejoin="round"/><polygon points="100,14 174.5,57 174.5,143 100,186 25.5,143 25.5,57" fill="#FFB627" stroke="#FFF4DD" stroke-width="8" stroke-linejoin="round"/><g transform="translate(100 104) scale(0.36) translate(-246.8 -255.6)"><path d="M268.2 220.8 L267.0 222.5 L267.2 247.8 L272.0 247.8 L277.8 245.8 L284.8 244.0 L300.2 241.8 L318.0 241.5 L323.2 242.0 L330.2 243.8 L334.5 246.2 L336.8 248.5 L339.0 252.2 L340.0 255.5 L340.8 260.8 L340.8 272.2 L339.8 273.2 L293.0 273.2 L289.0 273.8 L283.0 275.0 L278.2 276.8 L272.5 279.8 L268.8 282.5 L264.8 286.5 L261.5 291.2 L258.2 299.0 L257.0 306.0 L257.0 323.2 L258.0 329.2 L259.0 332.8 L261.2 337.8 L265.2 343.5 L268.5 346.8 L272.5 349.8 L278.2 352.8 L283.5 354.5 L291.2 355.8 L300.0 355.8 L307.5 354.8 L317.0 351.8 L323.0 348.5 L327.2 345.2 L331.0 341.5 L333.8 338.0 L337.0 332.2 L338.0 331.2 L340.8 331.0 L341.8 331.8 L343.2 336.5 L347.2 343.0 L352.0 347.5 L357.0 350.5 L363.0 352.5 L369.0 353.2 L384.8 353.2 L386.0 352.8 L387.0 351.5 L387.0 326.8 L386.5 326.2 L376.5 326.0 L374.2 324.8 L372.0 321.5 L371.8 261.0 L371.0 252.5 L369.8 245.8 L367.8 239.2 L364.5 232.8 L360.5 227.5 L354.0 222.0 L346.5 218.0 L337.0 215.0 L323.2 213.0 L307.2 212.8 L293.5 214.0 L278.5 217.0 L272.0 219.0Z M288.0 304.2 L289.0 300.5 L290.8 297.8 L294.0 295.0 L298.2 293.5 L340.0 293.2 L340.8 294.2 L340.8 312.8 L340.2 313.8 L332.5 319.8 L324.5 324.0 L316.5 326.8 L311.8 327.8 L307.5 328.2 L299.5 328.2 L294.8 327.0 L291.8 325.0 L289.0 321.2 L288.0 317.5Z M137.0 173.0 L136.2 173.5 L136.2 199.2 L137.2 200.5 L138.5 201.0 L191.5 201.0 L192.2 201.8 L192.2 299.2 L191.0 308.5 L189.8 313.0 L187.8 317.2 L186.5 319.0 L182.2 323.0 L178.8 325.0 L173.8 326.8 L165.2 327.8 L151.5 326.8 L141.0 324.0 L129.8 319.0 L125.0 319.0 L124.5 320.0 L124.8 347.5 L125.0 348.2 L127.8 350.8 L133.2 353.5 L140.8 355.8 L149.8 357.5 L158.0 358.2 L170.5 358.2 L178.0 357.5 L186.0 355.8 L191.8 353.8 L199.5 349.8 L205.5 345.2 L208.8 342.0 L213.5 335.8 L217.8 327.8 L219.8 322.2 L221.8 314.5 L222.8 308.2 L223.5 297.5 L223.2 175.0 L222.5 173.8 L221.0 173.0Z" fill="#1E2A3A"/><path d="M267.0 191.5 L267.2 192.0 L271.2 192.0 L277.0 185.8 L280.8 183.0 L285.0 180.8 L292.0 179.0 L298.2 179.0 L302.8 179.8 L306.5 181.0 L321.2 188.8 L329.5 191.8 L334.0 192.5 L341.8 192.8 L348.0 192.0 L353.8 190.5 L358.2 188.5 L363.0 185.5 L366.0 182.8 L368.5 179.0 L368.8 154.2 L364.5 154.0 L358.2 160.8 L355.5 162.8 L349.5 165.8 L343.8 167.0 L337.5 167.0 L330.8 165.5 L323.0 162.0 L314.0 157.0 L309.0 155.0 L305.0 154.0 L294.2 153.2 L286.5 154.2 L280.2 156.2 L276.2 158.2 L272.2 161.0 L269.0 164.2 L267.2 167.2Z" fill="#1E2A3A"/></g></svg></a></footer>
+<script type="text/plain" id="tpl">"""@@NOMBRE@@.py: una imagen hecha con las letras de su propio código.
+
+    pip install numpy pillow imageio-ffmpeg
+    python @@NOMBRE@@.py              usa la imagen incluida
+    python @@NOMBRE@@.py otra.jpg     usa otra imagen
+
+Guarda el video en @@NOMBRE@@.mp4
+"""
+import base64, io, re, subprocess, sys
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageOps
+
+ANCHO, ALTO, PANEL = @@TAM@@     # PANEL: alto del código abajo, 0 lo quita
+SEGUNDOS, FPS = @@SEG@@, 30
+COLUMNAS, FILAS = @@GRILLA@@
+FONDO = @@FONDO@@            # cuánto fondo quitar, 0 lo deja entero
+ORDEN = @@ORDEN@@       # "capas", "abajo" o "centro"
+COLOR = @@COLOR@@    # "original", "neon" o un color (r, g, b)
+RELIEVE, GIRO, DISPERSION = @@FORMA@@
+DESHACE = @@DESHACE@@
+LADO = min(ANCHO, ALTO - PANEL)
+
+
+# --- escena ---
+def muestrear(img):
+    """Parte la imagen en celdas: cada una será una letra."""
+    a = np.asarray(img, float) / 255
+    a[..., :3] *= a[..., 3:]
+    alto, ancho = a.shape[:2]
+    f = np.arange(FILAS) * alto // FILAS
+    c = np.arange(COLUMNAS) * ancho // COLUMNAS
+    suma = np.add.reduceat(np.add.reduceat(a, f, 0), c, 1)
+    area = np.outer(np.diff(f, append=alto), np.diff(c, append=ancho))
+    return suma / area[..., None]  # > @@S_CELDAS@@
+
+
+def quitar_fondo(celdas):
+    """Entra desde los bordes mientras el color se parezca."""
+    rgb, lleno = celdas[..., :3], celdas[..., 3] > 0.4
+    borde = np.concatenate([rgb[0], rgb[-1], rgb[:, 0], rgb[:, -1]])
+    dif = np.abs(rgb - np.median(borde, 0)).max(-1)
+    pasa = (dif < FONDO) | ~lleno  # > @@S_PASA@@
+    toca = np.zeros_like(pasa)
+    toca[[0, -1]], toca[:, [0, -1]] = pasa[[0, -1]], pasa[:, [0, -1]]
+    while True:
+        antes = toca.sum()
+        crece = toca.copy()
+        crece[1:] |= toca[:-1]
+        crece[:-1] |= toca[1:]
+        crece[:, 1:] |= toca[:, :-1]
+        crece[:, :-1] |= toca[:, 1:]
+        toca = crece & pasa
+        if toca.sum() == antes:
+            return lleno & ~toca & (rgb.max(-1) > 0.06)
+
+
+def suavizar(m, r):
+    """Promedio móvil en los dos ejes, tres veces."""
+    for eje in (0, 1) * 3:
+        m = np.moveaxis(m, eje, 0)
+        p = np.pad(m, ((r + 1, r), (0, 0))).cumsum(0)
+        m = np.moveaxis((p[2 * r + 1:] - p[:-2 * r - 1]) / (2 * r + 1), 0, eje)
+    return m
+
+
+def relieve(luz, figura):
+    """El centro de la figura y lo más claro salen hacia adelante."""
+    cuerpo = suavizar(figura.astype(float), max(FILAS, COLUMNAS) // 16)
+    return 0.7 * cuerpo + 0.3 * suavizar(luz * figura, 2)
+
+
+def capas(rgb, fila):
+    """Agrupa las letras en 4 colores (k-means), de abajo hacia arriba."""
+    tono = rgb / (rgb.max(1, keepdims=True) + 0.15)
+    n = len(tono)
+    luz = np.argsort(rgb.sum(1), kind="stable")
+    centro = tono[luz[[n // 8, 3 * n // 8, 5 * n // 8, 7 * n // 8]]]
+    for _ in range(12):
+        cerca = ((tono[:, None] - centro) ** 2).sum(-1).argmin(1)
+        for k in range(4):
+            if (cerca == k).any():
+                centro[k] = tono[cerca == k].mean(0)
+    altura = [fila[cerca == k].mean() if (cerca == k).any() else -1
+              for k in range(4)]
+    turno = np.argsort(np.argsort(-np.array(altura), kind="stable"))
+    return turno[cerca]  # > @@S_N@@
+
+
+def azar(i, k):
+    return np.sin(i * 12.9898 + k * 78.233) * 43758.5453 % 1
+
+
+def suave(t):
+    t = np.clip(t, 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+def armar(celdas):
+    """Destino, origen, color y turno de cada letra."""
+    rgb, figura = celdas[..., :3], quitar_fondo(celdas)
+    z = relieve(rgb.mean(-1), figura)[figura]
+    fila, col = np.nonzero(figura)
+    rgb, i = rgb[figura], np.arange(len(fila))  # > @@S_N@@ letras
+    lado = min(0.86 * ANCHO / COLUMNAS, 0.88 * (ALTO - PANEL) / FILAS)
+    x = (col + 0.5 - COLUMNAS / 2) * lado
+    y = (fila + 0.5 - FILAS / 2) * lado
+    destino = np.stack([x, y, (0.5 - z) * RELIEVE * LADO], 1)
+    ang, radio = 2 * np.pi * azar(i, 1), 0.15 + 0.6 * azar(i, 2)
+    origen = np.stack([np.cos(ang) * radio, 0.2 + 0.7 * azar(i, 3),
+                       np.sin(ang) * radio], 1) * DISPERSION * LADO
+    sube = 1 - fila / FILAS
+    if ORDEN == "capas":
+        turno = (capas(rgb, fila) + sube) / 4
+    elif ORDEN == "centro":
+        turno = np.hypot(x, y) / np.hypot(x, y).max()
+    else:
+        turno = sube
+    turno = 0.85 * turno + 0.15 * azar(i, 4)
+    return destino, origen, pintar(rgb), turno, lado
+
+
+def pintar(rgb):
+    luz = rgb.mean(1, keepdims=True)
+    if COLOR == "original":
+        return np.clip(luz + (rgb ** 0.8 - luz) * 1.15, 0, 1)
+    if COLOR == "neon":
+        c = np.clip(luz + (rgb - luz) * 2.4, 0, 1)
+        return c / (c.max(1, keepdims=True) + 0.02) * (0.3 + 0.7 * luz ** 0.6)
+    return np.array(COLOR) * (0.12 + luz ** 0.8)
+
+
+def volar(destino, origen, turno, u):
+    """Dónde va cada letra en el momento u, de 0 a 1."""
+    e = suave((u / 0.62 - 0.7 * turno) / 0.3)
+    if DESHACE:
+        e = e * (1 - suave(((u - 0.82) / 0.18 - 0.5 * turno) / 0.5))
+    d = 1 - e
+    x, y, z = (destino + origen * np.stack([d, d * d, d], 1)).T
+    z = z + 0.012 * LADO * np.sin(6 * np.pi * u + destino[:, 0] * 0.012) * e
+    g = np.radians(GIRO) * np.sin(2 * np.pi * u) + 1.6 * d
+    x, z = x * np.cos(g) + z * np.sin(g), z * np.cos(g) - x * np.sin(g)
+    foco = 2.4 * max(ANCHO, ALTO)
+    k = foco / (foco + z)
+    brillo = np.minimum(1, e * 6) * (0.25 + 0.75 * e)
+    return x * k, y * k, k, brillo, int((e > 0.999).sum())
+# --- fin ---
+
+
+ESTADO = {"muestrear": "leyendo imagen", "quitar_fondo": "quitando fondo",
+          "suavizar": "suavizando", "relieve": "dando volumen",
+          "capas": "separando colores", "azar": "dispersando",
+          "suave": "dispersando", "armar": "ordenando letras",
+          "pintar": "pintando", "volar": "volando a su lugar"}
+CODIGO = open(__file__, encoding="utf-8").read()
+CODIGO = CODIGO.split("# --- escena ---\n")[1].split("\n# --- fin ---")[0]
+LINEAS = [l for l in CODIGO.split("\n") if l.strip()]
+LETRAS = [ord(c) - 33 for c in CODIGO if 33 <= ord(c) <= 126]
+TOKENS = re.compile(r'(# >.*|""".*?"""|"[^"]*")|\b(def|return|for|in|if|else|elif'
+                    r'|while|True|None)\b|\b(\d[\d.]*)\b|(\w+)(?=\()|(\s+|\w+|.)')
+
+
+def tipo(px):
+    for nombre in ("JetBrainsMono-Regular.ttf", "consola.ttf", "Menlo.ttc",
+                   "DejaVuSansMono.ttf", "LiberationMono-Regular.ttf"):
+        try:
+            return ImageFont.truetype(nombre, px)
+        except OSError:
+            pass
+    return ImageFont.load_default(px)
+
+
+MOLDES = {}
+
+
+def molde(px):
+    if px not in MOLDES:
+        lado, fuente, todos = int(np.ceil(px * 1.3)), tipo(px), []
+        for n in range(33, 127):
+            im = Image.new("L", (lado, lado))
+            ImageDraw.Draw(im).text((lado / 2, lado / 2), chr(n), 255, fuente, "mm")
+            todos.append(np.asarray(im) / 255)
+        MOLDES[px] = np.array(todos)
+    return MOLDES[px]
+
+
+def dibujar(x, y, k, brillo, color, letra, px):
+    alto, lienzo = ALTO - PANEL, np.zeros(((ALTO - PANEL) * ANCHO, 3))
+    talla = np.maximum(4, np.rint(px * k)).astype(int)
+    for t in np.unique(talla):
+        s = np.nonzero((talla == t) & (brillo > 0.01))[0]
+        m = molde(t)
+        n = m.shape[1]
+        cx = np.rint(x[s] + ANCHO / 2 - n / 2).astype(int)
+        cy = np.rint(y[s] + alto / 2 - n / 2).astype(int)
+        ok = (cx >= 0) & (cy >= 0) & (cx < ANCHO - n) & (cy < alto - n)
+        s, cx, cy = s[ok], cx[ok], cy[ok]
+        paso = np.arange(n)
+        donde = ((cy[:, None, None] + paso[:, None]) * ANCHO
+                 + cx[:, None, None] + paso).ravel()
+        for c in range(3):
+            peso = m[letra[s]] * (color[s, c] * brillo[s])[:, None, None]
+            lienzo[:, c] += np.bincount(donde, peso.ravel(), len(lienzo))
+    base = np.clip(lienzo.reshape(alto, ANCHO, 3), 0, 1)
+    im = Image.fromarray((base * 255).astype(np.uint8))
+    halo = im.resize((ANCHO // 8, alto // 8), Image.BOX).resize(im.size, Image.BICUBIC)
+    base = np.clip(base + np.asarray(halo) / 255 * 0.6, 0, 1)
+    return Image.fromarray((base * 255).astype(np.uint8))
+
+
+def panel(d, u, cuadro, cuadros, puestas, total):
+    y0, f, chica = ALTO - PANEL, tipo(21), tipo(19)
+    total_c = sum(map(len, LINEAS))
+    van, n = int(total_c * min(1, u / 0.9)), 0
+    while n < len(LINEAS) - 1 and van > len(LINEAS[n]):
+        van, n = van - len(LINEAS[n]), n + 1
+    funcion = [l for l in LINEAS[:n + 1] if l.startswith("def ")][-1][4:].split("(")[0]
+    d.rectangle((0, y0, ANCHO, ALTO), "#0b1018")
+    filas = (PANEL - 128) // 33
+    for j in range(filas):
+        i = n - filas * 3 // 5 + j
+        if not 0 <= i < len(LINEAS):
+            continue
+        y = y0 + 88 + j * 33
+        if i == n:
+            d.rectangle((0, y - 16, ANCHO, y + 16), "#2b2413")
+            d.rectangle((0, y - 16, 4, y + 16), "#FFB627")
+        d.text((60, y), str(i + 1), "#4a4d57", chica, "rm")
+        x, col = 88, 0
+        for m in TOKENS.finditer(LINEAS[i]):
+            g, s = m.lastindex, m.group()
+            tinta = ["#8fa3b8", "#B9A7F2", "#7BD8B0", "#8EC9F5", "#FFF4DD"][g - 1]
+            for c in s:
+                visto = i < n or (i == n and col < van)
+                d.text((x, y), c, tinta if visto else "#3a3d47", f, "lm")
+                x, col = x + 12.6, col + 1
+        if i == n:
+            d.rectangle((88 + van * 12.6, y - 12, 99 + van * 12.6, y + 12), "#FFB627")
+    d.line((0, y0, ANCHO, y0), "#3a3d47")
+    d.line((0, y0 + 60, ANCHO, y0 + 60), "#22252e")
+    d.text((36, y0 + 30), f"@@NOMBRE@@.py > {funcion}()", "#FFF4DD", f, "lm")
+    d.text((ANCHO - 36, y0 + 30), ESTADO[funcion], "#FFB627", f, "rm")
+    lleno = round(30 * cuadro / cuadros)
+    pie = f"cuadro {cuadro}/{cuadros}  [{'#' * lleno}{'-' * (30 - lleno)}]"
+    d.text((36, ALTO - 26), pie, "#7b7f8c", chica, "lm")
+    d.text((ANCHO - 36, ALTO - 26), f"{puestas} / {total} letras", "#7b7f8c", chica, "rm")
+
+
+def main():
+    import imageio_ffmpeg
+    if len(sys.argv) > 1:
+        img = ImageOps.exif_transpose(Image.open(sys.argv[1])).convert("RGBA")
+        global COLUMNAS, FILAS
+        celdas = COLUMNAS * FILAS
+        img.thumbnail((640, 640))
+        COLUMNAS = min(img.width, round((celdas * img.width / img.height) ** 0.5))
+        FILAS = min(img.height, round(celdas / COLUMNAS))
+    else:
+        img = Image.open(io.BytesIO(base64.b64decode(IMAGEN))).convert("RGBA")
+    destino, origen, color, turno, lado = armar(muestrear(img))
+    letra = np.resize(LETRAS, len(turno))
+    cuadros = SEGUNDOS * FPS
+    video = subprocess.Popen(
+        [imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error",
+         "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{ANCHO}x{ALTO}",
+         "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "18",
+         "-pix_fmt", "yuv420p", "-movflags", "+faststart", "@@NOMBRE@@.mp4"],
+        stdin=subprocess.PIPE)
+    for q in range(cuadros):
+        u = q / (cuadros - 1)
+        x, y, k, brillo, puestas = volar(destino, origen, turno, u)
+        hoja = Image.new("RGB", (ANCHO, ALTO))
+        hoja.paste(dibujar(x, y, k, brillo, color, letra, max(7, lado * 1.6)))
+        if PANEL:
+            panel(ImageDraw.Draw(hoja), u, q + 1, cuadros, puestas, len(turno))
+        video.stdin.write(hoja.tobytes())
+        print(f"\rcuadro {q + 1}/{cuadros}", end="", flush=True)
+    video.stdin.close()
+    video.wait()
+    print("\nListo: @@NOMBRE@@.mp4")
+
+
+IMAGEN = "@@IMAGEN@@"
+
+if __name__ == "__main__":
+    main()
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),TAU=2*Math.PI,FPS=30;
+const TPL=$('tpl').textContent;
+// ---------- controles
+const SEG=[['formato','Formato',[['v','9:16'],['p','4:5'],['s','1:1']],'v',1],
+['orden','Se arma',[['capas','Por color'],['abajo','Desde abajo'],['centro','Desde el centro']],'capas',1],
+['color','Color',[['original','Original'],['neon','Neón'],['tinta','Un color']],'original',1],
+['seg','Duración',[['6','6 s'],['10','10 s'],['15','15 s']],'10',2]];
+for(const[n,t,o,d,w]of SEG)$('segs'+w).insertAdjacentHTML('beforeend',`<fieldset style="margin-bottom:${w==1?18:0}px"><legend>${t}</legend><div class="seg">${o.map(([v,l])=>`<label><input class="sr" type="radio" name="${n}" id="${n}-${v}" value="${v}" ${v==d?'checked':''}>${l}</label>`).join('')}</div></fieldset>`);
+const RNG=[['letras','Cantidad de letras',5000,60000,1000,26000,v=>v.toLocaleString('es-CL')],
+['fondo','Quitar fondo',0,60,1,12,v=>v?v+' %':'no'],['relieve','Relieve',0,100,1,45,v=>v+' %'],
+['giro','Giro',0,60,1,28,v=>v+'°'],['disp','Dispersión',10,200,5,100,v=>v+' %']];
+$('rs').innerHTML=RNG.map(([i,t,a,b,s,v])=>`<label class="r"><span>${t}</span><output id="o_${i}"></output><input type="range" id="${i}" min="${a}" max="${b}" step="${s}" value="${v}"></label>`).join('');
+const opt=()=>{const o={};for(const[n]of SEG)o[n]=$('f').elements[n].value;for(const[i]of RNG)o[i]=+$(i).value;
+o.codigo=$('codigo').checked;o.deshace=$('deshace').checked;o.tinta=$('tinta').value;
+o.nombre=$('nombre').value.normalize('NFD').replace(/[^\w-]/g,'').replace(/^[-\d]+/,'')||'imagen';return o};
+const ui=()=>{for(const[i,,,,,,f]of RNG)$('o_'+i).textContent=f(+$(i).value);$('tinta').hidden=$('f').elements.color.value!='tinta'};
+// ---------- imagen de ejemplo: un copihue
+const foto=document.createElement('canvas'),fx=foto.getContext('2d',{willReadFrequently:true});
+function ejemplo(){
+ foto.width=520;foto.height=640;const c=fx;
+ const leaf=(x,y,a,l,w)=>{c.save();c.translate(x,y);c.rotate(a);const g=c.createLinearGradient(0,-w,0,w);g.addColorStop(0,'#8fe06a');g.addColorStop(.5,'#3f9a45');g.addColorStop(1,'#1f6a3c');c.fillStyle=g;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(l*.25,-w,l*.7,-w*.9,l,0);c.bezierCurveTo(l*.7,w*.9,l*.25,w,0,0);c.fill();c.strokeStyle='#c9f5a0';c.lineWidth=2;for(const k of[-.45,0,.45]){c.beginPath();c.moveTo(4,0);c.quadraticCurveTo(l*.5,w*k*1.3,l*.96,0);c.stroke()}c.restore()};
+ c.lineCap='round';c.strokeStyle='#5f9a48';c.lineWidth=9;c.beginPath();c.moveTo(20,120);c.bezierCurveTo(130,30,300,30,500,95);c.stroke();
+ leaf(130,66,-.5,120,34);leaf(100,80,2.5,95,30);leaf(330,56,-.35,130,36);leaf(430,72,.75,95,34);leaf(235,48,2.7,90,26);
+ const bell=(x,y,s,r)=>{c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);
+  c.strokeStyle='#7fb552';c.lineWidth=6;c.beginPath();c.moveTo(0,-46);c.lineTo(0,6);c.stroke();
+  const petal=(a,b,w,len,c1,c2,c3)=>{const g=c.createLinearGradient(a-w,0,a+w+b,0);g.addColorStop(0,c1);g.addColorStop(.45,c2);g.addColorStop(1,c3);c.fillStyle=g;c.beginPath();c.moveTo(0,0);c.bezierCurveTo(a-w*1.3,20,a-w*1.5,len*.55,a+b,len);c.bezierCurveTo(a+w*1.7,len*.62,a+w*1.3,20,0,0);c.fill();c.strokeStyle='rgba(255,190,205,.55)';c.lineWidth=1.6;c.beginPath();c.moveTo(0,8);c.quadraticCurveTo(a*1.2,len*.5,a+b,len*.94);c.stroke()};
+  petal(-44,-38,34,262,'#8d0f35','#c01c4a','#7a0b2c');petal(44,38,34,262,'#7a0b2c','#c01c4a','#8d0f35');
+  for(const k of[-14,-5,5,14]){c.strokeStyle='#ffe9c9';c.lineWidth=3;c.beginPath();c.moveTo(k*.4,120);c.lineTo(k*1.6,286);c.stroke();c.fillStyle='#ffd75e';c.beginPath();c.ellipse(k*1.6,290,4.5,9,0,0,7);c.fill()}
+  petal(-24,-22,40,276,'#a81640','#f0477a','#c41f50');petal(24,22,40,276,'#c41f50','#ff6a94','#a81640');petal(0,0,36,266,'#d42a5c','#ff86a8','#cf2456');
+  c.restore()};
+ bell(385,118,.98,-.09);bell(170,112,1.52,.06);
+}
+// ---------- cálculo, igual que en el script
+const azar=(i,k)=>{const v=Math.sin(i*12.9898+k*78.233)*43758.5453%1;return v<0?v+1:v};
+const cl=v=>v<0?0:v>1?1:v,suave=t=>(t=cl(t),t*t*(3-2*t));
+function muestrear(px,W,H,C,F){const o=new Float64Array(C*F*4);
+ for(let r=0;r<F;r++){const y0=Math.floor(r*H/F),y1=r==F-1?H:Math.floor((r+1)*H/F);
+  for(let c=0;c<C;c++){const x0=Math.floor(c*W/C),x1=c==C-1?W:Math.floor((c+1)*W/C);let a=0,b=0,d=0,e=0;
+   for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const p=(y*W+x)*4,q=px[p+3]/255;a+=px[p]*q;b+=px[p+1]*q;d+=px[p+2]*q;e+=q}
+   const n=(y1-y0)*(x1-x0),j=(r*C+c)*4;o[j]=a/n/255;o[j+1]=b/n/255;o[j+2]=d/n/255;o[j+3]=e/n}}return o}
+const mediana=a=>{a.sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
+function quitar(g,C,F,tol){const n=C*F,pasa=new Uint8Array(n),toca=new Uint8Array(n),B=[[],[],[]];
+ const add=j=>{for(let k=0;k<3;k++)B[k].push(g[j*4+k])};
+ for(let c=0;c<C;c++){add(c);add((F-1)*C+c)}for(let r=0;r<F;r++){add(r*C);add(r*C+C-1)}
+ const m=B.map(mediana),q=[];
+ for(let j=0;j<n;j++)pasa[j]=g[j*4+3]<=.4||Math.max(...[0,1,2].map(k=>Math.abs(g[j*4+k]-m[k])))<tol;
+ const v=j=>{if(pasa[j]&&!toca[j]){toca[j]=1;q.push(j)}};
+ for(let c=0;c<C;c++){v(c);v((F-1)*C+c)}for(let r=0;r<F;r++){v(r*C);v(r*C+C-1)}
+ while(q.length){const j=q.pop(),c=j%C;if(c)v(j-1);if(c<C-1)v(j+1);if(j>=C)v(j-C);if(j<n-C)v(j+C)}
+ return toca.map((t,j)=>!t&&g[j*4+3]>.4&&Math.max(g[j*4],g[j*4+1],g[j*4+2])>.06)}
+function suavizar(m,C,F,r){const w=2*r+1;
+ for(let v=0;v<6;v++){const o=new Float64Array(C*F),[L,N,s,t]=v%2?[F,C,1,C]:[C,F,C,1];
+  for(let a=0;a<L;a++){let S=0;for(let i=0;i<Math.min(r,N);i++)S+=m[a*t+i*s];
+   for(let i=0;i<N;i++){if(i+r<N)S+=m[a*t+(i+r)*s];if(i-r-1>=0)S-=m[a*t+(i-r-1)*s];o[a*t+i*s]=S/w}}m=o}return m}
+function capas(rgb,fila){const n=fila.length,T=new Float64Array(n*3),S=[];
+ for(let i=0;i<n;i++){const m=Math.max(rgb[i*3],rgb[i*3+1],rgb[i*3+2])+.15;for(let k=0;k<3;k++)T[i*3+k]=rgb[i*3+k]/m;S.push(rgb[i*3]+rgb[i*3+1]+rgb[i*3+2])}
+ const ix=S.map((_,i)=>i).sort((a,b)=>S[a]-S[b]),near=new Uint8Array(n);
+ const cen=[1,3,5,7].map(k=>{const i=ix[Math.floor(k*n/8)];return[T[i*3],T[i*3+1],T[i*3+2]]});
+ for(let z=0;z<12;z++){const ac=cen.map(()=>[0,0,0,0]);
+  for(let i=0;i<n;i++){let b=1e9;for(let k=0;k<4;k++){const c=cen[k],d=(T[i*3]-c[0])**2+(T[i*3+1]-c[1])**2+(T[i*3+2]-c[2])**2;if(d<b){b=d;near[i]=k}}
+   const a=ac[near[i]];a[0]+=T[i*3];a[1]+=T[i*3+1];a[2]+=T[i*3+2];a[3]++}
+  ac.forEach((a,k)=>{if(a[3])cen[k]=[a[0]/a[3],a[1]/a[3],a[2]/a[3]]})}
+ const h=cen.map((_,k)=>{let s=0,c=0;for(let i=0;i<n;i++)if(near[i]==k){s+=fila[i];c++}return c?s/c:-1});
+ const ord=[0,1,2,3].sort((a,b)=>h[b]-h[a]),turn=[];ord.forEach((k,i)=>turn[k]=i);return near.map(k=>turn[k])}
+let E=null;
+function armar(o){
+ const W=foto.width,H=foto.height,px=fx.getImageData(0,0,W,H).data,tol=o.fondo/100;
+ const TW=1080,TH={v:1920,p:1350,s:1080}[o.formato],P=o.codigo?{v:620,p:458,s:392}[o.formato]:0;
+ const grid=n=>{const C=Math.max(8,Math.min(W,Math.round(Math.sqrt(n*W/H))));return[C,Math.max(8,Math.min(H,Math.round(n/C)))]};
+ let[C,F]=grid(8000);const part=quitar(muestrear(px,W,H,C,F),C,F,tol).reduce((a,b)=>a+b,0)/(C*F);
+ if(part<.004)return null;
+ [C,F]=grid(o.letras/part);
+ const g=muestrear(px,W,H,C,F),fig=quitar(g,C,F,tol),luz=new Float64Array(C*F),lf=new Float64Array(C*F);
+ for(let j=0;j<C*F;j++){luz[j]=(g[j*4]+g[j*4+1]+g[j*4+2])/3;lf[j]=luz[j]*fig[j]}
+ const cu=suavizar(Float64Array.from(fig),C,F,Math.floor(Math.max(C,F)/16)),ls=suavizar(lf,C,F,2);
+ const id=[];for(let j=0;j<C*F;j++)if(fig[j])id.push(j);
+ const n=id.length,L=Math.min(TW,TH-P),lado=Math.min(.86*TW/C,.88*(TH-P)/F),rel=o.relieve/100,ds=o.disp/100;
+ const rgb=new Float64Array(n*3),fila=id.map(j=>Math.floor(j/C));id.forEach((j,i)=>{for(let k=0;k<3;k++)rgb[i*3+k]=g[j*4+k]});
+ const cap=o.orden=='capas'?capas(rgb,fila):null,D=new Float32Array(n*11),T=new Float32Array(n);let hm=0;
+ const X=id.map((j,i)=>{const x=(j%C+.5-C/2)*lado,y=(fila[i]+.5-F/2)*lado;hm=Math.max(hm,Math.hypot(x,y));return[x,y]});
+ const ti=[1,3,5].map(k=>parseInt(o.tinta.slice(k,k+2),16)/255);
+ for(let i=0;i<n;i++){const[x,y]=X[i],j=id[i],a=TAU*azar(i,1),r=.15+.6*azar(i,2),up=1-fila[i]/F;
+  let t=cap?(cap[i]+up)/4:o.orden=='centro'?Math.hypot(x,y)/hm:up;T[i]=t=.85*t+.15*azar(i,4);
+  let c=[rgb[i*3],rgb[i*3+1],rgb[i*3+2]];const l=(c[0]+c[1]+c[2])/3;
+  if(o.color=='original')c=c.map(v=>cl(l+(v**.8-l)*1.15));
+  else if(o.color=='neon'){c=c.map(v=>cl(l+(v-l)*2.4));const m=Math.max(...c)+.02;c=c.map(v=>v/m*(.3+.7*l**.6))}
+  else c=ti.map(v=>v*(.12+l**.8));
+  D.set([x,y,(.5-.7*cu[j]-.3*ls[j])*rel*L,Math.cos(a)*r*ds*L,(.2+.7*azar(i,3))*ds*L,Math.sin(a)*r*ds*L,...c,t,0],i*11)}
+ T.sort();
+ return{o,C,F,n,D,T,TW,TH,P,L,px:Math.max(7,lado*1.6)}}
+// ---------- script
+let png='',lineas=[],letras=[],fuente='';
+function script(e){const{o}=e,q=v=>JSON.stringify(v),f=v=>String(+v.toFixed(3));
+ const ti=[1,3,5].map(k=>f(parseInt(o.tinta.slice(k,k+2),16)/255)).join(', ');
+ const v={TAM:`${e.TW}, ${e.TH}, ${e.P}`,SEG:o.seg,GRILLA:`${e.C}, ${e.F}`,FONDO:f(o.fondo/100),ORDEN:q(o.orden),COLOR:o.color=='tinta'?`(${ti})`:q(o.color),FORMA:`${f(o.relieve/100)}, ${o.giro}, ${f(o.disp/100)}`,DESHACE:o.deshace?'True':'False',S_CELDAS:`[${e.F}x${e.C}x4]`,S_PASA:`[${e.F}x${e.C}]`,S_N:`[${e.n}]`,NOMBRE:o.nombre};
+ return TPL.replace(/@@(\w+)@@/g,(m,k)=>k in v?v[k]:m)}
+// ---------- dibujo
+const view=$('view'),vx=view.getContext('2d'),gc=document.createElement('canvas'),gl=gc.getContext('webgl',{preserveDrawingBuffer:true,alpha:false,antialias:false});
+const halo=document.createElement('canvas'),hx=halo.getContext('2d');let U={},buf,tex;
+if(gl){const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x},p=gl.createProgram();
+ gl.attachShader(p,sh(gl.VERTEX_SHADER,`precision highp float;attribute vec3 P,O,K;attribute vec2 M;uniform float u,giro,L,foco,px,des;uniform vec2 S;varying vec3 c;varying float g;
+float sv(float t){t=clamp(t,0.,1.);return t*t*(3.-2.*t);}
+void main(){float e=sv((u/.62-.7*M.x)/.3);if(des>.5)e*=1.-sv(((u-.82)/.18-.5*M.x)/.5);float d=1.-e;
+vec3 p=P+O*vec3(d,d*d,d);p.z+=.012*L*sin(18.8495559*u+P.x*.012)*e;float a=giro*sin(6.2831853*u)+1.6*d,C=cos(a),Z=sin(a);
+p=vec3(p.x*C+p.z*Z,p.y,p.z*C-p.x*Z);float k=foco/(foco+p.z),b=min(1.,e*6.)*(.25+.75*e);
+gl_Position=vec4(p.x*k*2./S.x,-p.y*k*2./S.y,0.,1.);if(b<.01)gl_Position=vec4(9.,9.,9.,1.);gl_PointSize=max(5.,px*k*1.3);c=K*b;g=M.y;}`));
+ gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec3 c;varying float g;uniform sampler2D T;void main(){vec2 q=vec2(mod(g+.5,16.)-.5,floor(g/16.));gl_FragColor=vec4(c*texture2D(T,(floor(q+.5)+gl_PointCoord)/vec2(16.,8.)).r,1.);}`));
+ gl.linkProgram(p);gl.useProgram(p);buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+ [['P',3,0],['O',3,3],['K',3,6],['M',2,9]].forEach(([n,s,o])=>{const l=gl.getAttribLocation(p,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,44,o*4)});
+ for(const k of['u','giro','L','foco','px','des','S'])U[k]=gl.getUniformLocation(p,k);
+ gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE);tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex)}
+function atlas(px){const s=Math.max(8,Math.min(128,2**Math.ceil(Math.log2(px*1.3)))),a=document.createElement('canvas');a.width=s*16;a.height=s*8;const c=a.getContext('2d');
+ c.fillStyle='#000';c.fillRect(0,0,a.width,a.height);c.fillStyle='#fff';c.font=`${s/1.3}px "JetBrains Mono",monospace`;c.textAlign='center';c.textBaseline='middle';
+ for(let i=0;i<94;i++)c.fillText(String.fromCharCode(33+i),(i%16+.5)*s,((i>>4)+.52)*s);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,a);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
+const menos=v=>{let a=0,b=E.n;while(a<b){const m=a+b>>1;E.T[m]<=v?a=m+1:b=m}return a};
+const EST={muestrear:'leyendo imagen',quitar_fondo:'quitando fondo',suavizar:'suavizando',relieve:'dando volumen',capas:'separando colores',azar:'dispersando',suave:'dispersando',armar:'ordenando letras',pintar:'pintando',volar:'volando a su lugar'};
+const TOK=/(# >.*|""".*?"""|"[^"]*")|\b(def|return|for|in|if|else|elif|while|True|None)\b|\b(\d[\d.]*)\b|(\w+)(?=\()|(\s+|\w+|.)/g,TINTA=['#8fa3b8','#B9A7F2','#7BD8B0','#8EC9F5','#FFF4DD'];
+const MONO='"JetBrains Mono",monospace';
+function panel(u){const{TW,TH,P,n:tot,o}=E,y0=TH-P,N=o.seg*FPS,q=Math.round(u*(N-1))+1;
+ let van=Math.floor(lineas.reduce((a,l)=>a+l.length,0)*Math.min(1,u/.9)),n=0;while(n<lineas.length-1&&van>lineas[n].length)van-=lineas[n++].length;
+ let fn='';for(let i=n;i>=0;i--)if(lineas[i].startsWith('def ')){fn=lineas[i].slice(4).split('(')[0];break}
+ const c=vx,t=(s,x,y,col,al='left')=>{c.fillStyle=col;c.textAlign=al;c.fillText(s,x,y)};
+ c.fillStyle='#0b1018';c.fillRect(0,y0,TW,P);c.textBaseline='middle';const R=Math.floor((P-128)/33);
+ for(let j=0;j<R;j++){const i=n-Math.floor(R*3/5)+j;if(i<0||i>=lineas.length)continue;const y=y0+88+j*33;
+  if(i==n){c.fillStyle='#2b2413';c.fillRect(0,y-16,TW,32);c.fillStyle='#FFB627';c.fillRect(0,y-16,4,32)}
+  c.font='19px '+MONO;t(i+1,60,y,'#4a4d57','right');c.font='21px '+MONO;let col=0;
+  for(const m of lineas[i].matchAll(TOK)){const g=[1,2,3,4,5].find(k=>m[k]!==undefined),s=m[0],see=i<n?s.length:i==n?Math.max(0,Math.min(s.length,van-col)):0;
+   if(s.trim()){if(see)t(s.slice(0,see),88+col*12.6,y,TINTA[g-1]);if(see<s.length)t(s.slice(see),88+(col+see)*12.6,y,'#3a3d47')}col+=s.length}
+  if(i==n){c.fillStyle='#FFB627';c.fillRect(88+van*12.6,y-12,11,24)}}
+ c.fillStyle='#3a3d47';c.fillRect(0,y0,TW,1);c.fillStyle='#22252e';c.fillRect(0,y0+60,TW,1);
+ c.font='21px '+MONO;t(`${o.nombre}.py > ${fn}()`,36,y0+30,'#FFF4DD');t(EST[fn]||'',TW-36,y0+30,'#FFB627','right');
+ let ya=u>=.3*.62?menos((u/.62-.3)/.7):0;if(o.deshace&&u>.82)ya-=menos((u-.82)/.18/.5-.02);
+ const k=Math.round(30*q/N);c.font='19px '+MONO;t(`cuadro ${q}/${N}  [${'#'.repeat(k)}${'-'.repeat(30-k)}]`,36,TH-26,'#7b7f8c');t(`${Math.max(0,ya)} / ${tot} letras`,TW-36,TH-26,'#7b7f8c','right')}
+function pinta(u){if(!E||!gl)return;const{TW,TH,P,o}=E,h=TH-P;
+ gl.uniform1f(U.u,u);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,E.n);
+ vx.globalCompositeOperation='source-over';vx.globalAlpha=1;vx.drawImage(gc,0,0);
+ hx.imageSmoothingQuality='high';hx.drawImage(gc,0,0,halo.width,halo.height);
+ vx.imageSmoothingQuality='high';vx.globalCompositeOperation='lighter';vx.globalAlpha=.6;vx.drawImage(halo,0,0,halo.width,halo.height,0,0,TW,h);
+ vx.globalCompositeOperation='source-over';vx.globalAlpha=1;if(P)panel(u)}
+function cargar(){ui();const e=armar(opt());
+ if(!e){$('msg').textContent='Con ese nivel de "Quitar fondo" no queda imagen. Bájalo un poco.';return}
+ $('msg').textContent=gl?'':'Este navegador no tiene WebGL, así que no puede mostrar la animación. El script sí funciona.';
+ E=e;fuente=script(e);const cod=fuente.split('# --- escena ---\n')[1].split('\n# --- fin ---')[0];
+ lineas=cod.split('\n').filter(l=>l.trim());letras=[...cod].map(c=>c.charCodeAt(0)-33).filter(c=>c>=0&&c<94);
+ for(let i=0;i<e.n;i++)e.D[i*11+10]=letras[i%letras.length];
+ $('pre').textContent=fuente.replace('@@IMAGEN@@','…tu imagen, incluida al copiar o bajar…');
+ if(gl){if(view.width!=e.TW||view.height!=e.TH){view.width=e.TW;view.height=e.TH}
+ const h=e.TH-e.P;if(gc.width!=e.TW||gc.height!=h){gc.width=e.TW;gc.height=h}halo.width=Math.floor(e.TW/8);halo.height=Math.floor(h/8);
+ gl.viewport(0,0,e.TW,h);gl.clearColor(0,0,0,1);gl.bufferData(gl.ARRAY_BUFFER,e.D,gl.STATIC_DRAW);atlas(e.px);
+ gl.uniform1f(U.giro,e.o.giro*Math.PI/180);gl.uniform1f(U.L,e.L);gl.uniform1f(U.foco,2.4*Math.max(e.TW,e.TH));gl.uniform1f(U.px,e.px);gl.uniform1f(U.des,+e.o.deshace);gl.uniform2f(U.S,e.TW,h)}
+ hecho=null;boton();pinta(pos)}
+// ---------- reproducción
+let pos=.3,rueda=!matchMedia('(prefers-reduced-motion:reduce)').matches,ult=0,creando=false,hecho=null;if(!rueda)pos=.7;
+const lbl=()=>$('play').textContent=rueda?'Pausar':'Reproducir';
+function paso(t){requestAnimationFrame(paso);if(creando||!E){ult=t;return}
+ if(rueda&&t-ult>30){pos+=Math.min(.1,(t-ult)/1000)/E.o.seg;ult=t;if(pos>1)pos=0;$('scrub').value=pos*1000;pinta(pos)}}
+$('play').onclick=()=>{rueda=!rueda;ult=performance.now();lbl()};
+$('scrub').oninput=()=>{rueda=false;lbl();pos=$('scrub').value/1000;pinta(pos)};
+let espera;$('f').addEventListener('input',()=>{ui();clearTimeout(espera);espera=setTimeout(cargar,120)});$('f').onsubmit=e=>e.preventDefault();
+// ---------- subir
+// si el borde es de un solo color, se quita el fondo; si es una foto llena, no
+function bordeParejo(){const W=foto.width,H=foto.height,p=fx.getImageData(0,0,W,H).data,B=[[],[],[]],add=j=>{for(let k=0;k<3;k++)B[k].push(p[j*4+k]*p[j*4+3]/65025)};
+ for(let x=0;x<W;x++){add(x);add((H-1)*W+x)}for(let y=0;y<H;y++){add(y*W);add(y*W+W-1)}
+ const m=B.map(b=>mediana([...b]));return B[0].filter((_,i)=>[0,1,2].every(k=>Math.abs(B[k][i]-m[k])<.12)).length>.7*B[0].length}
+const guardaFoto=()=>png=foto.toDataURL('image/png');
+async function subir(file){if(!file||creando)return;
+ try{let b;try{b=await createImageBitmap(file,{imageOrientation:'from-image'})}catch{b=new Image;b.src=URL.createObjectURL(file);await b.decode()}
+  const w=b.width,h=b.height,s=640/Math.max(w,h);foto.width=Math.max(8,Math.round(w*s));foto.height=Math.max(8,Math.round(h*s));fx.imageSmoothingQuality='high';fx.drawImage(b,0,0,foto.width,foto.height);
+  $('up').classList.remove('go');$('video').classList.add('go');
+  guardaFoto();$('src').textContent=file.name||'Imagen pegada';
+  if(file.name){$('nombre').value=file.name.replace(/\.\w+$/,'').slice(0,24);$('nombre').value=opt().nombre}
+  $('fondo').value=bordeParejo()?12:0;
+  pos=rueda?0:.7;cargar()}catch(e){$('msg').textContent='No pude abrir ese archivo. Prueba con un JPG, PNG o WebP.'}}
+$('file').onchange=e=>{subir(e.target.files[0]);e.target.value=''};
+addEventListener('dragover',e=>{e.preventDefault();document.body.classList.add('drop')});addEventListener('dragleave',()=>document.body.classList.remove('drop'));
+addEventListener('drop',e=>{e.preventDefault();document.body.classList.remove('drop');subir(e.dataTransfer.files[0])});
+addEventListener('paste',e=>{const f=[...e.clipboardData.files].find(f=>f.type.startsWith('image/'));if(f)subir(f)});
+// ---------- guardar
+let dl=null;window.claude?.use?.('downloads').then(d=>dl=d).catch(()=>{});
+const propia=!window.claude;
+async function guardar(filename,data){if(propia){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);$('msg').textContent='Descargado: '+filename;return}
+ if(!dl){$('msg').textContent='Aquí no se pueden bajar archivos. Abre la página en claude.ai con tu cuenta.';return}
+ try{await dl.save({filename,data});$('msg').textContent='Guardado: '+filename}
+ catch(e){$('msg').textContent=e.code=='declined'?'No se guardó. Puedes intentarlo de nuevo.':e.code=='host_unavailable'?'Esta app no puede guardar archivos. Abre la página en un navegador.':'No se pudo guardar ('+(e.code||e.message)+').'}}
+const completo=()=>fuente.replace('@@IMAGEN@@',png.split(',')[1]);
+function zip(name,text){const d=new TextEncoder().encode(text),n=new TextEncoder().encode(name);let c=~0;for(const b of d){c^=b;for(let k=0;k<8;k++)c=c>>>1^(c&1?0xEDB88320:0)}c=~c>>>0;
+ const now=new Date(),tm=now.getHours()<<11|now.getMinutes()<<5,dt=now.getFullYear()-1980<<9|now.getMonth()+1<<5|now.getDate();
+ const H=(sig,cen)=>{const a=[],p=(v,k)=>{for(let i=0;i<k;i++)a.push(v>>>8*i&255)};p(sig,4);if(cen)p(20,2);p(20,2);p(0,2);p(0,2);p(tm,2);p(dt,2);p(c,4);p(d.length,4);p(d.length,4);p(n.length,2);p(0,2);if(cen){p(0,2);p(0,2);p(0,2);p(0,4);p(0,4)}return a};
+ const l=H(0x04034b50),x=H(0x02014b50,1),e=[],p=(v,k)=>{for(let i=0;i<k;i++)e.push(v>>>8*i&255)};p(0x06054b50,4);p(0,4);p(1,2);p(1,2);p(x.length+n.length,4);p(l.length+n.length+d.length,4);p(0,2);
+ return new Blob([new Uint8Array(l),n,d,new Uint8Array(x),n,new Uint8Array(e)])}
+$('py').onclick=()=>propia?guardar(E.o.nombre+'.py',completo()):guardar(E.o.nombre+'.zip',zip(E.o.nombre+'.py',completo()));
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(completo());$('copy').textContent='Copiado'}catch{$('copy').textContent='No se pudo copiar'}setTimeout(()=>$('copy').textContent='Copiar',1800)};
+// ---------- video
+let corta=false;const boton=()=>$('video').textContent=creando?'Cancelar':hecho?'Guardar video':'Crear video';
+const lib=()=>window.Mp4Muxer?Promise.resolve():new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js';s.onload=r;s.onerror=()=>j(Error('sin conexión'));document.head.append(s)});
+async function codec(w,h){if(!self.VideoEncoder)return null;for(const c of['avc1.640028','avc1.4d0028','avc1.42e028','avc1.42001f'])for(const hw of['no-preference','prefer-software']){const cfg={codec:c,width:w,height:h,bitrate:16e6,framerate:FPS,hardwareAcceleration:hw,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(cfg)).supported)return cfg}catch{}}return null}
+const av=v=>{$('prog').value=v;$('msg').textContent=`Creando video, ${Math.round(v*100)} %`};
+async function porCuadros(cfg){await lib();const N=E.o.seg*FPS,{Muxer,ArrayBufferTarget}=Mp4Muxer,target=new ArrayBufferTarget;let err=null;
+ const mux=new Muxer({target,fastStart:'in-memory',video:{codec:'avc',width:E.TW,height:E.TH,frameRate:FPS}}),enc=new VideoEncoder({output:(c,m)=>mux.addVideoChunk(c,m),error:e=>err=e});enc.configure(cfg);
+ try{for(let i=0;i<N&&!corta;i++){if(err)throw err;pinta(i/(N-1));const f=new VideoFrame(view,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(f,{keyFrame:i%60==0});f.close();
+   if(i%4==0){av(i/N);await new Promise(r=>setTimeout(r))}while(enc.encodeQueueSize>6&&!err)await new Promise(r=>setTimeout(r,5))}
+  if(corta)return null;await enc.flush();if(err)throw err;mux.finalize();return{blob:new Blob([target.buffer],{type:'video/mp4'}),ext:'mp4'}}finally{if(enc.state!='closed')enc.close()}}
+async function enVivo(){const tipo=['video/mp4;codecs=avc1.640028','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>self.MediaRecorder?.isTypeSupported(t));if(!tipo)throw Error('este navegador no graba video');
+ pinta(0);const st=view.captureStream(FPS),r=new MediaRecorder(st,{mimeType:tipo,videoBitsPerSecond:16e6}),p=[],fin=new Promise(k=>r.onstop=k);r.ondataavailable=e=>p.push(e.data);r.start();
+ const t0=performance.now();await new Promise(k=>{const f=()=>{const u=(performance.now()-t0)/1000/E.o.seg;pinta(Math.min(1,u));av(Math.min(1,u));u<1&&!corta?requestAnimationFrame(f):k()};f()});
+ r.stop();await fin;st.getTracks().forEach(t=>t.stop());return corta?null:{blob:new Blob(p,{type:tipo}),ext:tipo.includes('mp4')?'mp4':'webm'}}
+$('video').onclick=async()=>{if(creando){corta=true;return}if(hecho)return guardar(E.o.nombre+'.'+hecho.ext,hecho.blob);if(!E||!gl)return;
+ creando=true;corta=false;boton();$('prog').hidden=false;const ctl=[...document.querySelectorAll('#f input,#file,#play,#scrub,#py')];ctl.forEach(x=>x.disabled=true);
+ try{const cfg=await codec(E.TW,E.TH);let r;try{r=cfg?await porCuadros(cfg):await enVivo()}catch(e){if(!cfg)throw e;r=await enVivo()}
+  if(r){hecho=r;$('msg').textContent=`Video listo (${(r.blob.size/1e6).toFixed(1).replace('.',',')} MB). `+(r.ext=='webm'?'Tu navegador solo graba WebM; para Instagram, usa Chrome o Safari al día, o el script.':'Guárdalo con el botón.')}else $('msg').textContent='Cancelado.'}
+ catch(e){$('msg').textContent='No se pudo crear el video: '+e.message+'. El script sí lo hace en tu computador.'}
+ creando=false;ctl.forEach(x=>x.disabled=false);$('prog').hidden=true;boton();ult=performance.now()};
+// ---------- partida
+const hot=window.claude?.hot;hot?.snapshot?.(()=>{const v={};document.querySelectorAll('#f input[id]').forEach(e=>v[e.id]=/radio|checkbox/.test(e.type)?e.checked:e.value);return{v,png,src:$('src').textContent}});
+async function start(d){d=d||{};for(const i in d.v||{}){const e=$(i);if(e)typeof d.v[i]=='boolean'?e.checked=d.v[i]:e.value=d.v[i]}
+ let ok=false;if(d.png)try{const m=new Image;m.src=d.png;await m.decode();foto.width=m.width;foto.height=m.height;fx.drawImage(m,0,0);$('src').textContent=d.src;ok=true;if(!d.src.startsWith('Ejemplo')){$('up').classList.remove('go');$('video').classList.add('go')}}catch{}
+ if(!ok)ejemplo();guardaFoto();lbl();cargar();requestAnimationFrame(paso);
+ try{await Promise.race([document.fonts.load('21px "JetBrains Mono"'),new Promise(r=>setTimeout(r,4000))]);cargar()}catch{}}
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
