@@ -75,7 +75,9 @@ const HITOS=[
 [h('12-28',7),'El manganeso baja a 0,391 en San Enrique','Es la primera vez que baja de 0,4 desde los derrames. Sigue sobre el límite de riego, que es 0,2.','mn28','Medido por la SISS','plantas'],
 [h('12-28',20),'La SMA cuenta al menos 17 derrames','Ordena sacar en cinco días el líquido que queda en los diques e impermeabilizarlos. La hora es aproximada.','sm17','Resolución de la SMA','mina'],
 [h('12-29',7),'El manganeso sube a 0,582 en San Enrique','El deshielo superó un desvío y pasó por donde quedaban restos de ácido, según el ministro Mas.','aa29','Informado por el Gobierno','plantas'],
-[h('12-29',17),'El Gobierno dice que la filtración paró','El ministro Mas visitó la mina y no vio filtraciones al estero. La hora es aproximada.','ce29','Informado por el Gobierno','mina']
+[h('12-29',17),'El Gobierno dice que la filtración paró','El ministro Mas visitó la mina y no vio filtraciones al estero. La hora es aproximada.','ce29','Informado por el Gobierno','mina'],
+[h('12-30',7),'El manganeso baja a 0,485 en San Enrique','Sigue bajo los 0,6 que se piden para tratar el agua, pero sobre el límite de riego.','mg30','Informado por el Gobierno','plantas'],
+[h('12-30',12),'Anuncian un fondo de US$100 millones','Es de Anglo American, para agricultores, empresas y personas afectadas. La hora es aproximada.','fo30','Informado por la empresa','riego']
 ];
 // Mediciones de manganeso disuelto o total, mg/L: lugar, [lon,lat], hora, valor, quién, fuente, nota
 const MED=[
