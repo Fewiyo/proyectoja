@@ -1,7 +1,8 @@
 <?php
 /* Puntos de «El más mono del año». Se guardan FUERA de public_html, en mono-ranking/datos.json.
-   Cualquiera puede leer el ranking; para anotar hay que mandar la clave del grupo.
-   Para cambiar la clave: php -r 'echo password_hash("nueva-clave", PASSWORD_BCRYPT);' y pegar el resultado en CLAVE. */
+   Cualquiera puede leer el ranking; para anotar hay que mandar una clave:
+   la de cada mono (clave_ok) o la del grupo (CLAVE).
+   Para cambiar la del grupo: php -r 'echo password_hash("nueva-clave", PASSWORD_BCRYPT);' y pegar el resultado en CLAVE. */
 declare(strict_types=1);
 const CLAVE = '$2y$10$cD5SCNJXyzo/3EU1uaPSkeFFMjtVcSMQuGCRcoX/JEeDhUNuy2Xy2';
 const TOPES = ['monos' => 60, 'acts' => 200, 'plays' => 6000];
@@ -51,6 +52,17 @@ function guardar(array $d): void {
 function salida(array $d): array { foreach (['monos', 'acts', 'plays'] as $c) $d[$c] = (object)$d[$c]; return $d; }
 function texto($x, int $max): string { return mb_substr(trim(is_string($x) ? $x : ''), 0, $max); }
 function entero($x, int $min, int $max): int { return max($min, min($max, is_numeric($x) ? (int)round((float)$x) : $min)); }
+/* Da lo mismo mayúsculas, tildes, ñ o espacios. */
+function simple(string $s): string {
+  $s = strtr(mb_strtolower($s), ['á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', 'ü' => 'u', 'ñ' => 'n']);
+  return (string)preg_replace('/[\p{Mn}\s]+/u', '', $s);
+}
+function clave_ok(string $k): bool {
+  $s = simple($k);
+  if ($s === '') return false;
+  foreach (leer()['monos'] as $m) if ($s === simple((string)$m['name']) . '1') return true;
+  return password_verify(strtolower($k), CLAVE);
+}
 function jugada(array $x): array {
   $k = in_array($x['kind'] ?? '', ['s', 'r', 'x'], true) ? $x['kind'] : fin(400, ['error' => 'Falta el tipo.']);
   $o = ['name' => texto($x['name'] ?? '', 80), 'kind' => $k, 't' => entero($x['t'] ?? 0, 0, PHP_INT_MAX >> 10)];
@@ -76,7 +88,7 @@ try {
   if (!is_array($p)) fin(400, ['error' => 'Pedido desconocido.']);
   $lim = archivo_limite(); clearstatcache();
   if (is_file($lim) && filesize($lim) >= 30) fin(429, ['error' => 'Demasiados intentos. Prueba en una hora.']);
-  if (!password_verify(strtolower(texto($p['clave'] ?? '', 60)), CLAVE)) { file_put_contents($lim, '.', FILE_APPEND | LOCK_EX); fin(401, ['error' => 'Esa clave no es.']); }
+  if (!clave_ok(texto($p['clave'] ?? '', 60))) { file_put_contents($lim, '.', FILE_APPEND | LOCK_EX); fin(401, ['error' => 'Esa clave no es.']); }
   if (($p['que'] ?? '') === 'probar') fin(200, ['ok' => true]);
   $c = $p['c'] ?? ''; $id = $p['id'] ?? '';
   if (!is_string($c) || !isset(TOPES[$c]) || !is_string($id) || !preg_match('/^[a-z0-9]{5,40}$/', $id)) fin(400, ['error' => 'Pedido desconocido.']);
